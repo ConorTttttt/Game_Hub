@@ -329,6 +329,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
   }) => ipcRenderer.invoke('membrane-targets-put', target) as Promise<void>,
   membraneTargetsRemove: (id: string) =>
     ipcRenderer.invoke('membrane-targets-remove', id) as Promise<void>,
+  pushToTalkWatch: (code: string | null) =>
+    ipcRenderer.invoke('push-to-talk-watch', code) as Promise<void>,
+  onPushToTalk: (callback: (e: Electron.IpcRendererEvent, held: boolean) => void) =>
+    ipcRenderer.on('push-to-talk', callback),
   relayConfigSet: (
     mossGroupId: string,
     relay: { config: RelayConfig; agentPubKey: Uint8Array; groupName?: string } | undefined,

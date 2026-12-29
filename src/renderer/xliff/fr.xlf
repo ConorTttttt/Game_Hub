@@ -4761,6 +4761,70 @@ commence maintenant</target>
   <source>This group could not start:</source>
   <target>Ce groupe n'a pas pu démarrer :</target>
 </trans-unit>
+<trans-unit id="s2346b2e4e62d23db">
+  <source>Turn microphone off</source>
+  <target>Désactiver le microphone</target>
+</trans-unit>
+<trans-unit id="s0b42e0430700bef7">
+  <source>Turn microphone on</source>
+  <target>Activer le microphone</target>
+</trans-unit>
+<trans-unit id="s5448f826ba06ea0d">
+  <source>Hear the others</source>
+  <target>Entendre les autres</target>
+</trans-unit>
+<trans-unit id="s9ddb5bbeaa45df0a">
+  <source>Mute the others</source>
+  <target>Couper le son des autres</target>
+</trans-unit>
+<trans-unit id="see489612af2ace3a">
+  <source>Leave voice</source>
+  <target>Quitter le vocal</target>
+</trans-unit>
+<trans-unit id="s2680b02bd0d887ae">
+  <source>Right Ctrl</source>
+  <target>Ctrl droite</target>
+</trans-unit>
+<trans-unit id="sb2b5f1792190fcfd">
+  <source>Failed to join voice.</source>
+  <target>Impossible de rejoindre le vocal.</target>
+</trans-unit>
+<trans-unit id="sfc003381f593d943">
+  <source>Connecting...</source>
+  <target>Connexion...</target>
+</trans-unit>
+<trans-unit id="s9122e5b54f01e71c">
+  <source>The microphone could not be turned on.</source>
+  <target>Le microphone n'a pas pu être activé.</target>
+</trans-unit>
+<trans-unit id="s40bbf4a98d873400">
+  <source>Push to talk</source>
+  <target>Appuyer pour parler</target>
+</trans-unit>
+<trans-unit id="s506b6a19d12f414c">
+  <source>Key</source>
+  <target>Touche</target>
+</trans-unit>
+<trans-unit id="s34ac5b8a926f7731">
+  <source>Turn the microphone on, then hold the key to talk.</source>
+  <target>Activez le microphone, puis maintenez la touche enfoncée pour parler.</target>
+</trans-unit>
+<trans-unit id="s060bdebd91dd37bc">
+  <source>In voice</source>
+  <target>En vocal</target>
+</trans-unit>
+<trans-unit id="s9b1b2314e3c79558">
+  <source>Voice is full (<x id="0" equiv-text="${MAX_IN_VOICE}"/> people)</source>
+  <target>Le vocal est complet (<x id="0" equiv-text="${MAX_IN_VOICE}"/> personnes)</target>
+</trans-unit>
+<trans-unit id="s5aa3b7b1c9e9590f">
+  <source>Join voice</source>
+  <target>Rejoindre le vocal</target>
+</trans-unit>
+<trans-unit id="s47a9f592c61daa59">
+  <source>Voice</source>
+  <target>Vocal</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

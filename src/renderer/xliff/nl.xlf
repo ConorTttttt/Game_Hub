@@ -4761,6 +4761,70 @@ begint nu</target>
   <source>This group could not start:</source>
   <target>Deze groep kon niet worden gestart:</target>
 </trans-unit>
+<trans-unit id="s2346b2e4e62d23db">
+  <source>Turn microphone off</source>
+  <target>Microfoon uitzetten</target>
+</trans-unit>
+<trans-unit id="s0b42e0430700bef7">
+  <source>Turn microphone on</source>
+  <target>Microfoon aanzetten</target>
+</trans-unit>
+<trans-unit id="s5448f826ba06ea0d">
+  <source>Hear the others</source>
+  <target>De anderen horen</target>
+</trans-unit>
+<trans-unit id="s9ddb5bbeaa45df0a">
+  <source>Mute the others</source>
+  <target>De anderen dempen</target>
+</trans-unit>
+<trans-unit id="see489612af2ace3a">
+  <source>Leave voice</source>
+  <target>Spraakchat verlaten</target>
+</trans-unit>
+<trans-unit id="s2680b02bd0d887ae">
+  <source>Right Ctrl</source>
+  <target>Ctrl rechts</target>
+</trans-unit>
+<trans-unit id="sb2b5f1792190fcfd">
+  <source>Failed to join voice.</source>
+  <target>Deelnemen aan de spraakchat is mislukt.</target>
+</trans-unit>
+<trans-unit id="sfc003381f593d943">
+  <source>Connecting...</source>
+  <target>Verbinden...</target>
+</trans-unit>
+<trans-unit id="s9122e5b54f01e71c">
+  <source>The microphone could not be turned on.</source>
+  <target>De microfoon kon niet worden aangezet.</target>
+</trans-unit>
+<trans-unit id="s40bbf4a98d873400">
+  <source>Push to talk</source>
+  <target>Push-to-talk</target>
+</trans-unit>
+<trans-unit id="s506b6a19d12f414c">
+  <source>Key</source>
+  <target>Toets</target>
+</trans-unit>
+<trans-unit id="s34ac5b8a926f7731">
+  <source>Turn the microphone on, then hold the key to talk.</source>
+  <target>Zet de microfoon aan en houd de toets ingedrukt om te praten.</target>
+</trans-unit>
+<trans-unit id="s060bdebd91dd37bc">
+  <source>In voice</source>
+  <target>In de spraakchat</target>
+</trans-unit>
+<trans-unit id="s9b1b2314e3c79558">
+  <source>Voice is full (<x id="0" equiv-text="${MAX_IN_VOICE}"/> people)</source>
+  <target>De spraakchat is vol (<x id="0" equiv-text="${MAX_IN_VOICE}"/> personen)</target>
+</trans-unit>
+<trans-unit id="s5aa3b7b1c9e9590f">
+  <source>Join voice</source>
+  <target>Deelnemen aan de spraakchat</target>
+</trans-unit>
+<trans-unit id="s47a9f592c61daa59">
+  <source>Voice</source>
+  <target>Spraak</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

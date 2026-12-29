@@ -61,6 +61,8 @@ import {
 import { GroupFiles } from './groups/file-transfer/group-files.js';
 import { foyerImageStore } from './groups/foyer-image-store.js';
 import { GroupStore } from './groups/group-store.js';
+import { createVoiceStore } from './voice/create-voice-store.js';
+import type { VoiceStore } from './voice/voice-store.js';
 import { DnaLocation, HrlLocation, locateHrl } from './processes/hrl/locate-hrl.js';
 import {
   ConductorInfo,
@@ -262,6 +264,9 @@ export class MossStore {
     }
     return files;
   }
+
+  /** Voice in all groups. It lives here so that a call outlasts the group stores. */
+  readonly voice: VoiceStore = createVoiceStore(this);
 
   mossCache: MossCache = new MossCache();
 
@@ -1195,6 +1200,7 @@ export class MossStore {
     // We get all Applets here already before we uninstall anything, in case it fails.
     const applets = await groupStore.groupClient.getMyJoinedAppletsHashes();
 
+    this.voice.forgetGroup(groupDnaHash);
     await this.adminWebsocket.uninstallApp({
       installed_app_id: appToLeave.installed_app_id,
     });

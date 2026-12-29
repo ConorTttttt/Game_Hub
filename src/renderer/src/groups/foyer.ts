@@ -27,6 +27,7 @@ import { parsePayload } from './foyer-payload';
 import { FoyerHistory } from './foyer-history';
 import { UnconfirmedMessages } from './foyer-unconfirmed';
 import { mentions } from './elements/foyer-mentions';
+import { VOICE_STREAM } from '../voice/voice-signal';
 
 export const time = readable(Date.now(), function start(set) {
   const interval = setInterval(() => {
@@ -59,12 +60,14 @@ export class FoyerClient {
   }
 
   async sendMessage(streamId: string, payload: Payload, agents: AgentPubKey[]) {
-    await this.callZome('send_message', {
-      streamId,
-      content: JSON.stringify(payload),
-      agents,
-    });
+    await this.sendContent(streamId, JSON.stringify(payload), agents);
   }
+
+  /** Sends to the given agents only, without a copy or confirmation in the chat. */
+  async sendContent(streamId: string, content: string, agents: AgentPubKey[]) {
+    await this.callZome('send_message', { streamId, content, agents });
+  }
+
   private callZome(fn_name: string, payload: any) {
     const req: RoleNameCallZomeRequest = {
       role_name: this.roleName,
@@ -276,6 +279,14 @@ export class FoyerStore {
         const from: AgentPubKey = signal.from;
         // @ts-ignore
         const streamId = signal.stream_id;
+        if (streamId === VOICE_STREAM) {
+          if (this.groupStore.isAgentHidden(encodeHashToBase64(from))) return;
+          this.groupStore.mossStore.voice
+            // @ts-ignore
+            .receive(this.groupStore.groupDnaHash, from, signal.content)
+            .catch((e) => console.warn('[voice] Receiving a signal failed', e));
+          return;
+        }
         // @ts-ignore
         const payload = parsePayload(signal.content);
         if (!payload) return;

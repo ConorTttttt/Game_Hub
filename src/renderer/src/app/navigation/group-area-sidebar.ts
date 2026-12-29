@@ -61,6 +61,7 @@ import {
 } from '../../utils.js';
 import { MossDialog } from '../../ui/moss-dialog.js';
 import '../../groups/elements/settings/inactive-tools-dialog.js';
+import '../../voice/elements/voice-party.js';
 import '../../groups/elements/invite/invite-people-dialog.js';
 import { conductorErrorMessage } from '../../conductor-error-message.js';
 
@@ -1054,6 +1055,10 @@ export class GroupAppletsSidebar extends LitElement {
         </sl-tooltip>
 
         <div class="ruler ${this.collapsed ? 'short' : ''}" style="margin-top: 10px;"></div>
+
+        <voice-party ?collapsed=${this.collapsed}></voice-party>
+
+        <div class="ruler ${this.collapsed ? 'short' : ''}" style="margin: 10px 0;"></div>
 
         <!-- Tool Buttons -->
         <div class="section-title" style="margin-bottom: 10px;">${msg('Tools')}</div>

@@ -460,6 +460,8 @@ declare global {
         publishKey: string;
       }) => Promise<void>;
       membraneTargetsRemove: (id: string) => Promise<void>;
+      pushToTalkWatch: (code: string | null) => Promise<void>;
+      onPushToTalk: (callback: (e: unknown, held: boolean) => void) => void;
       relayConfigSet: (
         mossGroupId: string,
         relay: { config: RelayConfig; agentPubKey: Uint8Array; groupName?: string } | undefined,

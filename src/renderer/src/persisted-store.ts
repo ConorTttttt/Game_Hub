@@ -14,6 +14,7 @@ import {
   setFoyerRetentionDays,
 } from './groups/foyer-history-storage';
 import { DEFAULT_NOTIFICATION_SOUND_SETTINGS } from './services/notification-audio';
+import { DEFAULT_VOICE_SETTINGS, type VoiceSettings } from './voice/voice-settings';
 
 /**
  * A store that's persisted.
@@ -35,6 +36,17 @@ export class PersistedStore {
     },
     set: (value) => {
       this.store.setItem<string>('locale', value);
+    },
+  };
+
+  /** How my microphone works in voice. */
+  voiceSettings: SubStore<VoiceSettings, VoiceSettings, []> = {
+    value: () => ({
+      ...DEFAULT_VOICE_SETTINGS,
+      ...this.store.getItem<Partial<VoiceSettings>>('voiceSettings'),
+    }),
+    set: (value) => {
+      this.store.setItem<VoiceSettings>('voiceSettings', value);
     },
   };
 

@@ -4761,6 +4761,70 @@ inizia ora</target>
   <source>This group could not start:</source>
   <target>Questo gruppo non è stato avviato:</target>
 </trans-unit>
+<trans-unit id="s2346b2e4e62d23db">
+  <source>Turn microphone off</source>
+  <target>Disattiva il microfono</target>
+</trans-unit>
+<trans-unit id="s0b42e0430700bef7">
+  <source>Turn microphone on</source>
+  <target>Attiva il microfono</target>
+</trans-unit>
+<trans-unit id="s5448f826ba06ea0d">
+  <source>Hear the others</source>
+  <target>Ascolta gli altri</target>
+</trans-unit>
+<trans-unit id="s9ddb5bbeaa45df0a">
+  <source>Mute the others</source>
+  <target>Silenzia gli altri</target>
+</trans-unit>
+<trans-unit id="see489612af2ace3a">
+  <source>Leave voice</source>
+  <target>Esci dalla chat vocale</target>
+</trans-unit>
+<trans-unit id="s2680b02bd0d887ae">
+  <source>Right Ctrl</source>
+  <target>Ctrl destro</target>
+</trans-unit>
+<trans-unit id="sb2b5f1792190fcfd">
+  <source>Failed to join voice.</source>
+  <target>Impossibile entrare nella chat vocale.</target>
+</trans-unit>
+<trans-unit id="sfc003381f593d943">
+  <source>Connecting...</source>
+  <target>Connessione...</target>
+</trans-unit>
+<trans-unit id="s9122e5b54f01e71c">
+  <source>The microphone could not be turned on.</source>
+  <target>Impossibile attivare il microfono.</target>
+</trans-unit>
+<trans-unit id="s40bbf4a98d873400">
+  <source>Push to talk</source>
+  <target>Premi per parlare</target>
+</trans-unit>
+<trans-unit id="s506b6a19d12f414c">
+  <source>Key</source>
+  <target>Tasto</target>
+</trans-unit>
+<trans-unit id="s34ac5b8a926f7731">
+  <source>Turn the microphone on, then hold the key to talk.</source>
+  <target>Attiva il microfono, poi tieni premuto il tasto per parlare.</target>
+</trans-unit>
+<trans-unit id="s060bdebd91dd37bc">
+  <source>In voice</source>
+  <target>Nella chat vocale</target>
+</trans-unit>
+<trans-unit id="s9b1b2314e3c79558">
+  <source>Voice is full (<x id="0" equiv-text="${MAX_IN_VOICE}"/> people)</source>
+  <target>La chat vocale è piena (<x id="0" equiv-text="${MAX_IN_VOICE}"/> persone)</target>
+</trans-unit>
+<trans-unit id="s5aa3b7b1c9e9590f">
+  <source>Join voice</source>
+  <target>Entra nella chat vocale</target>
+</trans-unit>
+<trans-unit id="s47a9f592c61daa59">
+  <source>Voice</source>
+  <target>Voce</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

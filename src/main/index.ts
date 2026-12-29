@@ -70,6 +70,7 @@ import { registerAsrIpc } from './asr/wireUp';
 import { wireUpServiceRegistry } from './services/wireUp';
 import { wireUpMembrane } from './membrane/wireUp';
 import { wireUpRelay } from './relay/wireUp';
+import { wireUpPushToTalk } from './pushToTalkWireUp';
 import type { ServiceRegistry } from './services/registry';
 import { relayTimeoutMs } from './appletRelayPolicy';
 import { MOSS_CONFIG, feedbackWorkerUrl } from './mossConfig';
@@ -1198,6 +1199,10 @@ if (!RUNNING_WITH_COMMAND) {
     wireUpRelay(SERVICE_REGISTRY, {
       rustHandler: () => WE_RUST_HANDLER,
       allowLocalHttp,
+    });
+
+    wireUpPushToTalk((held) => {
+      if (MAIN_WINDOW) emitToWindow(MAIN_WINDOW, 'push-to-talk', held);
     });
 
     registerIPCHandlers(notificationIcon);

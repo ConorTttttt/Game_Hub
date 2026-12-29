@@ -90,6 +90,7 @@ import { MossPocket } from '../assets/pocket/pocket.js';
 import { nextOpenDialog } from '../assets/pocket/pocket-layout.js';
 import { CreatablePalette } from '../assets/creatables/creatable-palette.js';
 import { appletMessageHandler, handleAppletIframeMessage } from '../applets/applet-host.js';
+import '../voice/elements/voice-controls.js';
 import { installServiceBridge, migrateLegacyServiceState } from '../services/singletons.js';
 import { openViewsContext } from '../layout/context.js';
 import { AppOpenViews } from '../layout/types.js';
@@ -718,6 +719,7 @@ export class MainDashboard extends LitElement {
     // Route host service events from main to this window's frames, and move
     // service switches and consents stored by older versions into main.
     installServiceBridge(this._mossStore.iframeStore);
+    window.electronAPI.onPushToTalk((_e, held) => this._mossStore.voice.pushToTalk(held));
     void migrateLegacyServiceState().catch((e) =>
       console.warn('[services] moving stored switches and consents to main failed', e),
     );
@@ -1921,6 +1923,8 @@ export class MainDashboard extends LitElement {
         ></groups-sidebar>
 
         <span style="display: flex; flex: 1;"></span>
+
+        <voice-controls></voice-controls>
 
         <!-- TAB BAR BUTTON -->
         <div class="row center-content" style="margin-bottom: 5px; position: relative;">
