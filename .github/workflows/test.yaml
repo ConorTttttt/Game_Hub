@@ -115,8 +115,8 @@ jobs:
 
       - name: Setup environment
         run: |
-          mkdir resources/default-apps
-          mkdir resources/bins
+          mkdir -p resources/default-apps
+          mkdir -p resources/bins
           yarn install
 
       - name: Build environment 1/2
