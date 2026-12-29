@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   advertExpiry,
   rankGames,
+  sortFriends,
   sortPlayers,
   stillOnline,
   visibleAdverts,
@@ -98,5 +99,25 @@ describe('advertExpiry', () => {
     expect(advertExpiry(undefined, NOW)).toBe(NOW + hour);
     expect(advertExpiry(NOW + 10, NOW)).toBe(NOW + 10 + hour);
     expect(advertExpiry(NOW - 10, NOW)).toBe(NOW + hour);
+  });
+});
+
+describe('sortFriends', () => {
+  it('puts friends who can play at the top, and hides whether one who has not agreed is here', () => {
+    const friend = (nickname: string, state: 'asked' | 'friends' = 'friends') => ({
+      agent: nickname,
+      nickname,
+      state,
+    });
+    const online = [player('Zoe'), player('Ann', { playing: 'salvo' }), player('Kim')];
+    const friends = [friend('Bob'), friend('Ann'), friend('Kim', 'asked'), friend('Zoe')];
+    expect(
+      sortFriends(friends, online).map((f) => [f.friend.nickname, f.player?.nickname]),
+    ).toEqual([
+      ['Zoe', 'Zoe'],
+      ['Ann', 'Ann'],
+      ['Bob', undefined],
+      ['Kim', undefined],
+    ]);
   });
 });

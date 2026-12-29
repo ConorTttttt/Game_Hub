@@ -1,13 +1,15 @@
-import { encodeHashToBase64 } from '@holochain/client';
+import { decodeHashFromBase64, encodeHashToBase64 } from '@holochain/client';
 import { get } from '@holochain-open-dev/stores';
 import { notify } from '@holochain-open-dev/elements';
 import { msg, str } from '@lit/localize';
 import type { ToolCompatibilityId } from '@theweave/moss-types';
 import { toolCompatibilityIdFromDistInfoString } from '@theweave/utils';
+import { liveFoyer } from '../groups/live-foyer.js';
 import type { MossStore } from '../moss-store.js';
 import type { ToolAndCurationInfo } from '../types.js';
 import { connectToLobby } from './lobby-connection.js';
 import { hostParty, joinParty } from './lobby-party.js';
+import { FRIEND_STREAM } from './messages.js';
 import { LobbyStore, type ReadyParty } from './lobby-store.js';
 
 export const OPEN_PARTY_EVENT = 'lobby-party-ready';
@@ -59,6 +61,11 @@ export function createLobbyStore(mossStore: MossStore): LobbyStore {
       joinParty(mossStore, invite, advert, game(advert.game), nickname),
     openParty: (party) =>
       window.dispatchEvent(new CustomEvent<ReadyParty>(OPEN_PARTY_EVENT, { detail: party })),
+    sendInParty: async (group, to, content) => {
+      const foyer = await liveFoyer((hash) => mossStore.groupStore(hash), group);
+      await foyer.client.sendContent(FRIEND_STREAM, content, [decodeHashFromBase64(to)]);
+    },
+    hasGame: (id) => !!get(mossStore.storeGames)[id],
     playing: () => {
       const view = get(mossStore.dashboardState());
       if (view.viewType !== 'group' || !view.appletHash) return undefined;
@@ -79,5 +86,11 @@ export function createLobbyStore(mossStore: MossStore): LobbyStore {
       void tell(title(advert.game), msg(str`${nickname} wants to play`)),
     onNewAdvert: ({ nickname, game: id }) =>
       void tell(title(id), msg(str`${nickname} is looking for players`)),
+    onFriendRequest: ({ nickname }) =>
+      void tell(msg('Friends'), msg(str`${nickname} wants to be friends`)),
+    onInvite: ({ nickname, game: id }) =>
+      void tell(title(id), msg(str`${nickname} invites you to play`)),
+    onInviteDeclined: (nickname) =>
+      void tell(msg('Friends'), msg(str`${nickname} cannot play right now`)),
   });
 }

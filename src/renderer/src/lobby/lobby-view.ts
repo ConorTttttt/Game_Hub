@@ -1,5 +1,6 @@
 import type { AgentPubKeyB64 } from '@holochain/client';
 import type { ToolCompatibilityId } from '@theweave/moss-types';
+import type { Friend } from './friends.js';
 
 /** Each player reports about every 20 seconds, so this allows for two lost reports. */
 export const ONLINE_FOR_MS = 50_000;
@@ -27,6 +28,9 @@ export type LobbyAdvert = {
   startsAt: number | undefined;
   expiresAt: number;
 };
+
+/** A friend, and how they are in the lobby now if they are there. */
+export type FriendInView = { friend: Friend; player: OnlinePlayer | undefined };
 
 export type GameDemand = {
   game: ToolCompatibilityId;
@@ -97,6 +101,23 @@ export function rankGames(
         a.index - b.index,
     )
     .map(({ demand }) => demand);
+}
+
+/** Online friends first, those who can play now at the top. */
+export function sortFriends(friends: Friend[], online: OnlinePlayer[]): FriendInView[] {
+  const byAgent = new Map(online.map((player) => [player.agent, player]));
+  const rank = ({ player }: FriendInView) => (!player ? 2 : player.playing ? 1 : 0);
+  return friends
+    .map((friend) => ({
+      friend,
+      player: friend.state === 'friends' ? byAgent.get(friend.agent) : undefined,
+    }))
+    .sort(
+      (a, b) =>
+        rank(a) - rank(b) ||
+        a.friend.nickname.localeCompare(b.friend.nickname, undefined, { sensitivity: 'base' }) ||
+        a.friend.agent.localeCompare(b.friend.agent),
+    );
 }
 
 /** When an advert closes: an hour after its start. */

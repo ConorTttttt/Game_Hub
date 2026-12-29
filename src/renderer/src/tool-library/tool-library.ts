@@ -25,8 +25,11 @@ import { hubStyles, mossStyles } from '../shared-styles.js';
 import { filterGames, gameTags, partiesWithGame } from '../hub/game-filter.js';
 import { runningGameOfParty } from '../hub/launch-game.js';
 import '../hub/quick-jump.js';
+import { sortFriends } from '../lobby/lobby-view.js';
 import '../lobby/elements/find-players.js';
+import '../lobby/elements/friends-list.js';
 import {
+  mdiAccountHeartOutline,
   mdiAccountSearchOutline,
   mdiBookshelf,
   mdiCompassOutline,
@@ -53,6 +56,7 @@ import { NamedUrl, UrlListManager } from './elements/curation-list-manager';
 enum ToolLibraryView {
   Main,
   Players,
+  Friends,
   Installed,
   Themes,
 }
@@ -340,6 +344,8 @@ export class ToolLibrary extends LitElement {
         return this.renderMainView();
       case ToolLibraryView.Players:
         return html`<find-players></find-players>`;
+      case ToolLibraryView.Friends:
+        return html`<friends-list></friends-list>`;
       case ToolLibraryView.Themes:
         return html`<moss-library-themes></moss-library-themes>`;
     }
@@ -353,9 +359,22 @@ export class ToolLibrary extends LitElement {
         return msg('Installed Library');
       case ToolLibraryView.Players:
         return msg('Find players');
+      case ToolLibraryView.Friends:
+        return msg('Friends');
       case ToolLibraryView.Themes:
         return msg('Themes');
     }
+  }
+
+  /** Pages without games to filter. */
+  private get withoutFilter(): boolean {
+    return ![ToolLibraryView.Main, ToolLibraryView.Installed].includes(this.view);
+  }
+
+  private onlineFriends(): number | undefined {
+    const { status, online, settings } = this._lobby.value;
+    if (status !== 'on') return undefined;
+    return sortFriends(settings.friends, online).filter(({ player }) => player).length;
   }
 
   private renderNavItem(view: ToolLibraryView, label: string, icon: string, count?: number) {
@@ -418,6 +437,12 @@ export class ToolLibrary extends LitElement {
             mdiAccountSearchOutline,
             this._lobby.value.status === 'on' ? this._lobby.value.online.length : undefined,
           )}
+          ${this.renderNavItem(
+            ToolLibraryView.Friends,
+            msg('Friends'),
+            mdiAccountHeartOutline,
+            this.onlineFriends(),
+          )}
           <div class="hub-section-title">${msg('Manage')}</div>
           ${this.renderNavItem(ToolLibraryView.Themes, msg('Themes'), mdiPaletteOutline)}
           <button class="hub-nav-item" @click=${() => this._curationListDialog.show()}>
@@ -430,7 +455,7 @@ export class ToolLibrary extends LitElement {
           <span class="hub-bar-title">${this.pageTitle()}</span>
           <span class="hub-bar-note tagline">${msg('Peer-to-peer game catalogue')}</span>
           <quick-jump></quick-jump>
-          ${this.view === ToolLibraryView.Themes || this.view === ToolLibraryView.Players
+          ${this.withoutFilter
             ? ''
             : html`<input
                 class="filter"

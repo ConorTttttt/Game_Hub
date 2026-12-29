@@ -2,7 +2,12 @@ import { consume } from '@lit/context';
 import { localized, msg, str } from '@lit/localize';
 import { StoreSubscriber } from '@holochain-open-dev/stores';
 import { notifyError, wrapPathInSvg } from '@holochain-open-dev/elements';
-import { mdiAccountCancelOutline, mdiBullhornOutline } from '@mdi/js';
+import {
+  mdiAccountCancelOutline,
+  mdiAccountHeartOutline,
+  mdiAccountPlusOutline,
+  mdiBullhornOutline,
+} from '@mdi/js';
 import type { ToolCompatibilityId } from '@theweave/moss-types';
 import { css, html, LitElement } from 'lit';
 import { customElement, query } from 'lit/decorators.js';
@@ -23,6 +28,7 @@ import {
   type OnlinePlayer,
 } from '../lobby-view.js';
 import './advert-dialog.js';
+import './lobby-join.js';
 import type { AdvertDialog } from './advert-dialog.js';
 
 /** Who is around, what they would play, and adverts for games, across all games of the store. */
@@ -43,9 +49,6 @@ export class FindPlayers extends LitElement {
     () => this._mossStore.storeGames,
     () => [this._mossStore],
   );
-
-  @query('#nickname')
-  private _nickname: HTMLInputElement | undefined;
 
   @query('advert-dialog')
   private _advertDialog!: AdvertDialog;
@@ -76,47 +79,6 @@ export class FindPlayers extends LitElement {
       src=${this._games.value[game]?.toolInfoAndVersions.icon}
       alt=""
     />`;
-  }
-
-  private renderJoin(state: LobbyState) {
-    const connecting = state.status === 'connecting';
-    const name =
-      state.settings.nickname || this._mossStore.persistedStore.personas.value()[0]?.nickname;
-    return html`
-      <section class="hub-card join">
-        <h2 class="hub-heading">${msg('See who is up for a game')}</h2>
-        <p>
-          ${msg(
-            'The lobby is public. While you are in it, other players see your nickname, the games you would play and the store game you are in. They do not see your parties.',
-          )}
-        </p>
-        <form
-          class="row items-center"
-          @submit=${(e: Event) => {
-            e.preventDefault();
-            void this.run(() => this._mossStore.lobby.goOnline(this._nickname!.value));
-          }}
-        >
-          <input
-            id="nickname"
-            class="field"
-            required
-            maxlength="40"
-            pattern=".*\\S.*"
-            aria-label=${msg('Nickname')}
-            placeholder=${msg('Nickname')}
-            .value=${name ?? ''}
-            ?disabled=${connecting}
-          />
-          <button class="moss-button-play" type="submit" ?disabled=${connecting}>
-            ${connecting ? html`<sl-spinner></sl-spinner>` : ''}${msg('Go online')}
-          </button>
-        </form>
-        ${state.status === 'failed'
-          ? html`<p class="problem" role="alert">${msg('The lobby could not be reached.')}</p>`
-          : ''}
-      </section>
-    `;
   }
 
   private renderGame(demand: GameDemand, state: LobbyState) {
@@ -213,7 +175,31 @@ export class FindPlayers extends LitElement {
     `;
   }
 
-  private renderPlayer(player: OnlinePlayer) {
+  private renderFriendAction(player: OnlinePlayer, state: LobbyState) {
+    const friend = state.settings.friends.find((f) => f.agent === player.agent);
+    if (friend) {
+      const label = friend.state === 'friends' ? msg('Friend') : msg('Friend request sent');
+      return html`<sl-tooltip content=${label}>
+        <sl-icon
+          class="friend ${friend.state}"
+          label=${label}
+          .src=${wrapPathInSvg(mdiAccountHeartOutline)}
+        ></sl-icon>
+      </sl-tooltip>`;
+    }
+    return html`<sl-tooltip content=${msg('Add friend')}>
+      <button
+        class="hub-outline-button icon-action"
+        aria-label=${msg(str`Add ${player.nickname} as a friend`)}
+        @click=${() =>
+          this.run(() => this._mossStore.lobby.addFriend(player.agent, player.nickname))}
+      >
+        <sl-icon .src=${wrapPathInSvg(mdiAccountPlusOutline)}></sl-icon>
+      </button>
+    </sl-tooltip>`;
+  }
+
+  private renderPlayer(player: OnlinePlayer, state: LobbyState) {
     const inGame = player.playing && this.gameTitle(player.playing);
     const games = this.gameTitles(player.games);
     return html`
@@ -229,9 +215,10 @@ export class FindPlayers extends LitElement {
                 : msg('Looking around')}</span
           >
         </div>
+        ${this.renderFriendAction(player, state)}
         <sl-tooltip content=${msg('Block this player')}>
           <button
-            class="hub-outline-button block"
+            class="hub-outline-button icon-action"
             aria-label=${msg(str`Block ${player.nickname}`)}
             @click=${() => this._mossStore.lobby.block(player.agent)}
           >
@@ -280,7 +267,7 @@ export class FindPlayers extends LitElement {
           </header>
           ${state.online.length > 0
             ? html`<ul>
-                ${state.online.map((player) => this.renderPlayer(player))}
+                ${state.online.map((player) => this.renderPlayer(player, state))}
               </ul>`
             : html`<p class="game-card-note">${msg('Nobody else is here at the moment.')}</p>`}
           <footer>
@@ -310,7 +297,7 @@ export class FindPlayers extends LitElement {
 
   render() {
     const state = this._lobby.value;
-    return state.status === 'on' ? this.renderLobby(state) : this.renderJoin(state);
+    return state.status === 'on' ? this.renderLobby(state) : html`<lobby-join></lobby-join>`;
   }
 
   static styles = [
@@ -326,37 +313,6 @@ export class FindPlayers extends LitElement {
         list-style: none;
         margin: 0;
         padding: 0;
-      }
-      .join {
-        max-width: 560px;
-        margin: 40px auto;
-        padding: 32px;
-      }
-      .join p {
-        margin: 12px 0 20px;
-        font-size: 14px;
-        line-height: 1.5;
-        color: var(--moss-color-text-muted);
-      }
-      .join form {
-        gap: 12px;
-      }
-      .field {
-        box-sizing: border-box;
-        flex: 1;
-        min-width: 0;
-        height: 42px;
-        padding: 0 12px;
-        border: 1px solid var(--moss-color-border);
-        border-radius: 8px;
-        font: inherit;
-        font-size: 14px;
-        color: var(--moss-color-text);
-        background: var(--moss-color-app-bg);
-      }
-      .join .problem {
-        margin: 12px 0 0;
-        color: var(--moss-color-danger);
       }
       .columns {
         display: grid;
@@ -428,7 +384,16 @@ export class FindPlayers extends LitElement {
       .dot.playing {
         background: var(--moss-color-accent);
       }
-      .block {
+      .friend {
+        flex: 0 0 auto;
+        padding: 0 9px;
+        font-size: 14px;
+        color: var(--moss-color-text-muted);
+      }
+      .friend.friends {
+        color: var(--moss-color-accent);
+      }
+      .icon-action {
         padding: 0 8px;
         border-color: transparent;
         color: var(--moss-color-text-muted);

@@ -77,7 +77,7 @@ export class AdvertDialog extends LitElement {
   render() {
     const now = Date.now();
     return html`
-      <moss-dialog width="480px">
+      <moss-dialog width="480px" contentPadding="32px 40px">
         <span slot="header">${msg('Post an advert')}</span>
         <form slot="content" @submit=${(e: Event) => this.post(e)}>
           <label>

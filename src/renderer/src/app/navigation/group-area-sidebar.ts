@@ -36,6 +36,7 @@ import { mdiViewGridOutline } from '@mdi/js';
 
 import { PersistedStore } from '../../persisted-store.js';
 
+import '../../lobby/elements/party-friend-button.js';
 import '../../groups/elements/group-peers-status.js';
 import './applet-sidebar-button.js';
 import '../../applets/elements/applet-logo-raw.js';
@@ -771,6 +772,10 @@ export class GroupAppletsSidebar extends LitElement {
           .agentPubKey=${this._selectedAgent?.agent}
           style="margin-top: 40px;"
         ></moss-profile-detail>
+        <party-friend-button
+          .agent=${this._selectedAgent!.agent}
+          style="margin-top: 16px;"
+        ></party-friend-button>
         <div class="row items-center justify-center" style="margin-top: 9px;">
           <copy-hash
             .hash=${encodeHashToBase64(this._selectedAgent!.agent)}

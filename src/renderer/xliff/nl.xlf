@@ -4843,6 +4843,118 @@
   <source>Find players</source>
   <target>Spelers zoeken</target>
 </trans-unit>
+<trans-unit id="s4c675180cc54b9ba">
+  <source>Friends</source>
+  <target>Vrienden</target>
+</trans-unit>
+<trans-unit id="s9056377fce4102fd">
+  <source><x id="0" equiv-text="${nickname}"/> wants to be friends</source>
+  <target><x id="0" equiv-text="${nickname}"/> wil vrienden worden</target>
+</trans-unit>
+<trans-unit id="s7b30bd7d41f33115">
+  <source><x id="0" equiv-text="${nickname}"/> invites you to play</source>
+  <target><x id="0" equiv-text="${nickname}"/> nodigt je uit om te spelen</target>
+</trans-unit>
+<trans-unit id="s966c97c0b53b8f24">
+  <source><x id="0" equiv-text="${nickname}"/> cannot play right now</source>
+  <target><x id="0" equiv-text="${nickname}"/> kan nu niet spelen</target>
+</trans-unit>
+<trans-unit id="s9f57a2661b8a7e2d">
+  <source>Friend</source>
+  <target>Vriend</target>
+</trans-unit>
+<trans-unit id="se9181d5845ed2006">
+  <source>Friend request sent</source>
+  <target>Vriendschapsverzoek verzonden</target>
+</trans-unit>
+<trans-unit id="sb53b87bda3e2fc74">
+  <source>Add friend</source>
+  <target>Vriend toevoegen</target>
+</trans-unit>
+<trans-unit id="s45090688981cea27">
+  <source>Add <x id="0" equiv-text="${player.nickname}"/> as a friend</source>
+  <target><x id="0" equiv-text="${player.nickname}"/> als vriend toevoegen</target>
+</trans-unit>
+<trans-unit id="sbe2dc2f6f4707e70">
+  <source>Waiting for them to accept</source>
+  <target>Wacht op acceptatie</target>
+</trans-unit>
+<trans-unit id="s140f6ba00d5b2cdb">
+  <source>Invited to <x id="0" equiv-text="${this.gameTitle(sent.advert.game)}"/></source>
+  <target>Uitgenodigd voor <x id="0" equiv-text="${this.gameTitle(sent.advert.game)}"/></target>
+</trans-unit>
+<trans-unit id="s0b2fe15c631be671">
+  <source>Invite to play</source>
+  <target>Uitnodigen om te spelen</target>
+</trans-unit>
+<trans-unit id="s335a5c8ef505ae0b">
+  <source>Remove friend</source>
+  <target>Vriend verwijderen</target>
+</trans-unit>
+<trans-unit id="s2fa05f91c1baa29b">
+  <source>Remove <x id="0" equiv-text="${friend.nickname}"/></source>
+  <target><x id="0" equiv-text="${friend.nickname}"/> verwijderen</target>
+</trans-unit>
+<trans-unit id="s2736cb628dbd9e09">
+  <source>No friends yet</source>
+  <target>Nog geen vrienden</target>
+</trans-unit>
+<trans-unit id="s1f7cd7dc03ec4835">
+  <source>Add players from Find players, or open the profile of a member in one of your parties. Once they accept, you see here when they are online and can invite them to a game.</source>
+  <target>Voeg spelers toe via ‘Spelers zoeken’ of open het profiel van een lid in een van je party’s. Zodra ze accepteren, zie je hier wanneer ze online zijn en kun je ze uitnodigen voor een spel.</target>
+</trans-unit>
+<trans-unit id="s58e2b53836011943">
+  <source><x id="0" equiv-text="${this._removing?.nickname ?? ''}"/> is removed from your list, and you from theirs.</source>
+  <target><x id="0" equiv-text="${this._removing?.nickname ?? ''}"/> wordt uit jouw lijst verwijderd, en jij uit die van hen.</target>
+</trans-unit>
+<trans-unit id="s1c43540556a6117c">
+  <source>The invitation could not be sent.</source>
+  <target>De uitnodiging kon niet worden verzonden.</target>
+</trans-unit>
+<trans-unit id="s1e9873609d415cca">
+  <source>Invite <x id="0" equiv-text="${this._friend?.nickname ?? ''}"/></source>
+  <target><x id="0" equiv-text="${this._friend?.nickname ?? ''}"/> uitnodigen</target>
+</trans-unit>
+<trans-unit id="s853e717417bac940">
+  <source>Pick a game. If they accept, you both get a new party with it.</source>
+  <target>Kies een spel. Bij acceptatie krijgen jullie allebei een nieuwe party met dat spel.</target>
+</trans-unit>
+<trans-unit id="s2dc9c29260db2898">
+  <source>Up for it</source>
+  <target>Heeft er zin in</target>
+</trans-unit>
+<trans-unit id="sc5eadd76f36af027">
+  <source>wants to be friends</source>
+  <target>wil vrienden worden</target>
+</trans-unit>
+<trans-unit id="s482167b0f5548e41">
+  <source>From one of your parties</source>
+  <target>Uit een van je party’s</target>
+</trans-unit>
+<trans-unit id="s75f56a9d9b33a3a6">
+  <source>From the lobby</source>
+  <target>Uit de lobby</target>
+</trans-unit>
+<trans-unit id="s60060d94b0bc6615">
+  <source>invites you to <x id="0" equiv-text="${this.gameTitle(invite.hash)}"/></source>
+  <target>nodigt je uit voor <x id="0" equiv-text="${this.gameTitle(invite.hash)}"/></target>
+</trans-unit>
+<trans-unit id="s9b534a4c4f16d95c">
+  <source>Joining did not work. You can try again.</source>
+  <target>Deelnemen is niet gelukt. Je kunt het opnieuw proberen.</target>
+</trans-unit>
+<trans-unit id="s0a17de8b9536c86f">
+  <source>Party is being set up</source>
+  <target>Party wordt opgezet</target>
+</trans-unit>
+<trans-unit id="sdbbc9de03f1445bd">
+  <source>They will also recognize you in the lobby.</source>
+  <target>Je wordt dan ook in de lobby herkend.</target>
+</trans-unit>
+<trans-unit id="s2b6633bdf07b4f2a">
+  <source>To add friends, first go online under Find players.</source>
+  <target>Ga eerst online via ‘Spelers zoeken’ om vrienden toe te voegen.</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

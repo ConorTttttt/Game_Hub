@@ -1,6 +1,7 @@
 import type { AgentPubKeyB64, DnaHash, EntryHash } from '@holochain/client';
 import { get, writable, type Readable } from '@holochain-open-dev/stores';
 import type { ToolCompatibilityId } from '@theweave/moss-types';
+import { Friends, NO_FRIENDS, type FriendRequest, type SavedFriends } from './friends.js';
 import {
   advertExpiry,
   sortPlayers,
@@ -12,7 +13,9 @@ import {
   cleanNickname,
   MAX_STATUS_GAMES,
   parseLobbyMessage,
+  parsePartyFriendAsk,
   type LobbyMessage,
+  type PartyFriendAsk,
   type PartyInvite,
 } from './messages.js';
 
@@ -22,6 +25,8 @@ const REFRESH_ADVERTS_EVERY_MS = 8_000;
 const MAX_REPORTED_TO = 200;
 /** More open requests than this are more than a person can answer. */
 const MAX_REQUESTS = 20;
+/** After this long, an invitation says little about whether I am still waiting. */
+const INVITE_FOR_MS = 10 * 60_000;
 
 export type LobbySettings = {
   /** Whether to be in the lobby whenever Game Hub runs. */
@@ -30,13 +35,14 @@ export type LobbySettings = {
   /** The games I would play. */
   games: ToolCompatibilityId[];
   blocked: AgentPubKeyB64[];
-};
+} & SavedFriends;
 
 export const DEFAULT_LOBBY_SETTINGS: LobbySettings = {
   on: false,
   nickname: '',
   games: [],
   blocked: [],
+  ...NO_FRIENDS,
 };
 
 export type NewAdvert = {
@@ -71,18 +77,32 @@ export interface LobbyDeps {
   /** Joins a party and installs the game that the advert promised. */
   joinParty(invite: PartyInvite, advert: LobbyAdvert, nickname: string): Promise<ReadyParty>;
   openParty(party: ReadyParty): void;
+  /** Sends a friend request within a party. */
+  sendInParty(group: DnaHash, to: AgentPubKeyB64, content: string): Promise<void>;
+  /** Whether my store has the game. */
+  hasGame(game: ToolCompatibilityId): boolean;
   /** The game on screen, if there is one. */
   playing(): ToolCompatibilityId | undefined;
   loadSettings(): LobbySettings;
   saveSettings(settings: LobbySettings): void;
   onRequest(request: JoinRequest, advert: LobbyAdvert): void;
   onNewAdvert(advert: LobbyAdvert): void;
+  onFriendRequest(request: FriendRequest): void;
+  onInvite(invite: LobbyAdvert): void;
+  onInviteDeclined(nickname: string): void;
 }
 
 export type JoinRequest = { advert: string; from: AgentPubKeyB64; nickname: string };
 
 /** How my request to play goes. */
 export type RequestStatus = 'waiting' | 'declined' | 'joining' | 'joined' | 'failed';
+
+/** A friend whom I invited, and what they said. */
+export type SentInvite = {
+  advert: LobbyAdvert;
+  to: AgentPubKeyB64;
+  status: 'waiting' | 'accepted' | 'declined';
+};
 
 export type LobbyState = {
   status: 'off' | 'connecting' | 'on' | 'failed';
@@ -96,7 +116,19 @@ export type LobbyState = {
   asked: Record<string, RequestStatus>;
   /** The advert for which a party is being set up. */
   settingUp: string | undefined;
+  /** Players who want to be my friend. */
+  friendRequests: FriendRequest[];
+  /** Friends' invitations to me. Each is an advert that only I got. */
+  invites: LobbyAdvert[];
+  sentInvites: SentInvite[];
 };
+
+/** An advert of the lobby or an invitation, mine or of somebody else. */
+export function findAdvert(state: LobbyState, hash: string): LobbyAdvert | undefined {
+  return [...state.adverts, ...state.invites, ...state.sentInvites.map((i) => i.advert)].find(
+    (a) => a.hash === hash,
+  );
+}
 
 type Hosted = { party: ReadyParty; invite: PartyInvite };
 
@@ -111,6 +143,9 @@ export class LobbyStore {
     requests: [],
     asked: {},
     settingUp: undefined,
+    friendRequests: [],
+    invites: [],
+    sentInvites: [],
   });
   readonly state: Readable<LobbyState> = this._state;
 
@@ -121,6 +156,18 @@ export class LobbyStore {
   /** My answer to each player, by advert, to repeat it when they did not hear it. */
   private readonly answers = new Map<string, Map<AgentPubKeyB64, 'accept' | 'decline'>>();
   private knownAdverts: Set<string> | undefined;
+
+  private readonly friends = new Friends({
+    saved: () => this.now.settings,
+    save: (change) => this.saveSettings(change),
+    requests: () => this.now.friendRequests,
+    setRequests: (friendRequests) => this.patch({ friendRequests }),
+    nickname: () => this.now.settings.nickname,
+    send: async (message, to) => {
+      if (this.connection) await this.send(message, [to]);
+    },
+    onRequest: (request) => this.deps.onFriendRequest(request),
+  });
 
   constructor(private readonly deps: LobbyDeps) {
     this.patch({ settings: deps.loadSettings() });
@@ -180,6 +227,7 @@ export class LobbyStore {
     this.connection = undefined;
     const { adverts, myKey, online } = this.now;
     this.patch({ status: 'off', online: [], adverts: [], requests: [], asked: {} });
+    this.patch({ invites: [], sentInvites: [] });
     this.knownAdverts = undefined;
     if (!connection) return;
     // Nobody can answer requests for the adverts of a player who left.
@@ -205,11 +253,106 @@ export class LobbyStore {
   }
 
   block(agent: AgentPubKeyB64) {
-    const { settings, online, requests } = this.now;
+    void this.friends.remove(agent).catch((e) => console.warn('[lobby]', e));
+    const { settings, online, requests, invites, sentInvites } = this.now;
     this.saveSettings({ blocked: [...new Set([...settings.blocked, agent])] });
     this.patch({
       online: online.filter((p) => p.agent !== agent),
       requests: requests.filter((r) => r.from !== agent),
+      invites: invites.filter((i) => i.author !== agent),
+      sentInvites: sentInvites.filter((i) => i.to !== agent),
+    });
+  }
+
+  /** Asks a player to be friends, or agrees if they asked me. */
+  addFriend(agent: AgentPubKeyB64, nickname: string): Promise<void> {
+    return this.friends.add(agent, nickname);
+  }
+
+  acceptFriend(request: FriendRequest): Promise<void> {
+    return this.friends.accept(request);
+  }
+
+  declineFriend(request: FriendRequest): Promise<void> {
+    return this.friends.decline(request);
+  }
+
+  async removeFriend(agent: AgentPubKeyB64) {
+    const { invites, sentInvites } = this.now;
+    this.patch({
+      invites: invites.filter((i) => i.author !== agent),
+      sentInvites: sentInvites.filter((i) => i.to !== agent),
+    });
+    await this.friends.remove(agent);
+  }
+
+  /**
+   * Asks a party member to be friends. My key in the lobby differs from the one in
+   * parties, so this tells it to that member, and to nobody else.
+   */
+  async askPartyMember(group: DnaHash, member: AgentPubKeyB64) {
+    const ask: PartyFriendAsk = {
+      lobbyKey: this.connected().myKey,
+      nickname: this.now.settings.nickname,
+      code: this.friends.codeFor(member),
+    };
+    await this.deps.sendInParty(group, member, JSON.stringify(ask));
+  }
+
+  receiveInParty(from: AgentPubKeyB64, content: string) {
+    const ask = parsePartyFriendAsk(content);
+    if (!ask || this.now.settings.blocked.includes(ask.lobbyKey)) return;
+    if (ask.lobbyKey === this.now.myKey) return;
+    this.friends
+      .receiveInParty(from, ask)
+      .catch((e) => console.warn('[lobby] A friend request failed', e));
+  }
+
+  /** Invites a friend to a game. Once they accept, both of us get a new party with it. */
+  async invite(friend: AgentPubKeyB64, game: ToolCompatibilityId) {
+    const now = Date.now();
+    const advert: LobbyAdvert = {
+      hash: crypto.randomUUID(),
+      author: this.connected().myKey,
+      nickname: this.now.settings.nickname,
+      game,
+      note: '',
+      players: 1,
+      postedAt: now,
+      startsAt: undefined,
+      expiresAt: now + INVITE_FOR_MS,
+    };
+    const others = this.now.sentInvites.filter((i) => i.to !== friend);
+    this.patch({ sentInvites: [...others, { advert, to: friend, status: 'waiting' }] });
+    await this.sendInvite(advert, friend);
+  }
+
+  async declineInvite(invite: LobbyAdvert) {
+    this.setAsked(invite.hash, 'declined');
+    this.dropInvite(invite.hash);
+    await this.send({ type: 'decline', advert: invite.hash }, [invite.author]);
+  }
+
+  private sendInvite({ hash, game }: LobbyAdvert, friend: AgentPubKeyB64) {
+    return this.send({ type: 'invite', advert: hash, game }, [friend]);
+  }
+
+  private dropInvite(hash: string) {
+    this.patch({ invites: this.now.invites.filter((i) => i.hash !== hash) });
+  }
+
+  private setSentInvite(hash: string, status: SentInvite['status']) {
+    this.patch({
+      sentInvites: this.now.sentInvites.map((i) => (i.advert.hash === hash ? { ...i, status } : i)),
+    });
+  }
+
+  private dropOldInvites() {
+    const { asked, invites, sentInvites } = this.now;
+    const open = (invite: LobbyAdvert) => invite.expiresAt > Date.now();
+    this.patch({
+      invites: invites.filter((i) => open(i) || asked[i.hash] === 'joining'),
+      sentInvites: sentInvites.filter((i) => open(i.advert)),
     });
   }
 
@@ -244,7 +387,7 @@ export class LobbyStore {
 
   /** Lets a player in. The first one makes the party, and the others join the same one. */
   async accept(request: JoinRequest) {
-    const advert = this.now.adverts.find((a) => a.hash === request.advert);
+    const advert = findAdvert(this.now, request.advert);
     if (!advert) return;
     this.answer(request, 'accept');
     const first = !this.hosted.has(advert.hash);
@@ -262,7 +405,9 @@ export class LobbyStore {
       if (accepted.length >= advert.players) {
         const late = this.now.requests.filter((r) => r.advert === advert.hash);
         await Promise.all(late.map((r) => this.decline(r)));
-        await this.withdraw(advert.hash);
+        // An invitation is not in the network, so there is nothing to withdraw.
+        const isInvite = this.now.sentInvites.some((i) => i.advert.hash === advert.hash);
+        if (!isInvite) await this.withdraw(advert.hash);
       }
     } catch (e) {
       // The player keeps asking while they wait, so the request comes back by itself.
@@ -328,13 +473,22 @@ export class LobbyStore {
     await connection.arrive();
     const { online, settings, adverts, asked } = this.now;
     const recent = await connection.recentAgents();
-    const others = [...new Set([...online.map((p) => p.agent), ...recent])].filter(
+    // Friends first, so that they see me however full the lobby is, and even if the
+    // network has not told either of us yet that the other is here.
+    const friends = settings.friends.map((f) => f.agent);
+    const others = [...new Set([...friends, ...online.map((p) => p.agent), ...recent])].filter(
       (agent) => agent !== connection.myKey && !settings.blocked.includes(agent),
     );
     await this.send(this.status(true), others.slice(0, MAX_REPORTED_TO));
     // A message can get lost, so an unanswered request is repeated.
-    const waiting = adverts.filter((a) => asked[a.hash] === 'waiting');
-    await Promise.all(waiting.map((advert) => this.sendRequest(advert)));
+    this.dropOldInvites();
+    const waiting = [...adverts, ...this.now.invites].filter((a) => asked[a.hash] === 'waiting');
+    const unanswered = this.now.sentInvites.filter((i) => i.status === 'waiting');
+    await Promise.all([
+      ...waiting.map((advert) => this.sendRequest(advert)),
+      ...unanswered.map(({ advert, to }) => this.sendInvite(advert, to)),
+      this.friends.repeat(this.now.online.map((p) => p.agent)),
+    ]);
   }
 
   async refreshAdverts() {
@@ -370,8 +524,10 @@ export class LobbyStore {
         const others = this.now.online.filter((p) => p.agent !== from);
         const isNew = others.length === this.now.online.length;
         this.patch({ online: sortPlayers([...others, player]) });
+        this.friends.rename(from, nickname);
         // Whoever I do not know yet may not know me either.
         if (message.ask && isNew) await this.send(this.status(false), [from]);
+        if (isNew) await this.friends.appeared(from);
         return;
       }
       case 'bye':
@@ -381,13 +537,56 @@ export class LobbyStore {
         return this.receiveRequest({ advert: message.advert, from, nickname: message.nickname });
       case 'accept':
         return this.receiveAccept(from, message.advert, message.invite);
-      case 'decline': {
-        const advert = this.now.adverts.find((a) => a.hash === message.advert);
-        if (advert?.author === from && this.now.asked[advert.hash] === 'waiting') {
-          this.setAsked(advert.hash, 'declined');
-        }
-      }
+      case 'decline':
+        return this.receiveDecline(from, message.advert);
+      case 'invite':
+        return this.receiveInvite(from, message.advert, message.game);
+      case 'friend':
+      case 'unfriend':
+        return this.friends.receive(from, message);
     }
+  }
+
+  private receiveDecline(from: AgentPubKeyB64, hash: string) {
+    const sent = this.now.sentInvites.find((i) => i.advert.hash === hash);
+    if (sent) {
+      if (sent.to !== from || sent.status !== 'waiting') return;
+      this.setSentInvite(hash, 'declined');
+      this.deps.onInviteDeclined(this.friends.find(from)?.nickname ?? '');
+      return;
+    }
+    const advert = findAdvert(this.now, hash);
+    if (advert?.author === from && this.now.asked[hash] === 'waiting') {
+      this.setAsked(hash, 'declined');
+      this.dropInvite(hash);
+    }
+  }
+
+  /** Only a friend can invite me, and nothing happens until I agree. */
+  private async receiveInvite(from: AgentPubKeyB64, hash: string, game: ToolCompatibilityId) {
+    const friend = this.friends.find(from);
+    if (friend?.state !== 'friends') return;
+    if (this.now.asked[hash] === 'declined' || !this.deps.hasGame(game)) {
+      await this.send({ type: 'decline', advert: hash }, [from]);
+      return;
+    }
+    if (this.now.asked[hash] || findAdvert(this.now, hash)) return;
+    const now = Date.now();
+    const invite: LobbyAdvert = {
+      hash,
+      author: from,
+      nickname: friend.nickname,
+      game,
+      note: '',
+      players: 1,
+      postedAt: now,
+      startsAt: undefined,
+      expiresAt: now + INVITE_FOR_MS,
+    };
+    // A new invitation takes the place of the one before, unless I already said yes to that.
+    const others = this.now.invites.filter((i) => i.author !== from || this.now.asked[i.hash]);
+    this.patch({ invites: [...others, invite] });
+    this.deps.onInvite(invite);
   }
 
   private async receiveRequest(request: JoinRequest) {
@@ -399,6 +598,11 @@ export class LobbyStore {
         await this.send({ type: 'accept', advert: request.advert, invite }, [request.from]);
       }
       return;
+    }
+    const sent = this.now.sentInvites.find((i) => i.advert.hash === request.advert);
+    if (sent?.to === request.from) {
+      this.setSentInvite(request.advert, 'accepted');
+      return this.accept(request);
     }
     const advert = this.now.adverts.find((a) => a.hash === request.advert);
     if (given === 'decline' || !advert) {
@@ -414,12 +618,13 @@ export class LobbyStore {
 
   /** Only the author of an advert that I asked for can bring me into a party. */
   private async receiveAccept(from: AgentPubKeyB64, hash: string, invite: PartyInvite) {
-    const advert = this.now.adverts.find((a) => a.hash === hash);
+    const advert = findAdvert(this.now, hash);
     if (advert?.author !== from || this.now.asked[hash] !== 'waiting') return;
     this.setAsked(hash, 'joining');
     try {
       const party = await this.deps.joinParty(invite, advert, this.now.settings.nickname);
       this.setAsked(hash, 'joined');
+      this.dropInvite(hash);
       this.deps.openParty(party);
     } catch (e) {
       this.setAsked(hash, 'failed');

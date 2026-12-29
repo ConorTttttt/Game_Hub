@@ -27,6 +27,7 @@ import { parsePayload } from './foyer-payload';
 import { FoyerHistory } from './foyer-history';
 import { UnconfirmedMessages } from './foyer-unconfirmed';
 import { mentions } from './elements/foyer-mentions';
+import { FRIEND_STREAM } from '../lobby/messages';
 import { VOICE_STREAM } from '../voice/voice-signal';
 
 export const time = readable(Date.now(), function start(set) {
@@ -285,6 +286,13 @@ export class FoyerStore {
             // @ts-ignore
             .receive(this.groupStore.groupDnaHash, from, signal.content)
             .catch((e) => console.warn('[voice] Receiving a signal failed', e));
+          return;
+        }
+        if (streamId === FRIEND_STREAM) {
+          const member = encodeHashToBase64(from);
+          if (this.groupStore.isAgentHidden(member)) return;
+          // @ts-ignore
+          this.groupStore.mossStore.lobby.receiveInParty(member, signal.content);
           return;
         }
         // @ts-ignore

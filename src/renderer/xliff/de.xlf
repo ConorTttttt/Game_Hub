@@ -4843,6 +4843,118 @@
   <source>Find players</source>
   <target>Mitspieler finden</target>
 </trans-unit>
+<trans-unit id="s4c675180cc54b9ba">
+  <source>Friends</source>
+  <target>Freunde</target>
+</trans-unit>
+<trans-unit id="s9056377fce4102fd">
+  <source><x id="0" equiv-text="${nickname}"/> wants to be friends</source>
+  <target><x id="0" equiv-text="${nickname}"/> möchte befreundet sein</target>
+</trans-unit>
+<trans-unit id="s7b30bd7d41f33115">
+  <source><x id="0" equiv-text="${nickname}"/> invites you to play</source>
+  <target><x id="0" equiv-text="${nickname}"/> lädt dich zum Spielen ein</target>
+</trans-unit>
+<trans-unit id="s966c97c0b53b8f24">
+  <source><x id="0" equiv-text="${nickname}"/> cannot play right now</source>
+  <target><x id="0" equiv-text="${nickname}"/> kann gerade nicht spielen</target>
+</trans-unit>
+<trans-unit id="s9f57a2661b8a7e2d">
+  <source>Friend</source>
+  <target>Befreundet</target>
+</trans-unit>
+<trans-unit id="se9181d5845ed2006">
+  <source>Friend request sent</source>
+  <target>Freundschaftsanfrage gesendet</target>
+</trans-unit>
+<trans-unit id="sb53b87bda3e2fc74">
+  <source>Add friend</source>
+  <target>Als Freund hinzufügen</target>
+</trans-unit>
+<trans-unit id="s45090688981cea27">
+  <source>Add <x id="0" equiv-text="${player.nickname}"/> as a friend</source>
+  <target><x id="0" equiv-text="${player.nickname}"/> als Freund hinzufügen</target>
+</trans-unit>
+<trans-unit id="sbe2dc2f6f4707e70">
+  <source>Waiting for them to accept</source>
+  <target>Wartet auf Annahme</target>
+</trans-unit>
+<trans-unit id="s140f6ba00d5b2cdb">
+  <source>Invited to <x id="0" equiv-text="${this.gameTitle(sent.advert.game)}"/></source>
+  <target>Zu <x id="0" equiv-text="${this.gameTitle(sent.advert.game)}"/> eingeladen</target>
+</trans-unit>
+<trans-unit id="s0b2fe15c631be671">
+  <source>Invite to play</source>
+  <target>Zum Spielen einladen</target>
+</trans-unit>
+<trans-unit id="s335a5c8ef505ae0b">
+  <source>Remove friend</source>
+  <target>Freund entfernen</target>
+</trans-unit>
+<trans-unit id="s2fa05f91c1baa29b">
+  <source>Remove <x id="0" equiv-text="${friend.nickname}"/></source>
+  <target><x id="0" equiv-text="${friend.nickname}"/> entfernen</target>
+</trans-unit>
+<trans-unit id="s2736cb628dbd9e09">
+  <source>No friends yet</source>
+  <target>Noch keine Freunde</target>
+</trans-unit>
+<trans-unit id="s1f7cd7dc03ec4835">
+  <source>Add players from Find players, or open the profile of a member in one of your parties. Once they accept, you see here when they are online and can invite them to a game.</source>
+  <target>Füge Spieler unter „Mitspieler finden“ hinzu oder öffne das Profil eines Mitglieds in einer deiner Partys. Sobald sie annehmen, siehst du hier, wann sie online sind, und kannst sie zu einem Spiel einladen.</target>
+</trans-unit>
+<trans-unit id="s58e2b53836011943">
+  <source><x id="0" equiv-text="${this._removing?.nickname ?? ''}"/> is removed from your list, and you from theirs.</source>
+  <target><x id="0" equiv-text="${this._removing?.nickname ?? ''}"/> wird aus deiner Liste entfernt und du aus der anderen.</target>
+</trans-unit>
+<trans-unit id="s1c43540556a6117c">
+  <source>The invitation could not be sent.</source>
+  <target>Die Einladung konnte nicht gesendet werden.</target>
+</trans-unit>
+<trans-unit id="s1e9873609d415cca">
+  <source>Invite <x id="0" equiv-text="${this._friend?.nickname ?? ''}"/></source>
+  <target><x id="0" equiv-text="${this._friend?.nickname ?? ''}"/> einladen</target>
+</trans-unit>
+<trans-unit id="s853e717417bac940">
+  <source>Pick a game. If they accept, you both get a new party with it.</source>
+  <target>Wähle ein Spiel. Bei Annahme bekommt ihr beide eine neue Party damit.</target>
+</trans-unit>
+<trans-unit id="s2dc9c29260db2898">
+  <source>Up for it</source>
+  <target>Hat Lust darauf</target>
+</trans-unit>
+<trans-unit id="sc5eadd76f36af027">
+  <source>wants to be friends</source>
+  <target>möchte befreundet sein</target>
+</trans-unit>
+<trans-unit id="s482167b0f5548e41">
+  <source>From one of your parties</source>
+  <target>Aus einer deiner Partys</target>
+</trans-unit>
+<trans-unit id="s75f56a9d9b33a3a6">
+  <source>From the lobby</source>
+  <target>Aus der Lobby</target>
+</trans-unit>
+<trans-unit id="s60060d94b0bc6615">
+  <source>invites you to <x id="0" equiv-text="${this.gameTitle(invite.hash)}"/></source>
+  <target>lädt dich zu <x id="0" equiv-text="${this.gameTitle(invite.hash)}"/> ein</target>
+</trans-unit>
+<trans-unit id="s9b534a4c4f16d95c">
+  <source>Joining did not work. You can try again.</source>
+  <target>Der Beitritt hat nicht geklappt. Du kannst es noch einmal versuchen.</target>
+</trans-unit>
+<trans-unit id="s0a17de8b9536c86f">
+  <source>Party is being set up</source>
+  <target>Party wird eingerichtet</target>
+</trans-unit>
+<trans-unit id="sdbbc9de03f1445bd">
+  <source>They will also recognize you in the lobby.</source>
+  <target>Du wirst dann auch in der Lobby erkannt.</target>
+</trans-unit>
+<trans-unit id="s2b6633bdf07b4f2a">
+  <source>To add friends, first go online under Find players.</source>
+  <target>Um Freunde hinzuzufügen, geh zuerst unter „Mitspieler finden“ online.</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

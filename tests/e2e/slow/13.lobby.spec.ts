@@ -2,18 +2,9 @@ import type { Page } from '@playwright/test';
 import { test, expect, launchMoss, closeMoss, LaunchedMoss } from '../fixtures/moss';
 import { waitForState } from '../helpers/bootToReady';
 import { serveGames } from '../helpers/games';
+import { goOnline } from '../helpers/lobby';
 
 const NETWORK_TIMEOUT = 180_000;
-
-/** Opens the lobby and goes in under a name. */
-async function goOnline(page: Page, nickname: string) {
-  await page.locator('tool-library').getByRole('button', { name: 'Find players' }).click();
-  const lobby = page.locator('find-players');
-  await lobby.getByLabel('Nickname').fill(nickname);
-  await lobby.getByRole('button', { name: 'Go online' }).click();
-  await expect(lobby.getByText(`Others see you as ${nickname}`)).toBeVisible({ timeout: 90_000 });
-  return lobby;
-}
 
 test('two strangers find each other in the lobby and end up in the same game', async ({
   bootstrapSrv,
