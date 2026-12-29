@@ -4955,6 +4955,18 @@
   <source>To add friends, first go online under Find players.</source>
   <target>Para añadir amigos, primero conéctate en «Buscar jugadores».</target>
 </trans-unit>
+<trans-unit id="s238142601b0384e0">
+  <source>Your status</source>
+  <target>Tu estado</target>
+</trans-unit>
+<trans-unit id="s34d84f5dd9975e98">
+  <source>For example: back at 8</source>
+  <target>Por ejemplo: vuelvo a las 8</target>
+</trans-unit>
+<trans-unit id="s2878a70052fc81d3">
+  <source>Everybody in the lobby can read it. Leave it empty for none.</source>
+  <target>Todos en la sala pueden leerlo. Déjalo vacío para no mostrar nada.</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

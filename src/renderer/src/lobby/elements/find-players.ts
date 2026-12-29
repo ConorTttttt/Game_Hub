@@ -29,6 +29,7 @@ import {
 } from '../lobby-view.js';
 import './advert-dialog.js';
 import './lobby-join.js';
+import './my-status.js';
 import type { AdvertDialog } from './advert-dialog.js';
 
 /** Who is around, what they would play, and adverts for games, across all games of the store. */
@@ -214,6 +215,7 @@ export class FindPlayers extends LitElement {
                 ? msg(str`Up for ${games}`)
                 : msg('Looking around')}</span
           >
+          ${player.text ? html`<span class="status-text">${player.text}</span>` : ''}
         </div>
         ${this.renderFriendAction(player, state)}
         <sl-tooltip content=${msg('Block this player')}>
@@ -270,6 +272,7 @@ export class FindPlayers extends LitElement {
                 ${state.online.map((player) => this.renderPlayer(player, state))}
               </ul>`
             : html`<p class="game-card-note">${msg('Nobody else is here at the moment.')}</p>`}
+          <my-status></my-status>
           <footer>
             <span class="game-card-note"
               >${msg(str`Others see you as ${state.settings.nickname}`)}</span
@@ -392,6 +395,14 @@ export class FindPlayers extends LitElement {
       }
       .friend.friends {
         color: var(--moss-color-accent);
+      }
+      .status-text {
+        font-size: 13px;
+      }
+      my-status {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid var(--moss-color-border);
       }
       .icon-action {
         padding: 0 8px;

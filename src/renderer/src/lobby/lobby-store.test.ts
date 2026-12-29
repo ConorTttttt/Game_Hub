@@ -110,6 +110,20 @@ describe('LobbyStore', () => {
     expect(freya.state().online).toMatchObject([{ nickname: 'Rowan' }]);
   });
 
+  it('shows the status that a player wrote, also after they come back', async () => {
+    const { rowan, freya } = await rowanAndFreya();
+    await freya.store.setStatusText(' back at 8 ');
+    await settle();
+    expect(rowan.state().online).toMatchObject([{ text: 'back at 8' }]);
+    await freya.store.goOffline();
+    await freya.store.goOnline();
+    await settle();
+    expect(rowan.state().online).toMatchObject([{ text: 'back at 8' }]);
+    await freya.store.setStatusText('');
+    await settle();
+    expect(rowan.state().online).toMatchObject([{ text: '' }]);
+  });
+
   it('removes a player who leaves, and one who just disappears', async () => {
     const { rowan, freya } = await rowanAndFreya();
     await freya.store.goOffline();

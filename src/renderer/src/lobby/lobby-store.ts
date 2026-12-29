@@ -11,6 +11,7 @@ import {
 } from './lobby-view.js';
 import {
   cleanNickname,
+  cleanStatusText,
   MAX_STATUS_GAMES,
   parseLobbyMessage,
   parsePartyFriendAsk,
@@ -32,6 +33,8 @@ export type LobbySettings = {
   /** Whether to be in the lobby whenever Game Hub runs. */
   on: boolean;
   nickname: string;
+  /** What I say about myself to the others in the lobby. */
+  statusText: string;
   /** The games I would play. */
   games: ToolCompatibilityId[];
   blocked: AgentPubKeyB64[];
@@ -40,6 +43,7 @@ export type LobbySettings = {
 export const DEFAULT_LOBBY_SETTINGS: LobbySettings = {
   on: false,
   nickname: '',
+  statusText: '',
   games: [],
   blocked: [],
   ...NO_FRIENDS,
@@ -252,6 +256,11 @@ export class LobbyStore {
     await this.report();
   }
 
+  async setStatusText(text: string) {
+    this.saveSettings({ statusText: cleanStatusText(text) });
+    await this.report();
+  }
+
   block(agent: AgentPubKeyB64) {
     void this.friends.remove(agent).catch((e) => console.warn('[lobby]', e));
     const { settings, online, requests, invites, sentInvites } = this.now;
@@ -455,11 +464,12 @@ export class LobbyStore {
   }
 
   private status(ask: boolean): LobbyMessage {
-    const { nickname, games } = this.now.settings;
+    const { nickname, games, statusText } = this.now.settings;
     return {
       type: 'status',
       nickname,
       games: games.slice(0, MAX_STATUS_GAMES),
+      text: statusText,
       playing: this.deps.playing(),
       ask,
     };
@@ -519,8 +529,8 @@ export class LobbyStore {
   private async handle(from: AgentPubKeyB64, message: LobbyMessage) {
     switch (message.type) {
       case 'status': {
-        const { nickname, games, playing } = message;
-        const player = { agent: from, nickname, games, playing, lastSeen: Date.now() };
+        const { nickname, games, text, playing } = message;
+        const player = { agent: from, nickname, games, text, playing, lastSeen: Date.now() };
         const others = this.now.online.filter((p) => p.agent !== from);
         const isNew = others.length === this.now.online.length;
         this.patch({ online: sortPlayers([...others, player]) });

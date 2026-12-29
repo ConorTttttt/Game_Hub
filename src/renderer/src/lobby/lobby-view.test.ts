@@ -15,6 +15,7 @@ const player = (nickname: string, over: Partial<OnlinePlayer> = {}): OnlinePlaye
   agent: nickname,
   nickname,
   games: [],
+  text: '',
   playing: undefined,
   lastSeen: NOW,
   ...over,

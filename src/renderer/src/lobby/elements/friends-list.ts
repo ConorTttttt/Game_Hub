@@ -20,6 +20,7 @@ import { sortFriends, type FriendInView, type OnlinePlayer } from '../lobby-view
 import './invite-dialog.js';
 import type { InviteDialog } from './invite-dialog.js';
 import './lobby-join.js';
+import './my-status.js';
 
 /** My friends: who is here now, what they play, and a way to invite them. */
 @localized()
@@ -100,6 +101,7 @@ export class FriendsList extends LitElement {
         <div class="text">
           <strong>${friend.nickname}</strong>
           <span class="game-card-note">${this.note(view, state)}</span>
+          ${player?.text ? html`<span class="status-text">${player.text}</span>` : ''}
         </div>
         ${player ? this.renderInvite(player, state) : ''}
         <sl-tooltip content=${msg('Remove friend')}>
@@ -122,7 +124,9 @@ export class FriendsList extends LitElement {
     const state = this._lobby.value;
     const friends = sortFriends(state.settings.friends, state.online);
     return html`
-      ${state.status === 'on' ? '' : html`<lobby-join></lobby-join>`}
+      ${state.status === 'on'
+        ? html`<my-status class="hub-card"></my-status>`
+        : html`<lobby-join></lobby-join>`}
       ${friends.length > 0
         ? html`<ul>
             ${friends.map((friend) => this.renderFriend(friend, state))}
@@ -185,6 +189,13 @@ export class FriendsList extends LitElement {
         gap: 2px;
         font-size: 14px;
         overflow-wrap: anywhere;
+      }
+      .status-text {
+        font-size: 13px;
+      }
+      my-status {
+        padding: 16px;
+        margin-bottom: 20px;
       }
       .dot {
         flex: 0 0 auto;

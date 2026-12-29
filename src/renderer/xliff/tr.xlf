@@ -4955,6 +4955,18 @@
   <source>To add friends, first go online under Find players.</source>
   <target>Arkadaş eklemek için önce “Oyuncu bul” sayfasında çevrimiçi ol.</target>
 </trans-unit>
+<trans-unit id="s238142601b0384e0">
+  <source>Your status</source>
+  <target>Durumun</target>
+</trans-unit>
+<trans-unit id="s34d84f5dd9975e98">
+  <source>For example: back at 8</source>
+  <target>Örneğin: 8’de dönerim</target>
+</trans-unit>
+<trans-unit id="s2878a70052fc81d3">
+  <source>Everybody in the lobby can read it. Leave it empty for none.</source>
+  <target>Lobideki herkes okuyabilir. Durum istemiyorsan boş bırak.</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

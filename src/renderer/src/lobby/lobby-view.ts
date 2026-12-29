@@ -11,6 +11,8 @@ export type OnlinePlayer = {
   agent: AgentPubKeyB64;
   nickname: string;
   games: ToolCompatibilityId[];
+  /** Their own words about how they are, or empty. */
+  text: string;
   playing: ToolCompatibilityId | undefined;
   lastSeen: number;
 };

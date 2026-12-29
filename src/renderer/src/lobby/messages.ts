@@ -26,6 +26,8 @@ export type LobbyMessage =
       nickname: string;
       /** The games they would play, most of all when somebody else would too. */
       games: ToolCompatibilityId[];
+      /** Their own words about how they are. Empty if they wrote none. */
+      text: string;
       /** The game they are in now. */
       playing: ToolCompatibilityId | undefined;
       /** Asks the receiver to answer with their own status. */
@@ -40,6 +42,7 @@ export type LobbyMessage =
   | FriendMessage;
 
 const MAX_NICKNAME = 40;
+export const MAX_STATUS_TEXT = 80;
 /** The foyer stream of a party that carries friend requests. */
 export const FRIEND_STREAM = '_friend';
 export const MAX_STATUS_GAMES = 30;
@@ -47,18 +50,25 @@ export const MAX_STATUS_GAMES = 30;
 const isText = (value: unknown, max: number): value is string =>
   typeof value === 'string' && value.length > 0 && value.length <= max;
 
-/** Names come from strangers: one line, without characters that reorder the text around them. */
-export function cleanNickname(value: unknown): string | undefined {
-  if (typeof value !== 'string') return undefined;
-  const name = Array.from(
+/** Texts come from strangers: one line, without characters that reorder the text around them. */
+function cleanLine(value: unknown, max: number): string {
+  if (typeof value !== 'string') return '';
+  return Array.from(
     value
       .replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, '')
       .replace(/\s+/g, ' ')
       .trim(),
   )
-    .slice(0, MAX_NICKNAME)
+    .slice(0, max)
     .join('');
-  return name || undefined;
+}
+
+export function cleanNickname(value: unknown): string | undefined {
+  return cleanLine(value, MAX_NICKNAME) || undefined;
+}
+
+export function cleanStatusText(value: unknown): string {
+  return cleanLine(value, MAX_STATUS_TEXT);
 }
 
 function parseInvite(value: unknown): PartyInvite | undefined {
@@ -103,6 +113,7 @@ export function parseLobbyMessage(content: string): LobbyMessage | undefined {
         type: 'status',
         nickname,
         games: m.games.filter((g): g is string => isText(g, 64)).slice(0, MAX_STATUS_GAMES),
+        text: cleanStatusText(m.text),
         playing: isText(m.playing, 64) ? m.playing : undefined,
         ask: m.ask === true,
       };

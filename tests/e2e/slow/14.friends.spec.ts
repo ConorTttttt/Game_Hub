@@ -67,7 +67,16 @@ test('friends see when the other is online and invite each other to a game', asy
       await expect(freya).toContainText('Offline', { timeout: 60_000 });
       await goOnline(B, 'Freya');
       await expect(freya).toContainText('Up for Salvo', { timeout: NETWORK_TIMEOUT });
+      const status = friendsB.locator('my-status');
+      await openFriends(B);
+      await status.getByLabel('Your status').fill('Back at 8, up for a rematch');
+      await status.getByRole('button', { name: 'Save' }).click();
+      await expect(freya).toContainText('Back at 8, up for a rematch', { timeout: 60_000 });
       await shot(A, '4-friends');
+      await A.locator('tool-library').getByRole('button', { name: 'Find players' }).click();
+      await expect(lobbyA.locator('.player', { hasText: 'Freya' })).toContainText('Back at 8');
+      await shot(A, '4-lobby');
+      await openFriends(A);
     });
 
     await test.step('an invitation brings both into Salvo', async () => {

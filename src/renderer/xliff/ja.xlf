@@ -4955,6 +4955,18 @@
   <source>To add friends, first go online under Find players.</source>
   <target>フレンドを追加するには、まず「プレイヤーを探す」でオンラインになってください。</target>
 </trans-unit>
+<trans-unit id="s238142601b0384e0">
+  <source>Your status</source>
+  <target>あなたのステータス</target>
+</trans-unit>
+<trans-unit id="s34d84f5dd9975e98">
+  <source>For example: back at 8</source>
+  <target>例: 8時に戻ります</target>
+</trans-unit>
+<trans-unit id="s2878a70052fc81d3">
+  <source>Everybody in the lobby can read it. Leave it empty for none.</source>
+  <target>ロビーの全員が読めます。表示しない場合は空欄にしてください。</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

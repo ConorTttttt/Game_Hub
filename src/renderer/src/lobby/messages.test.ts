@@ -7,7 +7,18 @@ describe('parseLobbyMessage', () => {
   it('reads a status and leaves out games that are not ids', () => {
     expect(
       parse({ type: 'status', nickname: 'Rowan', games: ['a', 1, ''], playing: 'a', ask: true }),
-    ).toEqual({ type: 'status', nickname: 'Rowan', games: ['a'], playing: 'a', ask: true });
+    ).toEqual({
+      type: 'status',
+      nickname: 'Rowan',
+      games: ['a'],
+      text: '',
+      playing: 'a',
+      ask: true,
+    });
+    const text = `  back\n at \u202E8 ${'x'.repeat(100)}`;
+    expect(parse({ type: 'status', nickname: 'Rowan', games: [], text })).toMatchObject({
+      text: `back at 8 ${'x'.repeat(70)}`,
+    });
   });
 
   it('reads an accept only with a complete invite', () => {
