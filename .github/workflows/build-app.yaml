@@ -113,9 +113,10 @@ jobs:
           architecture: ${{ matrix.node-arch }}
 
       - name: Environment setup
+        shell: bash
         run: |
-          mkdir resources/default-apps
-          mkdir resources/bins
+          mkdir -p resources/default-apps
+          mkdir -p resources/bins
           yarn setup:release
 
       - name: Build zomes
