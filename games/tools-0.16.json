@@ -1,0 +1,35 @@
+{
+  "developerCollective": {
+    "id": "game-hub",
+    "name": "Game Hub",
+    "description": "Games for Game Hub",
+    "contact": {
+      "website": "https://github.com/ConorTttttt/Game_Hub"
+    },
+    "icon": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/icon.png"
+  },
+  "tools": [
+    {
+      "id": "salvo",
+      "versionBranch": "1.0-alpha",
+      "title": "Salvo",
+      "subtitle": "A naval battle for two players. Hide your fleet, take turns to fire, and check afterwards that nobody cheated.",
+      "description": "## Overview\n\nSalvo is a naval battle for two players. Invite someone from your party, place five ships on a 10×10 grid, and take turns to fire. The first to sink the other fleet wins.\n\n## Features\n\n- Your ship layout stays on your computer until the game ends. Only a fingerprint of it is shared, so nobody can move a ship.\n- After the game both fleets are revealed and every answer is checked.\n- Optional time limit for each turn.\n\n## Good to know\n\nThis is an alpha. Both players need Game Hub open for a move to arrive.",
+      "icon": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/salvo/cover.jpg",
+      "tags": ["Strategy", "Turn-based"],
+      "versions": [
+        {
+          "version": "1.0.0-alpha.2",
+          "url": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/salvo/salvo-1.0.0-alpha.2.webhapp",
+          "hashes": {
+            "webhappSha256": "58a3c8310c1a3666839cdfc49f81f80f20bf65b7a24249604cbb50f965d0a58b",
+            "happSha256": "e1c308774ed1eaabafef816db273eb803c85c778765c20dca1157b91ae17d4d4",
+            "uiSha256": "4c5ab9bd1497bcbd3174229dd3055c8ee0f615486124901cad30c0a405e5e619"
+          },
+          "changelog": "First version for Game Hub: play with your party, without agent keys.",
+          "releasedAt": 1798568982453
+        }
+      ]
+    }
+  ]
+}

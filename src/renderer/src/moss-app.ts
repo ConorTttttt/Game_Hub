@@ -15,11 +15,7 @@ import '@shoelace-style/shoelace/dist/components/radio-group/radio-group.js';
 import '@shoelace-style/shoelace/dist/components/radio/radio.js';
 
 import './app/main-dashboard.js';
-import {
-  COLOR_SCHEME_STORAGE_KEY,
-  followColorScheme,
-  isColorSchemePreference,
-} from './theme/color-scheme.js';
+import { followColorScheme, readColorSchemePreference } from './theme/color-scheme.js';
 import { mossStyles } from './shared-styles.js';
 import { mossStoreContext } from './context.js';
 import { MossStore } from './moss-store.js';
@@ -175,13 +171,10 @@ export class MossApp extends LitElement {
     // Note: Locale is initialized in index.html before the app loads
     // to avoid flash of untranslated content
 
-    // Tools see the same prefers-color-scheme as Moss once the user chose a scheme.
-    const savedScheme = window.localStorage.getItem(COLOR_SCHEME_STORAGE_KEY);
-    if (isColorSchemePreference(savedScheme)) {
-      window.electronAPI
-        .setNativeThemeSource(savedScheme)
-        .catch((e) => console.warn('Failed to set the native theme source:', e));
-    }
+    // Tools see the same prefers-color-scheme as Moss, also before the user chose a scheme.
+    window.electronAPI
+      .setNativeThemeSource(readColorSchemePreference(window.localStorage))
+      .catch((e) => console.warn('Failed to set the native theme source:', e));
     this._stopFollowingColorScheme = followColorScheme((colorScheme) =>
       this._mossStore?.broadcastUiHintsChange({ colorScheme }),
     );

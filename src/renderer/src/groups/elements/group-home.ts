@@ -45,6 +45,7 @@ import '../../ui/copy-hash.js';
 import './invite/invite-people-dialog.js';
 import './group-dashboard.js';
 import '../../hub/party-overview.js';
+import type { JoinableGame } from '../../hub/joinable-game-card.js';
 import '../../hub/quick-jump.js';
 import './dna-properties-view.js';
 
@@ -710,6 +711,21 @@ export class GroupHome extends LitElement {
     return filteredApplets.filter((info) => !info.isIgnored).length;
   }
 
+  private joinableGames(): JoinableGame[] {
+    return (this._getFilteredApplets() ?? [])
+      .filter((info) => !info.isIgnored && info.appletEntry)
+      .map((info) => ({
+        appletHash: info.appletHash,
+        name: toolNameFromStatus(
+          this._toolMetaData.value,
+          encodeHashToBase64(info.appletHash),
+          info.appletEntry!,
+        ),
+        subtitle: info.toolInfoAndVersions?.subtitle,
+        icon: info.toolInfoAndVersions?.icon,
+      }));
+  }
+
   renderNewApplets() {
     switch (this._unjoinedApplets.value.status) {
       // TODO handle loading and error case nicely
@@ -868,6 +884,9 @@ export class GroupHome extends LitElement {
         : html`<party-overview
             .groupProfile=${groupProfile}
             ?canAdd=${this.amIPrivileged()}
+            .joinable=${this.joinableGames()}
+            .installing=${this._joiningNewApplet}
+            @install-game=${(e: CustomEvent<AppletHash>) => this.joinNewApplet(e.detail)}
           ></party-overview>`}<group-dashboard
         @editing-changed=${(e: CustomEvent<{ editing: boolean }>) => {
           this._dashEditing = e.detail.editing;

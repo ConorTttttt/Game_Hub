@@ -1,0 +1,25 @@
+{
+  "curator": {
+    "name": "Game Hub",
+    "description": "The games of Game Hub",
+    "contact": {
+      "website": "https://github.com/ConorTttttt/Game_Hub"
+    },
+    "icon": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/icon.png"
+  },
+  "curationLists": {
+    "default": {
+      "name": "Games",
+      "description": "Games to play with your party",
+      "tags": [],
+      "tools": [
+        {
+          "toolListUrl": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/tools-0.16.json",
+          "toolId": "salvo",
+          "versionBranch": "1.0-alpha",
+          "tags": ["Strategy", "Turn-based"]
+        }
+      ]
+    }
+  }
+}

@@ -18,6 +18,10 @@ import { mergeLocalTools } from './local-tools.js';
 
 export const DEFAULT_PRODUCTION_TOOL_CURATION_CONFIGS: ToolCurationConfig[] = [
   {
+    url: 'https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/curations-0.16.json',
+    useLists: ['default'],
+  },
+  {
     url: 'https://lightningrodlabs.org/weave-tool-curation/0.16/curations-0.16.json',
     useLists: ['default'],
   },

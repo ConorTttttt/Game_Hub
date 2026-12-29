@@ -24,6 +24,8 @@ import type { GroupStore } from '../groups/group-store.js';
 import type { MossStore } from '../moss-store.js';
 import { hubStyles, mossStyles } from '../shared-styles.js';
 import './installed-game-card.js';
+import './joinable-game-card.js';
+import type { JoinableGame } from './joinable-game-card.js';
 
 /** The front page of a party: what it is, and the games that it plays. */
 @localized()
@@ -41,6 +43,14 @@ export class PartyOverview extends LitElement {
   /** Whether I may add games to this party. */
   @property({ type: Boolean })
   canAdd = false;
+
+  /** Games that other members added and that I do not have yet. */
+  @property({ attribute: false })
+  joinable: JoinableGame[] = [];
+
+  /** The base64 hash of the game that is being installed. */
+  @property({ attribute: false })
+  installing: string | undefined;
 
   private _games = new StoreSubscriber(
     this,
@@ -67,6 +77,10 @@ export class PartyOverview extends LitElement {
     );
   }
 
+  private requestInstall(game: JoinableGame) {
+    this.dispatchEvent(new CustomEvent('install-game', { detail: game.appletHash }));
+  }
+
   private launch(appletHash: EntryHash) {
     this.dispatchEvent(
       new CustomEvent('applet-selected', {
@@ -86,7 +100,7 @@ export class PartyOverview extends LitElement {
         .error=${games.error}
       ></display-error>`;
     }
-    if (games.value.size === 0) {
+    if (games.value.size === 0 && this.joinable.length === 0) {
       return html`
         <div class="hub-card empty">
           <p class="hub-heading">${msg('No games yet')}</p>
@@ -113,6 +127,18 @@ export class PartyOverview extends LitElement {
             ></installed-game-card>
           `,
         )}
+        ${this.joinable.map((game) => {
+          const hash = encodeHashToBase64(game.appletHash);
+          return html`
+            <joinable-game-card
+              .game=${game}
+              .groupStore=${this._groupStore}
+              ?installing=${this.installing === hash}
+              ?disabled=${!!this.installing}
+              @install=${() => this.requestInstall(game)}
+            ></joinable-game-card>
+          `;
+        })}
       </div>
     `;
   }
