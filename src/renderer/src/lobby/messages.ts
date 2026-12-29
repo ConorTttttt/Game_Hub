@@ -93,7 +93,7 @@ function parseObject(content: string): Record<string, unknown> | undefined {
 }
 
 /** An agent key in base64. Messages go to this key, so it has to be a possible one. */
-const AGENT_KEY = /^uhCAk[A-Za-z0-9_-]{48}$/;
+export const AGENT_KEY = /^uhCAk[A-Za-z0-9_-]{48}$/;
 
 export function parsePartyFriendAsk(content: string): PartyFriendAsk | undefined {
   const m = parseObject(content);

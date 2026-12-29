@@ -1,6 +1,7 @@
 import type { AgentPubKeyB64, DnaHash, EntryHash } from '@holochain/client';
 import { get, writable, type Readable } from '@holochain-open-dev/stores';
 import type { ToolCompatibilityId } from '@theweave/moss-types';
+import { parseFriendCode } from './friend-code.js';
 import { Friends, NO_FRIENDS, type FriendRequest, type SavedFriends } from './friends.js';
 import {
   advertExpiry,
@@ -108,6 +109,11 @@ export type JoinRequest = { advert: string; from: AgentPubKeyB64; nickname: stri
 
 /** How my request to play goes. */
 export type RequestStatus = 'waiting' | 'declined' | 'joining' | 'joined' | 'failed';
+
+/** What became of a friend code that I entered. */
+export type AddedByCode =
+  | { result: 'invalid' | 'mine' }
+  | { result: 'known' | 'asked' | 'friends'; nickname: string };
 
 /** A friend whom I invited, and what they said. */
 export type SentInvite = {
@@ -309,6 +315,22 @@ export class LobbyStore {
   /** Asks a player to be friends, or agrees if they asked me. */
   addFriend(agent: AgentPubKeyB64, nickname: string): Promise<void> {
     return this.friends.add(agent, nickname);
+  }
+
+  /**
+   * Asks the player whose friend code this is, or agrees if they asked me. They get
+   * the request as soon as both of us are in the lobby.
+   */
+  async addFriendByCode(text: string): Promise<AddedByCode> {
+    const code = parseFriendCode(text);
+    if (!code) return { result: 'invalid' };
+    const { agent, nickname } = code;
+    if (agent === this.connected().myKey) return { result: 'mine' };
+    if (this.friends.find(agent)) return { result: 'known', nickname };
+    // Whoever enters the code of a player whom they blocked changed their mind.
+    this.saveSettings({ blocked: this.now.settings.blocked.filter((b) => b !== agent) });
+    await this.friends.add(agent, nickname);
+    return { result: this.friends.isFriend(agent) ? 'friends' : 'asked', nickname };
   }
 
   acceptFriend(request: FriendRequest): Promise<void> {

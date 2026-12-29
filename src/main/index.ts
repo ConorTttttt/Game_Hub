@@ -28,7 +28,7 @@ import url from 'url';
 import { validateMediaUrl, MediaUrlResult } from './mediaUrlProbe';
 import { installCrashReporting } from './crashReporting';
 import { pipewireClientConfigEnv } from './pipewireEnv';
-import { isMossUiMicrophoneRequest } from './mossUiMediaPolicy';
+import { isMossUiMediaRequest } from './mossUiMediaPolicy';
 import { classifyMediaPermission, mediaPermissionMessage } from './mediaPermission';
 import * as childProcess from 'child_process';
 import { createHash } from 'crypto';
@@ -1023,12 +1023,12 @@ if (!RUNNING_WITH_COMMAND) {
             }
           }
 
-          // A Moss control asked for the microphone because the user pressed
-          // it; that press is the consent (see mossUiMediaPolicy).
+          // A Moss control asked for the microphone or camera because the
+          // user pressed it; that press is the consent (see mossUiMediaPolicy).
           if (
             MAIN_WINDOW &&
             !mediaRequest.screen &&
-            isMossUiMicrophoneRequest({
+            isMossUiMediaRequest({
               fromMainWindow: requestingWindow === MAIN_WINDOW,
               requestingUrl: details.requestingUrl,
               mainWindowUrl: MAIN_WINDOW.webContents.getURL(),
