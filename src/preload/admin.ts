@@ -170,6 +170,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   isMainWindowFocused: () => ipcRenderer.invoke('is-main-window-focused'),
   joinGroup: (networkSeed: string, progenitor: AgentPubKeyB64 | undefined) =>
     ipcRenderer.invoke('join-group', networkSeed, progenitor),
+  joinLobby: () => ipcRenderer.invoke('join-lobby'),
+  leaveLobby: () => ipcRenderer.invoke('leave-lobby'),
   installGroupHapp: (useProgenitor: boolean, customGroupSeed: string | undefined = undefined) =>
     ipcRenderer.invoke('install-group-happ', useProgenitor, customGroupSeed),
   silentExportGroupsData: () => ipcRenderer.invoke('silent-export-groups-data'),

@@ -25,7 +25,14 @@ import { hubStyles, mossStyles } from '../shared-styles.js';
 import { filterGames, gameTags, partiesWithGame } from '../hub/game-filter.js';
 import { runningGameOfParty } from '../hub/launch-game.js';
 import '../hub/quick-jump.js';
-import { mdiBookshelf, mdiCompassOutline, mdiFormatListBulleted, mdiPaletteOutline } from '@mdi/js';
+import '../lobby/elements/find-players.js';
+import {
+  mdiAccountSearchOutline,
+  mdiBookshelf,
+  mdiCompassOutline,
+  mdiFormatListBulleted,
+  mdiPaletteOutline,
+} from '@mdi/js';
 import { notifyError, wrapPathInSvg } from '@holochain-open-dev/elements';
 import './elements/curation-list-manager.js';
 import './elements/installable-tools.js';
@@ -45,6 +52,7 @@ import { NamedUrl, UrlListManager } from './elements/curation-list-manager';
 
 enum ToolLibraryView {
   Main,
+  Players,
   Installed,
   Themes,
 }
@@ -87,6 +95,12 @@ export class ToolLibrary extends LitElement {
 
   @state()
   availableTools: Record<ToolCompatibilityId, ToolAndCurationInfo> = {};
+
+  private _lobby = new StoreSubscriber(
+    this,
+    () => this.mossStore.lobby.state,
+    () => [this.mossStore],
+  );
 
   @state()
   curationLists: { curator: ToolCurator; list: ToolCurationList }[] = [];
@@ -153,6 +167,7 @@ export class ToolLibrary extends LitElement {
     this.libraryReachable = result.libraryReachable;
     this.allDeveloperCollectives = result.developerCollectives;
     this.availableTools = result.availableTools;
+    this.mossStore.storeGames.set(result.availableTools);
     this.curationLists = result.curationLists;
   }
 
@@ -323,6 +338,8 @@ export class ToolLibrary extends LitElement {
       case ToolLibraryView.Main:
       case ToolLibraryView.Installed:
         return this.renderMainView();
+      case ToolLibraryView.Players:
+        return html`<find-players></find-players>`;
       case ToolLibraryView.Themes:
         return html`<moss-library-themes></moss-library-themes>`;
     }
@@ -334,6 +351,8 @@ export class ToolLibrary extends LitElement {
         return msg('Game Store');
       case ToolLibraryView.Installed:
         return msg('Installed Library');
+      case ToolLibraryView.Players:
+        return msg('Find players');
       case ToolLibraryView.Themes:
         return msg('Themes');
     }
@@ -393,6 +412,12 @@ export class ToolLibrary extends LitElement {
             mdiBookshelf,
             this.gamesOfPage(ToolLibraryView.Installed).length,
           )}
+          ${this.renderNavItem(
+            ToolLibraryView.Players,
+            msg('Find players'),
+            mdiAccountSearchOutline,
+            this._lobby.value.status === 'on' ? this._lobby.value.online.length : undefined,
+          )}
           <div class="hub-section-title">${msg('Manage')}</div>
           ${this.renderNavItem(ToolLibraryView.Themes, msg('Themes'), mdiPaletteOutline)}
           <button class="hub-nav-item" @click=${() => this._curationListDialog.show()}>
@@ -405,7 +430,7 @@ export class ToolLibrary extends LitElement {
           <span class="hub-bar-title">${this.pageTitle()}</span>
           <span class="hub-bar-note tagline">${msg('Peer-to-peer game catalogue')}</span>
           <quick-jump></quick-jump>
-          ${this.view === ToolLibraryView.Themes
+          ${this.view === ToolLibraryView.Themes || this.view === ToolLibraryView.Players
             ? ''
             : html`<input
                 class="filter"

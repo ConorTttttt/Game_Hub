@@ -14,6 +14,7 @@ import {
   setFoyerRetentionDays,
 } from './groups/foyer-history-storage';
 import { DEFAULT_NOTIFICATION_SOUND_SETTINGS } from './services/notification-audio';
+import { DEFAULT_LOBBY_SETTINGS, type LobbySettings } from './lobby/lobby-store.js';
 import { DEFAULT_VOICE_SETTINGS, type VoiceSettings } from './voice/voice-settings';
 
 /**
@@ -47,6 +48,17 @@ export class PersistedStore {
     }),
     set: (value) => {
       this.store.setItem<VoiceSettings>('voiceSettings', value);
+    },
+  };
+
+  /** Whether I am in the public lobby, and how the players there see me. */
+  lobbySettings: SubStore<LobbySettings, LobbySettings, []> = {
+    value: () => ({
+      ...DEFAULT_LOBBY_SETTINGS,
+      ...this.store.getItem<Partial<LobbySettings>>('lobbySettings'),
+    }),
+    set: (value) => {
+      this.store.setItem<LobbySettings>('lobbySettings', value);
     },
   };
 

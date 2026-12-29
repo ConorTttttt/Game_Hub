@@ -4635,6 +4635,214 @@
   <source>Filter titles...</source>
   <target>Filtrer les titres...</target>
 </trans-unit>
+<trans-unit id="s9dac48bfd767bf4f">
+  <source><x id="0" equiv-text="${nickname}"/> wants to play</source>
+  <target><x id="0" equiv-text="${nickname}"/> veut jouer</target>
+</trans-unit>
+<trans-unit id="s5d52f7147e49b817">
+  <source><x id="0" equiv-text="${nickname}"/> is looking for players</source>
+  <target><x id="0" equiv-text="${nickname}"/> cherche des joueurs</target>
+</trans-unit>
+<trans-unit id="sc8cf4dab98abece0">
+  <source>The advert could not be posted.</source>
+  <target>L’annonce n’a pas pu être publiée.</target>
+</trans-unit>
+<trans-unit id="sd9dad86f07d4782c">
+  <source>Post an advert</source>
+  <target>Publier une annonce</target>
+</trans-unit>
+<trans-unit id="sb568a67e05a19907">
+  <source>Game</source>
+  <target>Jeu</target>
+</trans-unit>
+<trans-unit id="s36036b0af72a5571">
+  <source>How many other players?</source>
+  <target>Combien d’autres joueurs ?</target>
+</trans-unit>
+<trans-unit id="sf3981cef02ca3592">
+  <source>When?</source>
+  <target>Quand ?</target>
+</trans-unit>
+<trans-unit id="s3763f519c347a9f7">
+  <source>Now</source>
+  <target>Maintenant</target>
+</trans-unit>
+<trans-unit id="sb718fbf789a9f5c9">
+  <source>Later</source>
+  <target>Plus tard</target>
+</trans-unit>
+<trans-unit id="sae1c7f13b7c0c47f">
+  <source>Start</source>
+  <target>Début</target>
+</trans-unit>
+<trans-unit id="s1eacd0ff8297843b">
+  <source>Message (optional)</source>
+  <target>Message (facultatif)</target>
+</trans-unit>
+<trans-unit id="s1b8b30c19be2611b">
+  <source>For example: beginners welcome</source>
+  <target>Par exemple : débutants bienvenus</target>
+</trans-unit>
+<trans-unit id="s4bfca5a248598daa">
+  <source>Everybody in the lobby can read this. It closes an hour after the start.</source>
+  <target>Tout le monde dans le salon peut lire ceci. L’annonce se ferme une heure après le début.</target>
+</trans-unit>
+<trans-unit id="sb357ea19a722d827">
+  <source>Post</source>
+  <target>Publier</target>
+</trans-unit>
+<trans-unit id="s5ac8107ab96825e2">
+  <source>That did not work. Try again in a moment.</source>
+  <target>Cela n’a pas fonctionné. Réessayez dans un instant.</target>
+</trans-unit>
+<trans-unit id="secb545f0885ca895">
+  <source>See who is up for a game</source>
+  <target>Voyez qui a envie de jouer</target>
+</trans-unit>
+<trans-unit id="s4febfd1e7caf36cc">
+  <source>The lobby is public. While you are in it, other players see your nickname, the games you would play and the store game you are in. They do not see your parties.</source>
+  <target>Le salon est public. Tant que vous y êtes, les autres joueurs voient votre pseudo, les jeux auxquels vous joueriez et le jeu du magasin auquel vous jouez. Ils ne voient pas vos groupes.</target>
+</trans-unit>
+<trans-unit id="se9f30e4492cee2cd">
+  <source>Nickname</source>
+  <target>Pseudo</target>
+</trans-unit>
+<trans-unit id="saa5177c6e54b167e">
+  <source>Go online</source>
+  <target>Se connecter</target>
+</trans-unit>
+<trans-unit id="sbd46e727950d7dab">
+  <source>The lobby could not be reached.</source>
+  <target>Le salon n’a pas pu être joint.</target>
+</trans-unit>
+<trans-unit id="s685875ae976e586e">
+  <source><x id="0" equiv-text="${demand.free}"/> up for it</source>
+  <target><x id="0" equiv-text="${demand.free}"/> partants</target>
+</trans-unit>
+<trans-unit id="se13a8120845f5f17">
+  <source><x id="0" equiv-text="${demand.playing}"/> playing</source>
+  <target><x id="0" equiv-text="${demand.playing}"/> en jeu</target>
+</trans-unit>
+<trans-unit id="s033d483823ce81d4">
+  <source>Adverts: <x id="0" equiv-text="${demand.adverts}"/></source>
+  <target>Annonces : <x id="0" equiv-text="${demand.adverts}"/></target>
+</trans-unit>
+<trans-unit id="sf1d3a441bdf63280">
+  <source>Nobody right now</source>
+  <target>Personne en ce moment</target>
+</trans-unit>
+<trans-unit id="s0c8b8ceefc83dbdd">
+  <source>I would play</source>
+  <target>J’y jouerais</target>
+</trans-unit>
+<trans-unit id="safd8cb2cf31f3417">
+  <source>Withdraw</source>
+  <target>Retirer</target>
+</trans-unit>
+<trans-unit id="s406d5cbcc1423304">
+  <source>Waiting for an answer</source>
+  <target>En attente d’une réponse</target>
+</trans-unit>
+<trans-unit id="sd9931d138b862578">
+  <source>Joining the party</source>
+  <target>Entrée dans le groupe</target>
+</trans-unit>
+<trans-unit id="s5bf537b50a73efb3">
+  <source>Not this time</source>
+  <target>Pas cette fois</target>
+</trans-unit>
+<trans-unit id="s00f6051198600bd5">
+  <source>Ask to join</source>
+  <target>Demander à jouer</target>
+</trans-unit>
+<trans-unit id="s74c09c8f2ff69188">
+  <source>Players wanted: <x id="0" equiv-text="${advert.players}"/></source>
+  <target>Joueurs recherchés : <x id="0" equiv-text="${advert.players}"/></target>
+</trans-unit>
+<trans-unit id="s1f9ed8d17b81180c">
+  <source>In <x id="0" equiv-text="${inGame}"/></source>
+  <target>Dans <x id="0" equiv-text="${inGame}"/></target>
+</trans-unit>
+<trans-unit id="sf7492cb501fd7fb9">
+  <source>Up for <x id="0" equiv-text="${games}"/></source>
+  <target>Partant pour <x id="0" equiv-text="${games}"/></target>
+</trans-unit>
+<trans-unit id="sd1111744901c4dc3">
+  <source>Looking around</source>
+  <target>Jette un œil</target>
+</trans-unit>
+<trans-unit id="s18a32604fa000043">
+  <source>Block this player</source>
+  <target>Bloquer ce joueur</target>
+</trans-unit>
+<trans-unit id="sf6664997d38fc2c8">
+  <source>Block <x id="0" equiv-text="${player.nickname}"/></source>
+  <target>Bloquer <x id="0" equiv-text="${player.nickname}"/></target>
+</trans-unit>
+<trans-unit id="s866061873dcc19a8">
+  <source>Adverts</source>
+  <target>Annonces</target>
+</trans-unit>
+<trans-unit id="sf0401404d959009d">
+  <source>No adverts yet. Post one, and players who are up for the game hear of it.</source>
+  <target>Aucune annonce pour l’instant. Publiez-en une, et les joueurs partants pour ce jeu seront prévenus.</target>
+</trans-unit>
+<trans-unit id="s00ba5f985c9bb51b">
+  <source>Games with company</source>
+  <target>Jeux avec des joueurs</target>
+</trans-unit>
+<trans-unit id="s20689be29b530b0e">
+  <source>Online now</source>
+  <target>En ligne maintenant</target>
+</trans-unit>
+<trans-unit id="saa9e6a796d72ba17">
+  <source>Nobody else is here at the moment.</source>
+  <target>Il n’y a personne d’autre pour le moment.</target>
+</trans-unit>
+<trans-unit id="sb84063634ef9d438">
+  <source>Others see you as <x id="0" equiv-text="${state.settings.nickname}"/></source>
+  <target>Les autres vous voient comme <x id="0" equiv-text="${state.settings.nickname}"/></target>
+</trans-unit>
+<trans-unit id="s1d1093e9c6fb573c">
+  <source>Go offline</source>
+  <target>Se déconnecter</target>
+</trans-unit>
+<trans-unit id="sd2624aad01522d95">
+  <source>Unblock all (<x id="0" equiv-text="${blocked}"/>)</source>
+  <target>Tout débloquer (<x id="0" equiv-text="${blocked}"/>)</target>
+</trans-unit>
+<trans-unit id="s5763bef937265d60">
+  <source>The party could not be set up.</source>
+  <target>Le groupe n’a pas pu être créé.</target>
+</trans-unit>
+<trans-unit id="sa3e085f729d117fb">
+  <source>wants to play <x id="0" equiv-text="${this.gameTitle(request.advert)}"/></source>
+  <target>veut jouer à <x id="0" equiv-text="${this.gameTitle(request.advert)}"/></target>
+</trans-unit>
+<trans-unit id="s32322dc45e502559">
+  <source>Decline</source>
+  <target>Refuser</target>
+</trans-unit>
+<trans-unit id="s447d6f4dc51c307a">
+  <source>Setting up a party for <x id="0" equiv-text="${this.gameTitle(settingUp)}"/></source>
+  <target>Création d’un groupe pour <x id="0" equiv-text="${this.gameTitle(settingUp)}"/></target>
+</trans-unit>
+<trans-unit id="s1ba21717f99fd1a1">
+  <source>Joining a party for <x id="0" equiv-text="${this.gameTitle(joining)}"/></source>
+  <target>Entrée dans un groupe pour <x id="0" equiv-text="${this.gameTitle(joining)}"/></target>
+</trans-unit>
+<trans-unit id="s6fbbbcd8e34b615d">
+  <source>The first party on a computer takes a few minutes to prepare.</source>
+  <target>Le premier groupe sur un ordinateur demande quelques minutes de préparation.</target>
+</trans-unit>
+<trans-unit id="s3f2d74723aec0d0d">
+  <source><x id="0" equiv-text="${title}"/> with <x id="1" equiv-text="${nickname}"/></source>
+  <target><x id="0" equiv-text="${title}"/> avec <x id="1" equiv-text="${nickname}"/></target>
+</trans-unit>
+<trans-unit id="s72bd0f85da04c32c">
+  <source>Find players</source>
+  <target>Trouver des joueurs</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

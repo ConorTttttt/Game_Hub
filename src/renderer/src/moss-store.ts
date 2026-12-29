@@ -61,6 +61,8 @@ import {
 import { GroupFiles } from './groups/file-transfer/group-files.js';
 import { foyerImageStore } from './groups/foyer-image-store.js';
 import { GroupStore } from './groups/group-store.js';
+import { createLobbyStore } from './lobby/create-lobby-store.js';
+import type { LobbyStore } from './lobby/lobby-store.js';
 import { createVoiceStore } from './voice/create-voice-store.js';
 import type { VoiceStore } from './voice/voice-store.js';
 import { DnaLocation, HrlLocation, locateHrl } from './processes/hrl/locate-hrl.js';
@@ -267,6 +269,11 @@ export class MossStore {
 
   /** Voice in all groups. It lives here so that a call outlasts the group stores. */
   readonly voice: VoiceStore = createVoiceStore(this);
+
+  /** What the store offers, by id. Filled each time the store reads its lists. */
+  readonly storeGames: Writable<Record<ToolCompatibilityId, ToolAndCurationInfo>> = writable({});
+
+  readonly lobby: LobbyStore = createLobbyStore(this);
 
   mossCache: MossCache = new MossCache();
 

@@ -55,6 +55,9 @@ import '../groups/elements/entry-title.js';
 import './navigation/groups-sidebar.js';
 import './dialogs/join-group-dialog.js';
 import '../self/cross-group/cross-group-main.js';
+import '../lobby/elements/lobby-requests.js';
+import { OPEN_PARTY_EVENT } from '../lobby/create-lobby-store.js';
+import type { ReadyParty } from '../lobby/lobby-store.js';
 import '../tool-library/tool-library.js';
 import '../layout/views/asset-view.js';
 import '../groups/elements/group-container.js';
@@ -738,6 +741,10 @@ export class MainDashboard extends LitElement {
       }
     });
     void initAudioSourceGrantsStore();
+    window.addEventListener(OPEN_PARTY_EVENT, this._openPartyListener);
+    void this._mossStore.lobby
+      .resume()
+      .catch((e) => console.warn('[lobby] Going back online failed', e));
 
     // Received from WAL windows on request when the main window is reloaded
     window.electronAPI.onIframeStoreSync((_e, payload) => {
@@ -896,6 +903,7 @@ export class MainDashboard extends LitElement {
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
+    window.removeEventListener(OPEN_PARTY_EVENT, this._openPartyListener);
     this.removeEventListener('open-tool-info', this._toolInfoListener);
     this.removeEventListener('open-reenable-tool', this._reenableToolListener);
     this.removeEventListener(GROUP_FRAME_COLOR_EVENT, this._frameColorListener);
@@ -954,6 +962,15 @@ export class MainDashboard extends LitElement {
       ? this._dashboardState.value.groupHash
       : undefined;
   }
+
+  /** Both players of a match from the lobby end up here, in their new party. */
+  private _openPartyListener = (e: Event) => {
+    const { groupDnaHash, appletHash } = (e as CustomEvent<ReadyParty>).detail;
+    void this.openGroup(groupDnaHash);
+    if (!appletHash) return;
+    this._openApplets = [...this._openApplets, appletHash];
+    this._mossStore.setDashboardState({ viewType: 'group', groupHash: groupDnaHash, appletHash });
+  };
 
   async openGroup(groupDnaHash: DnaHash) {
     if (
@@ -1630,6 +1647,7 @@ export class MainDashboard extends LitElement {
       ></create-group-dialog>
 
       <tool-info-dialog id="tool-info-dialog"></tool-info-dialog>
+      <lobby-requests></lobby-requests>
       <reenable-tool-dialog id="reenable-tool-dialog"></reenable-tool-dialog>
 
       <div class="group-viewer column">

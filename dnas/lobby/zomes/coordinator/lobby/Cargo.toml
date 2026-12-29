@@ -1,0 +1,14 @@
+[package]
+edition = "2021"
+name = "lobby"
+version = "0.0.1"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+name = "lobby"
+
+[dependencies]
+hdk = { workspace = true }
+serde = { workspace = true }
+holochain_serialized_bytes = { workspace = true }
+lobby_integrity = { path = '../../integrity/lobby' }

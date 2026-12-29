@@ -4635,6 +4635,214 @@
   <source>Filter titles...</source>
   <target>Başlıkları filtrele...</target>
 </trans-unit>
+<trans-unit id="s9dac48bfd767bf4f">
+  <source><x id="0" equiv-text="${nickname}"/> wants to play</source>
+  <target><x id="0" equiv-text="${nickname}"/> oynamak istiyor</target>
+</trans-unit>
+<trans-unit id="s5d52f7147e49b817">
+  <source><x id="0" equiv-text="${nickname}"/> is looking for players</source>
+  <target><x id="0" equiv-text="${nickname}"/> oyuncu arıyor</target>
+</trans-unit>
+<trans-unit id="sc8cf4dab98abece0">
+  <source>The advert could not be posted.</source>
+  <target>İlan yayınlanamadı.</target>
+</trans-unit>
+<trans-unit id="sd9dad86f07d4782c">
+  <source>Post an advert</source>
+  <target>İlan ver</target>
+</trans-unit>
+<trans-unit id="sb568a67e05a19907">
+  <source>Game</source>
+  <target>Oyun</target>
+</trans-unit>
+<trans-unit id="s36036b0af72a5571">
+  <source>How many other players?</source>
+  <target>Kaç oyuncu daha?</target>
+</trans-unit>
+<trans-unit id="sf3981cef02ca3592">
+  <source>When?</source>
+  <target>Ne zaman?</target>
+</trans-unit>
+<trans-unit id="s3763f519c347a9f7">
+  <source>Now</source>
+  <target>Şimdi</target>
+</trans-unit>
+<trans-unit id="sb718fbf789a9f5c9">
+  <source>Later</source>
+  <target>Daha sonra</target>
+</trans-unit>
+<trans-unit id="sae1c7f13b7c0c47f">
+  <source>Start</source>
+  <target>Başlangıç</target>
+</trans-unit>
+<trans-unit id="s1eacd0ff8297843b">
+  <source>Message (optional)</source>
+  <target>Mesaj (isteğe bağlı)</target>
+</trans-unit>
+<trans-unit id="s1b8b30c19be2611b">
+  <source>For example: beginners welcome</source>
+  <target>Örneğin: yeni başlayanlar gelebilir</target>
+</trans-unit>
+<trans-unit id="s4bfca5a248598daa">
+  <source>Everybody in the lobby can read this. It closes an hour after the start.</source>
+  <target>Lobideki herkes bunu okuyabilir. Başlangıçtan bir saat sonra kapanır.</target>
+</trans-unit>
+<trans-unit id="sb357ea19a722d827">
+  <source>Post</source>
+  <target>Yayınla</target>
+</trans-unit>
+<trans-unit id="s5ac8107ab96825e2">
+  <source>That did not work. Try again in a moment.</source>
+  <target>Bu işe yaramadı. Birazdan tekrar deneyin.</target>
+</trans-unit>
+<trans-unit id="secb545f0885ca895">
+  <source>See who is up for a game</source>
+  <target>Kimlerin oynamak istediğini görün</target>
+</trans-unit>
+<trans-unit id="s4febfd1e7caf36cc">
+  <source>The lobby is public. While you are in it, other players see your nickname, the games you would play and the store game you are in. They do not see your parties.</source>
+  <target>Lobi herkese açıktır. Lobideyken diğer oyuncular takma adınızı, oynamak isteyeceğiniz oyunları ve içinde olduğunuz mağaza oyununu görür. Partilerinizi görmezler.</target>
+</trans-unit>
+<trans-unit id="se9f30e4492cee2cd">
+  <source>Nickname</source>
+  <target>Takma ad</target>
+</trans-unit>
+<trans-unit id="saa5177c6e54b167e">
+  <source>Go online</source>
+  <target>Çevrimiçi ol</target>
+</trans-unit>
+<trans-unit id="sbd46e727950d7dab">
+  <source>The lobby could not be reached.</source>
+  <target>Lobiye ulaşılamadı.</target>
+</trans-unit>
+<trans-unit id="s685875ae976e586e">
+  <source><x id="0" equiv-text="${demand.free}"/> up for it</source>
+  <target><x id="0" equiv-text="${demand.free}"/> kişi hazır</target>
+</trans-unit>
+<trans-unit id="se13a8120845f5f17">
+  <source><x id="0" equiv-text="${demand.playing}"/> playing</source>
+  <target><x id="0" equiv-text="${demand.playing}"/> kişi oynuyor</target>
+</trans-unit>
+<trans-unit id="s033d483823ce81d4">
+  <source>Adverts: <x id="0" equiv-text="${demand.adverts}"/></source>
+  <target>İlanlar: <x id="0" equiv-text="${demand.adverts}"/></target>
+</trans-unit>
+<trans-unit id="sf1d3a441bdf63280">
+  <source>Nobody right now</source>
+  <target>Şu anda kimse yok</target>
+</trans-unit>
+<trans-unit id="s0c8b8ceefc83dbdd">
+  <source>I would play</source>
+  <target>Oynarım</target>
+</trans-unit>
+<trans-unit id="safd8cb2cf31f3417">
+  <source>Withdraw</source>
+  <target>Geri çek</target>
+</trans-unit>
+<trans-unit id="s406d5cbcc1423304">
+  <source>Waiting for an answer</source>
+  <target>Yanıt bekleniyor</target>
+</trans-unit>
+<trans-unit id="sd9931d138b862578">
+  <source>Joining the party</source>
+  <target>Partiye katılınıyor</target>
+</trans-unit>
+<trans-unit id="s5bf537b50a73efb3">
+  <source>Not this time</source>
+  <target>Bu sefer olmadı</target>
+</trans-unit>
+<trans-unit id="s00f6051198600bd5">
+  <source>Ask to join</source>
+  <target>Katılmak iste</target>
+</trans-unit>
+<trans-unit id="s74c09c8f2ff69188">
+  <source>Players wanted: <x id="0" equiv-text="${advert.players}"/></source>
+  <target>Aranan oyuncu: <x id="0" equiv-text="${advert.players}"/></target>
+</trans-unit>
+<trans-unit id="s1f9ed8d17b81180c">
+  <source>In <x id="0" equiv-text="${inGame}"/></source>
+  <target><x id="0" equiv-text="${inGame}"/> oynuyor</target>
+</trans-unit>
+<trans-unit id="sf7492cb501fd7fb9">
+  <source>Up for <x id="0" equiv-text="${games}"/></source>
+  <target><x id="0" equiv-text="${games}"/> oynamak istiyor</target>
+</trans-unit>
+<trans-unit id="sd1111744901c4dc3">
+  <source>Looking around</source>
+  <target>Etrafa bakınıyor</target>
+</trans-unit>
+<trans-unit id="s18a32604fa000043">
+  <source>Block this player</source>
+  <target>Bu oyuncuyu engelle</target>
+</trans-unit>
+<trans-unit id="sf6664997d38fc2c8">
+  <source>Block <x id="0" equiv-text="${player.nickname}"/></source>
+  <target><x id="0" equiv-text="${player.nickname}"/> adlı oyuncuyu engelle</target>
+</trans-unit>
+<trans-unit id="s866061873dcc19a8">
+  <source>Adverts</source>
+  <target>İlanlar</target>
+</trans-unit>
+<trans-unit id="sf0401404d959009d">
+  <source>No adverts yet. Post one, and players who are up for the game hear of it.</source>
+  <target>Henüz ilan yok. Bir ilan verin, oyunu oynamak isteyenler haberdar olsun.</target>
+</trans-unit>
+<trans-unit id="s00ba5f985c9bb51b">
+  <source>Games with company</source>
+  <target>Oyuncusu olan oyunlar</target>
+</trans-unit>
+<trans-unit id="s20689be29b530b0e">
+  <source>Online now</source>
+  <target>Şu anda çevrimiçi</target>
+</trans-unit>
+<trans-unit id="saa9e6a796d72ba17">
+  <source>Nobody else is here at the moment.</source>
+  <target>Şu anda burada başka kimse yok.</target>
+</trans-unit>
+<trans-unit id="sb84063634ef9d438">
+  <source>Others see you as <x id="0" equiv-text="${state.settings.nickname}"/></source>
+  <target>Diğerleri sizi <x id="0" equiv-text="${state.settings.nickname}"/> olarak görüyor</target>
+</trans-unit>
+<trans-unit id="s1d1093e9c6fb573c">
+  <source>Go offline</source>
+  <target>Çevrimdışı ol</target>
+</trans-unit>
+<trans-unit id="sd2624aad01522d95">
+  <source>Unblock all (<x id="0" equiv-text="${blocked}"/>)</source>
+  <target>Tüm engelleri kaldır (<x id="0" equiv-text="${blocked}"/>)</target>
+</trans-unit>
+<trans-unit id="s5763bef937265d60">
+  <source>The party could not be set up.</source>
+  <target>Parti kurulamadı.</target>
+</trans-unit>
+<trans-unit id="sa3e085f729d117fb">
+  <source>wants to play <x id="0" equiv-text="${this.gameTitle(request.advert)}"/></source>
+  <target><x id="0" equiv-text="${this.gameTitle(request.advert)}"/> oynamak istiyor</target>
+</trans-unit>
+<trans-unit id="s32322dc45e502559">
+  <source>Decline</source>
+  <target>Reddet</target>
+</trans-unit>
+<trans-unit id="s447d6f4dc51c307a">
+  <source>Setting up a party for <x id="0" equiv-text="${this.gameTitle(settingUp)}"/></source>
+  <target><x id="0" equiv-text="${this.gameTitle(settingUp)}"/> için parti kuruluyor</target>
+</trans-unit>
+<trans-unit id="s1ba21717f99fd1a1">
+  <source>Joining a party for <x id="0" equiv-text="${this.gameTitle(joining)}"/></source>
+  <target><x id="0" equiv-text="${this.gameTitle(joining)}"/> partisine katılınıyor</target>
+</trans-unit>
+<trans-unit id="s6fbbbcd8e34b615d">
+  <source>The first party on a computer takes a few minutes to prepare.</source>
+  <target>Bir bilgisayardaki ilk partinin hazırlanması birkaç dakika sürer.</target>
+</trans-unit>
+<trans-unit id="s3f2d74723aec0d0d">
+  <source><x id="0" equiv-text="${title}"/> with <x id="1" equiv-text="${nickname}"/></source>
+  <target><x id="1" equiv-text="${nickname}"/> ile <x id="0" equiv-text="${title}"/></target>
+</trans-unit>
+<trans-unit id="s72bd0f85da04c32c">
+  <source>Find players</source>
+  <target>Oyuncu bul</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

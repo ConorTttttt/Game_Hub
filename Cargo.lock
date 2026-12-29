@@ -4356,6 +4356,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "241eaef5fd12c88705a01fc1066c48c4b36e0dd4377dcdc7ec3942cea7a69956"
 
 [[package]]
+name = "lobby"
+version = "0.0.1"
+dependencies = [
+ "hdk",
+ "holochain_serialized_bytes",
+ "lobby_integrity",
+ "serde",
+]
+
+[[package]]
+name = "lobby_integrity"
+version = "0.0.1"
+dependencies = [
+ "hdi",
+ "holochain_serialized_bytes",
+ "serde",
+]
+
+[[package]]
 name = "lock_api"
 version = "0.4.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"

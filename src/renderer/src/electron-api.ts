@@ -315,6 +315,9 @@ declare global {
       isDevModeEnabled: () => Promise<boolean>;
       joinGroup: (networkSeed: string, progenitor: AgentPubKeyB64 | null) => Promise<AppInfo>;
       installGroupHapp: (useProgenitor: boolean) => Promise<AppInfo>;
+      /** Starts the public lobby, under a key that nothing else uses, and returns its app id. */
+      joinLobby: () => Promise<InstalledAppId>;
+      leaveLobby: () => Promise<void>;
       silentExportGroupsData: () => Promise<void>;
       exportGroupsData: () => Promise<void>;
       importGroupsData: (curationUrls: string[]) => Promise<GroupImportResult>;

@@ -1,0 +1,16 @@
+---
+manifest_version: '0'
+name: lobby
+integrity:
+  network_seed: ~
+  properties: ~
+  zomes:
+    - name: lobby_integrity
+      path: ../../../target/wasm32-unknown-unknown/release/lobby_integrity.wasm
+
+coordinator:
+  zomes:
+    - name: lobby
+      path: ../../../target/wasm32-unknown-unknown/release/lobby.wasm
+      dependencies:
+        - name: lobby_integrity

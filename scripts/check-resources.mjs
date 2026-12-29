@@ -86,6 +86,12 @@ const REQUIRED = [
   },
 
   // --- tracked in git, but packaged, so assert them anyway ---
+  // Every player needs this exact file: another build of it is another lobby.
+  {
+    file: path.join('resources', 'default-apps', 'lobby.happ'),
+    presenceOnly: true,
+    source: 'git',
+  },
   { file: path.join('resources', 'conductor-config.yaml'), presenceOnly: true, source: 'git' },
   { file: path.join('resources', 'icon.png'), presenceOnly: true, source: 'git' },
   { file: path.join('resources', 'icons', '128x128.png'), presenceOnly: true, source: 'git' },

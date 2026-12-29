@@ -4635,6 +4635,214 @@
   <source>Filter titles...</source>
   <target>タイトルで絞り込む...</target>
 </trans-unit>
+<trans-unit id="s9dac48bfd767bf4f">
+  <source><x id="0" equiv-text="${nickname}"/> wants to play</source>
+  <target><x id="0" equiv-text="${nickname}"/>さんが参加を希望しています</target>
+</trans-unit>
+<trans-unit id="s5d52f7147e49b817">
+  <source><x id="0" equiv-text="${nickname}"/> is looking for players</source>
+  <target><x id="0" equiv-text="${nickname}"/>さんがプレイヤーを募集しています</target>
+</trans-unit>
+<trans-unit id="sc8cf4dab98abece0">
+  <source>The advert could not be posted.</source>
+  <target>募集を投稿できませんでした。</target>
+</trans-unit>
+<trans-unit id="sd9dad86f07d4782c">
+  <source>Post an advert</source>
+  <target>募集を投稿</target>
+</trans-unit>
+<trans-unit id="sb568a67e05a19907">
+  <source>Game</source>
+  <target>ゲーム</target>
+</trans-unit>
+<trans-unit id="s36036b0af72a5571">
+  <source>How many other players?</source>
+  <target>あと何人必要ですか？</target>
+</trans-unit>
+<trans-unit id="sf3981cef02ca3592">
+  <source>When?</source>
+  <target>いつ？</target>
+</trans-unit>
+<trans-unit id="s3763f519c347a9f7">
+  <source>Now</source>
+  <target>今すぐ</target>
+</trans-unit>
+<trans-unit id="sb718fbf789a9f5c9">
+  <source>Later</source>
+  <target>後で</target>
+</trans-unit>
+<trans-unit id="sae1c7f13b7c0c47f">
+  <source>Start</source>
+  <target>開始</target>
+</trans-unit>
+<trans-unit id="s1eacd0ff8297843b">
+  <source>Message (optional)</source>
+  <target>メッセージ（任意）</target>
+</trans-unit>
+<trans-unit id="s1b8b30c19be2611b">
+  <source>For example: beginners welcome</source>
+  <target>例：初心者歓迎</target>
+</trans-unit>
+<trans-unit id="s4bfca5a248598daa">
+  <source>Everybody in the lobby can read this. It closes an hour after the start.</source>
+  <target>ロビーの全員が読めます。開始の1時間後に締め切られます。</target>
+</trans-unit>
+<trans-unit id="sb357ea19a722d827">
+  <source>Post</source>
+  <target>投稿</target>
+</trans-unit>
+<trans-unit id="s5ac8107ab96825e2">
+  <source>That did not work. Try again in a moment.</source>
+  <target>うまくいきませんでした。少し後でもう一度お試しください。</target>
+</trans-unit>
+<trans-unit id="secb545f0885ca895">
+  <source>See who is up for a game</source>
+  <target>遊びたい人を探す</target>
+</trans-unit>
+<trans-unit id="s4febfd1e7caf36cc">
+  <source>The lobby is public. While you are in it, other players see your nickname, the games you would play and the store game you are in. They do not see your parties.</source>
+  <target>ロビーは公開されています。参加中は、ニックネーム、遊びたいゲーム、プレイ中のストアのゲームが他のプレイヤーに表示されます。パーティーは表示されません。</target>
+</trans-unit>
+<trans-unit id="se9f30e4492cee2cd">
+  <source>Nickname</source>
+  <target>ニックネーム</target>
+</trans-unit>
+<trans-unit id="saa5177c6e54b167e">
+  <source>Go online</source>
+  <target>オンラインにする</target>
+</trans-unit>
+<trans-unit id="sbd46e727950d7dab">
+  <source>The lobby could not be reached.</source>
+  <target>ロビーに接続できませんでした。</target>
+</trans-unit>
+<trans-unit id="s685875ae976e586e">
+  <source><x id="0" equiv-text="${demand.free}"/> up for it</source>
+  <target><x id="0" equiv-text="${demand.free}"/>人が希望</target>
+</trans-unit>
+<trans-unit id="se13a8120845f5f17">
+  <source><x id="0" equiv-text="${demand.playing}"/> playing</source>
+  <target><x id="0" equiv-text="${demand.playing}"/>人がプレイ中</target>
+</trans-unit>
+<trans-unit id="s033d483823ce81d4">
+  <source>Adverts: <x id="0" equiv-text="${demand.adverts}"/></source>
+  <target>募集：<x id="0" equiv-text="${demand.adverts}"/></target>
+</trans-unit>
+<trans-unit id="sf1d3a441bdf63280">
+  <source>Nobody right now</source>
+  <target>今は誰もいません</target>
+</trans-unit>
+<trans-unit id="s0c8b8ceefc83dbdd">
+  <source>I would play</source>
+  <target>遊びたい</target>
+</trans-unit>
+<trans-unit id="safd8cb2cf31f3417">
+  <source>Withdraw</source>
+  <target>取り下げる</target>
+</trans-unit>
+<trans-unit id="s406d5cbcc1423304">
+  <source>Waiting for an answer</source>
+  <target>返事を待っています</target>
+</trans-unit>
+<trans-unit id="sd9931d138b862578">
+  <source>Joining the party</source>
+  <target>パーティーに参加しています</target>
+</trans-unit>
+<trans-unit id="s5bf537b50a73efb3">
+  <source>Not this time</source>
+  <target>今回は見送り</target>
+</trans-unit>
+<trans-unit id="s00f6051198600bd5">
+  <source>Ask to join</source>
+  <target>参加を希望</target>
+</trans-unit>
+<trans-unit id="s74c09c8f2ff69188">
+  <source>Players wanted: <x id="0" equiv-text="${advert.players}"/></source>
+  <target>募集人数：<x id="0" equiv-text="${advert.players}"/></target>
+</trans-unit>
+<trans-unit id="s1f9ed8d17b81180c">
+  <source>In <x id="0" equiv-text="${inGame}"/></source>
+  <target><x id="0" equiv-text="${inGame}"/>をプレイ中</target>
+</trans-unit>
+<trans-unit id="sf7492cb501fd7fb9">
+  <source>Up for <x id="0" equiv-text="${games}"/></source>
+  <target><x id="0" equiv-text="${games}"/>を遊びたい</target>
+</trans-unit>
+<trans-unit id="sd1111744901c4dc3">
+  <source>Looking around</source>
+  <target>見て回っています</target>
+</trans-unit>
+<trans-unit id="s18a32604fa000043">
+  <source>Block this player</source>
+  <target>このプレイヤーをブロック</target>
+</trans-unit>
+<trans-unit id="sf6664997d38fc2c8">
+  <source>Block <x id="0" equiv-text="${player.nickname}"/></source>
+  <target><x id="0" equiv-text="${player.nickname}"/>さんをブロック</target>
+</trans-unit>
+<trans-unit id="s866061873dcc19a8">
+  <source>Adverts</source>
+  <target>募集</target>
+</trans-unit>
+<trans-unit id="sf0401404d959009d">
+  <source>No adverts yet. Post one, and players who are up for the game hear of it.</source>
+  <target>まだ募集はありません。投稿すると、そのゲームを遊びたい人に通知されます。</target>
+</trans-unit>
+<trans-unit id="s00ba5f985c9bb51b">
+  <source>Games with company</source>
+  <target>仲間がいるゲーム</target>
+</trans-unit>
+<trans-unit id="s20689be29b530b0e">
+  <source>Online now</source>
+  <target>現在オンライン</target>
+</trans-unit>
+<trans-unit id="saa9e6a796d72ba17">
+  <source>Nobody else is here at the moment.</source>
+  <target>今は他に誰もいません。</target>
+</trans-unit>
+<trans-unit id="sb84063634ef9d438">
+  <source>Others see you as <x id="0" equiv-text="${state.settings.nickname}"/></source>
+  <target>他の人には<x id="0" equiv-text="${state.settings.nickname}"/>と表示されます</target>
+</trans-unit>
+<trans-unit id="s1d1093e9c6fb573c">
+  <source>Go offline</source>
+  <target>オフラインにする</target>
+</trans-unit>
+<trans-unit id="sd2624aad01522d95">
+  <source>Unblock all (<x id="0" equiv-text="${blocked}"/>)</source>
+  <target>すべてのブロックを解除（<x id="0" equiv-text="${blocked}"/>）</target>
+</trans-unit>
+<trans-unit id="s5763bef937265d60">
+  <source>The party could not be set up.</source>
+  <target>パーティーを準備できませんでした。</target>
+</trans-unit>
+<trans-unit id="sa3e085f729d117fb">
+  <source>wants to play <x id="0" equiv-text="${this.gameTitle(request.advert)}"/></source>
+  <target>さんが<x id="0" equiv-text="${this.gameTitle(request.advert)}"/>への参加を希望しています</target>
+</trans-unit>
+<trans-unit id="s32322dc45e502559">
+  <source>Decline</source>
+  <target>断る</target>
+</trans-unit>
+<trans-unit id="s447d6f4dc51c307a">
+  <source>Setting up a party for <x id="0" equiv-text="${this.gameTitle(settingUp)}"/></source>
+  <target><x id="0" equiv-text="${this.gameTitle(settingUp)}"/>のパーティーを準備しています</target>
+</trans-unit>
+<trans-unit id="s1ba21717f99fd1a1">
+  <source>Joining a party for <x id="0" equiv-text="${this.gameTitle(joining)}"/></source>
+  <target><x id="0" equiv-text="${this.gameTitle(joining)}"/>のパーティーに参加しています</target>
+</trans-unit>
+<trans-unit id="s6fbbbcd8e34b615d">
+  <source>The first party on a computer takes a few minutes to prepare.</source>
+  <target>このコンピューターで最初のパーティーの準備には数分かかります。</target>
+</trans-unit>
+<trans-unit id="s3f2d74723aec0d0d">
+  <source><x id="0" equiv-text="${title}"/> with <x id="1" equiv-text="${nickname}"/></source>
+  <target><x id="1" equiv-text="${nickname}"/>さんと<x id="0" equiv-text="${title}"/></target>
+</trans-unit>
+<trans-unit id="s72bd0f85da04c32c">
+  <source>Find players</source>
+  <target>プレイヤーを探す</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

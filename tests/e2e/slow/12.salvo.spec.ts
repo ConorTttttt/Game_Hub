@@ -1,7 +1,3 @@
-import fs from 'node:fs';
-import http from 'node:http';
-import type { AddressInfo } from 'node:net';
-import path from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect, launchMoss, closeMoss, LaunchedMoss } from '../fixtures/moss';
 import { waitForState } from '../helpers/bootToReady';
@@ -11,26 +7,10 @@ import {
   getCurrentGroupInviteLink,
   joinGroupByInviteLink,
 } from '../helpers/groups';
+import { serveGames } from '../helpers/games';
 import { expectPeerCount, installToolFromLibrary, openToolInGroup } from '../helpers/tools';
 
-const GAMES_DIR = path.resolve('games');
-const GAMES_URL = 'https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games';
 const NETWORK_TIMEOUT = 120_000;
-
-/** Serves the games folder, with the addresses in the lists pointing to this server. */
-async function serveGames() {
-  const server = http.createServer((req, res) => {
-    const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-    const file = path.join(GAMES_DIR, path.normalize(req.url ?? '/'));
-    res.setHeader('access-control-allow-origin', '*');
-    if (!fs.existsSync(file)) return res.writeHead(404).end();
-    const bytes = fs.readFileSync(file);
-    res.end(file.endsWith('.json') ? bytes.toString().replaceAll(GAMES_URL, base) : bytes);
-  });
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const { port } = server.address() as AddressInfo;
-  return { url: `http://127.0.0.1:${port}/curations-0.16.json`, close: () => server.close() };
-}
 
 test('two party members install Salvo from the store and play', async ({
   bootstrapSrv,

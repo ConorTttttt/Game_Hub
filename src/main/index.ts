@@ -92,6 +92,7 @@ import { createLanBeaconService, type BeaconDiagnostics } from './lanBeacon';
 import { WeEmitter } from './weEmitter';
 import { HolochainManager } from './holochainManager';
 import { setupLogs } from './logs';
+import { joinLobby, leaveLobby } from './lobby';
 import { DEFAULT_APPS_DIRECTORY, ICONS_DIRECTORY } from './paths';
 import {
   breakingVersion,
@@ -2789,6 +2790,10 @@ if (!RUNNING_WITH_COMMAND) {
         return appInfo;
       },
     );
+    ipcMain.handle('join-lobby', () =>
+      joinLobby(HOLOCHAIN_MANAGER!.adminWebsocket, path.join(DEFAULT_APPS_DIRECTORY, 'lobby.happ')),
+    );
+    ipcMain.handle('leave-lobby', () => leaveLobby(HOLOCHAIN_MANAGER!.adminWebsocket));
     const toolAssetDirs = (): ToolAssetDirs => ({
       happsDir: WE_FILE_SYSTEM.happsDir,
       uisDir: WE_FILE_SYSTEM.uisDir,

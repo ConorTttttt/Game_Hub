@@ -1,0 +1,12 @@
+---
+manifest_version: '0'
+name: lobby
+description: Where the players of Game Hub find each other
+roles:
+  - name: lobby
+    provisioning:
+      strategy: create
+      deferred: false
+    dna:
+      path: '../workdir/lobby.dna'
+      clone_limit: 0
