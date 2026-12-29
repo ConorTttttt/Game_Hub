@@ -1,10 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { ToolInstallOption, ToolInstallOptionCondition } from '@theweave/api';
-import {
-  activeOptionKeys,
-  checkConditions,
-  withoutInactive,
-} from './install-option-conditions.js';
+import { activeOptionKeys, checkConditions, withoutInactive } from './install-option-conditions.js';
 
 const stewarded: ToolInstallOption = {
   role: 'forum',

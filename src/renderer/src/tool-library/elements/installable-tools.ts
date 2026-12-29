@@ -1,5 +1,4 @@
 import { html, LitElement, css } from 'lit';
-import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import { consume } from '@lit/context';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { localized, msg, str } from '@lit/localize';
@@ -14,13 +13,21 @@ import '../../groups/elements/invite/select-group.js';
 
 import '../../groups/elements/group-context.js';
 
-import { mossStyles } from '../../shared-styles.js';
+import { hubStyles, mossStyles } from '../../shared-styles.js';
+import { partiesWithGame } from '../../hub/game-filter.js';
+import '../../hub/game-art.js';
 import { MossStore } from '../../moss-store.js';
 import { mossStoreContext } from '../../context.js';
 import { ToolAndCurationInfo, UnifiedToolEntry } from '../../types.js';
-import { getPrimaryVersionBranch, extractMajorVersion, markdownParseSafe } from '../../utils.js';
-import { experimentalToolIcon } from '../../ui/icons.js';
-import { mdiAccountGroup, mdiHarddisk, mdiLayersTriple } from '@mdi/js';
+import { getPrimaryVersionBranch } from '../../utils.js';
+import {
+  mdiAccountGroup,
+  mdiCheck,
+  mdiDownload,
+  mdiHarddisk,
+  mdiLayersTriple,
+  mdiPlay,
+} from '@mdi/js';
 import { StoreSubscriber } from '@holochain-open-dev/stores';
 import { wrapPathInSvg } from '@holochain-open-dev/elements';
 import './library-tool-details.js';
@@ -63,6 +70,13 @@ export class InstallableTools extends LitElement {
   /** Whether the curation lists answered when this list was built. */
   @property()
   libraryReachable = true;
+
+  /** Shows the first game large, above the others. */
+  @property({ type: Boolean })
+  featured = false;
+
+  @property()
+  emptyText = '';
 
   @state()
   _selectedGroupDnaHash: DnaHashB64 | undefined;
@@ -198,83 +212,103 @@ export class InstallableTools extends LitElement {
     return '';
   }
 
+  private openDetails(tool: UnifiedToolEntry) {
+    this.selectedTool = tool;
+    this.toolDetailsDialog?.show();
+  }
+
+  /** The parties that have this game. Undefined until they are known. */
+  private partiesOf(tool: UnifiedToolEntry): DnaHashB64[] | undefined {
+    const installed = this._installedToolGroups.value;
+    return installed.status === 'complete' ? partiesWithGame(tool, installed.value) : undefined;
+  }
+
+  /** Launches a game that a party of mine has, else offers to install it. */
+  private renderAction(tool: UnifiedToolEntry) {
+    const parties = this.partiesOf(tool) ?? [];
+    const launch = parties.length > 0;
+    return html`
+      <select-group
+        play
+        .buttonWidth=${'fill'}
+        .buttonText=${launch ? msg('Launch') : msg('Install')}
+        .icon=${launch
+          ? html`<sl-icon .src=${wrapPathInSvg(mdiPlay)}></sl-icon>`
+          : html`<sl-icon .src=${wrapPathInSvg(mdiDownload)}></sl-icon>`}
+        .onlyGroups=${launch ? parties : undefined}
+        @click=${(e: Event) => e.stopPropagation()}
+        @group-selected=${(e: CustomEvent<DnaHashB64>) => {
+          // The event of the dropdown would reach the dashboard as a click on a group.
+          e.stopPropagation();
+          this.dispatchEvent(
+            launch
+              ? new CustomEvent('launch-game', {
+                  detail: { tool, groupDnaHash: e.detail },
+                  composed: true,
+                })
+              : new CustomEvent('install-tool-to-group', {
+                  detail: {
+                    unifiedTool: tool,
+                    versionBranch: getPrimaryVersionBranch(tool)!.versionBranch,
+                    groupDnaHash: e.detail,
+                  },
+                  composed: true,
+                }),
+          );
+        }}
+      ></select-group>
+    `;
+  }
+
+  private renderFacts(tool: UnifiedToolEntry) {
+    const version = getPrimaryVersionBranch(tool)?.latestVersion.version;
+    return [...tool.tags.slice(0, 2), version ? `v${version}` : ''].filter((s) => s).join(' · ');
+  }
+
+  private renderFeatured(tool: UnifiedToolEntry) {
+    return html`
+      <section class="hub-card featured" aria-label=${msg('Newest game')}>
+        <game-art layout="side" .src=${tool.icon}></game-art>
+        <div class="eyebrow">
+          ${msg('Newest release')}${this.devCollectives[tool.toolListUrl]
+            ? html` · ${this.devCollectives[tool.toolListUrl].name}`
+            : ''}
+        </div>
+        <button class="featured-title display-font" @click=${() => this.openDetails(tool)}>
+          ${tool.title}
+        </button>
+        <p>${tool.subtitle}</p>
+        <div class="game-card-note">${this.renderFacts(tool)}</div>
+        <div class="featured-action">${this.renderAction(tool)}</div>
+      </section>
+    `;
+  }
+
   renderInstallableTool(tool: UnifiedToolEntry) {
     const primaryBranch = getPrimaryVersionBranch(tool);
     if (!primaryBranch) return html``;
-
-    const versionBranches = Array.from(tool.versionBranches.keys())
-      .map((vb) => extractMajorVersion(vb))
-      .filter((v, i, arr) => arr.indexOf(v) === i) // unique
-      .sort((a, b) => b - a); // descending
-
-    const versionBadge =
-      versionBranches.length > 1
-        ? html`<span style="font-size: 12px; opacity: 0.6; margin-left: 5px;"
-            >v${versionBranches.join(', v')}</span
-          >`
-        : html``;
-
-    const primaryCuration = primaryBranch.curationInfos[0];
-    const visibility = primaryCuration?.info.visiblity || 'high';
-
+    const experimental = primaryBranch.curationInfos[0]?.info.visiblity === 'low';
     return html`
-      <div
-        id="tool"
-        class="tool"
-        tabindex="0"
-        @click=${() => {
-          this.selectedTool = tool;
-          this.toolDetailsDialog?.show();
-        }}
-      >
-        <div class="column">
-          <div class="row">
-            ${tool.icon
-              ? html`<img
-                  src=${tool.icon}
-                  alt="${tool.title} tool icon"
-                  style="height: 64px; width: 64px; border-radius: 16px; margin-right: 15px;"
-                />`
-              : html``}
-            <sl-tooltip content="${visibility === 'low' ? 'experimental tool' : 'stable tool'}">
-              <div class="row items-center tool-classification">
-                ${visibility === 'low'
-                  ? html`<div class="tool-classification-image tool-experimental">
-                      ${experimentalToolIcon(24)}
-                    </div>`
-                  : ''}
-              </div>
-            </sl-tooltip>
-          </div>
-          <div id="xxx" class="column tool-info-area">
-            <div class="tool-title" title="${tool.subtitle}">
-              ${tool.title} v${primaryBranch.latestVersion.version}${versionBadge}
-            </div>
-            <div class="tool-description">${unsafeHTML(markdownParseSafe(tool.description))}</div>
-            ${this.renderAdvertisedTags(tool)} ${this.renderDeveloperLine(tool)}
-          </div>
-          ${this.renderStatusRow(tool)}
+      <article class="hub-card game-card tool">
+        <game-art .src=${tool.icon}></game-art>
+        <div class="row badges">
+          ${experimental ? html`<div class="badge warning">${msg('experimental')}</div>` : ''}
+          ${(this.partiesOf(tool)?.length ?? 0) > 0
+            ? html`<div class="badge">
+                <sl-icon .src=${wrapPathInSvg(mdiCheck)}></sl-icon>${msg('In library')}
+              </div>`
+            : ''}
         </div>
-        <select-group
-          class="show-on-hover"
-          .buttonWidth=${'fill'}
-          @group-selected=${async (e: CustomEvent) => {
-            this.dispatchEvent(
-              new CustomEvent('install-tool-to-group', {
-                detail: {
-                  unifiedTool: tool,
-                  versionBranch: primaryBranch.versionBranch,
-                  groupDnaHash: e.detail,
-                },
-                composed: true,
-              }),
-            );
-          }}
-          class=""
-          style="min-height: 32px; margin: 20px 0; position: absolute; bottom: 30px; left: 40px; right: 40px; background: var(--moss-color-surface); border-radius: 8px;"
-          id="select-group"
-        ></select-group>
-      </div>
+        <div class="game-card-body">
+          <div class="game-card-note">${this.renderFacts(tool)}</div>
+          <button class="tool-title game-card-title" @click=${() => this.openDetails(tool)}>
+            ${tool.title}
+          </button>
+          <p class="game-card-note subtitle">${tool.subtitle}</p>
+          ${this.renderStatusRow(tool)}
+          <div class="card-action">${this.renderAction(tool)}</div>
+        </div>
+      </article>
     `;
   }
 
@@ -375,25 +409,26 @@ export class InstallableTools extends LitElement {
           }}
         ></library-tool-details>
       </moss-dialog>
-      <div
-        style="display: flex; flex-direction: row; flex-wrap: wrap; align-content: flex-start; flex: 1; min-width: 0; justify-content: center;"
-      >
-        ${nonDeprecatedTools.length === 0
-          ? html`
-              <div class="column center-content" style="flex: 1; margin-top: 50px;">
-                <span class="placeholder">
-                  ${this.libraryReachable
-                    ? msg('No Tools available yet...')
-                    : msg(
-                        'The tool library is unavailable, and no Tools are downloaded on this computer yet.',
-                      )}
-                </span>
-              </div>
-            `
-          : nonDeprecatedTools.map((tool) => this.renderInstallableTool(tool))}
-      </div>
+      ${this.featured && nonDeprecatedTools.length > 0
+        ? this.renderFeatured(nonDeprecatedTools[0])
+        : ''}
+      <slot name="filters"></slot>
+      ${nonDeprecatedTools.length === 0
+        ? html`
+            <div class="hub-card empty">
+              ${this.libraryReachable
+                ? this.emptyText
+                : msg(
+                    'The tool library is unavailable, and no Tools are downloaded on this computer yet.',
+                  )}
+            </div>
+          `
+        : html`<div class="game-grid">
+            ${nonDeprecatedTools.map((tool) => this.renderInstallableTool(tool))}
+          </div>`}
     `;
   }
+
   static styles = [
     libraryStyles,
     css`
@@ -402,8 +437,6 @@ export class InstallableTools extends LitElement {
         flex-wrap: wrap;
         gap: 6px;
         margin-top: 8px;
-        padding-top: 8px;
-        border-top: 1px solid var(--moss-color-border);
       }
 
       .local-badge {
@@ -418,85 +451,116 @@ export class InstallableTools extends LitElement {
         padding: 2px 8px;
         border-radius: 10px;
         font-size: 11px;
-        background: var(--sl-color-neutral-200);
-        color: var(--sl-color-neutral-700);
+        background: var(--moss-color-surface-hover);
+        color: var(--moss-color-text-muted);
         white-space: nowrap;
       }
       .local-badge sl-icon {
         font-size: 13px;
       }
-      .tool {
-        width: 303px;
-        /* In a narrow window the card, its 40px of padding and its 20px
-           margin fit in the list instead of making it scroll sideways. */
-        max-width: calc(100% - 60px);
-        /* The bottom padding keeps text clear of the install button, which
-           sits over the card on hover, when text wraps in a narrow window. */
-        min-height: 230px;
-        /* Even side margins keep a lone card centered in a narrow window. */
-        margin: 20px 10px 0 10px;
-        color: var(--moss-color-text);
-        border-radius: 20px;
-        padding: 20px 20px 150px 20px;
-        border: none;
-        background-color: color-mix(in srgb, var(--moss-color-surface) 70%, transparent);
+      :host {
+        display: block;
+      }
+      .featured {
         position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: 350px;
+        padding: 32px;
+        margin-bottom: 28px;
+      }
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--moss-color-accent);
+      }
+      .featured-title {
+        all: unset;
+        font-family: 'Space Grotesk Variable', 'Inter Variable', sans-serif;
+        letter-spacing: -0.03em;
+        font-size: 36px;
+        font-weight: 700;
+        margin: 6px 0;
         cursor: pointer;
+        width: fit-content;
+        max-width: 100%;
+        overflow-wrap: anywhere;
       }
-
-      .tool:hover {
-        background-color: var(--moss-color-surface);
+      .featured p {
+        max-width: 560px;
+        margin: 4px 0 14px;
+        font-size: 15px;
+        line-height: 1.6;
       }
-      /* The install button wraps to three lines in the narrowest cards. */
-      @media (max-width: 400px) {
-        .tool {
-          padding-bottom: 180px;
-        }
-      }
-      .tool-info-area {
-        margin-top: 19px;
-        overflow: auto;
-        scrollbar-width: thin;
-        max-height: 230px;
+      .featured-action {
+        width: 180px;
+        margin-top: 18px;
       }
       .tool-title {
-        font-family: 'Inter Variable';
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 600;
-        line-height: 24px;
+        all: unset;
+        display: block;
+        font-family: 'Space Grotesk Variable', 'Inter Variable', sans-serif;
+        letter-spacing: -0.025em;
+        font-size: 20px;
+        font-weight: 700;
+        margin: 4px 0;
+        cursor: pointer;
       }
-
-      .show-on-hover {
-        visibility: hidden !important;
-      }
-      .show-on-hover:hover {
-        visibility: visible !important;
-      }
-
-      #tool:hover .show-on-hover {
-        transition: all 0.25s ease !important;
-        visibility: visible !important;
-      }
-
-      .tool-classification {
-        border-radius: 4px;
-
-        width: 24px;
-        height: 24px;
-        position: absolute;
-        right: 20px;
-        padding: 4px 4px;
-      }
-      .tool-experimental {
+      .tool-title:hover,
+      .featured-title:hover {
         color: var(--moss-color-accent);
-        //        background: rgba(116, 97, 235, 0.3);
       }
-      .tool-classification-image {
-        margin-top: 10px;
-        margin-left: 3px;
+      .tool-title:focus-visible,
+      .featured-title:focus-visible {
+        outline: 2px solid var(--moss-color-accent);
+        border-radius: 4px;
+      }
+      .subtitle {
+        margin: 0;
+        line-height: 1.6;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .card-action {
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--moss-color-border);
+      }
+      .badges {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        gap: 6px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 9px;
+        border-radius: 8px;
+        border: 1px solid var(--moss-color-border);
+        font-size: 11px;
+        font-weight: 500;
+        background: color-mix(in srgb, var(--moss-color-app-bg) 80%, transparent);
+      }
+      .badge sl-icon {
+        color: var(--moss-color-accent);
+      }
+      .badge.warning {
+        color: var(--moss-color-warning);
+      }
+      .empty {
+        padding: 48px 20px;
+        text-align: center;
+        color: var(--moss-color-text-muted);
       }
     `,
     mossStyles,
+    hubStyles,
   ];
 }

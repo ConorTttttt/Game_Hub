@@ -9,10 +9,10 @@ export const buttonStyles = css`
   .moss-button {
     all: unset;
     background: var(--moss-color-button-bg);
-    border-radius: 16px;
-    padding: 16px 20px;
-    font-size: 18px;
-    font-weight: 500;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
     line-height: 20px;
     color: var(--moss-color-text-on-accent);
     cursor: pointer;
@@ -34,7 +34,7 @@ export const buttonStyles = css`
   }
 
   /* moss-button-icon — small icon-only variant of moss-button.
-     Same black/white treatment, just tighter padding and a smaller corner
+     Same colors, just tighter padding and a smaller corner
      radius so an 18px glyph reads as a compact action button. */
   .moss-button-icon {
     all: unset;
@@ -60,17 +60,47 @@ export const buttonStyles = css`
     outline: 2px solid var(--moss-color-accent);
   }
 
+  /* moss-button-play — starts or adds a game, the main action of the hub */
+
+  .moss-button-play {
+    all: unset;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--moss-color-success);
+    color: var(--moss-color-app-bg);
+  }
+  .moss-button-play:hover {
+    filter: brightness(1.12);
+  }
+  .moss-button-play:disabled {
+    opacity: 0.5;
+    cursor: default;
+    filter: none;
+  }
+  .moss-button-play:focus-visible {
+    outline: 2px solid var(--moss-color-accent);
+    outline-offset: 2px;
+  }
+
   /* moss-button-secondary */
 
   .moss-button-secondary {
     all: unset;
-    border-radius: 16px;
-    padding: 14px 18px;
-    font-size: 18px;
+    border-radius: 12px;
+    padding: 11px 18px;
+    font-size: 15px;
     font-weight: 500;
     line-height: 20px;
     color: var(--moss-color-text);
-    border: 2px solid var(--moss-color-border-strong);
+    border: 1px solid var(--moss-color-border);
     cursor: pointer;
     background: transparent;
   }

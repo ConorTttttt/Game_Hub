@@ -559,7 +559,7 @@ async function captureGroupShelf(w: Page, themes: Locator, mine: Locator) {
  */
 export async function captureLibraryThemes(w: Page) {
   await goHome(w);
-  await w.getByRole('button', { name: 'Library', exact: true }).click();
+  await w.locator('main-dashboard .home-button').click();
   const library = w.locator('tool-library');
   await library.getByRole('button', { name: 'Themes', exact: true }).click();
   const themes = library.locator('moss-library-themes');

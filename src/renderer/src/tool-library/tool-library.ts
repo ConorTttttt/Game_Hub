@@ -1,6 +1,7 @@
 import { html, LitElement, css } from 'lit';
 import { customElement, query, state } from 'lit/decorators.js';
-import { localized, msg } from '@lit/localize';
+import { localized, msg, str } from '@lit/localize';
+import { StoreSubscriber } from '@holochain-open-dev/stores';
 import { getPrimaryVersionBranch } from '../utils.js';
 import {
   DeveloperCollective,
@@ -20,10 +21,12 @@ import '@shoelace-style/shoelace/dist/components/icon/icon.js';
 import '@shoelace-style/shoelace/dist/components/button/button.js';
 import '@shoelace-style/shoelace/dist/components/switch/switch.js';
 
-import { mossStyles } from '../shared-styles.js';
-import '../groups/elements/invite/select-group.js';
-import { mdiEmailOutline, mdiWeb } from '@mdi/js';
-import { wrapPathInSvg } from '@holochain-open-dev/elements';
+import { hubStyles, mossStyles } from '../shared-styles.js';
+import { filterGames, gameTags, partiesWithGame } from '../hub/game-filter.js';
+import { runningGameOfParty } from '../hub/launch-game.js';
+import '../hub/quick-jump.js';
+import { mdiBookshelf, mdiCompassOutline, mdiFormatListBulleted, mdiPaletteOutline } from '@mdi/js';
+import { notifyError, wrapPathInSvg } from '@holochain-open-dev/elements';
 import './elements/curation-list-manager.js';
 import './elements/installable-tools.js';
 import { mossStoreContext } from '../context.js';
@@ -31,18 +34,10 @@ import { consume } from '@lit/context';
 import { MossStore } from '../moss-store.js';
 import { groupStoreContext } from '../groups/context.js';
 import { GroupStore } from '../groups/group-store.js';
-import { SelectGroup } from '../groups/elements/invite/select-group.js';
 import { DnaHashB64, decodeHashFromBase64 } from '@holochain/client';
 import { InstallToolDialog } from './elements/install-tool-dialog.js';
 import './elements/install-tool-dialog.js';
 import { ToolAndCurationInfo, ToolListUrl } from '../types';
-import {
-  appStoreIcon,
-  closeIcon,
-  devIcon,
-  experimentalToolIcon,
-  stableToolIcon,
-} from '../ui/icons.js';
 import '../ui/moss-dialog.js';
 import '../theme/elements/library-themes.js';
 import { MossDialog } from '../ui/moss-dialog';
@@ -50,21 +45,9 @@ import { NamedUrl, UrlListManager } from './elements/curation-list-manager';
 
 enum ToolLibraryView {
   Main,
+  Installed,
   Themes,
-  //ToolDetail,
 }
-
-enum ToolDetailView {
-  Description,
-  //VersionHistory,
-  //PublisherInfo,
-}
-
-/**
- * Marks the synthetic tag for Tools already on this computer. It is not a
- * developer-supplied tag, so it carries a name no tool list would use.
- */
-const ON_THIS_COMPUTER_TAG = '__on_this_computer__';
 
 @localized()
 @customElement('tool-library')
@@ -75,17 +58,17 @@ export class ToolLibrary extends LitElement {
   @consume({ context: groupStoreContext, subscribe: true })
   groupStore: GroupStore | undefined; // will only be defined if the Tools library is being accessed from within a group
 
+  private _installedToolGroups = new StoreSubscriber(
+    this,
+    () => this.mossStore.installedToolGroups,
+    () => [this.mossStore],
+  );
+
   @state()
   view: ToolLibraryView = ToolLibraryView.Main;
 
-  @state()
-  detailView: ToolDetailView = ToolDetailView.Description;
-
   @query('#install-tool-dialog')
   _installToolDialog!: InstallToolDialog;
-
-  @query('#select-group')
-  _selectGroup!: SelectGroup;
 
   @query('#curation-dialog')
   _curationListDialog!: MossDialog;
@@ -115,7 +98,7 @@ export class ToolLibrary extends LitElement {
   unifiedTools: Map<string, UnifiedToolEntry> = new Map();
 
   @state()
-  classification = 'all';
+  searchText = '';
 
   @state()
   libraryReachable = true;
@@ -177,130 +160,96 @@ export class ToolLibrary extends LitElement {
     this.view = ToolLibraryView.Main;
   }
 
-  renderMainView() {
-    const unifiedToolsArray = Array.from(this.unifiedTools.values());
-    const classificationFiltered =
-      this.classification === 'all'
-        ? unifiedToolsArray
-        : this.classification === 'stable'
-          ? unifiedToolsArray.filter((entry) => {
-              const primary = getPrimaryVersionBranch(entry);
-              return primary && primary.curationInfos[0]?.info.visiblity !== 'low';
-            })
-          : unifiedToolsArray.filter((entry) => {
-              const primary = getPrimaryVersionBranch(entry);
-              return primary && primary.curationInfos[0]?.info.visiblity === 'low';
-            });
-    // Offer every tag present across the (classification-filtered) tools, so the
-    // tag options track the current classification view.
-    const availableTags = Array.from(
-      new Set(classificationFiltered.flatMap((entry) => entry.tags)),
-    ).sort((a, b) => a.localeCompare(b));
-    // Offered as one more tag rather than its own control, so it appears only
-    // when there is something to select and disappears when there is not.
-    if (
-      classificationFiltered.some(
-        (entry) => getPrimaryVersionBranch(entry)?.installedOnThisComputer,
-      )
-    ) {
-      availableTags.push(ON_THIS_COMPUTER_TAG);
-    }
-    // If the selected tag is no longer offered (e.g. classification changed),
-    // fall back to showing all tools rather than an empty list.
-    const activeTag =
-      this.selectedTag && availableTags.includes(this.selectedTag) ? this.selectedTag : '';
-    const filteredUnifiedTools = !activeTag
-      ? classificationFiltered
-      : activeTag === ON_THIS_COMPUTER_TAG
-        ? classificationFiltered.filter(
-            (entry) => getPrimaryVersionBranch(entry)?.installedOnThisComputer,
-          )
-        : classificationFiltered.filter((entry) => entry.tags.includes(activeTag));
+  /** The games of the page: all of them, or those that a party of mine has. */
+  private gamesOfPage(page: ToolLibraryView): UnifiedToolEntry[] {
+    const games = Array.from(this.unifiedTools.values()).filter((game) => {
+      const primary = getPrimaryVersionBranch(game);
+      return primary && !primary.toolInfoAndVersions.deprecation;
+    });
+    if (page !== ToolLibraryView.Installed) return games;
+    const installed = this._installedToolGroups.value;
+    if (installed.status !== 'complete') return [];
+    return games.filter((game) => partiesWithGame(game, installed.value).length > 0);
+  }
+
+  private renderFilters(tags: string[], activeTag: string, shown: number, total: number) {
     return html`
-      <div class="column" style="display: flex; margin: 16px; flex: 1;">
-        <div class="row items-center library-controls">
-          <label class="row items-center sort-control">
-            <span style="margin-right: 6px; opacity: 0.6;">${msg('Sort by')}</span>
-            <select
-              class="sort-select"
-              @change=${(e: Event) => {
-                this.sortMode = (e.target as HTMLSelectElement).value as typeof this.sortMode;
-              }}
-            >
-              <option value="releaseDesc" ?selected=${this.sortMode === 'releaseDesc'}>
-                ${msg('Newest first')}
-              </option>
-              <option value="releaseAsc" ?selected=${this.sortMode === 'releaseAsc'}>
-                ${msg('Oldest first')}
-              </option>
-              <option value="alphaAsc" ?selected=${this.sortMode === 'alphaAsc'}>
-                ${msg('Name (A–Z)')}
-              </option>
-              <option value="alphaDesc" ?selected=${this.sortMode === 'alphaDesc'}>
-                ${msg('Name (Z–A)')}
-              </option>
-            </select>
-          </label>
-          ${availableTags.length > 0
-            ? html`
-                <label class="row items-center sort-control">
-                  <span style="margin-right: 6px; opacity: 0.6;">${msg('Tag')}</span>
-                  <select
-                    class="sort-select"
-                    @change=${(e: Event) => {
-                      this.selectedTag = (e.target as HTMLSelectElement).value;
-                    }}
-                  >
-                    <option value="" ?selected=${activeTag === ''}>${msg('All tags')}</option>
-                    ${availableTags.map(
-                      (tag) =>
-                        html`<option value=${tag} ?selected=${activeTag === tag}>
-                          ${tag === ON_THIS_COMPUTER_TAG ? msg('downloaded') : tag}
-                        </option>`,
-                    )}
-                  </select>
-                </label>
-              `
-            : ''}
-          <div class="tool-classification-selector">
+      <div slot="filters" class="row items-center filters">
+        ${['', ...tags].map(
+          (tag) => html`
             <button
-              class="classification-button classification-button-all ${this.classification === 'all'
-                ? 'classification-active'
-                : ''}"
-              @click=${async () => (this.classification = 'all')}
+              class="hub-pill ${tag === activeTag ? 'selected' : ''}"
+              aria-pressed=${tag === activeTag ? 'true' : 'false'}
+              @click=${() => (this.selectedTag = tag)}
             >
-              ${appStoreIcon(16)} <span class="all-tools-label">${msg('all tools')}</span>
+              ${tag || msg('All')}
             </button>
-            <sl-tooltip .content=${msg('Tested and loved tools.')}>
-              <button
-                class="classification-button classification-button-stable ${this.classification ===
-                'stable'
-                  ? 'classification-active'
-                  : ''}"
-                @click=${async () => (this.classification = 'stable')}
-              >
-                ${stableToolIcon(16)} ${msg('stable')}
-              </button></sl-tooltip
-            >
-            <sl-tooltip .content=${msg('Fun, but may glitch!')}>
-              <button
-                class="classification-button classification-button-experimental ${this
-                  .classification === 'experimental'
-                  ? 'classification-active'
-                  : ''}"
-                @click=${async () => (this.classification = 'experimental')}
-              >
-                ${experimentalToolIcon(16)} ${msg('experimental')}
-              </button></sl-tooltip
-            >
-          </div>
-        </div>
+          `,
+        )}
+        <span class="hub-bar-note" style="margin-left: auto;"
+          >${msg(str`Showing ${shown} of ${total}`)}</span
+        >
+        <select
+          class="sort-select"
+          aria-label=${msg('Sort by')}
+          @change=${(e: Event) => {
+            this.sortMode = (e.target as HTMLSelectElement).value as typeof this.sortMode;
+          }}
+        >
+          <option value="releaseDesc" ?selected=${this.sortMode === 'releaseDesc'}>
+            ${msg('Newest first')}
+          </option>
+          <option value="releaseAsc" ?selected=${this.sortMode === 'releaseAsc'}>
+            ${msg('Oldest first')}
+          </option>
+          <option value="alphaAsc" ?selected=${this.sortMode === 'alphaAsc'}>
+            ${msg('Name (A–Z)')}
+          </option>
+          <option value="alphaDesc" ?selected=${this.sortMode === 'alphaDesc'}>
+            ${msg('Name (Z–A)')}
+          </option>
+        </select>
+      </div>
+    `;
+  }
+
+  private async launchGame(e: CustomEvent<{ tool: UnifiedToolEntry; groupDnaHash: DnaHashB64 }>) {
+    const { tool, groupDnaHash } = e.detail;
+    const appletHash = await runningGameOfParty(this.mossStore, tool, groupDnaHash);
+    if (!appletHash) {
+      notifyError(msg('This game is not running in the party. Open the party to start it.'));
+      return;
+    }
+    this.dispatchEvent(
+      new CustomEvent('applet-selected', {
+        detail: { groupDnaHash: decodeHashFromBase64(groupDnaHash), appletHash },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+
+  renderMainView() {
+    const games = this.gamesOfPage(this.view);
+    const tags = gameTags(games);
+    // A tag that the current page does not have must not leave it empty.
+    const activeTag = tags.includes(this.selectedTag) ? this.selectedTag : '';
+    const shown = filterGames(games, { tag: activeTag, text: this.searchText });
+    const isStore = this.view === ToolLibraryView.Main;
+    return html`
+      <div class="page">
         <installable-tools
-          style="display: flex; flex: 1; min-width: 0;"
+          ?featured=${isStore && !activeTag && !this.searchText.trim()}
+          .emptyText=${games.length > 0
+            ? msg('No game matches the filter.')
+            : isStore
+              ? msg('No Tools available yet...')
+              : msg('Your parties have no games yet. Install one from the store.')}
           .devCollectives=${this.allDeveloperCollectives}
-          .unifiedTools=${filteredUnifiedTools}
+          .unifiedTools=${shown}
           .libraryReachable=${this.libraryReachable}
           .sortMode=${this.sortMode}
+          @launch-game=${this.launchGame}
           @install-tool-to-group=${(e) => {
             // Handle both old format (tool) and new format (unifiedTool + versionBranch)
             if (e.detail.unifiedTool) {
@@ -330,7 +279,6 @@ export class ToolLibrary extends LitElement {
           @applet-installed=${(_e) => {
             console.log('@group-home: GOT APPLET INSTALLED EVENT.');
             this.view = ToolLibraryView.Main;
-            this.detailView = ToolDetailView.Description;
             // re-dispatch event since for some reason it doesn't bubble further
             // this.dispatchEvent(
             //   new CustomEvent("applet-installed", {
@@ -340,44 +288,9 @@ export class ToolLibrary extends LitElement {
             //   })
             // );
           }}
-        ></installable-tools>
-      </div>
-    `;
-  }
-
-  renderToolDetail() {
-    if (!this._selectedTool) return html`No Tool selected.`;
-    return html`
-      <div class="column" style="flex: 1;">
-        <div class="row detail-header">
-          <div class="row" style="align-items: center; flex: 1;">
-            <img
-              src=${this._selectedTool.toolInfoAndVersions.icon}
-              alt="${this._selectedTool.toolInfoAndVersions.title} tool icon"
-              style="height: 130px; width: 130px; border-radius: 10px; margin-right: 15px;"
-            />
-            <div class="column" style="margin-left: 30px;">
-              <div class="row" style="align-items: flex-end;">
-                <div style="font-size: 30px; font-weight: bold;">
-                  ${this._selectedTool.toolInfoAndVersions.title}
-                </div>
-                <div style="font-size: 25px; margin-left: 10px;">
-                  ${this._selectedTool.latestVersion.version}
-                </div>
-              </div>
-              <div style="font-size: 24px;">${this._selectedTool.toolInfoAndVersions.subtitle}</div>
-            </div>
-            <span style="display: flex; flex: 1;"></span>
-            <button
-              class="moss-button"
-              style="background: var(--moss-color-surface); color: var(--moss-color-text);"
-              @click=${async () => this._selectGroup.show()}
-              </button>>
-              ${msg('+ Add to Group')}
-            </button>
-          </div>
-        </div>
-        <div class="body">${this.renderDetailBody()}</div>
+        >
+          ${games.length > 0 ? this.renderFilters(tags, activeTag, shown.length, games.length) : ''}
+        </installable-tools>
       </div>
     `;
   }
@@ -405,74 +318,39 @@ export class ToolLibrary extends LitElement {
   }
 
   /** */
-  renderPublisher(publisher: DeveloperCollective | undefined) {
-    if (!publisher) return html``;
-
-    return html`
-      <div class="column">
-        <div class="row" style="align-items: center; font-size: 1.1rem;">
-          <img
-            alt=${publisher.name}
-            .src=${publisher.icon}
-            style="width: 40px; height: 40px; border-radius: 50%;"
-          />
-          <div style="margin-left: 10px; font-size: 1.2rem;">${publisher.name}</div>
-        </div>
-        <div style="margin-top: 20px; opacity: 0.8;">${publisher.description}</div>
-        <div class="row" style="align-items: center; margin-top: 20px;">
-          <sl-icon
-            style="font-size: 1.3rem; margin-right: 2px;"
-            .src=${wrapPathInSvg(mdiWeb)}
-          ></sl-icon>
-          <span style="margin-right: 10px;">${msg('Website')}:</span>
-          ${publisher.contact.website && publisher.contact.website !== ''
-            ? html`<span
-                ><a href="${publisher.contact.website}">${publisher.contact.website}</a></span
-              >`
-            : html`<span>N/A</span>`}
-        </div>
-        <div class="row" style="align-items: center; margin-top: 8px;">
-          <sl-icon
-            style="font-size: 1.3rem; margin-right: 2px;"
-            .src=${wrapPathInSvg(mdiEmailOutline)}
-          ></sl-icon>
-          <span style="margin-right: 10px;">${msg('Contact')}:</span>
-          ${publisher.contact.email && publisher.contact.email !== ''
-            ? html` <span>${publisher.contact.email}</span> `
-            : html`<span>N/A</span>`}
-        </div>
-      </div>
-    `;
-  }
-
-  renderDetailBody() {
-    if (!this._selectedTool) return html`No Tool selected.`;
-    switch (this.detailView) {
-      case ToolDetailView.Description:
-        return html`
-          <div class="column">
-            <div style="font-size: 20px; margin-bottom: 20px;">
-              ${this._selectedTool.toolInfoAndVersions.description}
-            </div>
-            <h3>${msg('Published by:')}</h3>
-            ${this.renderPublisher(this.allDeveloperCollectives[this._selectedTool.toolListUrl])}
-          </div>
-        `;
-      default:
-        return html`Nothing here.`;
-    }
-  }
-
-  /** */
   renderContent() {
     switch (this.view) {
       case ToolLibraryView.Main:
+      case ToolLibraryView.Installed:
         return this.renderMainView();
       case ToolLibraryView.Themes:
         return html`<moss-library-themes></moss-library-themes>`;
-      //case ToolLibraryView.ToolDetail:
-      //  return this.renderToolDetail();
     }
+  }
+
+  private pageTitle(): string {
+    switch (this.view) {
+      case ToolLibraryView.Main:
+        return msg('Game Store');
+      case ToolLibraryView.Installed:
+        return msg('Installed Library');
+      case ToolLibraryView.Themes:
+        return msg('Themes');
+    }
+  }
+
+  private renderNavItem(view: ToolLibraryView, label: string, icon: string, count?: number) {
+    const selected = this.view === view;
+    return html`
+      <button
+        class="hub-nav-item ${selected ? 'selected' : ''}"
+        aria-current=${selected ? 'page' : 'false'}
+        @click=${() => (this.view = view)}
+      >
+        <sl-icon .src=${wrapPathInSvg(icon)}></sl-icon>${label}
+        ${count === undefined ? '' : html`<span class="count">${count}</span>`}
+      </button>
+    `;
   }
 
   /** */
@@ -494,264 +372,125 @@ export class ToolLibrary extends LitElement {
             this._selectedGroupDnaHash = undefined;
             this._selectedTool = undefined;
             this.view = ToolLibraryView.Main;
-            this.detailView = ToolDetailView.Description;
           }}
         ></install-tool-dialog>
       </group-context>
-      <div class="column container" style="flex: 1;">
-        <div class="header column center-content">
-          <button
-            class="moss-dialog-close-button close-library"
-            aria-label=${msg('Close')}
-            @click=${() =>
-              this.dispatchEvent(
-                new CustomEvent('close-library', { bubbles: true, composed: true }),
-              )}
-          >
-            ${closeIcon(24)}
+      <aside class="hub-panel">
+        <div class="hub-bar">
+          <span class="hub-bar-title">${msg('Game Hub')}</span>
+        </div>
+        <nav class="panel-content">
+          <div class="hub-section-title">${msg('Browse')}</div>
+          ${this.renderNavItem(
+            ToolLibraryView.Main,
+            msg('Game Store'),
+            mdiCompassOutline,
+            this.gamesOfPage(ToolLibraryView.Main).length,
+          )}
+          ${this.renderNavItem(
+            ToolLibraryView.Installed,
+            msg('Installed Library'),
+            mdiBookshelf,
+            this.gamesOfPage(ToolLibraryView.Installed).length,
+          )}
+          <div class="hub-section-title">${msg('Manage')}</div>
+          ${this.renderNavItem(ToolLibraryView.Themes, msg('Themes'), mdiPaletteOutline)}
+          <button class="hub-nav-item" @click=${() => this._curationListDialog.show()}>
+            <sl-icon .src=${wrapPathInSvg(mdiFormatListBulleted)}></sl-icon>${msg('Sources')}
           </button>
-          <div class="row" style="align-items: center; font-size: 34px;">
-            <span style="flex: 1; margin-left: 10px; font-weight: bold;"> ${msg('Library')} </span>
-          </div>
-          <div class="row mode-switch" style="margin-top: 6px;">
-            <button
-              type="button"
-              class="mode ${this.view === ToolLibraryView.Main ? 'selected' : ''}"
-              aria-pressed=${this.view === ToolLibraryView.Main ? 'true' : 'false'}
-              @click=${() => (this.view = ToolLibraryView.Main)}
-            >
-              ${msg('Tools')}
-            </button>
-            <button
-              type="button"
-              class="mode ${this.view === ToolLibraryView.Themes ? 'selected' : ''}"
-              aria-pressed=${this.view === ToolLibraryView.Themes ? 'true' : 'false'}
-              @click=${() => (this.view = ToolLibraryView.Themes)}
-            >
-              ${msg('Themes')}
-            </button>
-          </div>
-          <sl-tooltip .content=${msg('Sources')}>
-            <button
-              class="moss-button-secondary sources-button"
-              style="padding: 8px 10px;"
-              aria-label=${msg('Sources')}
-              @click=${() => {
-                this._curationListDialog.show();
-              }}
-            >
-              <div class="row items-center">
-                ${devIcon(14)}
-                <span class="sources-label">${msg('Sources')}</span>
-              </div>
-            </button>
-          </sl-tooltip>
+        </nav>
+      </aside>
+      <div class="column main">
+        <div class="hub-bar">
+          <span class="hub-bar-title">${this.pageTitle()}</span>
+          <span class="hub-bar-note tagline">${msg('Peer-to-peer game catalogue')}</span>
+          <quick-jump></quick-jump>
+          ${this.view === ToolLibraryView.Themes
+            ? ''
+            : html`<input
+                class="filter"
+                type="search"
+                placeholder=${msg('Filter titles...')}
+                aria-label=${msg('Filter titles...')}
+                .value=${this.searchText}
+                @input=${(e: Event) => (this.searchText = (e.target as HTMLInputElement).value)}
+              />`}
+          <slot name="actions"></slot>
         </div>
-        <div class="column flex-scrollable-parent" style="position:relative">
-          <div class="flex-scrollable-container">
-            <div class="column flex-scrollable-y">${this.renderContent()}</div>
-          </div>
-        </div>
+        <div class="scroller">${this.renderContent()}</div>
       </div>
     `;
   }
 
   static styles = [
+    mossStyles,
+    hubStyles,
     css`
       :host {
         display: flex;
         flex: 1;
-        /* background-color: var(--moss-color-text); */
-        overflow: auto;
-        padding: 8px;
-        border-radius: 8px;
-      }
-
-      /* Sources sits in the header's top left corner, across from the close
-         button, clear of the centered title and view switch. */
-      .moss-button-secondary.sources-button {
-        position: absolute;
-        top: 0;
-        left: 0;
-      }
-      .sources-label {
-        margin-left: 5px;
-        font-size: 12px;
-      }
-      /* In a narrow window the icon alone leaves room for the title. */
-      @media (max-width: 480px) {
-        .sources-label {
-          display: none;
-        }
-      }
-
-      /* The sort, tag and classification controls wrap onto more lines in a
-         narrow window, instead of running off both sides. */
-      .library-controls {
-        gap: 12px;
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-
-      /* Closes the Library and returns to My Moss. The host's 8px padding
-         places it 8px from the corner. */
-      .moss-dialog-close-button.close-library {
-        position: absolute;
-        top: 0;
-        right: 0;
-      }
-
-      .container {
-        /* background: var(--sl-color-tertiary-0); */
-        border-radius: 8px;
-        overflow: hidden;
-      }
-
-      .header {
-        position: relative;
-        height: 110px;
-        /* background: var(--sl-color-tertiary-950); */
-      }
-
-      .detail-header {
-        align-items: center;
-        padding: 30px;
-        height: 200px;
+        min-width: 0;
+        min-height: 0;
         color: var(--moss-color-text);
-        background: color-mix(in srgb, var(--moss-color-surface) 25%, transparent);
-        border-radius: 10px;
+        background: var(--moss-color-app-bg);
       }
-
-      .body {
+      .panel-content {
         flex: 1;
-        /* background: linear-gradient(var(--sl-color-tertiary-300), #9fa9c1); */
-        padding: 30px;
+        overflow-y: auto;
+        padding: 0 12px 12px;
       }
-
-      .back-btn {
-        --sl-color-neutral-600: var(--moss-color-surface);
-        --sl-color-primary-600: var(--moss-color-text-muted);
-        --sl-color-primary-700: var(--moss-color-text);
+      .main {
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
       }
-
-      .back-btn:hover {
-        color: var(--moss-color-text);
+      .scroller {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        scrollbar-width: thin;
       }
-
-      .install-btn {
-        all: unset;
-        cursor: pointer;
-        font-size: 1.5rem;
-        background: var(--moss-color-surface-hover);
-        height: 50px;
-        border-radius: 30px;
-        padding: 0 30px;
-        color: var(--moss-color-text);
+      .page {
+        padding: 24px;
       }
-
-      .install-btn:hover {
-        background: var(--moss-color-control-hover);
-      }
-
-      .install-btn:focus {
-        background: var(--moss-color-control-hover);
-        outline: 2px solid var(--moss-color-border-strong);
-      }
-
-      .btn {
-        all: unset;
-        margin: 12px;
-        font-size: 25px;
-        height: 100px;
-        min-width: 300px;
-        background: var(--sl-color-primary-800);
-        border-radius: 10px;
-        cursor: pointer;
-        box-shadow: 0 2px 5px var(--sl-color-primary-900);
-      }
-
-      .btn:hover {
-        background: var(--sl-color-primary-700);
-      }
-
-      .btn:active {
-        background: var(--sl-color-primary-600);
-      }
-
-      .tool-classification-selector {
-        border-radius: 8px;
-        background-color: color-mix(in srgb, var(--moss-color-text-muted) 10%, transparent);
-        display: flex;
-        flex-direction: row;
-
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
-        flex-shrink: 0;
-        /* Longer translations wrap instead of pushing past the window. */
+      .filters {
+        gap: 8px;
         flex-wrap: wrap;
-        max-width: 100%;
-        padding: 3px 4px;
+        margin: 0 0 20px;
       }
-      .all-tools-label {
-        margin-left: 5px;
-      }
-      @media (max-width: 480px) {
-        .tool-classification-selector {
-          gap: 2px;
-        }
-        .tool-classification-selector .classification-button {
-          padding: 8px 6px;
-        }
-        /* The labels alone say which list is shown, so the icons give way. */
-        .tool-classification-selector .classification-button svg {
-          display: none;
-        }
-        .tool-classification-selector .all-tools-label {
-          margin-left: 0;
-        }
-      }
-      .classification-button {
-        height: 32px;
+      .filter,
+      .sort-select {
+        box-sizing: border-box;
+        height: 34px;
+        padding: 0 12px;
+        border: 1px solid var(--moss-color-border);
         border-radius: 8px;
-        padding: 8px 10px;
-        border: none;
-        color: var(--moss-color-text-muted);
-        background-color: transparent;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        cursor: pointer;
-      }
-      .classification-button:hover {
+        font: inherit;
+        font-size: 12px;
         color: var(--moss-color-text);
+        background: var(--moss-color-surface);
       }
-      .classification-active {
-        background-color: var(--moss-color-surface);
-        color: var(--moss-color-text);
+      .filter {
+        flex: 0 1 190px;
+        min-width: 80px;
       }
-      .classification-disabled {
+      .filter::placeholder {
         color: var(--moss-color-text-subtle);
       }
-      .classification-button-active.classification-button-experimental {
-        color: var(--moss-color-accent);
+      .filter:focus-visible,
+      .sort-select:focus-visible {
+        outline: 2px solid var(--moss-color-accent);
       }
-
-      .sort-control {
-        font-size: 13px;
+      @media (max-width: 1300px) {
+        .tagline {
+          display: none;
+        }
       }
-      .sort-select {
-        height: 32px;
-        border-radius: 8px;
-        border: 1px solid color-mix(in srgb, var(--moss-color-text-muted) 40%, transparent);
-        background-color: var(--moss-color-surface);
-        color: var(--moss-color-text);
-        padding: 0 8px;
-        cursor: pointer;
-        font-family: inherit;
-        font-size: 13px;
+      @media (max-width: 760px) {
+        .hub-panel {
+          display: none;
+        }
       }
     `,
-    mossStyles,
   ];
 }

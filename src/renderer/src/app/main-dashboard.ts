@@ -15,7 +15,13 @@ import { Hrl, mapValues } from '@holochain-open-dev/utils';
 import { notify, notifyError, wrapPathInSvg } from '@holochain-open-dev/elements';
 import { localized, msg, str } from '@lit/localize';
 import type { MossSettings } from '../self/settings/moss-settings.js';
-import { mdiAccountLockOpen, mdiAccountMultiplePlus, mdiPuzzle } from '@mdi/js';
+import {
+  mdiAccount,
+  mdiAccountLockOpen,
+  mdiAccountMultiplePlus,
+  mdiCompassOutline,
+  mdiPuzzle,
+} from '@mdi/js';
 import {
   AppletHash,
   AppletId,
@@ -29,7 +35,6 @@ import {
 import { InviteParseError, invitePropsToPartialModifiers, weaveLinkVersion } from '@theweave/utils';
 import { WEAVE_PROTOCOL_VERSION } from '@theweave/moss-types';
 import { foreignVersionLinkMessage, inviteErrorMessage } from '../invite-error.js';
-import { releaseSeriesFromVersion } from '../release-series.js';
 import type { AppletHostResponse } from '../types.js';
 
 import '@holochain-open-dev/elements/dist/elements/display-error.js';
@@ -42,10 +47,8 @@ import '@shoelace-style/shoelace/dist/components/icon-button/icon-button.js';
 import '@theweave/elements/dist/elements/weave-client-context.js';
 import '@theweave/elements/dist/elements/wal-to-pocket.js';
 
-import '../self/home/welcome-view/welcome-view.js';
 import './home-actions.js';
 import type { HomeActionDetail } from './home-actions.js';
-import { animateFromOrigin } from '../ui/dialog-origin-animation.js';
 import '../self/home/activity-view/activity-view.js';
 import '../assets/assets-graph/assets-graph.js';
 import '../groups/elements/entry-title.js';
@@ -96,17 +99,9 @@ import { openViewsContext } from '../layout/context.js';
 import { AppOpenViews } from '../layout/types.js';
 import { progenitorFromProperties } from '../utils.js';
 import { dialogMessagebox } from '../electron-api.js';
-import { UpdateFeedMessage } from '../types.js';
 import { ToolCompatibilityId } from '@theweave/moss-types';
 import { TagSelectionDialog } from '../assets/asset-tags/tag-selection-dialog.js';
-import {
-  chevronDoubleLeftIcon,
-  chevronDoubleRightIcon,
-  closeIcon,
-  magnifyingGlassIcon,
-  turingBlobIcon,
-  turingBlobIconHover,
-} from '../ui/icons.js';
+import { chevronDoubleLeftIcon, chevronDoubleRightIcon, closeIcon } from '../ui/icons.js';
 import { MossDialog } from '../ui/moss-dialog.js';
 
 type OpenTab =
@@ -219,19 +214,11 @@ export class MainDashboard extends LitElement {
   @state()
   _drawerWidth: number = 380;
 
-  /** Where the Library button was when the Library opened, for its open and close animations. */
-  private _libraryOrigin: DOMRect | undefined;
-  /** The view the Library was opened from, which its close button returns to. */
-  private _libraryReturnState: DashboardState | undefined;
-
   @state()
   _drawerResizing = false;
 
   @state()
   _resizeDrawerX: number | null = null;
-
-  @state()
-  showCreatablePanel: boolean = false;
 
   @state()
   _pocketDrop = false;
@@ -247,9 +234,6 @@ export class MainDashboard extends LitElement {
 
   @state()
   _selectedTab: TabInfo | undefined;
-
-  @state()
-  _updateFeed: Array<UpdateFeedMessage> = [];
 
   @state()
   hoverPersonalView = false;
@@ -853,26 +837,6 @@ export class MainDashboard extends LitElement {
 
     this.appVersion = this._mossStore.version;
 
-    // The feed is keyed by Moss release series, so it follows the running version
-    // rather than needing an edit each time the series is bumped.
-    const releaseSeries = releaseSeriesFromVersion(this.appVersion);
-    if (!releaseSeries) {
-      console.warn('Skipping Moss update feed: unrecognized app version ', this.appVersion);
-    } else {
-      // Fetch Moss update feed
-      try {
-        const response = await fetch(
-          'https://raw.githubusercontent.com/lightningrodlabs/moss/main/news.json',
-        );
-        const updateFeed = await response.json();
-        if (updateFeed[releaseSeries]) {
-          this._updateFeed = updateFeed[releaseSeries];
-        }
-      } catch (e) {
-        console.warn('Failed to fetch update feed: ', e);
-      }
-    }
-
     await window.electronAPI.requestIframeStoreSync();
 
     // Load all notifications for the last week
@@ -900,20 +864,8 @@ export class MainDashboard extends LitElement {
     this.toggleAssetDialog('search');
   }
 
-  /** The vertical middle of the Pocket button, where the "Added to Pocket" note points. */
-  private pocketButtonCenterY(): number {
-    const rect = this.shadowRoot?.querySelector('#pocket-button')?.getBoundingClientRect();
-    return rect ? rect.top + rect.height / 2 : 0;
-  }
-
   togglePocket() {
     this.toggleAssetDialog('pocket');
-  }
-
-  openCreatablePanel() {
-    this.showCreatablePanel = true;
-    this._creatablePalette.show(this.selectedGroupDnaHash());
-    this._creatablePalette.focus();
   }
 
   resizeMouseDownHandler(e: MouseEvent) {
@@ -1107,47 +1059,6 @@ export class MainDashboard extends LitElement {
 
   renderMossViews() {
     return html`
-      <welcome-view
-        id="welcome-view"
-        .updateFeed=${this._updateFeed}
-        style="${this.displayMossView('welcome')
-          ? 'display: flex; flex: 1;'
-          : 'display: none;'}${this._drawerResizing
-          ? 'pointer-events: none; user-select: none;'
-          : ''} overflow: hidden;"
-        @request-create-group=${() => this.createGroupDialog.open()}
-        @request-join-group=${(_e) => this.joinGroupDialog.open()}
-        @open-applet-main=${(e: CustomEvent) => {
-          this.openViews.openAppletMain(e.detail.applet, e.detail.wal);
-        }}
-        @open-wal=${async (e) => {
-          console.debug('welcome-view open-wal event: ', e);
-          await this.handleOpenWal(e.detail);
-        }}
-        @applet-selected=${(e: CustomEvent) => {
-          this.openViews.openAppletMain(e.detail.appletHash);
-        }}
-        @open-group=${(e: CustomEvent) => {
-          this.openGroup(e.detail.groupDnaHash);
-        }}
-        @personal-view-selected=${(e: CustomEvent) => {
-          this._mossStore.setDashboardState({
-            viewType: 'personal',
-            viewState: e.detail,
-          });
-        }}
-      >
-        <home-actions
-          slot="top-right"
-          .feedbackUnread=${this._feedbackUnread}
-          .captureLive=${this._liveCaptures.value.length > 0}
-          @open-library=${(e: CustomEvent<HomeActionDetail>) => this.openLibrary(e.detail.origin)}
-          @open-services=${(e: CustomEvent<HomeActionDetail>) => this.openServices(e.detail.origin)}
-          @open-settings=${(e: CustomEvent<HomeActionDetail>) =>
-            this.settingsDialog.showFrom(e.detail.origin)}
-        ></home-actions>
-      </welcome-view>
-
       <assets-graph
         id="assets-graph"
         style="${this.displayMossView('assets-graph')
@@ -1175,12 +1086,17 @@ export class MainDashboard extends LitElement {
       ></activity-view>
 
       <tool-library
-        style="${this.displayMossView('tool-library')
+        style="${this.displayMossView('tool-library') || this.displayMossView('welcome')
           ? 'display: flex; flex: 1;'
           : 'display: none;'}${this._drawerResizing
           ? 'pointer-events: none; user-select: none;'
-          : ''} position: relative; overflow-x: auto;"
-        @close-library=${() => this.closeLibrary()}
+          : ''}"
+        @applet-selected=${(e: CustomEvent<{ appletHash: AppletHash; groupDnaHash: DnaHash }>) =>
+          this._mossStore.setDashboardState({
+            viewType: 'group',
+            groupHash: e.detail.groupDnaHash,
+            appletHash: e.detail.appletHash,
+          })}
         @applet-installed=${(e: {
           detail: {
             appletEntryHash: AppletHash;
@@ -1200,7 +1116,16 @@ export class MainDashboard extends LitElement {
             appletHash: e.detail.appletEntryHash,
           });
         }}
-      ></tool-library>
+      >
+        <home-actions
+          slot="actions"
+          .feedbackUnread=${this._feedbackUnread}
+          .captureLive=${this._liveCaptures.value.length > 0}
+          @open-services=${(e: CustomEvent<HomeActionDetail>) => this.openServices(e.detail.origin)}
+          @open-settings=${(e: CustomEvent<HomeActionDetail>) =>
+            this.settingsDialog.showFrom(e.detail.origin)}
+        ></home-actions>
+      </tool-library>
     `;
   }
 
@@ -1559,7 +1484,32 @@ export class MainDashboard extends LitElement {
    * group, not only on My Moss where the Settings button shows their count.
    */
   homeButtonLabel(): string {
-    return this._feedbackUnread > 0 ? msg('My Moss: new feedback replies') : msg('My Moss');
+    return this._feedbackUnread > 0 ? msg('Game Store: new feedback replies') : msg('Game Store');
+  }
+
+  /** Me, as I appeared in the party that I set up last. Opens the settings. */
+  private renderRailProfile() {
+    const me = this._mossStore.persistedStore.personas.value()[0];
+    return html`
+      <div class="rail-profile column items-center">
+        <sl-tooltip .content=${msg('Settings')} placement="right" hoist>
+          <button
+            class="rail-avatar"
+            aria-label=${msg('Your settings')}
+            @click=${() => this.settingsDialog.show()}
+          >
+            ${me?.fields.avatar
+              ? html`<img src=${me.fields.avatar} alt="" />`
+              : me?.nickname
+                ? me.nickname.slice(0, 2).toUpperCase()
+                : html`<sl-icon .src=${wrapPathInSvg(mdiAccount)}></sl-icon>`}
+          </button>
+        </sl-tooltip>
+        <div class="rail-version" @dblclick=${() => this.openZomeCallPanel()}>
+          ${this.appVersion ? `v${this.appVersion}` : ''}
+        </div>
+      </div>
+    `;
   }
 
   sideDrawerOpen(): boolean {
@@ -1577,66 +1527,16 @@ export class MainDashboard extends LitElement {
     return this.sideDrawerOpen() ? frame + this.sideDrawerWidth() : frame;
   }
 
-  /** Opens the Library, growing out of `origin` when one is given. */
-  async openLibrary(origin?: Element): Promise<void> {
-    this._libraryOrigin = origin?.getBoundingClientRect();
-    if (!this.isLibraryShown()) this._libraryReturnState = this._dashboardState.value;
+  /** Opens the store, for example to add a game to a party. */
+  openLibrary(): void {
     this._mossStore.setDashboardState({
       viewType: 'personal',
       viewState: { type: 'moss', name: 'tool-library' },
     });
-    if (!this._libraryOrigin) return;
-    await this.updateComplete;
-    for (const el of this.libraryLayers()) animateFromOrigin(el, this._libraryOrigin, 'show');
-  }
-
-  /** The Library's frame and its content, which animate together. */
-  private libraryLayers(): Element[] {
-    const root = this.shadowRoot;
-    if (!root) return [];
-    return [root.querySelector('.library-viewer'), root.querySelector('tool-library')].filter(
-      (el): el is Element => el !== null,
-    );
-  }
-
-  private isLibraryShown(): boolean {
-    const state = this._dashboardState.value;
-    return (
-      state.viewType === 'personal' &&
-      state.viewState.type === 'moss' &&
-      state.viewState.name === 'tool-library'
-    );
-  }
-
-  /**
-   * Returns from the Library to the view it was opened from, shrinking back
-   * into the button that opened it.
-   */
-  async closeLibrary(): Promise<void> {
-    const origin = this._libraryOrigin;
-    const animations = origin
-      ? this.libraryLayers().map((el) => animateFromOrigin(el, origin, 'hide'))
-      : [];
-    await Promise.all(animations.map((a) => a.finished));
-    // The user may have gone somewhere else while the Library was closing.
-    if (this.isLibraryShown()) {
-      this._mossStore.setDashboardState(
-        this._libraryReturnState ?? {
-          viewType: 'personal',
-          viewState: { type: 'moss', name: 'welcome' },
-        },
-      );
-      await this.updateComplete;
-    }
-    animations.forEach((a) => a.cancel());
   }
 
   render() {
     return html`
-      <img
-        src="turing-pattern-bottom-left.svg"
-        style="position: fixed; bottom: 0; left: 0; height: 250px;"
-      />
       <moss-dialog id="settings-dialog" width="900px" contentPadding="40px 60px">
         <span slot="header">${msg('Settings')}</span>
         <div slot="content">
@@ -1732,20 +1632,7 @@ export class MainDashboard extends LitElement {
       <tool-info-dialog id="tool-info-dialog"></tool-info-dialog>
       <reenable-tool-dialog id="reenable-tool-dialog"></reenable-tool-dialog>
 
-      <div
-        class="group-viewer invisible-scrollbars column ${this._dashboardState.value.viewType ===
-        'group'
-          ? 'top-8'
-          : 'personal-view'}"
-      >
-        <div
-          class="library-viewer invisible-scrollbars column ${this._dashboardState.value
-            .viewType === 'personal' &&
-          this._dashboardState.value.viewState.type == 'moss' &&
-          this._dashboardState.value.viewState.name === 'tool-library'
-            ? 'top-80'
-            : 'personal-view'}"
-        ></div>
+      <div class="group-viewer column">
         <div class="row" style="flex: 1; min-height: 0;">
           <!-- PERSONAL VIEW -->
           ${this.renderToolCrossGroupViews()} ${this.renderMossViews()}
@@ -1809,68 +1696,18 @@ export class MainDashboard extends LitElement {
       </div>
 
       <!-- LEFT SIDEBAR -->
-      <div
-        @dragover=${(e: DragEvent) => {
-          e.preventDefault();
-        }}
-        @drop=${(e: any) => {
-          console.log('GOT DROP EVENT: ', e);
-        }}
-        class="column left-sidebar items-center"
-      >
+      <div class="column left-sidebar items-center">
         <div class="column items-center sidebar-items">
           <sl-tooltip .content=${this.homeButtonLabel()} placement="right" hoist>
             <button
               class="home-button ${this._dashboardState.value.viewType === 'personal'
                 ? 'selected'
                 : ''}"
-              style="margin-top: 25px;"
               aria-label=${this.homeButtonLabel()}
-              @click=${() => {
-                this._mossStore.setDashboardState({
-                  viewType: 'personal',
-                  viewState: { type: 'moss', name: 'welcome' },
-                });
-              }}
-              @keypress=${(e: KeyboardEvent) => {
-                if (e.key === 'Enter') {
-                  this._mossStore.setDashboardState({
-                    viewType: 'personal',
-                    viewState: { type: 'moss', name: 'welcome' },
-                  });
-                  this._mossStore.setAssetViewerState({
-                    position: this._assetViewerState.value.position,
-                    visible: false,
-                  });
-                }
-              }}
+              @click=${() => this.openLibrary()}
             >
-              <div class="column center-content">
-                <img src="moss-m-white.svg" style="width: 38px; height: 38px;" />
-              </div>
+              <sl-icon .src=${wrapPathInSvg(mdiCompassOutline)}></sl-icon>
               ${this._feedbackUnread > 0 ? html`<div class="home-unread-dot"></div>` : nothing}
-            </button>
-          </sl-tooltip>
-
-          <sl-tooltip .content=${msg('Search')} placement="right" hoist>
-            <button
-              class="moss-sidebar-button"
-              style="margin-top: 8px;"
-              aria-label=${msg('Search')}
-              @click=${() => this.toggleSearch()}
-            >
-              <div class="column center-content">${magnifyingGlassIcon(26)}</div>
-            </button>
-          </sl-tooltip>
-
-          <sl-tooltip .content=${msg('Pocket')} placement="right" hoist>
-            <button
-              id="pocket-button"
-              class="moss-sidebar-button"
-              aria-label=${msg('Pocket')}
-              @click=${() => this.togglePocket()}
-            >
-              <div class="column center-content"><div class="sidebar-pocket-mark"></div></div>
             </button>
           </sl-tooltip>
           ${this._liveCaptures.value.length > 0
@@ -1926,32 +1763,7 @@ export class MainDashboard extends LitElement {
 
         <voice-controls></voice-controls>
 
-        <!-- TAB BAR BUTTON -->
-        <div class="row center-content" style="margin-bottom: 5px; position: relative;">
-          <sl-tooltip content="${msg('Create New Asset')}" placement="right" hoist>
-            <button
-              tabindex="0"
-              class="create-asset-btn"
-              style="all: unset; cursor: pointer;"
-              @click=${() => this.openCreatablePanel()}
-              @keypress=${(e: KeyboardEvent) => {
-                if (e.key === 'Enter') {
-                  this.openCreatablePanel();
-                }
-              }}
-            >
-              <div class="column center-content default-image">${turingBlobIcon()}</div>
-              <div class="column center-content hover-image">${turingBlobIconHover()}</div>
-            </button>
-          </sl-tooltip>
-        </div>
-        <div
-          @dblclick=${() => this.openZomeCallPanel()}
-          style="/* color-check-ignore: on the app frame, which is dark in both schemes */ color: white; text-align: center; margin-bottom: 3px;"
-          title=${this.appVersion ? `Moss version ${this.appVersion}` : ``}
-        >
-          ${this.appVersion ? `v${this.appVersion}` : ''}
-        </div>
+        ${this.renderRailProfile()}
       </div>
 
       ${this.hoverPersonalView && this._dashboardState.value.viewType === 'group'
@@ -1962,7 +1774,9 @@ export class MainDashboard extends LitElement {
 
       <div
         class="row asset-viewer-handle ${this._drawerResizing ? 'drawer-resizing' : ''}"
-        style="right: ${this.assetViewerHandleRight()}px;"
+        style="right: ${this.assetViewerHandleRight()}px; ${this.sideDrawerOpen()
+          ? ''
+          : 'display: none;'}"
       >
         <sl-tooltip
           content="${this._assetViewerState.value.visible
@@ -2050,7 +1864,7 @@ export class MainDashboard extends LitElement {
         ? html`
             <div
               class="row items-center"
-              style="position: fixed; left: 60px; top: ${this.pocketButtonCenterY()}px; transform: translateY(-50%); cursor: default;"
+              style="position: fixed; left: 60px; top: 50%; transform: translateY(-50%); cursor: default;"
               @click=${() => void this._pocket.show('pocket')}
             >
               <div class="arrow-left" style="z-index: 1;"></div>
@@ -2145,15 +1959,20 @@ export class MainDashboard extends LitElement {
 
         .home-button {
           all: unset;
-          /* background: linear-gradient(0deg, #203923 0%, #527a22 100%); */
-          /* background: var(--moss-dark-button); */
-          background: none;
-          border-radius: 8px;
+          box-sizing: border-box;
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
           width: 48px;
           height: 48px;
+          margin-top: 14px;
+          border-radius: 24px;
+          font-size: 22px;
           cursor: pointer;
-          position: relative;
-          color: white; /* color-check-ignore: on the app frame, which is dark in both schemes */
+          background: var(--moss-color-surface);
+          color: var(--moss-color-text);
+          transition: border-radius 0.15s ease;
         }
 
         .home-unread-dot {
@@ -2167,16 +1986,63 @@ export class MainDashboard extends LitElement {
         }
 
         .home-button:hover {
-          background: var(--moss-dark-button);
+          border-radius: 16px;
+          background: var(--moss-color-surface-hover);
         }
 
         .home-button:focus-visible {
           outline: 2px solid var(--moss-color-accent);
         }
 
-        .selected {
-          color: black; /* color-check-ignore: on the app frame, which is dark in both schemes */
-          background: var(--moss-dark-button);
+        .home-button.selected {
+          border-radius: 16px;
+          background: var(--moss-color-accent);
+          color: var(--moss-color-text-on-accent);
+        }
+
+        .rail-profile {
+          width: 100%;
+          padding: 14px 0 10px;
+          border-top: 1px solid var(--moss-color-border);
+        }
+
+        .rail-avatar {
+          all: unset;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          overflow: hidden;
+          font-size: 13px;
+          font-weight: 700;
+          cursor: pointer;
+          background: var(--moss-color-button-bg);
+          color: var(--moss-color-text-on-accent);
+        }
+
+        .rail-avatar img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .rail-avatar sl-icon {
+          font-size: 22px;
+        }
+
+        .rail-avatar:focus-visible {
+          outline: 2px solid var(--moss-color-accent);
+          outline-offset: 2px;
+        }
+
+        .rail-version {
+          margin-top: 6px;
+          max-width: 72px;
+          font-size: 10px;
+          text-align: center;
+          color: var(--moss-color-text-subtle);
         }
 
         .moss-sidebar-items {
@@ -2184,10 +2050,9 @@ export class MainDashboard extends LitElement {
         }
 
         .sidebar-divider {
-          width: 40px;
+          width: 32px;
           height: 1px;
-          background: white; /* color-check-ignore: on the app frame, which is dark in both schemes */
-          opacity: 0.4;
+          background: var(--moss-color-border);
         }
 
         .hover-browser {
@@ -2264,50 +2129,17 @@ export class MainDashboard extends LitElement {
         }
 
         .group-viewer {
-          /* display: flex; */
-          flex: 1;
           position: fixed;
-          top: 8px;
-          left: 80px;
-          bottom: 8px;
-          right: 8px;
-          background-color: var(--moss-frame-bg);
-          border-radius: 0 0 10px 10px;
+          top: 0;
+          left: var(--sidebar-width);
+          bottom: 0;
+          right: 0;
+          background-color: var(--moss-color-app-bg);
           overflow: hidden;
-        }
-
-        .library-viewer {
-          /* display: flex; */
-          flex: 1;
-          position: fixed;
-          top: 180px;
-          left: 80px;
-          bottom: 8px;
-          right: 8px;
-          background-color: var(--moss-frame-bg);
-          border-radius: 0 0 10px 10px;
-          overflow-x: auto;
-        }
-
-        .top-8 {
-          top: 8px;
-          border-radius: 10px;
-        }
-
-        .top-80 {
-          top: 8px;
-          border-radius: 10px;
         }
 
         .group-container {
           display: flex;
-          padding: 8px 8px 8px 0;
-        }
-
-        .personal-view {
-          /* background-color: #689d19; */
-          /* background-color: var(--moss-color-text); */
-          background: none;
         }
 
         #group-view-area {
@@ -2466,11 +2298,13 @@ export class MainDashboard extends LitElement {
 
         .left-sidebar {
           position: fixed;
+          box-sizing: border-box;
           left: 0;
           top: 0;
           bottom: 0;
-          /* background: linear-gradient(270deg, #142510 0%, #3a622d 100%); */
-          width: 80px;
+          width: var(--sidebar-width);
+          background: var(--moss-color-app-bg);
+          border-right: 1px solid var(--moss-color-border);
         }
 
         .left-group-sidebar {

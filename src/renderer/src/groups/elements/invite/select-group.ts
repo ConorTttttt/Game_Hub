@@ -1,7 +1,7 @@
 import { DnaHashB64, encodeHashToBase64 } from '@holochain/client';
 import { consume } from '@lit/context';
 import { localized, msg } from '@lit/localize';
-import { css, html, LitElement } from 'lit';
+import { css, html, LitElement, type TemplateResult } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { StoreSubscriber } from '@holochain-open-dev/stores';
 
@@ -56,6 +56,33 @@ export class SelectGroup extends LitElement {
   @property({ type: String })
   buttonText: string | undefined;
 
+  /** Green, for starting and adding games. */
+  @property({ type: Boolean })
+  play = false;
+
+  /** Offers these groups only. With a single one, the button picks it without a menu. */
+  @property({ attribute: false })
+  onlyGroups: DnaHashB64[] | undefined;
+
+  @property({ attribute: false })
+  icon: TemplateResult = installToolIcon(20);
+
+  private select(group: DnaHashB64) {
+    this._selectedGroupDnaHash = group;
+    this.dispatchEvent(
+      new CustomEvent('group-selected', { detail: group, bubbles: true, composed: true }),
+    );
+  }
+
+  private renderButtonContent() {
+    return html`
+      <div class="row center-content">
+        ${this.icon}
+        <div style="margin-left: 10px;">${this.buttonText || msg('Add to Group')}</div>
+      </div>
+    `;
+  }
+
   @query('#group-selector')
   _groupSelector!: SlDropdown;
 
@@ -66,7 +93,23 @@ export class SelectGroup extends LitElement {
           <sl-spinner style="font-size: 2rem"></sl-spinner>
         </div>`;
       case 'complete':
-        const groups = Array.from(this._groups.value.value.entries());
+        const groups = Array.from(this._groups.value.value.entries()).filter(
+          ([hash]) => !this.onlyGroups || this.onlyGroups.includes(encodeHashToBase64(hash)),
+        );
+        const buttonClass = this.play ? 'moss-button-play' : 'install-button moss-button';
+        if (this.onlyGroups?.length === 1) {
+          const [group] = this.onlyGroups;
+          return html`<button
+            class=${buttonClass}
+            style="width: 100%;"
+            @click=${(e: Event) => {
+              e.stopPropagation();
+              this.select(group);
+            }}
+          >
+            ${this.renderButtonContent()}
+          </button>`;
+        }
 
         if (groups.length === 0) {
           return html`<div class="no-groups-note">
@@ -81,38 +124,27 @@ export class SelectGroup extends LitElement {
             id="group-selector"
             .placeholder=${msg('Select Group')}
             name="groupDnaHash"
-            style="margin-top: 16px; margin-bottom: 20px;${this.buttonWidth === 'fixed'
+            style="${this.play ? '' : 'margin-top: 16px; margin-bottom: 20px;'}${this
+              .buttonWidth === 'fixed'
               ? 'width:263px'
               : this.buttonWidth === 'fill'
                 ? 'display: block; width: 100%'
                 : ''}"
             @click=${(e) => e.stopPropagation()}
-            @sl-select=${(e: CustomEvent) => {
-              this._selectedGroupDnaHash = e.detail.item.value;
-              this.dispatchEvent(
-                new CustomEvent('group-selected', {
-                  detail: this._selectedGroupDnaHash,
-                  bubbles: true,
-                  composed: true,
-                }),
-              );
-            }}
+            @sl-select=${(e: CustomEvent) => this.select(e.detail.item.value)}
             placement="bottom"
             hoist
             required
           >
             <button
               slot="trigger"
-              class="install-button moss-button"
+              class=${buttonClass}
               style="width:${this.buttonWidth === 'auto' ? 'auto' : '100%'};${this.buttonWidth ===
               'fill'
                 ? 'box-sizing: border-box'
                 : ''}"
             >
-              <div class="row center-content">
-                ${installToolIcon(20)}
-                <div style="margin-left: 10px;">${this.buttonText || msg('Add to Group')}</div>
-              </div>
+              ${this.renderButtonContent()}
             </button>
             <sl-menu>
               ${groups
@@ -156,34 +188,25 @@ export class SelectGroup extends LitElement {
         padding: 4px 8px;
       }
       sl-menu {
-        width: 286px;
-        background: var(--moss-dark-button);
-        border-radius: 8px;
-        margin-top: -1px;
+        min-width: 200px;
+        padding: 6px;
+        border: 1px solid var(--moss-color-border);
+        border-radius: 12px;
+        background: var(--moss-color-surface-raised);
       }
       sl-menu-item::part(base) {
         border-radius: 8px;
-
-        margin-left: 12px;
-        margin-right: 12px;
-        border: solid 2px;
-        border-color: var(--moss-color-button-bg);
+        font-size: 14px;
+        color: var(--moss-color-text);
+      }
+      sl-menu-item::part(base):hover {
         background: var(--moss-color-button-bg);
         color: var(--moss-color-text-on-accent);
       }
-      sl-menu-item::part(base):hover {
-        background-color: color-mix(
-          in srgb,
-          var(--moss-color-button-bg) 90%,
-          var(--moss-color-text-on-accent)
-        );
-      }
-      sl-menu-item::part(prefix) {
-        margin: 0px;
-        color: var(--moss-color-text-on-accent);
-      }
-      sl-menu-item::part(prefix) img[slot='prefix'] {
-        filter: invert(1) brightness(1.2);
+      sl-menu-item img {
+        margin-right: 10px;
+        border-radius: 8px;
+        object-fit: cover;
       }
     `,
   ];

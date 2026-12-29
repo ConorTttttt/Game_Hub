@@ -8,6 +8,7 @@ import { surfaceStyles } from './styles/surfaces.js';
 import { inputStyles } from './styles/inputs.js';
 import { controlStyles } from './styles/controls.js';
 import { loadingStyles } from './styles/loading.js';
+export { hubStyles } from './styles/hub.js';
 
 /**
  * The styles that Moss components share. The colors they use come from

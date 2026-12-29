@@ -463,9 +463,7 @@ export class InstallToolDialog extends LitElement {
                 if (isToolNameTaken(e.target.value, takenNames)) {
                   e.target.setCustomValidity(msg('Name already exists'));
                 } else if (e.target.value === '') {
-                  e.target.setCustomValidity(
-                    msg('You need to choose a name for the Tool.'),
-                  );
+                  e.target.setCustomValidity(msg('You need to choose a name for the Tool.'));
                 } else {
                   e.target.setCustomValidity('');
                 }

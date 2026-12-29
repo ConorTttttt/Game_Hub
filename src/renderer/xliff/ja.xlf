@@ -26,41 +26,13 @@
   <source>ERROR</source>
   <target>エラー</target>
 </trans-unit>
-<trans-unit id="sfc0b466925cd2e9a">
-  <source>Tool updated.</source>
-  <target>ツールが更新されました。</target>
-</trans-unit>
-<trans-unit id="s2610398ee33c066e">
-  <source>Failed to update Tool.</source>
-  <target>ツールの更新に失敗しました。</target>
-</trans-unit>
 <trans-unit id="sbb588bb505779122">
   <source>Feedback</source>
   <target>フィードバック</target>
 </trans-unit>
-<trans-unit id="s030b3a4396f2b7ff">
-  <source>Moss development is in alpha stage. We highly appreciate active feedback.</source>
-  <target>Mossはアルファ版の開発段階です。積極的なフィードバックを大変感謝しております。</target>
-</trans-unit>
-<trans-unit id="s476d01fc816de04c">
-  <source>If you are encountering a problem and are familiar with Github, you can</source>
-  <target>問題が発生していてGithubに詳しい場合は、</target>
-</trans-unit>
-<trans-unit id="sc17269a64b255817">
-  <source>create an issue on Github</source>
-  <target>Githubでイシューを作成</target>
-</trans-unit>
-<trans-unit id="s51811537b64de77a">
-  <source>If you have more general feedback or are not familiar with Github, you can write to the following email address:</source>
-  <target>より一般的なフィードバックがある場合、またはGithubに詳しくない場合は、以下のメールアドレスにご連絡ください:</target>
-</trans-unit>
 <trans-unit id="sb5137a7885462e4e">
   <source>Installing...</source>
   <target>インストール中...</target>
-</trans-unit>
-<trans-unit id="sd3dd70be26a25f83">
-  <source>Updating Tool...</source>
-  <target>ツールを更新中...</target>
 </trans-unit>
 <trans-unit id="s789885786d68ef67">
   <source>Loading number of online members</source>
@@ -198,26 +170,6 @@
   <source>Details</source>
   <target>詳細</target>
 </trans-unit>
-<trans-unit id="se40280a068167fdf">
-  <source>all tools</source>
-  <target>すべてのツール</target>
-</trans-unit>
-<trans-unit id="s5fdf96ff10989e29">
-  <source>+ Add to Group</source>
-  <target>+ グループに追加</target>
-</trans-unit>
-<trans-unit id="s82665b2ffabc9c0a">
-  <source>Website</source>
-  <target>ウェブサイト</target>
-</trans-unit>
-<trans-unit id="s87bae2710b2492c3">
-  <source>Contact</source>
-  <target>連絡先</target>
-</trans-unit>
-<trans-unit id="s571a486a72782024">
-  <source>Published by:</source>
-  <target>公開者:</target>
-</trans-unit>
 <trans-unit id="sd05405ee1ffc6ddd">
   <source>Add to Pocket</source>
   <target>ポケットに追加</target>
@@ -302,14 +254,6 @@
   <source>Copy</source>
   <target>コピー</target>
 </trans-unit>
-<trans-unit id="s7be45b1c52747d13">
-  <source>No tools yet.</source>
-  <target>ツールはまだありません。</target>
-</trans-unit>
-<trans-unit id="s477a2fd64cff5b47">
-  <source>add a tool</source>
-  <target>ツールを追加</target>
-</trans-unit>
 <trans-unit id="sf753462fb5ec0f72">
   <source>Error fetching the group profile</source>
   <target>グループプロフィールの取得中にエラーが発生しました</target>
@@ -329,18 +273,6 @@
 <trans-unit id="s06d3f0cf967e308e">
   <source>This is peer's public key. Use it to confirm the identity of the profile.</source>
   <target>これはピアの公開キーです。プロフィールの身元確認に使用してください。</target>
-</trans-unit>
-<trans-unit id="sc7c6cffb1c2355c7">
-  <source>Your Peers</source>
-  <target>あなたのピア</target>
-</trans-unit>
-<trans-unit id="sabf0e099159a8caa">
-  <source>online</source>
-  <target>オンライン</target>
-</trans-unit>
-<trans-unit id="sc26501e3ade7da3c">
-  <source>Tools</source>
-  <target>ツール</target>
 </trans-unit>
 <trans-unit id="s73a44d1204f9383e">
   <source>Add a new tool for the group</source>
@@ -413,10 +345,6 @@
 <trans-unit id="sd6620673dc924b12">
   <source>Failed to update group profile.</source>
   <target>グループプロフィールの更新に失敗しました。</target>
-</trans-unit>
-<trans-unit id="s8b0432eecbd8b034">
-  <source>Update</source>
-  <target>更新</target>
 </trans-unit>
 <trans-unit id="s894309352d8be05c">
   <source>Error deleting the custom view</source>
@@ -1122,18 +1050,6 @@
   <source>This screenshot and text, along with Moss version and OS info, will be added as a public GitHub issue to the</source>
   <target>このスクリーンショットとテキスト、およびMossのバージョンとOS情報は、公開GitHub issueとして</target>
 </trans-unit>
-<trans-unit id="sed6fca73e1adda45">
-  <source>Design Feedback Mode</source>
-  <target>デザインフィードバックモード</target>
-</trans-unit>
-<trans-unit id="sdd3888e4a6dbb0b7">
-  <source>You can also enable or disable this mode in Settings &gt; Feedback.</source>
-  <target>このモードは設定 &gt; フィードバックでも有効/無効にできます。</target>
-</trans-unit>
-<trans-unit id="s415e501370e4f1e4">
-  <source>Other Ways to Give Feedback</source>
-  <target>フィードバックを提供する他の方法</target>
-</trans-unit>
 <trans-unit id="s08a64b07b54df8d4">
   <source>by</source>
   <target>作成者:</target>
@@ -1302,163 +1218,13 @@
   <source>High = OS notification, Medium = systray, Low = feed only</source>
   <target>高 = システム通知、中 = システムトレイ、低 = フィードのみ</target>
 </trans-unit>
-<trans-unit id="s81023d00acf4c745">
-  <source>Ah, this wonderful 
-P2P world!</source>
-  <target>ああ、この素晴らしい
-P2Pの世界！</target>
-</trans-unit>
-<trans-unit id="sbea79f14f05cd325">
-  <source>Good morning, 
-you early-bird!</source>
-  <target>おはよう、
-早起きさん！</target>
-</trans-unit>
-<trans-unit id="sfe9da2e4fabe48a7">
-  <source>Good morning,
- beautiful human!</source>
-  <target>おはよう、
- 素敵な人！</target>
-</trans-unit>
-<trans-unit id="s1b1be7d5b942bfd5">
-  <source>Welcome back, 
-beautiful human!</source>
-  <target>おかえりなさい、
-素敵な人！</target>
-</trans-unit>
-<trans-unit id="s2341b57b43fa7a22">
-  <source>The best part of the day 
-starts now</source>
-  <target>今日の最高の時間が
-今始まります</target>
-</trans-unit>
-<trans-unit id="sb0924356e720530f">
-  <source>Used in:</source>
-  <target>使用場所：</target>
-</trans-unit>
-<trans-unit id="s5ceed5d063b51b2a">
-  <source>New Moss Sprouted!</source>
-  <target>新しいMossが芽吹きました！</target>
-</trans-unit>
-<trans-unit id="s7d2dbe7bf898856e">
-  <source>A new release of Moss with exciting features and improvements.</source>
-  <target>ワクワクする機能と改善を備えたMossの新しいリリースです。</target>
-</trans-unit>
-<trans-unit id="s5671fb95bc3d5b04">
-  <source>Update now</source>
-  <target>今すぐ更新</target>
-</trans-unit>
-<trans-unit id="s0c63ff1e35553045">
-  <source>No Tool updates available.</source>
-  <target>利用可能なツールの更新はありません。</target>
-</trans-unit>
-<trans-unit id="sdb071f2c9c3b62a9">
-  <source>More life wisdom.</source>
-  <target>もっと人生の知恵を。</target>
-</trans-unit>
-<trans-unit id="sd65bfa5fe5f7127a">
-  <source>No notifications yet...</source>
-  <target>まだ通知はありません...</target>
-</trans-unit>
-<trans-unit id="s0270a627f469fd72">
-  <source>Unknown Group</source>
-  <target>不明なグループ</target>
-</trans-unit>
 <trans-unit id="s41142754e22041a0">
   <source>Open asset in sidebar</source>
   <target>サイドバーでアセットを開く</target>
 </trans-unit>
-<trans-unit id="s650638ab4e014763">
-  <source>Open in <x id="0" equiv-text="${name}"/> ↗</source>
-  <target><x id="0" equiv-text="${name}"/>で開く ↗</target>
-</trans-unit>
-<trans-unit id="sdd7749b3a33b2112">
-  <source>Open in Group ↗</source>
-  <target>グループで開く ↗</target>
-</trans-unit>
-<trans-unit id="sd4132dcfb97806e6">
-  <source>Software updates</source>
-  <target>ソフトウェア更新</target>
-</trans-unit>
-<trans-unit id="s6b70c8c339cff1ab">
-  <source>General notifications</source>
-  <target>一般通知</target>
-</trans-unit>
-<trans-unit id="sb63746081fd71985">
-  <source>All streams</source>
-  <target>すべてのストリーム</target>
-</trans-unit>
-<trans-unit id="s79e8cc71a5975b04">
-  <source>Message</source>
-  <target>メッセージ</target>
-</trans-unit>
-<trans-unit id="sbdeedc1c60306b35">
-  <source>Messages</source>
-  <target>メッセージ</target>
-</trans-unit>
-<trans-unit id="s22c7a36f572f4655">
-  <source>Mention</source>
-  <target>メンション</target>
-</trans-unit>
-<trans-unit id="sb718ee133c3c3fb8">
-  <source>Artefacts graph</source>
-  <target>アーティファクトグラフ</target>
-</trans-unit>
-<trans-unit id="s895db9f1c2bbc012">
-  <source>Experimental features</source>
-  <target>実験的機能</target>
-</trans-unit>
-<trans-unit id="s0218af3f7efc5872">
-  <source>Moss news</source>
-  <target>Mossニュース</target>
-</trans-unit>
-<trans-unit id="s086799ff5eb061eb">
-  <source>Mark section as read</source>
-  <target>セクションを既読にする</target>
-</trans-unit>
-<trans-unit id="s4ce6531fbfddd605">
-  <source>read</source>
-  <target>既読</target>
-</trans-unit>
-<trans-unit id="sb5d1c3e0fa747687">
-  <source>Mark as unread</source>
-  <target>未読にする</target>
-</trans-unit>
-<trans-unit id="s951a80954fdc37c7">
-  <source>Hide previously read</source>
-  <target>既読を非表示</target>
-</trans-unit>
-<trans-unit id="s8f9c23bfdd2e396e">
-  <source>Show previously read</source>
-  <target>既読を表示</target>
-</trans-unit>
-<trans-unit id="s2c2d7d80ea446b04">
-  <source>What's new?</source>
-  <target>新着情報</target>
-</trans-unit>
-<trans-unit id="s2381cae9270b356a">
-  <source>What's new in</source>
-  <target>新着情報：</target>
-</trans-unit>
-<trans-unit id="s1d5e60e7f0a4c151">
-  <source>Enable Design Feedback Mode to capture screenshots and submit visual feedback directly from anywhere in the app. A feedback button will appear in the top-left corner, allowing you to select any area of the screen and describe your feedback.</source>
-  <target>デザインフィードバックモードを有効にすると、アプリ内のどこからでもスクリーンショットをキャプチャし、視覚的なフィードバックを直接送信できます。フィードバックボタンが左上隅に表示され、画面の任意の領域を選択してフィードバックを記述できます。</target>
-</trans-unit>
 <trans-unit id="s67531f2cb14d3843">
   <source>Enable Design Feedback Mode to show a feedback button in the top-left corner. Click it to capture a screenshot of any area and submit feedback.</source>
   <target>デザインフィードバックモードを有効にすると、左上隅にフィードバックボタンが表示されます。クリックすると任意の領域のスクリーンショットをキャプチャしてフィードバックを送信できます。</target>
-</trans-unit>
-<trans-unit id="sb2edfc16609b1d38">
-  <source>Tested and loved tools.</source>
-  <target>テスト済みで人気のツール。</target>
-</trans-unit>
-<trans-unit id="s3f63b56db2890a16">
-  <source>stable</source>
-  <target>安定版</target>
-</trans-unit>
-<trans-unit id="s0d5068c705840404">
-  <source>Fun, but may glitch!</source>
-  <target>楽しいけど、不具合があるかも！</target>
 </trans-unit>
 <trans-unit id="s3fda3900b698c27f">
   <source>experimental</source>
@@ -1531,10 +1297,6 @@ starts now</source>
 <trans-unit id="s43bda70697c53bfb">
   <source>Warning: DNA hash mismatch. The UI may not work correctly with the current data.</source>
   <target>警告：DNAハッシュが一致しません。現在のデータでUIが正しく動作しない可能性があります。</target>
-</trans-unit>
-<trans-unit id="s2a4c6fb23c866eb1">
-  <source>Contact a steward to add tools to this group.</source>
-  <target>このグループにツールを追加するには世話人に連絡してください。</target>
 </trans-unit>
 <trans-unit id="sfbc572878dce8881">
   <source>Reading group profile...</source>
@@ -1676,14 +1438,6 @@ starts now</source>
   <source>Done.</source>
   <target>完了。</target>
 </trans-unit>
-<trans-unit id="s29f3ebb63de0fcf2">
-  <source>No update available.</source>
-  <target>利用可能な更新はありません。</target>
-</trans-unit>
-<trans-unit id="s0b9e8f89ec95e3bb">
-  <source>Update failed (see console for details).</source>
-  <target>更新に失敗しました（詳細はコンソールを参照してください）。</target>
-</trans-unit>
 <trans-unit id="sd947928196d52aa4">
   <source>Add List</source>
   <target>リストを追加</target>
@@ -1783,14 +1537,6 @@ starts now</source>
 <trans-unit id="s256cb9ca5cacfc88">
   <source>Confirm Reset</source>
   <target>リセットを確認</target>
-</trans-unit>
-<trans-unit id="s2d257675024acff2">
-  <source>Cannot update Tool from distribution type other than 'web2-tool-list'</source>
-  <target>'web2-tool-list' 以外の配布タイプからツールを更新できません</target>
-</trans-unit>
-<trans-unit id="s7c6ddb11656cc241">
-  <source>Update all <x id="0" equiv-text="${updateCount}"/></source>
-  <target>すべて更新 (<x id="0" equiv-text="${updateCount}"/>)</target>
 </trans-unit>
 <trans-unit id="s0015d648b3decb5a">
   <source>Checking permission type...</source>
@@ -1907,14 +1653,6 @@ starts now</source>
 <trans-unit id="s0b0cd8805629de97">
   <source>Asset tiles can only be deleted and re-picked.</source>
   <target>アセットタイルは削除して再選択することのみ可能です。</target>
-</trans-unit>
-<trans-unit id="sdfaf0b5a53266736">
-  <source>No tiles on this group home yet.</source>
-  <target>このグループホームにはまだタイルがありません。</target>
-</trans-unit>
-<trans-unit id="s388775fe290b928e">
-  <source>Use the pencil button in the header to add tiles.</source>
-  <target>ヘッダーの鉛筆ボタンを使用してタイルを追加してください。</target>
 </trans-unit>
 <trans-unit id="seb779a76fa43446c">
   <source>Markdown</source>
@@ -2063,14 +1801,6 @@ starts now</source>
 <trans-unit id="sdc5f061efb77eec7">
   <source>Name (Z–A)</source>
   <target>名前 (Z–A)</target>
-</trans-unit>
-<trans-unit id="s6ce0cb19e201b153">
-  <source>Tag</source>
-  <target>タグ</target>
-</trans-unit>
-<trans-unit id="s750b854e0b9e8895">
-  <source>All tags</source>
-  <target>すべてのタグ</target>
 </trans-unit>
 <trans-unit id="s727816ed3061a25d">
   <source>this tool</source>
@@ -3460,10 +3190,6 @@ starts now</source>
   <source>Add <x id="0" equiv-text="${theme.definition.name}"/> to My Themes</source>
   <target><x id="0" equiv-text="${theme.definition.name}"/> をマイテーマに追加</target>
 </trans-unit>
-<trans-unit id="sc0672135930a14f0">
-  <source>Library</source>
-  <target>ライブラリ</target>
-</trans-unit>
 <trans-unit id="se757a0691e4629d3">
   <source>Themes</source>
   <target>テーマ</target>
@@ -3904,10 +3630,6 @@ starts now</source>
   <source>The Hearth does not catch up on messages sent while you were away</source>
   <target>不在中に送信されたメッセージは囲炉裏に後から届きません</target>
 </trans-unit>
-<trans-unit id="s790629753b47b693">
-  <source>Hearth Messages:</source>
-  <target>囲炉裏メッセージ:</target>
-</trans-unit>
 <trans-unit id="s1f57a1c3bfd907b1">
   <source>Hearth</source>
   <target>囲炉裏</target>
@@ -4289,21 +4011,9 @@ starts now</source>
                     <x id="0" equiv-text="&lt;a href=&quot;https://github.com/lightningrodlabs/moss/blob/main/services/turn-broker/README.md&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;"/>turn-broker README<x id="1" equiv-text="&lt;/a&gt;"/>.</source>
   <target>自分でブローカーを運用するには、<x id="0" equiv-text="&lt;a href=&quot;https://github.com/lightningrodlabs/moss/blob/main/services/turn-broker/README.md&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;"/>turn-broker の README<x id="1" equiv-text="&lt;/a&gt;"/> を読んでください。</target>
 </trans-unit>
-<trans-unit id="s1826d7b05df57657">
-  <source>My Moss</source>
-  <target>マイ Moss</target>
-</trans-unit>
-<trans-unit id="s16808acdc4aadf93">
-  <source>Unified views</source>
-  <target>統合ビュー</target>
-</trans-unit>
 <trans-unit id="se96e53cac510154d">
   <source>Unified view available</source>
   <target>統合ビュー対応</target>
-</trans-unit>
-<trans-unit id="s8a82446de6cde4a8">
-  <source>My Moss: new feedback replies</source>
-  <target>マイ Moss：フィードバックへの新しい返信</target>
 </trans-unit>
 <trans-unit id="scb3b4609cba7e2fc">
   <source>Failed to resume (see console for details).</source>
@@ -4509,14 +4219,6 @@ starts now</source>
   <source>This asset cannot be loaded until you join the Tool that created it.</source>
   <target>この項目は、それを作成したツールに参加するまで読み込めません。</target>
 </trans-unit>
-<trans-unit id="se09cc6faba4e1d90">
-  <source><x id="0" equiv-text="${toolName}"/>: in 1 group</source>
-  <target><x id="0" equiv-text="${toolName}"/>: 1 グループ</target>
-</trans-unit>
-<trans-unit id="s9898d740dec76596">
-  <source><x id="0" equiv-text="${toolName}"/>: in <x id="1" equiv-text="${count}"/> groups</source>
-  <target><x id="0" equiv-text="${toolName}"/>: <x id="1" equiv-text="${count}"/> グループ</target>
-</trans-unit>
 <trans-unit id="s1df1e1fa437345e7">
   <source>Joining Tool</source>
   <target>ツールに参加中</target>
@@ -4600,10 +4302,6 @@ starts now</source>
 <trans-unit id="sf566be1b21868342">
   <source>Add v<x id="0" equiv-text="${version.version}"/> to Group</source>
   <target>v<x id="0" equiv-text="${version.version}"/> をグループに追加</target>
-</trans-unit>
-<trans-unit id="s3581a353eeba6130">
-  <source>downloaded</source>
-  <target>ダウンロード済み</target>
 </trans-unit>
 <trans-unit id="s1d7679b1b0319224">
   <source>This group has no Tools yet. Go to the Library (the </source>
@@ -4737,10 +4435,6 @@ starts now</source>
   <source>Search</source>
   <target>検索</target>
 </trans-unit>
-<trans-unit id="s5806de11e70d6467">
-  <source>Pocket</source>
-  <target>ポケット</target>
-</trans-unit>
 <trans-unit id="sf07e54100da8a3f0">
   <source>to search</source>
   <target>で検索</target>
@@ -4824,6 +4518,122 @@ starts now</source>
 <trans-unit id="s47a9f592c61daa59">
   <source>Voice</source>
   <target>ボイス</target>
+</trans-unit>
+<trans-unit id="sf7662fa36eca271d">
+  <source>Game Store: new feedback replies</source>
+  <target>ゲームストア：フィードバックに新しい返信があります</target>
+</trans-unit>
+<trans-unit id="sbbed520f836cedeb">
+  <source>Your settings</source>
+  <target>あなたの設定</target>
+</trans-unit>
+<trans-unit id="s94800802404af24a">
+  <source>Party overview</source>
+  <target>パーティーの概要</target>
+</trans-unit>
+<trans-unit id="sf54a6e3af940f9b6">
+  <source>Installed games</source>
+  <target>インストール済みのゲーム</target>
+</trans-unit>
+<trans-unit id="se4692ecea5ba30d6">
+  <source>Add game</source>
+  <target>ゲームを追加</target>
+</trans-unit>
+<trans-unit id="sa5a8db33156af720">
+  <source>About this chat</source>
+  <target>このチャットについて</target>
+</trans-unit>
+<trans-unit id="s5c7d7c8ad688b9db">
+  <source>Party Chat</source>
+  <target>パーティーチャット</target>
+</trans-unit>
+<trans-unit id="sd1366161bc81c8a3">
+  <source>No games yet</source>
+  <target>まだゲームがありません</target>
+</trans-unit>
+<trans-unit id="sce5c02559ed9ac61">
+  <source>Add one from the store, and everyone in the party can play it.</source>
+  <target>ストアから追加すると、パーティーの全員が遊べます。</target>
+</trans-unit>
+<trans-unit id="s11619ecfbe450b07">
+  <source>Games that are added to this party appear here.</source>
+  <target>このパーティーに追加されたゲームがここに表示されます。</target>
+</trans-unit>
+<trans-unit id="s8b6f619ae7d130f5">
+  <source>Shared gaming party</source>
+  <target>共有ゲームパーティー</target>
+</trans-unit>
+<trans-unit id="s57dd3092c45512d1">
+  <source>Install from store</source>
+  <target>ストアからインストール</target>
+</trans-unit>
+<trans-unit id="s32df7d37a4634546">
+  <source>Quick Jump...</source>
+  <target>クイックジャンプ...</target>
+</trans-unit>
+<trans-unit id="s6196153c4b0c1ea0">
+  <source>Install</source>
+  <target>インストール</target>
+</trans-unit>
+<trans-unit id="se0dfb5940950889b">
+  <source>Newest game</source>
+  <target>最新のゲーム</target>
+</trans-unit>
+<trans-unit id="se48765646cef6a72">
+  <source>Newest release</source>
+  <target>最新リリース</target>
+</trans-unit>
+<trans-unit id="s201829e116be653d">
+  <source>In library</source>
+  <target>ライブラリ内</target>
+</trans-unit>
+<trans-unit id="sf993bb199fefbe04">
+  <source>All</source>
+  <target>すべて</target>
+</trans-unit>
+<trans-unit id="se32ddb0a9cd4181d">
+  <source>Showing <x id="0" equiv-text="${shown}"/> of <x id="1" equiv-text="${total}"/></source>
+  <target><x id="1" equiv-text="${total}"/>件中<x id="0" equiv-text="${shown}"/>件を表示</target>
+</trans-unit>
+<trans-unit id="sbb1e05561a739ec6">
+  <source>This game is not running in the party. Open the party to start it.</source>
+  <target>このゲームはパーティーで実行されていません。パーティーを開いて起動してください。</target>
+</trans-unit>
+<trans-unit id="sa04dbf2a6e8b0e6e">
+  <source>No game matches the filter.</source>
+  <target>フィルターに一致するゲームはありません。</target>
+</trans-unit>
+<trans-unit id="sd3e25ce121cd415f">
+  <source>Your parties have no games yet. Install one from the store.</source>
+  <target>パーティーにはまだゲームがありません。ストアからインストールしてください。</target>
+</trans-unit>
+<trans-unit id="s856668aa4c7802ce">
+  <source>Game Store</source>
+  <target>ゲームストア</target>
+</trans-unit>
+<trans-unit id="sb46e9c3b5ea5bc46">
+  <source>Installed Library</source>
+  <target>インストール済みライブラリ</target>
+</trans-unit>
+<trans-unit id="s0d7ba2a29a2cda6c">
+  <source>Game Hub</source>
+  <target>Game Hub</target>
+</trans-unit>
+<trans-unit id="s99fa943a22c13e67">
+  <source>Browse</source>
+  <target>見つける</target>
+</trans-unit>
+<trans-unit id="s2ca7699f7c5a4996">
+  <source>Manage</source>
+  <target>管理</target>
+</trans-unit>
+<trans-unit id="s9b821f09824bb753">
+  <source>Peer-to-peer game catalogue</source>
+  <target>ピアツーピアのゲームカタログ</target>
+</trans-unit>
+<trans-unit id="s7af128453cb4119c">
+  <source>Filter titles...</source>
+  <target>タイトルで絞り込む...</target>
 </trans-unit>
 </body>
 </file>

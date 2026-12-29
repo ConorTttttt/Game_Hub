@@ -33,9 +33,9 @@ test('the color scheme setting reaches Moss and an open Tool', async ({
   try {
     await waitForBoot(page, 90_000);
     await startFreshIfLegacyImport(page);
-    // The default is light, whatever the system scheme is.
-    await page.emulateMedia({ colorScheme: 'dark' });
-    expect(await mossScheme()).toBe('light');
+    // The default is dark, whatever the system scheme is.
+    await page.emulateMedia({ colorScheme: 'light' });
+    expect(await mossScheme()).toBe('dark');
 
     await createGroupFromMainDashboard(page, { name: GROUP_NAME });
     await enterSpaceIfPrompted(page, 'agent-one');
@@ -47,7 +47,7 @@ test('the color scheme setting reaches Moss and an open Tool', async ({
     const frame = await openToolInGroup(page, FIXTURE_TOOL_TITLE);
     await waitForAppletHandshake(frame, 60_000);
     const toolRoot = frame.locator('html');
-    await expect(toolRoot).toHaveAttribute(TOOL_ATTRIBUTE, 'light');
+    await expect(toolRoot).toHaveAttribute(TOOL_ATTRIBUTE, 'dark');
 
     await openSettings(page);
     await openAppearanceTab(page);
@@ -60,6 +60,7 @@ test('the color scheme setting reaches Moss and an open Tool', async ({
     await expect(toolRoot).toHaveAttribute(TOOL_ATTRIBUTE, 'dark');
 
     // System follows the system scheme, here and in the Tool.
+    await page.emulateMedia({ colorScheme: 'dark' });
     await choice('System').click();
     await expect.poll(mossScheme).toBe('dark');
     await page.emulateMedia({ colorScheme: 'light' });

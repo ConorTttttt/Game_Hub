@@ -84,7 +84,7 @@ export class SidebarButton extends LitElement {
           ${this.slIcon
             ? html` <div
                 class="icon column center-content"
-                style="/* color-check-ignore: on the app frame, which is dark in both schemes */ opacity: 0.2; background: white;"
+                style="background: var(--moss-color-surface);"
               >
                 <sl-icon
                   .src=${this.logoSrc}
@@ -109,38 +109,43 @@ export class SidebarButton extends LitElement {
         .icon {
           width: var(--size, 48px);
           height: var(--size, 48px);
-          border-radius: var(--border-radius, 8px);
-          box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); /* color-check-ignore: shadow */
+          border-radius: 24px;
+          object-fit: cover;
+          transition: border-radius 0.15s ease;
         }
-        /* .icon:hover {
-        box-shadow: 0 0 0px 4px var(--hover-color, var(--sl-color-primary-200));
-        background: var(--hover-color, var(--sl-color-primary-200));
-      } */
+
+        /* The bar at the edge of the window, next to the open party. */
         .indicator {
           position: absolute;
-          right: -16px;
-          height: 20px;
-          border-radius: 2px;
-          width: 12px;
-          /* The notch shape, filled with the frame color so that it joins the frame. */
-          background: var(--moss-frame-bg);
-          mask-image: url(indicator.svg);
+          left: -16px;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 4px;
+          height: 28px;
+          border-radius: 0 4px 4px 0;
+          background: var(--moss-color-accent);
         }
 
         .icon-container {
           all: unset;
-          cursor: pointer;
           position: relative;
           align-items: center;
-          border-radius: 12px;
           justify-content: center;
+          border-radius: 28px;
           border: 4px solid transparent;
+          cursor: pointer;
         }
-        .icon-container:hover {
-          border: 4px solid var(--moss-color-app-bg);
+        .icon-container:hover .icon,
+        .selected .icon {
+          border-radius: 16px;
         }
-        .selected {
-          border: 4px solid var(--moss-frame-bg);
+        .icon-container.selected .icon {
+          box-shadow:
+            0 0 0 2px var(--moss-color-app-bg),
+            0 0 0 4px var(--moss-color-accent);
+        }
+        .icon-container:focus-visible {
+          border-color: var(--moss-color-accent);
         }
 
         .notification-dot {

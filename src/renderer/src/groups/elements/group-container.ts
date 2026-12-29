@@ -238,7 +238,6 @@ export class GroupContainer extends LitElement {
           </moss-dialog>
           <div class="row flex-1">
             <group-area-sidebar
-              class="flex"
               .selectedAppletHash=${this.selectedAppletHash()}
               @unjoined-tools-clicked=${() => {
                 if (this._groupHome) {
@@ -290,11 +289,8 @@ export class GroupContainer extends LitElement {
       }
       .group-home {
         display: flex;
-        padding: 8px;
+        min-width: 0;
         background: var(--moss-color-panel);
-        /* The frame shadow is black in every scheme. */
-        filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.5)); /* color-check-ignore: shadow */
-        border-radius: 5px;
       }
     `,
   ];

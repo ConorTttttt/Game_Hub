@@ -44,6 +44,8 @@ import '../../self/profile/moss-profile-detail.js';
 import '../../ui/copy-hash.js';
 import './invite/invite-people-dialog.js';
 import './group-dashboard.js';
+import '../../hub/party-overview.js';
+import '../../hub/quick-jump.js';
 import './dna-properties-view.js';
 
 import { groupStoreContext } from '../context.js';
@@ -52,7 +54,7 @@ import { amIPrivileged } from '../accountability-utils.js';
 import { MossStore } from '../../moss-store.js';
 import { mossStoreContext } from '../../context.js';
 import { toolNameFromStatus } from '../../applets/tool-name.js';
-import { mossStyles } from '../../shared-styles.js';
+import { hubStyles, mossStyles } from '../../shared-styles.js';
 import { DistributionInfo, TDistributionInfo, ToolInfoAndVersions } from '@theweave/moss-types';
 import { Applet, AppletAgent } from '../../../../../shared/group-client/dist/index.js';
 import { appIdFromAppletHash } from '@theweave/utils';
@@ -860,18 +862,23 @@ export class GroupHome extends LitElement {
     );
   }
 
-  renderHomeContent() {
-    return html`<group-dashboard
-      @editing-changed=${(e: CustomEvent<{ editing: boolean }>) => {
-        this._dashEditing = e.detail.editing;
-        // leaving edit mode: drop the live override and fall back to the
-        // persisted dashboard value (save already wrote it; cancel reverts).
-        if (!e.detail.editing) this._foyerEnabledOverride = undefined;
-      }}
-      @foyer-toggled=${(e: CustomEvent<{ enabled: boolean }>) => {
-        this._foyerEnabledOverride = e.detail.enabled;
-      }}
-    ></group-dashboard>`;
+  renderHomeContent(groupProfile: GroupProfile) {
+    return html`${this._dashEditing
+        ? ''
+        : html`<party-overview
+            .groupProfile=${groupProfile}
+            ?canAdd=${this.amIPrivileged()}
+          ></party-overview>`}<group-dashboard
+        @editing-changed=${(e: CustomEvent<{ editing: boolean }>) => {
+          this._dashEditing = e.detail.editing;
+          // leaving edit mode: drop the live override and fall back to the
+          // persisted dashboard value (save already wrote it; cancel reverts).
+          if (!e.detail.editing) this._foyerEnabledOverride = undefined;
+        }}
+        @foyer-toggled=${(e: CustomEvent<{ enabled: boolean }>) => {
+          this._foyerEnabledOverride = e.detail.enabled;
+        }}
+      ></group-dashboard>`;
   }
 
   /**
@@ -885,7 +892,7 @@ export class GroupHome extends LitElement {
       return html`
         <sl-tooltip content=${msg('Edit group home')}>
           <button
-            class="moss-button-icon"
+            class="hub-outline-button"
             aria-label=${msg('Edit group home')}
             @click=${() => this._dashboardEl?.enterEdit()}
           >
@@ -899,7 +906,7 @@ export class GroupHome extends LitElement {
     return html`
       <sl-tooltip content=${msg('Save')}>
         <button
-          class="moss-button-icon"
+          class="hub-outline-button"
           aria-label=${msg('Save')}
           @click=${() => this._dashboardEl?.save()}
         >
@@ -908,7 +915,7 @@ export class GroupHome extends LitElement {
       </sl-tooltip>
       <sl-tooltip content=${msg('Cancel')}>
         <button
-          class="moss-button-icon"
+          class="hub-outline-button"
           aria-label=${msg('Cancel')}
           @click=${() => this._dashboardEl?.cancelEdit()}
         >
@@ -926,7 +933,7 @@ export class GroupHome extends LitElement {
     `;
   }
 
-  renderMainPanelContent() {
+  renderMainPanelContent(groupProfile: GroupProfile) {
     switch (this._selectedTab) {
       case 'home':
         return html`
@@ -939,8 +946,10 @@ export class GroupHome extends LitElement {
                      fill-height tiles have real space to fill and don't
                      overflow a content-sized scroller (which produced a
                      persistent scrollbar). -->
-                <div class="flex-scrollable-y" style="height: 100%;">
-                  <div class="home-panel">${this.renderHomeContent()}</div>
+                <div class="flex-scrollable-y" style="height: 100%; scrollbar-width: thin;">
+                  <div class="home-panel ${this._dashEditing ? 'editing' : ''}">
+                    ${this.renderHomeContent(groupProfile)}
+                  </div>
                 </div>
               </div>
             </div>
@@ -1010,117 +1019,83 @@ export class GroupHome extends LitElement {
 
       ${this.renderDnaPropertiesDialog()} ${this.renderUninstallConfirmDialog()}
 
-      <div class="row" style="flex: 1;">
-        <div
-          class="column"
-          style="flex: 1; padding: 0 1px 0 0; overflow-y: auto; position: relative;"
-        >
-          <!-- <div
-            style=" background-image: url(${groupProfile.icon_src}); background-size: cover; filter: blur(10px); position: absolute; top: 0; bottom: 0; left: 0; right: 0; opacity: 0.2; z-index: -1;"
-          ></div> -->
-
-          <!-- Top Row -->
-
-          <div
-            class="row"
-            style="align-items: center;padding-bottom: 6px; border-bottom: solid 1px var(--moss-color-control-hover);"
+      <div class="column home-column">
+        <div class="hub-bar">
+          <img
+            id="group-header-icon"
+            class="header-icon"
+            .src=${groupProfile.icon_src}
+            alt="${groupProfile.name}"
+          />
+          <span class="hub-bar-title title">${groupProfile.name}</span>
+          <quick-jump></quick-jump>
+          ${this._selectedTab === 'home' && this.amIPrivileged()
+            ? this.renderDashboardHeaderButtons()
+            : html``}
+          ${this.amIPrivileged()
+            ? html`
+                <button
+                  class="hub-outline-button"
+                  @click=${() => {
+                    this.inviteMemberDialog?.show();
+                  }}
+                >
+                  ${personPlusIcon(16)} ${msg('Invite People')}
+                </button>
+              `
+            : html``}
+          <button
+            class="hub-outline-button"
+            @click=${() => {
+              this._settingsDialogOpen = true;
+              this.groupSettingsDialog?.show();
+            }}
           >
-            <div class="row" style="align-items: center; flex: 1;">
-              <div
-                id="group-header-icon"
-                class="header-icon"
-                style="/* color-check-ignore: the fixed backdrop behind a group icon */ background: linear-gradient(rgb(178, 200, 90) 0%, rgb(102, 157, 90) 62.38%, rgb(127, 111, 82) 92.41%); width: 64px; height: 64px; border-radius: 50%; margin-right: 20px;"
-              >
-                <img
-                  .src=${groupProfile.icon_src}
-                  style="height: 64px; width: 64px; margin-right: 16px; border-radius: 50%;"
-                  alt="${groupProfile.name}"
-                />
-              </div>
-              <span class="title">${groupProfile.name}</span>
-            </div>
-
-            <div class="row items-center" style="gap: 8px;">
-              ${this._selectedTab === 'home' && this.amIPrivileged()
-                ? this.renderDashboardHeaderButtons()
-                : html``}
-              ${this.amIPrivileged()
-                ? html`
-                    <button
-                      class="moss-button"
-                      style="padding: 10px 16px;"
-                      @click=${() => {
-                        this.inviteMemberDialog?.show();
-                      }}
-                    >
-                      <div class="row center-content items-center;">
-                        <div class="column">${personPlusIcon(20)}</div>
-                        <div style="font-size: 16px; margin-left: 8px;">
-                          ${msg('Invite People')}
-                        </div>
-                      </div>
-                    </button>
-                  `
-                : html``}
-              <button
-                class="moss-button"
-                style="padding: 10px 16px;"
-                @click=${() => {
-                  this._settingsDialogOpen = true;
-                  this.groupSettingsDialog?.show();
-                }}
-              >
-                <div class="row center-content items-center;">
-                  <sl-icon .src=${wrapPathInSvg(mdiCog)} style="font-size: 20px;"></sl-icon>
-                  <div style="font-size: 16px; margin-left: 8px;">${msg('Settings')}</div>
-                </div>
-              </button>
-            </div>
-          </div>
-
-          <!-- NEW APPLETS -->
-          <div class="row tab-bar " style="display:none">
-            <div
-              tabindex="0"
-              class="tab ${this._selectedTab === 'home' ? 'tab-selected' : ''}"
-              @click=${() => {
-                this._selectedTab = 'home';
-              }}
-              @keypress=${(e: KeyboardEvent) => {
-                if (e.key === 'Enter' || e.key === ' ') this._selectedTab = 'home';
-              }}
-            >
-              <sl-icon
-                style="margin-left: -10px; font-size: 1.8rem;"
-                .src=${wrapPathInSvg(mdiHomeOutline)}
-              ></sl-icon>
-              <span style="margin-left: 5px;">${msg('Home')}</span>
-            </div>
-            <div
-              tabindex="0"
-              class="row tab ${this._selectedTab === 'unjoined tools' ? 'tab-selected' : ''}"
-              style="position: relative;"
-              @click=${() => {
-                this._selectedTab = 'unjoined tools';
-              }}
-              @keypress=${(e: KeyboardEvent) => {
-                if (e.key === 'Enter' || e.key === ' ') this._selectedTab = 'unjoined tools';
-              }}
-            >
-              ${this.newAppletsAvailable()
-                ? html`<div
-                    class="row center-content indicator ${this.newAppletsAvailable() > 9
-                      ? 'padded'
-                      : ''}"
-                  >
-                    ${this.newAppletsAvailable()}
-                  </div>`
-                : html``}
-              ${msg('Tools to Join')}
-            </div>
-          </div>
-          <div class="column main-panel">${this.renderMainPanelContent()}</div>
+            <sl-icon .src=${wrapPathInSvg(mdiCog)}></sl-icon> ${msg('Settings')}
+          </button>
         </div>
+        <!-- NEW APPLETS -->
+        <div class="row tab-bar " style="display:none">
+          <div
+            tabindex="0"
+            class="tab ${this._selectedTab === 'home' ? 'tab-selected' : ''}"
+            @click=${() => {
+              this._selectedTab = 'home';
+            }}
+            @keypress=${(e: KeyboardEvent) => {
+              if (e.key === 'Enter' || e.key === ' ') this._selectedTab = 'home';
+            }}
+          >
+            <sl-icon
+              style="margin-left: -10px; font-size: 1.8rem;"
+              .src=${wrapPathInSvg(mdiHomeOutline)}
+            ></sl-icon>
+            <span style="margin-left: 5px;">${msg('Home')}</span>
+          </div>
+          <div
+            tabindex="0"
+            class="row tab ${this._selectedTab === 'unjoined tools' ? 'tab-selected' : ''}"
+            style="position: relative;"
+            @click=${() => {
+              this._selectedTab = 'unjoined tools';
+            }}
+            @keypress=${(e: KeyboardEvent) => {
+              if (e.key === 'Enter' || e.key === ' ') this._selectedTab = 'unjoined tools';
+            }}
+          >
+            ${this.newAppletsAvailable()
+              ? html`<div
+                  class="row center-content indicator ${this.newAppletsAvailable() > 9
+                    ? 'padded'
+                    : ''}"
+                >
+                  ${this.newAppletsAvailable()}
+                </div>`
+              : html``}
+            ${msg('Tools to Join')}
+          </div>
+        </div>
+        <div class="column main-panel">${this.renderMainPanelContent(groupProfile)}</div>
       </div>
     `;
   }
@@ -1185,14 +1160,27 @@ export class GroupHome extends LitElement {
 
   static styles = [
     mossStyles,
+    hubStyles,
     css`
       :host {
         position: relative;
       }
+      .home-column {
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+      }
+      .header-icon {
+        flex: 0 0 auto;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        object-fit: cover;
+      }
       /* Fills the content box of the host, on top of the group view once that exists */
       looking-for-peers.sync-screen {
         position: absolute;
-        inset: 8px;
+        inset: 0;
         z-index: 2;
       }
       /* The group view stays unseen under the waiting screen until the morph starts */
@@ -1253,11 +1241,6 @@ export class GroupHome extends LitElement {
         justify-content: space-between;
         align-items: center;
       }
-      .title {
-        font-size: 25px;
-        font-weight: bold;
-        color: var(--moss-color-text);
-      }
       .applet-card {
         width: 100%;
         margin: 10px;
@@ -1272,8 +1255,7 @@ export class GroupHome extends LitElement {
         flex: 1;
         background: var(--moss-color-panel);
         color: var(--moss-color-text);
-        border-radius: 0 5px 5px 5px;
-        /* box-shadow: 1px 1px 6px 0px var(--moss-fishy-green); */
+        min-height: 0;
         overflow-y: auto;
         z-index: 1;
       }
@@ -1283,7 +1265,9 @@ export class GroupHome extends LitElement {
       }
 
       .home-panel {
-        padding: 10px 5px 10px 0;
+        box-sizing: border-box;
+      }
+      .home-panel.editing {
         /* fill the scroll viewport so the dashboard (and its floating,
            bottom-anchored palette) spans the full visible board, not just the
            short grid content. box-sizing so padding doesn't overflow. */
@@ -1296,10 +1280,9 @@ export class GroupHome extends LitElement {
       }
 
       .foyer-panel {
-        /* border-left: solid 1px white; */
         color: var(--moss-color-text);
-        padding-left: 5px;
-        background: var(--moss-color-app-bg);
+        border-left: 1px solid var(--moss-color-border);
+        background: var(--moss-color-surface);
       }
 
       .indicator {

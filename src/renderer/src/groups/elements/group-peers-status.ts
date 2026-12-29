@@ -432,7 +432,7 @@ export class GroupPeersStatus extends LitElement {
 
       .agents-list {
         color: var(--moss-color-text);
-        font-size: 1.1rem;
+        font-size: 14px;
       }
 
       .agents-list span {
@@ -441,6 +441,8 @@ export class GroupPeersStatus extends LitElement {
 
       .profile {
         border-radius: 8px;
+        padding: 4px 8px;
+        font-weight: 500;
       }
 
       .profile:hover {
@@ -450,11 +452,11 @@ export class GroupPeersStatus extends LitElement {
 
       .status-indicator {
         position: absolute;
-        top: 25px;
-        left: 25px;
+        top: 27px;
+        left: 31px;
         height: 11px;
         width: 11px;
-        border: 2px solid var(--moss-color-surface-raised);
+        border: 2px solid var(--moss-color-surface);
         border-radius: 50%;
         background: #44d944; /* color-check-ignore: a status light, which reads in both schemes */
       }
@@ -465,8 +467,8 @@ export class GroupPeersStatus extends LitElement {
 
       .inactive-indicator {
         position: absolute;
-        top: 26px;
-        left: 26px;
+        top: 28px;
+        left: 32px;
         height: 9px;
         width: 9px;
         border-radius: 50%;
@@ -474,9 +476,8 @@ export class GroupPeersStatus extends LitElement {
       }
 
       .status-text {
-        margin-right: auto;
-        margin-left: auto;
-        margin-top: 8px;
+        padding: 0 8px;
+        margin-top: 4px;
         opacity: 0.6;
         font-size: 12px;
         font-style: normal;

@@ -9,11 +9,8 @@ export const COLOR_SCHEME_PREFERENCES: readonly ColorSchemePreference[] = [
   'dark',
 ];
 
-/**
- * Until every part of Moss has dark colors, the dark scheme is opt-in. The
- * plan (plans/light-dark-mode.md, Phase 6) changes this default to 'system'.
- */
-export const DEFAULT_COLOR_SCHEME_PREFERENCE: ColorSchemePreference = 'light';
+/** The game hub is designed dark. The other choices stay available in the settings. */
+export const DEFAULT_COLOR_SCHEME_PREFERENCE: ColorSchemePreference = 'dark';
 
 /**
  * The choice is stored as a plain string, not through PersistedStore, so

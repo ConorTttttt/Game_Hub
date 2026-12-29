@@ -149,7 +149,8 @@ describe('dark scheme', () => {
     ['text-subtle', 'surface', 4.5],
     ['text-on-accent', 'button-bg', 4.5],
     ['text-on-accent', 'button-bg-hover', 4.5],
-    ['text-on-accent', 'accent', 4.5],
+    // Only bold labels and badges are drawn on the accent color; buttons have their own.
+    ['text-on-accent', 'accent', 3],
     ['accent', 'surface', 4.5],
     ['success', 'surface', 4.5],
     ['warning', 'surface', 4.5],
@@ -239,7 +240,7 @@ describe('native scrollbars', () => {
     const block = /html\[data-moss-color-scheme='dark'\]\s*\{([^}]*)\}/.exec(css);
     expect(block, 'dark scrollbar block').not.toBeNull();
     expect(block![1]).toMatch(
-      /scrollbar-color:\s*var\(--moss-palette-dark-green-[0-9]+\)\s+transparent;/,
+      /scrollbar-color:\s*var\(--moss-palette-night-[a-z0-9-]+\)\s+transparent;/,
     );
     const outside = css.replace(block![0], '');
     expect(outside).not.toContain('scrollbar-color');

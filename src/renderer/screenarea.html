@@ -7,7 +7,7 @@
         var saved = new URLSearchParams(location.search).get('moss-color-scheme');
         if (saved !== 'system' && saved !== 'light' && saved !== 'dark')
           saved = localStorage.getItem('moss-color-scheme');
-        var preference = saved === 'system' || saved === 'dark' ? saved : 'light';
+        var preference = saved === 'system' || saved === 'light' ? saved : 'dark';
         var dark =
           preference === 'dark' ||
           (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);

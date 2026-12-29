@@ -14,7 +14,7 @@ import { mossStoreContext } from '../../context.js';
 import { groupStoreContext } from '../../groups/context.js';
 import type { GroupStore } from '../../groups/group-store.js';
 import type { MossStore } from '../../moss-store.js';
-import { mossStyles } from '../../shared-styles.js';
+import { hubStyles, mossStyles } from '../../shared-styles.js';
 import '../../self/profile/profile-detail.js';
 import { MAX_IN_VOICE } from '../voice-room.js';
 
@@ -146,7 +146,7 @@ export class VoiceParty extends LitElement {
       return this.renderCollapsed(members.length + (joined ? 1 : 0), joined, full);
     }
     return html`
-      <div class="section-title">${msg('Voice')}</div>
+      <div class="hub-section-title">${msg('Voice')}</div>
       ${joined
         ? this.renderMember(
             encodeHashToBase64(this._groupStore.groupClient.myPubKey),
@@ -160,7 +160,7 @@ export class VoiceParty extends LitElement {
         ? this.renderSettings()
         : html`
             <button
-              class="moss-button join"
+              class="hub-outline-button join"
               ?disabled=${full || this._joining}
               @click=${() => this.join()}
             >
@@ -173,16 +173,11 @@ export class VoiceParty extends LitElement {
 
   static styles = [
     mossStyles,
+    hubStyles,
     css`
       :host {
         display: block;
         color: var(--moss-color-text);
-      }
-
-      .section-title {
-        font-size: 12px;
-        opacity: 0.7;
-        margin-bottom: 6px;
       }
 
       .member {
@@ -202,15 +197,12 @@ export class VoiceParty extends LitElement {
       }
 
       .join {
-        display: flex;
-        align-items: center;
         justify-content: center;
-        gap: 6px;
         width: 100%;
-        box-sizing: border-box;
-        padding: 8px 0;
-        border-radius: 10px;
-        font-size: 14px;
+      }
+      .join sl-icon {
+        font-size: 16px;
+        color: var(--moss-color-accent);
       }
 
       .join:disabled {

@@ -101,13 +101,11 @@ describe('stringChoiceList values', () => {
   });
 
   it('leaves the key alone when empty, or writes null when nullable', () => {
-    expect(mergeProperties({ forum: { x: 1 } }, [categories], { 'forum/categories': [] })).toEqual(
-      { forum: { x: 1 } },
-    );
+    expect(mergeProperties({ forum: { x: 1 } }, [categories], { 'forum/categories': [] })).toEqual({
+      forum: { x: 1 },
+    });
     const nullable = { ...categories, nullable: true };
-    expect(mergeProperties({}, [nullable], { 'forum/categories': [] }).forum.categories).toBe(
-      null,
-    );
+    expect(mergeProperties({}, [nullable], { 'forum/categories': [] }).forum.categories).toBe(null);
   });
 });
 

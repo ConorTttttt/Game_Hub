@@ -125,7 +125,7 @@ export class AppletSidebarButton extends LitElement {
             <div class="row items-center">${this.renderLogo()}</div>
             ${this.collapsed
               ? html``
-              : html` <div class="name" style="margin-left: 4px;">${this.toolName.value}</div>`}
+              : html` <div class="name" style="margin-left: 10px;">${this.toolName.value}</div>`}
           </div>
         </button>
         ${this.notificationUrgency() === 'low' || !this.notificationUrgency()
@@ -153,13 +153,15 @@ export class AppletSidebarButton extends LitElement {
     mossStyles,
     css`
       :host {
-        font-size: 16px;
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
       }
 
       .btn {
         all: unset;
-        padding: 4px;
-        border-radius: 12px;
+        padding: 4px 8px;
+        border-radius: 8px;
         margin: 2px 0;
         cursor: pointer;
         position: relative;
@@ -171,7 +173,7 @@ export class AppletSidebarButton extends LitElement {
 
       .btn:focus-visible {
         border: 2px solid var(--moss-color-accent);
-        padding: 2px;
+        padding: 2px 6px;
       }
 
       .icon {

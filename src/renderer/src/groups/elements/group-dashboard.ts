@@ -1176,16 +1176,8 @@ export class GroupDashboardEl extends LitElement {
   }
 
   private _renderReadOnly(tiles: DashboardTileEntry[]) {
-    if (tiles.length === 0) {
-      return html`<div class="empty-state">
-        ${msg('No tiles on this group home yet.')}
-        ${this._amIPrivileged()
-          ? html`<span class="empty-hint"
-              >${msg('Use the pencil button in the header to add tiles.')}</span
-            >`
-          : nothing}
-      </div>`;
-    }
+    // The party overview above already fills the page of a group without tiles.
+    if (tiles.length === 0) return nothing;
     // why: gridstack rewrites the gs-* attributes of the elements it manages,
     // so a changed layout gets fresh elements instead of patched ones.
     return keyed(

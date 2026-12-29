@@ -60,7 +60,8 @@ async function openGroupHome(page: Page, groupName: string, nickname: string) {
 
 async function enterDashboardEditMode(page: Page) {
   const dashboard = page.locator('group-dashboard');
-  await expect(dashboard).toBeVisible({ timeout: 60_000 });
+  // A dashboard without tiles takes no room; the party overview shows that the page is ready.
+  await expect(page.locator('party-overview')).toBeVisible({ timeout: 60_000 });
 
   // Edit / Save / Cancel live in group-home's header row (next to Invite People
   // / Settings), not inside group-dashboard, so we look for them at page scope.

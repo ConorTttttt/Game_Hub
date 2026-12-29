@@ -33,7 +33,7 @@ import {
   decodeHashFromBase64,
   encodeHashToBase64,
 } from '@holochain/client';
-import { mdiChat, mdiContentCopy, mdiMessageCog } from '@mdi/js';
+import { mdiChat, mdiContentCopy, mdiMessageCog, mdiMessageOutline } from '@mdi/js';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import { mossStyles } from '../../shared-styles.js';
 import { hearthIcon } from '../../ui/icons.js';
@@ -556,25 +556,14 @@ export class FoyerStream extends LitElement {
       ${this.renderFoyerInfo()} ${this.renderOpenImage()}
       <div class="person-feed">
         <div class="header">
-          <div class="column">
-            <div
-              @click=${() => this._foyerInfoDialog.show()}
-              @keypress=${(e: KeyboardEvent) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  this._foyerInfoDialog.show();
-                }
-              }}
-              class="row info"
-              style="align-items: center; font-size: 1.5rem; cursor: help;"
-            >
-              ${hearthIcon()}
-            </div>
-            <span
-              >${msg('Hearth Messages:')}
-              ${this._messages ? this._messages.value.length : '0'}</span
-            >
-          </div>
-          <div style="display:flex; align-items: center; margin-right: 8px; position: relative;">
+          <button
+            class="chat-title display-font"
+            title=${msg('About this chat')}
+            @click=${() => this._foyerInfoDialog.show()}
+          >
+            <sl-icon .src=${wrapPathInSvg(mdiMessageOutline)}></sl-icon>${msg('Party Chat')}
+          </button>
+          <div style="display:flex; align-items: center; position: relative;">
             <sl-icon
               class="info notification-settings-trigger"
               .src=${wrapPathInSvg(mdiMessageCog)}
@@ -736,10 +725,31 @@ export class FoyerStream extends LitElement {
         overflow: hidden;
       }
       .header {
-        margin-top: 5px;
         display: flex;
+        flex: 0 0 auto;
         justify-content: space-between;
-        align-items: flex-start;
+        align-items: center;
+        height: 48px;
+        padding: 0 16px;
+        border-bottom: 1px solid var(--moss-color-border);
+      }
+      .chat-title {
+        all: unset;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'Space Grotesk Variable', 'Inter Variable', sans-serif;
+        letter-spacing: -0.025em;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: help;
+      }
+      .chat-title sl-icon {
+        font-size: 16px;
+        color: var(--moss-color-accent);
+      }
+      .chat-title:focus-visible {
+        outline: 2px solid var(--moss-color-accent);
       }
       .stream {
         width: 100%;

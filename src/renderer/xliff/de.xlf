@@ -26,14 +26,6 @@
   <source>ERROR</source>
   <target>FEHLER</target>
 </trans-unit>
-<trans-unit id="sfc0b466925cd2e9a">
-  <source>Tool updated.</source>
-  <target>Tool aktualisiert.</target>
-</trans-unit>
-<trans-unit id="s2610398ee33c066e">
-  <source>Failed to update Tool.</source>
-  <target>Tool-Aktualisierung fehlgeschlagen.</target>
-</trans-unit>
 <trans-unit id="sbb588bb505779122">
   <source>Feedback</source>
   <target>Feedback</target>
@@ -166,26 +158,6 @@
   <source>Details</source>
   <target>Details</target>
 </trans-unit>
-<trans-unit id="se40280a068167fdf">
-  <source>all tools</source>
-  <target>alle Tools</target>
-</trans-unit>
-<trans-unit id="s5fdf96ff10989e29">
-  <source>+ Add to Group</source>
-  <target>+ Zur Gruppe hinzufügen</target>
-</trans-unit>
-<trans-unit id="s82665b2ffabc9c0a">
-  <source>Website</source>
-  <target>Webseite</target>
-</trans-unit>
-<trans-unit id="s87bae2710b2492c3">
-  <source>Contact</source>
-  <target>Kontakt</target>
-</trans-unit>
-<trans-unit id="s571a486a72782024">
-  <source>Published by:</source>
-  <target>Veröffentlicht von:</target>
-</trans-unit>
 <trans-unit id="sd05405ee1ffc6ddd">
   <source>Add to Pocket</source>
   <target>Zur Tasche hinzufügen</target>
@@ -270,14 +242,6 @@
   <source>Copy</source>
   <target>Kopieren</target>
 </trans-unit>
-<trans-unit id="s7be45b1c52747d13">
-  <source>No tools yet.</source>
-  <target>Noch keine Tools.</target>
-</trans-unit>
-<trans-unit id="s477a2fd64cff5b47">
-  <source>add a tool</source>
-  <target>ein Tool hinzufügen</target>
-</trans-unit>
 <trans-unit id="sf753462fb5ec0f72">
   <source>Error fetching the group profile</source>
   <target>Fehler beim Abrufen des Gruppenprofils</target>
@@ -297,18 +261,6 @@
 <trans-unit id="s06d3f0cf967e308e">
   <source>This is peer's public key. Use it to confirm the identity of the profile.</source>
   <target>Dies ist der öffentliche Schlüssel des Peers. Verwenden Sie ihn, um die Identität des Profils zu bestätigen.</target>
-</trans-unit>
-<trans-unit id="sc7c6cffb1c2355c7">
-  <source>Your Peers</source>
-  <target>Ihre Peers</target>
-</trans-unit>
-<trans-unit id="sabf0e099159a8caa">
-  <source>online</source>
-  <target>online</target>
-</trans-unit>
-<trans-unit id="sc26501e3ade7da3c">
-  <source>Tools</source>
-  <target>Tools</target>
 </trans-unit>
 <trans-unit id="s73a44d1204f9383e">
   <source>Add a new tool for the group</source>
@@ -381,10 +333,6 @@
 <trans-unit id="sd6620673dc924b12">
   <source>Failed to update group profile.</source>
   <target>Gruppenprofil konnte nicht aktualisiert werden.</target>
-</trans-unit>
-<trans-unit id="s8b0432eecbd8b034">
-  <source>Update</source>
-  <target>Aktualisieren</target>
 </trans-unit>
 <trans-unit id="s894309352d8be05c">
   <source>Error deleting the custom view</source>
@@ -946,29 +894,9 @@
   <source>Back</source>
   <target>Zuruck</target>
 </trans-unit>
-<trans-unit id="s030b3a4396f2b7ff">
-  <source>Moss development is in alpha stage. We highly appreciate active feedback.</source>
-  <target>Moss befindet sich in der Alpha-Phase. Wir freuen uns sehr über aktives Feedback.</target>
-</trans-unit>
-<trans-unit id="s476d01fc816de04c">
-  <source>If you are encountering a problem and are familiar with Github, you can</source>
-  <target>Wenn Sie ein Problem haben und mit Github vertraut sind, können Sie</target>
-</trans-unit>
-<trans-unit id="sc17269a64b255817">
-  <source>create an issue on Github</source>
-  <target>ein Issue auf Github erstellen</target>
-</trans-unit>
-<trans-unit id="s51811537b64de77a">
-  <source>If you have more general feedback or are not familiar with Github, you can write to the following email address:</source>
-  <target>Wenn Sie allgemeineres Feedback haben oder mit Github nicht vertraut sind, können Sie an folgende E-Mail-Adresse schreiben:</target>
-</trans-unit>
 <trans-unit id="sb5137a7885462e4e">
   <source>Installing...</source>
   <target>Wird installiert...</target>
-</trans-unit>
-<trans-unit id="sd3dd70be26a25f83">
-  <source>Updating Tool...</source>
-  <target>Tool wird aktualisiert...</target>
 </trans-unit>
 <trans-unit id="sbcd75c9c2a54295f">
   <source>The group creator is the initial Steward. Only Stewards can edit the group profile, add and remove Tools and add additional Stewards.</source>
@@ -1121,18 +1049,6 @@
 <trans-unit id="sa001c7eb0d28aaec">
   <source>This screenshot and text, along with Moss version and OS info, will be added as a public GitHub issue to the</source>
   <target>Dieser Screenshot und Text sowie die Moss-Version und OS-Informationen werden als öffentliches GitHub-Issue zum</target>
-</trans-unit>
-<trans-unit id="sed6fca73e1adda45">
-  <source>Design Feedback Mode</source>
-  <target>Design-Feedback-Modus</target>
-</trans-unit>
-<trans-unit id="sdd3888e4a6dbb0b7">
-  <source>You can also enable or disable this mode in Settings &gt; Feedback.</source>
-  <target>Sie können diesen Modus auch in Einstellungen &gt; Feedback aktivieren oder deaktivieren.</target>
-</trans-unit>
-<trans-unit id="s415e501370e4f1e4">
-  <source>Other Ways to Give Feedback</source>
-  <target>Andere Möglichkeiten, Feedback zu geben</target>
 </trans-unit>
 <trans-unit id="s08a64b07b54df8d4">
   <source>by</source>
@@ -1302,163 +1218,13 @@
   <source>High = OS notification, Medium = systray, Low = feed only</source>
   <target>Hoch = Systembenachrichtigung, Mittel = Taskleiste, Niedrig = nur Feed</target>
 </trans-unit>
-<trans-unit id="s81023d00acf4c745">
-  <source>Ah, this wonderful 
-P2P world!</source>
-  <target>Ah, diese wunderbare
-P2P-Welt!</target>
-</trans-unit>
-<trans-unit id="sbea79f14f05cd325">
-  <source>Good morning, 
-you early-bird!</source>
-  <target>Guten Morgen,
-du Frühaufsteher!</target>
-</trans-unit>
-<trans-unit id="sfe9da2e4fabe48a7">
-  <source>Good morning,
- beautiful human!</source>
-  <target>Guten Morgen,
- wunderbarer Mensch!</target>
-</trans-unit>
-<trans-unit id="s1b1be7d5b942bfd5">
-  <source>Welcome back, 
-beautiful human!</source>
-  <target>Willkommen zurück,
-wunderbarer Mensch!</target>
-</trans-unit>
-<trans-unit id="s2341b57b43fa7a22">
-  <source>The best part of the day 
-starts now</source>
-  <target>Der beste Teil des Tages
-beginnt jetzt</target>
-</trans-unit>
-<trans-unit id="sb0924356e720530f">
-  <source>Used in:</source>
-  <target>Verwendet in:</target>
-</trans-unit>
-<trans-unit id="s5ceed5d063b51b2a">
-  <source>New Moss Sprouted!</source>
-  <target>Neues Moss ist gewachsen!</target>
-</trans-unit>
-<trans-unit id="s7d2dbe7bf898856e">
-  <source>A new release of Moss with exciting features and improvements.</source>
-  <target>Eine neue Version von Moss mit aufregenden Funktionen und Verbesserungen.</target>
-</trans-unit>
-<trans-unit id="s5671fb95bc3d5b04">
-  <source>Update now</source>
-  <target>Jetzt aktualisieren</target>
-</trans-unit>
-<trans-unit id="s0c63ff1e35553045">
-  <source>No Tool updates available.</source>
-  <target>Keine Tool-Updates verfügbar.</target>
-</trans-unit>
-<trans-unit id="sdb071f2c9c3b62a9">
-  <source>More life wisdom.</source>
-  <target>Mehr Lebensweisheiten.</target>
-</trans-unit>
-<trans-unit id="sd65bfa5fe5f7127a">
-  <source>No notifications yet...</source>
-  <target>Noch keine Benachrichtigungen...</target>
-</trans-unit>
-<trans-unit id="s0270a627f469fd72">
-  <source>Unknown Group</source>
-  <target>Unbekannte Gruppe</target>
-</trans-unit>
 <trans-unit id="s41142754e22041a0">
   <source>Open asset in sidebar</source>
   <target>Asset in Seitenleiste öffnen</target>
 </trans-unit>
-<trans-unit id="s650638ab4e014763">
-  <source>Open in <x id="0" equiv-text="${name}"/> ↗</source>
-  <target>Öffnen in <x id="0" equiv-text="${name}"/> ↗</target>
-</trans-unit>
-<trans-unit id="sdd7749b3a33b2112">
-  <source>Open in Group ↗</source>
-  <target>In Gruppe öffnen ↗</target>
-</trans-unit>
-<trans-unit id="sd4132dcfb97806e6">
-  <source>Software updates</source>
-  <target>Software-Updates</target>
-</trans-unit>
-<trans-unit id="s6b70c8c339cff1ab">
-  <source>General notifications</source>
-  <target>Allgemeine Benachrichtigungen</target>
-</trans-unit>
-<trans-unit id="sb63746081fd71985">
-  <source>All streams</source>
-  <target>Alle Streams</target>
-</trans-unit>
-<trans-unit id="s79e8cc71a5975b04">
-  <source>Message</source>
-  <target>Nachricht</target>
-</trans-unit>
-<trans-unit id="sbdeedc1c60306b35">
-  <source>Messages</source>
-  <target>Nachrichten</target>
-</trans-unit>
-<trans-unit id="s22c7a36f572f4655">
-  <source>Mention</source>
-  <target>Erwähnung</target>
-</trans-unit>
-<trans-unit id="sb718ee133c3c3fb8">
-  <source>Artefacts graph</source>
-  <target>Artefakte-Graph</target>
-</trans-unit>
-<trans-unit id="s895db9f1c2bbc012">
-  <source>Experimental features</source>
-  <target>Experimentelle Funktionen</target>
-</trans-unit>
-<trans-unit id="s0218af3f7efc5872">
-  <source>Moss news</source>
-  <target>Moss-Neuigkeiten</target>
-</trans-unit>
-<trans-unit id="s086799ff5eb061eb">
-  <source>Mark section as read</source>
-  <target>Bereich als gelesen markieren</target>
-</trans-unit>
-<trans-unit id="s4ce6531fbfddd605">
-  <source>read</source>
-  <target>gelesen</target>
-</trans-unit>
-<trans-unit id="sb5d1c3e0fa747687">
-  <source>Mark as unread</source>
-  <target>Als ungelesen markieren</target>
-</trans-unit>
-<trans-unit id="s951a80954fdc37c7">
-  <source>Hide previously read</source>
-  <target>Bereits gelesene ausblenden</target>
-</trans-unit>
-<trans-unit id="s8f9c23bfdd2e396e">
-  <source>Show previously read</source>
-  <target>Bereits gelesene anzeigen</target>
-</trans-unit>
-<trans-unit id="s2c2d7d80ea446b04">
-  <source>What's new?</source>
-  <target>Was ist neu?</target>
-</trans-unit>
-<trans-unit id="s2381cae9270b356a">
-  <source>What's new in</source>
-  <target>Was ist neu in</target>
-</trans-unit>
-<trans-unit id="s1d5e60e7f0a4c151">
-  <source>Enable Design Feedback Mode to capture screenshots and submit visual feedback directly from anywhere in the app. A feedback button will appear in the top-left corner, allowing you to select any area of the screen and describe your feedback.</source>
-  <target>Aktiviere den Design-Feedback-Modus, um Screenshots aufzunehmen und visuelles Feedback direkt von überall in der App zu senden. Ein Feedback-Button erscheint in der oberen linken Ecke, mit dem du einen beliebigen Bereich des Bildschirms auswählen und dein Feedback beschreiben kannst.</target>
-</trans-unit>
 <trans-unit id="s67531f2cb14d3843">
   <source>Enable Design Feedback Mode to show a feedback button in the top-left corner. Click it to capture a screenshot of any area and submit feedback.</source>
   <target>Aktiviere den Design-Feedback-Modus, um einen Feedback-Button in der oberen linken Ecke anzuzeigen. Klicke darauf, um einen Screenshot eines beliebigen Bereichs aufzunehmen und Feedback zu senden.</target>
-</trans-unit>
-<trans-unit id="sb2edfc16609b1d38">
-  <source>Tested and loved tools.</source>
-  <target>Getestete und beliebte Tools.</target>
-</trans-unit>
-<trans-unit id="s3f63b56db2890a16">
-  <source>stable</source>
-  <target>stabil</target>
-</trans-unit>
-<trans-unit id="s0d5068c705840404">
-  <source>Fun, but may glitch!</source>
-  <target>Spaßig, aber möglicherweise fehlerhaft!</target>
 </trans-unit>
 <trans-unit id="s3fda3900b698c27f">
   <source>experimental</source>
@@ -1531,10 +1297,6 @@ beginnt jetzt</target>
 <trans-unit id="s43bda70697c53bfb">
   <source>Warning: DNA hash mismatch. The UI may not work correctly with the current data.</source>
   <target>Warnung: DNA-Hash stimmt nicht überein. Die Benutzeroberfläche funktioniert möglicherweise nicht korrekt mit den aktuellen Daten.</target>
-</trans-unit>
-<trans-unit id="s2a4c6fb23c866eb1">
-  <source>Contact a steward to add tools to this group.</source>
-  <target>Wende dich an einen Verwalter, um Tools zu dieser Gruppe hinzuzufügen.</target>
 </trans-unit>
 <trans-unit id="sfbc572878dce8881">
   <source>Reading group profile...</source>
@@ -1676,14 +1438,6 @@ beginnt jetzt</target>
   <source>Done.</source>
   <target>Fertig.</target>
 </trans-unit>
-<trans-unit id="s29f3ebb63de0fcf2">
-  <source>No update available.</source>
-  <target>Kein Update verfügbar.</target>
-</trans-unit>
-<trans-unit id="s0b9e8f89ec95e3bb">
-  <source>Update failed (see console for details).</source>
-  <target>Update fehlgeschlagen (siehe Konsole für Details).</target>
-</trans-unit>
 <trans-unit id="sd947928196d52aa4">
   <source>Add List</source>
   <target>Liste hinzufügen</target>
@@ -1783,14 +1537,6 @@ beginnt jetzt</target>
 <trans-unit id="s256cb9ca5cacfc88">
   <source>Confirm Reset</source>
   <target>Zurücksetzen bestätigen</target>
-</trans-unit>
-<trans-unit id="s2d257675024acff2">
-  <source>Cannot update Tool from distribution type other than 'web2-tool-list'</source>
-  <target>Tool kann nicht von einem anderen Distributionstyp als 'web2-tool-list' aktualisiert werden</target>
-</trans-unit>
-<trans-unit id="s7c6ddb11656cc241">
-  <source>Update all <x id="0" equiv-text="${updateCount}"/></source>
-  <target>Alle <x id="0" equiv-text="${updateCount}"/> aktualisieren</target>
 </trans-unit>
 <trans-unit id="s0015d648b3decb5a">
   <source>Checking permission type...</source>
@@ -1907,14 +1653,6 @@ beginnt jetzt</target>
 <trans-unit id="s0b0cd8805629de97">
   <source>Asset tiles can only be deleted and re-picked.</source>
   <target>Asset-Kacheln können nur gelöscht und neu ausgewählt werden.</target>
-</trans-unit>
-<trans-unit id="sdfaf0b5a53266736">
-  <source>No tiles on this group home yet.</source>
-  <target>Noch keine Kacheln auf dieser Gruppenstartseite.</target>
-</trans-unit>
-<trans-unit id="s388775fe290b928e">
-  <source>Use the pencil button in the header to add tiles.</source>
-  <target>Verwende den Stift-Button in der Kopfzeile, um Kacheln hinzuzufügen.</target>
 </trans-unit>
 <trans-unit id="seb779a76fa43446c">
   <source>Markdown</source>
@@ -2063,14 +1801,6 @@ beginnt jetzt</target>
 <trans-unit id="sdc5f061efb77eec7">
   <source>Name (Z–A)</source>
   <target>Name (Z–A)</target>
-</trans-unit>
-<trans-unit id="s6ce0cb19e201b153">
-  <source>Tag</source>
-  <target>Tag</target>
-</trans-unit>
-<trans-unit id="s750b854e0b9e8895">
-  <source>All tags</source>
-  <target>Alle Tags</target>
 </trans-unit>
 <trans-unit id="s727816ed3061a25d">
   <source>this tool</source>
@@ -3460,10 +3190,6 @@ beginnt jetzt</target>
   <source>Add <x id="0" equiv-text="${theme.definition.name}"/> to My Themes</source>
   <target><x id="0" equiv-text="${theme.definition.name}"/> zu „Meine Themes“ hinzufügen</target>
 </trans-unit>
-<trans-unit id="sc0672135930a14f0">
-  <source>Library</source>
-  <target>Bibliothek</target>
-</trans-unit>
 <trans-unit id="se757a0691e4629d3">
   <source>Themes</source>
   <target>Themes</target>
@@ -3904,10 +3630,6 @@ beginnt jetzt</target>
   <source>The Hearth does not catch up on messages sent while you were away</source>
   <target>Der Kamin holt Nachrichten aus deiner Abwesenheit nicht nach</target>
 </trans-unit>
-<trans-unit id="s790629753b47b693">
-  <source>Hearth Messages:</source>
-  <target>Kamin-Nachrichten:</target>
-</trans-unit>
 <trans-unit id="s1f57a1c3bfd907b1">
   <source>Hearth</source>
   <target>Kamin</target>
@@ -4289,21 +4011,9 @@ beginnt jetzt</target>
                     <x id="0" equiv-text="&lt;a href=&quot;https://github.com/lightningrodlabs/moss/blob/main/services/turn-broker/README.md&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;"/>turn-broker README<x id="1" equiv-text="&lt;/a&gt;"/>.</source>
   <target>Um einen eigenen Broker zu betreiben, lies die <x id="0" equiv-text="&lt;a href=&quot;https://github.com/lightningrodlabs/moss/blob/main/services/turn-broker/README.md&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;"/>turn-broker-README<x id="1" equiv-text="&lt;/a&gt;"/>.</target>
 </trans-unit>
-<trans-unit id="s1826d7b05df57657">
-  <source>My Moss</source>
-  <target>Mein Moss</target>
-</trans-unit>
-<trans-unit id="s16808acdc4aadf93">
-  <source>Unified views</source>
-  <target>Einheitliche Ansichten</target>
-</trans-unit>
 <trans-unit id="se96e53cac510154d">
   <source>Unified view available</source>
   <target>Einheitliche Ansicht verfügbar</target>
-</trans-unit>
-<trans-unit id="s8a82446de6cde4a8">
-  <source>My Moss: new feedback replies</source>
-  <target>Mein Moss: neue Antworten auf Feedback</target>
 </trans-unit>
 <trans-unit id="scb3b4609cba7e2fc">
   <source>Failed to resume (see console for details).</source>
@@ -4509,14 +4219,6 @@ beginnt jetzt</target>
   <source>This asset cannot be loaded until you join the Tool that created it.</source>
   <target>Dieses Element kann erst geladen werden, wenn du dem Tool beitrittst, das es erstellt hat.</target>
 </trans-unit>
-<trans-unit id="se09cc6faba4e1d90">
-  <source><x id="0" equiv-text="${toolName}"/>: in 1 group</source>
-  <target><x id="0" equiv-text="${toolName}"/>: in 1 Gruppe</target>
-</trans-unit>
-<trans-unit id="s9898d740dec76596">
-  <source><x id="0" equiv-text="${toolName}"/>: in <x id="1" equiv-text="${count}"/> groups</source>
-  <target><x id="0" equiv-text="${toolName}"/>: in <x id="1" equiv-text="${count}"/> Gruppen</target>
-</trans-unit>
 <trans-unit id="s1df1e1fa437345e7">
   <source>Joining Tool</source>
   <target>Tool wird beigetreten</target>
@@ -4600,10 +4302,6 @@ beginnt jetzt</target>
 <trans-unit id="sf566be1b21868342">
   <source>Add v<x id="0" equiv-text="${version.version}"/> to Group</source>
   <target>v<x id="0" equiv-text="${version.version}"/> zur Gruppe hinzufügen</target>
-</trans-unit>
-<trans-unit id="s3581a353eeba6130">
-  <source>downloaded</source>
-  <target>heruntergeladen</target>
 </trans-unit>
 <trans-unit id="s1d7679b1b0319224">
   <source>This group has no Tools yet. Go to the Library (the </source>
@@ -4737,10 +4435,6 @@ beginnt jetzt</target>
   <source>Search</source>
   <target>Suche</target>
 </trans-unit>
-<trans-unit id="s5806de11e70d6467">
-  <source>Pocket</source>
-  <target>Tasche</target>
-</trans-unit>
 <trans-unit id="sf07e54100da8a3f0">
   <source>to search</source>
   <target>um zu suchen</target>
@@ -4824,6 +4518,122 @@ beginnt jetzt</target>
 <trans-unit id="s47a9f592c61daa59">
   <source>Voice</source>
   <target>Sprachchat</target>
+</trans-unit>
+<trans-unit id="sf7662fa36eca271d">
+  <source>Game Store: new feedback replies</source>
+  <target>Game Store: neue Antworten auf Feedback</target>
+</trans-unit>
+<trans-unit id="sbbed520f836cedeb">
+  <source>Your settings</source>
+  <target>Deine Einstellungen</target>
+</trans-unit>
+<trans-unit id="s94800802404af24a">
+  <source>Party overview</source>
+  <target>Party-Übersicht</target>
+</trans-unit>
+<trans-unit id="sf54a6e3af940f9b6">
+  <source>Installed games</source>
+  <target>Installierte Spiele</target>
+</trans-unit>
+<trans-unit id="se4692ecea5ba30d6">
+  <source>Add game</source>
+  <target>Spiel hinzufügen</target>
+</trans-unit>
+<trans-unit id="sa5a8db33156af720">
+  <source>About this chat</source>
+  <target>Über diesen Chat</target>
+</trans-unit>
+<trans-unit id="s5c7d7c8ad688b9db">
+  <source>Party Chat</source>
+  <target>Party-Chat</target>
+</trans-unit>
+<trans-unit id="sd1366161bc81c8a3">
+  <source>No games yet</source>
+  <target>Noch keine Spiele</target>
+</trans-unit>
+<trans-unit id="sce5c02559ed9ac61">
+  <source>Add one from the store, and everyone in the party can play it.</source>
+  <target>Füge eines aus dem Store hinzu, und alle in der Party können es spielen.</target>
+</trans-unit>
+<trans-unit id="s11619ecfbe450b07">
+  <source>Games that are added to this party appear here.</source>
+  <target>Spiele, die dieser Party hinzugefügt werden, erscheinen hier.</target>
+</trans-unit>
+<trans-unit id="s8b6f619ae7d130f5">
+  <source>Shared gaming party</source>
+  <target>Gemeinsame Spiele-Party</target>
+</trans-unit>
+<trans-unit id="s57dd3092c45512d1">
+  <source>Install from store</source>
+  <target>Aus dem Store installieren</target>
+</trans-unit>
+<trans-unit id="s32df7d37a4634546">
+  <source>Quick Jump...</source>
+  <target>Schnellsuche...</target>
+</trans-unit>
+<trans-unit id="s6196153c4b0c1ea0">
+  <source>Install</source>
+  <target>Installieren</target>
+</trans-unit>
+<trans-unit id="se0dfb5940950889b">
+  <source>Newest game</source>
+  <target>Neuestes Spiel</target>
+</trans-unit>
+<trans-unit id="se48765646cef6a72">
+  <source>Newest release</source>
+  <target>Neueste Veröffentlichung</target>
+</trans-unit>
+<trans-unit id="s201829e116be653d">
+  <source>In library</source>
+  <target>In der Bibliothek</target>
+</trans-unit>
+<trans-unit id="sf993bb199fefbe04">
+  <source>All</source>
+  <target>Alle</target>
+</trans-unit>
+<trans-unit id="se32ddb0a9cd4181d">
+  <source>Showing <x id="0" equiv-text="${shown}"/> of <x id="1" equiv-text="${total}"/></source>
+  <target><x id="0" equiv-text="${shown}"/> von <x id="1" equiv-text="${total}"/></target>
+</trans-unit>
+<trans-unit id="sbb1e05561a739ec6">
+  <source>This game is not running in the party. Open the party to start it.</source>
+  <target>Dieses Spiel läuft in der Party nicht. Öffne die Party, um es zu starten.</target>
+</trans-unit>
+<trans-unit id="sa04dbf2a6e8b0e6e">
+  <source>No game matches the filter.</source>
+  <target>Kein Spiel passt zum Filter.</target>
+</trans-unit>
+<trans-unit id="sd3e25ce121cd415f">
+  <source>Your parties have no games yet. Install one from the store.</source>
+  <target>Deine Partys haben noch keine Spiele. Installiere eines aus dem Store.</target>
+</trans-unit>
+<trans-unit id="s856668aa4c7802ce">
+  <source>Game Store</source>
+  <target>Game Store</target>
+</trans-unit>
+<trans-unit id="sb46e9c3b5ea5bc46">
+  <source>Installed Library</source>
+  <target>Installierte Bibliothek</target>
+</trans-unit>
+<trans-unit id="s0d7ba2a29a2cda6c">
+  <source>Game Hub</source>
+  <target>Game Hub</target>
+</trans-unit>
+<trans-unit id="s99fa943a22c13e67">
+  <source>Browse</source>
+  <target>Stöbern</target>
+</trans-unit>
+<trans-unit id="s2ca7699f7c5a4996">
+  <source>Manage</source>
+  <target>Verwalten</target>
+</trans-unit>
+<trans-unit id="s9b821f09824bb753">
+  <source>Peer-to-peer game catalogue</source>
+  <target>Peer-to-Peer-Spielekatalog</target>
+</trans-unit>
+<trans-unit id="s7af128453cb4119c">
+  <source>Filter titles...</source>
+  <target>Titel filtern...</target>
 </trans-unit>
 </body>
 </file>

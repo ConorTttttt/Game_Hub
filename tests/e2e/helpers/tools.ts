@@ -21,12 +21,10 @@ export type InstallToolOptions = {
 };
 
 /**
- * Open the in-app Library with its button in the top right corner of the home
- * page (see home-actions.ts).
+ * Open the Game Store, which is the home page.
  */
 export async function openToolLibrary(page: Page) {
   await goHome(page);
-  await page.getByRole('button', { name: 'Library', exact: true }).click();
   // why: tool-library fetches curation lists asynchronously in firstUpdated;
   // wait for at least one tool card before we try to click one.
   await expect(page.locator('installable-tools')).toBeVisible({ timeout: 30_000 });
@@ -51,7 +49,11 @@ export async function installToolFromLibrary(page: Page, opts: InstallToolOption
 export async function openInstallDialog(page: Page, opts: InstallToolOptions) {
   await openToolLibrary(page);
   // Click the tool card by title — opens the tool detail dialog (library-tool-details).
-  await page.getByText(opts.toolName, { exact: false }).first().click();
+  await page
+    .locator('installable-tools .tool-title')
+    .filter({ hasText: opts.toolName })
+    .first()
+    .click();
   // why: target the dialog's <select-group> rather than the hover-only one
   // on the card itself. The card's select-group has class="show-on-hover"
   // (visibility: hidden until hover); the dialog's one is always visible.
@@ -89,7 +91,9 @@ export async function submitInstallDialog(page: Page, installOptions: Record<str
  * Returns a FrameLocator for the iframe contents.
  */
 export async function openToolInGroup(page: Page, toolName: string): Promise<FrameLocator> {
+  // The store has buttons of the same name, for example the title of the card.
   await page
+    .locator('group-area-sidebar')
     .getByRole('button', { name: new RegExp(toolName, 'i') })
     .first()
     .click();

@@ -30,21 +30,19 @@ import { GroupStore } from '../../groups/group-store.js';
 import { amIPrivileged } from '../../groups/accountability-utils.js';
 import { AppletStore } from '../../applets/applet-store.js';
 import { toolNameFromStatus } from '../../applets/tool-name.js';
-import { mossStyles } from '../../shared-styles.js';
+import { hubStyles, mossStyles } from '../../shared-styles.js';
+import { wrapPathInSvg } from '@holochain-open-dev/elements';
+import { mdiViewGridOutline } from '@mdi/js';
+
 import { PersistedStore } from '../../persisted-store.js';
 
 import '../../groups/elements/group-peers-status.js';
 import './applet-sidebar-button.js';
 import '../../applets/elements/applet-logo-raw.js';
 import {
-  chevronSingleUpIcon,
-  chevronSingleDownIcon,
   chevronDoubleLeftIcon,
   chevronDoubleRightIcon,
-  circleHalfIcon,
   plusIcon,
-  closeIcon,
-  personPlusIcon,
   questionMarkInfoIcon,
   activateToolIcon,
   rebootIcon,
@@ -62,7 +60,6 @@ import {
 import { MossDialog } from '../../ui/moss-dialog.js';
 import '../../groups/elements/settings/inactive-tools-dialog.js';
 import '../../voice/elements/voice-party.js';
-import '../../groups/elements/invite/invite-people-dialog.js';
 import { conductorErrorMessage } from '../../conductor-error-message.js';
 
 // Sidebar for the applet instances of a group
@@ -136,9 +133,6 @@ export class GroupAppletsSidebar extends LitElement {
 
   @query('#member-profile')
   _memberProfileDialog!: MossDialog;
-
-  @query('invite-people-dialog')
-  inviteMemberDialog: any;
 
   @query('inactive-tools-dialog')
   inactiveToolsDialog: any;
@@ -295,8 +289,9 @@ export class GroupAppletsSidebar extends LitElement {
     return this._collapsed.value;
   }
 
-  @state()
-  onlinePeersCollapsed: boolean = false;
+  updated() {
+    this.toggleAttribute('collapsed', !!this.collapsed);
+  }
 
   amIPrivileged(): boolean {
     return (
@@ -462,7 +457,7 @@ export class GroupAppletsSidebar extends LitElement {
               ? '35px'
               : '32px'}; width: ${this.collapsed
               ? '35px'
-              : '170px'}; margin: 3px 0; --border-radius: 12px;"
+              : '100%'}; margin: 3px 0; --border-radius: 12px;"
             effect="pulse"
           ></sl-skeleton>
           <sl-skeleton
@@ -470,7 +465,7 @@ export class GroupAppletsSidebar extends LitElement {
               ? '35px'
               : '32px'}; width: ${this.collapsed
               ? '35px'
-              : '170px'}; margin: 3px 0; --border-radius: 12px;"
+              : '100%'}; margin: 3px 0; --border-radius: 12px;"
             effect="pulse"
           ></sl-skeleton>
           <sl-skeleton
@@ -478,7 +473,7 @@ export class GroupAppletsSidebar extends LitElement {
               ? '35px'
               : '32px'}; width: ${this.collapsed
               ? '35px'
-              : '170px'}; margin: 3px 0; --border-radius: 12px;"
+              : '100%'}; margin: 3px 0; --border-radius: 12px;"
             effect="pulse"
           ></sl-skeleton> `;
       case 'error':
@@ -490,62 +485,10 @@ export class GroupAppletsSidebar extends LitElement {
         ></display-error>`;
       case 'complete': {
         const noRunning = this._groupApplets.value.value.size === 0;
-        // When nothing is running but there are tools to activate or re-enable,
-        // skip the "No tools yet" pane — the dimmed entries and the "+" button
-        // cover this case.
-        if (noRunning && this.hasInactiveOrDisabledTools()) {
-          return html``;
-        }
-        // Truly no tools in this group yet (uninstalled/activatable don't count).
-        if (noRunning && this.groupProfileIsKnown()) {
-          if (this.collapsed) return html``;
-          return html`
-            <div
-              class="column items-center"
-              style="background: var(--moss-color-surface-hover); border-radius: 12px; padding: 6px;"
-              @click=${() => {
-                if (this.amIPrivileged()) {
-                  this.dispatchEvent(
-                    new CustomEvent('add-tool-requested', {
-                      detail: { groupHash: this._groupStore.groupDnaHash },
-                      bubbles: false,
-                      composed: true,
-                    }),
-                  );
-                }
-              }}
-            >
-              <div style="text-align: center; margin-bottom: 10px;">${msg('No tools yet.')}</div>
-              ${this.amIPrivileged()
-                ? html`<button
-                    class="moss-button flex flex-1"
-                    style="padding-top: 10px; padding-bottom: 10px; border-radius: 10px; width: 120px; font-size: 16px;"
-                  >
-                    <div class="flex- flex-1">+ ${msg('add a tool')}</div>
-                  </button>`
-                : html`<div style="text-align: center; font-size: 14px; opacity: 0.8;">
-                    ${msg('Contact a steward to add tools to this group.')}
-                  </div>`}
-            </div>
-          `;
-        }
+        if (noRunning) return html``;
         return this.renderAppletButtons(this._groupApplets.value.value);
       }
     }
-  }
-
-  /**
-   * Whether this group has any tools that aren't currently running but could be
-   * surfaced as dimmed sidebar entries — peer-installed tools to activate, or
-   * locally-disabled tools to re-enable.
-   */
-  private hasInactiveOrDisabledTools(): boolean {
-    const activatable = this.numUnjoinedTools() ?? 0;
-    const disabled =
-      this._disabledApplets.value.status === 'complete'
-        ? this._disabledApplets.value.value.size
-        : 0;
-    return activatable > 0 || disabled > 0;
   }
 
   renderHomeNotificationBadge() {
@@ -576,47 +519,6 @@ export class GroupAppletsSidebar extends LitElement {
         ${count}
       </div>
     `;
-  }
-
-  renderGroupLogo() {
-    switch (this._groupProfile.value.status) {
-      case 'pending':
-        return html`<sl-skeleton
-          style="height: var(--size, ${this.collapsed ? '35px' : '28px'}); width: var(--size, ${this
-            .collapsed
-            ? '35px'
-            : '28px'}); --border-radius: 8px"
-          effect="pulse"
-        ></sl-skeleton> `;
-      case 'complete':
-        return html`
-          ${this._groupProfile.value.value[0]?.icon_src
-            ? html`<img
-                class="icon ${this.collapsed ? 'icon-large' : ''}"
-                .src=${this._groupProfile.value.value[0].icon_src}
-                alt=${`${this._groupProfile.value.value[0].name} group icon`}
-              />`
-            : html`<div
-                class="column center-content icon"
-                style="background: var(--moss-color-text-subtle); color: var(--moss-color-text-on-accent);"
-              >
-                ?
-              </div>`}
-        `;
-      case 'error':
-        console.error('Failed to fetch group profile: ', this._groupProfile.value.error);
-        return html`<display-error
-          tooltip
-          .headline=${msg('Error fetching the group profile')}
-          .error=${this._groupProfile.value.error}
-        ></display-error>`;
-    }
-  }
-
-  groupProfileIsKnown(): boolean {
-    return (
-      this._groupProfile.value.status === 'complete' && !!this._groupProfile.value.value[0]?.name
-    );
   }
 
   groupName() {
@@ -706,42 +608,14 @@ export class GroupAppletsSidebar extends LitElement {
     return this.inactiveToolsDialog?.hasInactiveTools() ?? false;
   }
 
-  renderInviteSection() {
-    switch (this._groupProfile.value.status) {
-      case 'pending':
-        return msg('Loading...');
-      case 'complete':
-        const [groupProfile, modifiers] = this._groupProfile.value.value;
-        if (!groupProfile) {
-          return `Profile not found...`;
-        }
-        return html`
-          <invite-people-dialog
-            .groupProfile=${groupProfile}
-            .modifiers=${modifiers}
-          ></invite-people-dialog>
-
-          ${this.amIPrivileged()
-            ? html`
-                <button
-                  class="moss-button"
-                  style="padding: 10px 0; margin: 40px 6px 6px 6px;"
-                  variant="primary"
-                  @click=${() => {
-                    this.inviteMemberDialog?.show();
-                  }}
-                >
-                  <div class="row center-content items-center;">
-                    <div class="column">${personPlusIcon(25)}</div>
-                    <div style="font-size: 16px; margin-left: 5px;">${msg('Invite People')}</div>
-                  </div>
-                </button>
-              `
-            : html``}
-        `;
-      case 'error':
-        return 'ERROR';
+  private showMember(member: AgentAndTzOffset) {
+    const me = encodeHashToBase64(this._groupStore.groupClient.myPubKey);
+    if (me === encodeHashToBase64(member.agent)) {
+      this.dispatchEvent(new CustomEvent('my-profile-clicked', { composed: true }));
+      return;
     }
+    this._selectedAgent = member;
+    this._memberProfileDialog.show();
   }
 
   /**
@@ -947,60 +821,37 @@ export class GroupAppletsSidebar extends LitElement {
           );
         }}
       ></inactive-tools-dialog>
-      ${!this.onlinePeersCollapsed
+      <moss-dialog
+        width="670px"
+        class="gradient"
+        headerAlign="center"
+        id="member-profile"
+        noHeader="true"
+        style="position: relative;"
+      >
+        <div slot="content">${this._selectedAgent ? this.renderMemberProfile() : ``}</div>
+      </moss-dialog>
+      ${this.collapsed
         ? ''
         : html`
-            <moss-dialog
-              width="670px"
-              class="gradient"
-              headerAlign="center"
-              id="member-profile"
-              noHeader="true"
-              style="position: relative;"
-            >
-              <div slot="content">${this._selectedAgent ? this.renderMemberProfile() : ``}</div>
-            </moss-dialog>
-            <div class="column online-list" style="${this.collapsed ? 'left:60px' : ''}">
-              <div class="row" style="position: absolute;right: 3px;">
-                <button
-                  class="btn"
-                  @click=${() => (this.onlinePeersCollapsed = !this.onlinePeersCollapsed)}
-                  style="margin-left: auto"
-                >
-                  ${closeIcon(18)}
-                </button>
-              </div>
-              <group-peers-status
-                @profile-selected=${(e) => {
-                  if (
-                    encodeHashToBase64(this._groupStore.groupClient.myPubKey) ===
-                    encodeHashToBase64(e.detail.agent)
-                  ) {
-                    this.dispatchEvent(
-                      new CustomEvent('my-profile-clicked', {
-                        composed: true,
-                      }),
-                    );
-                  } else {
-                    this._selectedAgent = e.detail;
-                    this._memberProfileDialog.show();
-                  }
-                }}
-              ></group-peers-status>
-              ${this.renderInviteSection()}
+            <div class="hub-bar">
+              <span class="hub-bar-title">${this.groupName()}</span>
+              <span class="hub-bar-note" style="margin-left: auto;"
+                >${this.renderPeersOnline()}</span
+              >
             </div>
           `}
-      <div
-        class="column flex-1 container invisible-scrollbars ${this.collapsed
-          ? 'container-collapsed items-center'
-          : ''}"
-        style="margin-left: 2px;"
-      >
+      <div class="column flex-1 container ${this.collapsed ? 'items-center' : ''}">
         <!-- group home button -->
-        <sl-tooltip content="${this.groupName()}" placement="right" hoist>
+        <sl-tooltip
+          content="${this.groupName()}"
+          placement="right"
+          hoist
+          ?disabled=${!this.collapsed}
+        >
           <button
-            class="btn ${!this.selectedAppletHash ? 'selected' : ''}"
-            style="position: relative;"
+            class="hub-nav-item home ${!this.selectedAppletHash ? 'selected' : ''}"
+            aria-label=${msg('Party overview')}
             @click=${() => {
               this._groupStore.clearGroupNotificationStatus();
               this.dispatchEvent(
@@ -1011,57 +862,19 @@ export class GroupAppletsSidebar extends LitElement {
               );
             }}
           >
-            <div class="row items-center">
-              <div class="row items-center">${this.renderGroupLogo()}</div>
-              ${this.collapsed
-                ? html``
-                : html`<div class="row items-center" style="margin-left: 4px;">
-                    ${this.groupName()}
-                  </div>`}
-            </div>
-            ${this.renderHomeNotificationBadge()}
+            <sl-icon .src=${wrapPathInSvg(mdiViewGridOutline)}></sl-icon>
+            ${this.collapsed ? '' : msg('Party overview')} ${this.renderHomeNotificationBadge()}
           </button>
         </sl-tooltip>
 
-        <!-- Online Peers indicator -->
-        <sl-tooltip
-          content="${msg('Your Peers')}${this._onlinePeersCount.value !== undefined
-            ? ` (${this.numPeersOnline()} ${msg('online')})`
-            : ''}"
-          placement="right"
-          hoist
-        >
-          <button
-            class="btn"
-            @click=${() => (this.onlinePeersCollapsed = !this.onlinePeersCollapsed)}
-          >
-            ${this.collapsed
-              ? html`<div class="column center-content" style="width: 35px;">
-                  <div>${circleHalfIcon(12)}</div>
-                  <div style="font-size: 16px;">${this.renderPeersOnline()}</div>
-                </div>`
-              : html`<div class="column" style="height: 35px;">
-                  <div class="row items-center">
-                    <div style="margin-right: 10px;">${circleHalfIcon(12)}</div>
-                    ${this.renderPeersOnline()}&nbsp;${msg('online')}
-                    <div style="margin-left: auto">
-                      ${this.onlinePeersCollapsed
-                        ? html`${chevronSingleUpIcon(18)}`
-                        : html`${chevronSingleDownIcon(18)}`}
-                    </div>
-                  </div>
-                </div>`}
-          </button>
-        </sl-tooltip>
-
-        <div class="ruler ${this.collapsed ? 'short' : ''}" style="margin-top: 10px;"></div>
-
-        <voice-party ?collapsed=${this.collapsed}></voice-party>
-
-        <div class="ruler ${this.collapsed ? 'short' : ''}" style="margin: 10px 0;"></div>
+        <div>
+          <voice-party ?collapsed=${this.collapsed}></voice-party>
+        </div>
 
         <!-- Tool Buttons -->
-        <div class="section-title" style="margin-bottom: 10px;">${msg('Tools')}</div>
+        ${this.collapsed
+          ? html`<div class="ruler"></div>`
+          : html`<div class="hub-section-title">${msg('Installed games')}</div>`}
         ${this.renderAppletButtonsLoading()}
 
         <!-- Disabled tools (installed locally but turned off) -->
@@ -1070,14 +883,8 @@ export class GroupAppletsSidebar extends LitElement {
         <!-- Activatable tools (peers use them, I haven't joined yet) -->
         ${this.renderActivatableTools()}
 
-        <!-- Add Tool Button - Hidden only when there are literally no tools yet
-             (the "No tools yet" pane owns the add action in that case) and the
-             sidebar is expanded, or when the user can't add tools. -->
-        ${(this._groupApplets.value.status === 'complete' &&
-          this._groupApplets.value.value.size === 0 &&
-          !this.hasInactiveOrDisabledTools() &&
-          !this.collapsed) ||
-        !this.amIPrivileged()
+        <!-- Add game button, for those who can add one -->
+        ${!this.amIPrivileged()
           ? html``
           : html`<sl-tooltip
               hoist
@@ -1085,7 +892,8 @@ export class GroupAppletsSidebar extends LitElement {
               placement="bottom"
             >
               <button
-                class="${this.collapsed ? 'purple-btn-large' : 'purple-btn'}"
+                class="hub-nav-item add-game"
+                aria-label=${msg('Add a new tool for the group')}
                 @click=${async () => {
                   // Check if there are inactive tools first
                   if (this.hasInactiveTools()) {
@@ -1102,63 +910,90 @@ export class GroupAppletsSidebar extends LitElement {
                   }
                 }}
               >
-                <div class="column center-content">${plusIcon()}</div>
+                ${plusIcon()} ${this.collapsed ? '' : msg('Add game')}
               </button>
             </sl-tooltip>`}
+        ${this.collapsed
+          ? ''
+          : html`
+              <div class="hub-section-title">
+                ${msg('Members')} <span>${this.totalMembers()}</span>
+              </div>
+              <group-peers-status
+                @profile-selected=${(e: CustomEvent<AgentAndTzOffset>) => this.showMember(e.detail)}
+              ></group-peers-status>
+            `}
       </div>
       <!-- menu folding toggle -->
-      <sl-tooltip content="${this.collapsed ? msg('Expand sidebar') : msg('Fold sidebar')}">
-        <button
-          class="menu-fold-toggle"
-          @click=${() => {
-            this._mossStore.setAppletSidebarCollapsed(!this.collapsed);
-          }}
+      <div class="footer">
+        <sl-tooltip
+          content="${this.collapsed ? msg('Expand sidebar') : msg('Fold sidebar')}"
+          placement="right"
+          hoist
         >
-          ${this.collapsed ? chevronDoubleRightIcon(18) : chevronDoubleLeftIcon(18)}
-        </button>
-      </sl-tooltip>
+          <button
+            class="menu-fold-toggle"
+            aria-label=${this.collapsed ? msg('Expand sidebar') : msg('Fold sidebar')}
+            @click=${() => {
+              this._mossStore.setAppletSidebarCollapsed(!this.collapsed);
+            }}
+          >
+            ${this.collapsed ? chevronDoubleRightIcon(18) : chevronDoubleLeftIcon(18)}
+          </button>
+        </sl-tooltip>
+      </div>
     `;
   }
 
   static styles = [
     mossStyles,
+    hubStyles,
     css`
       :host {
         display: flex;
-        padding: 0 8px 0 4px;
+        flex-direction: column;
+        flex: 0 0 auto;
+        box-sizing: border-box;
+        width: 264px;
+        min-height: 0;
         position: relative;
+        background: var(--moss-color-surface);
+        color: var(--moss-color-text);
+        border-right: 1px solid var(--moss-color-border);
+      }
+      :host([collapsed]) {
+        width: 64px;
       }
 
       .container {
-        width: 170px;
-        max-width: 170px;
+        box-sizing: border-box;
         position: relative;
+        padding: 12px;
+        min-height: 0;
         overflow-y: auto;
         overflow-x: hidden;
-        /* Fills the sidebar, which is shorter than the window while the asset viewer footer shows. */
-        height: 100%;
+        scrollbar-width: thin;
       }
 
-      .container-collapsed {
-        width: 43px;
-        max-width: 43px;
+      .home {
+        position: relative;
+      }
+
+      .add-game {
+        color: var(--moss-color-text-muted);
+      }
+
+      .footer {
+        display: flex;
+        padding: 10px 20px;
+        border-top: 1px solid var(--moss-color-border);
       }
 
       .ruler {
         height: 1px;
-        background: var(--moss-color-text);
-        width: 170px;
-        opacity: 0.2;
-      }
-
-      .short {
-        width: 46px;
-      }
-
-      .section-title {
-        font-size: 12px;
-        color: var(--moss-color-text);
-        opacity: 0.7;
+        width: 32px;
+        margin: 12px 0;
+        background: var(--moss-color-border);
       }
 
       .btn {
@@ -1177,55 +1012,6 @@ export class GroupAppletsSidebar extends LitElement {
       .btn:focus-visible {
         border: 2px solid var(--moss-color-accent);
         padding: 2px;
-      }
-
-      .purple-btn {
-        all: unset;
-        padding: 4px;
-        border-radius: 12px;
-        margin: 2px 0;
-        font-size: 16px;
-        cursor: pointer;
-        color: var(--moss-color-accent);
-        min-height: 30px;
-      }
-
-      .purple-btn:focus-visible {
-        border: 2px solid var(--moss-color-accent);
-        padding: 2px;
-      }
-
-      .purple-btn:hover {
-        background: color-mix(in srgb, var(--moss-color-accent) 20%, transparent);
-      }
-
-      .purple-btn-large {
-        all: unset;
-        margin: 2px 0;
-        height: 32px;
-        width: 32px;
-        cursor: pointer;
-        color: var(--moss-color-accent);
-        border-radius: 8px;
-        min-height: 28px;
-        border: 2px solid transparent;
-      }
-
-      .purple-btn-large:focus-visible {
-        border: 2px solid var(--moss-color-accent);
-      }
-
-      .purple-btn-large:hover {
-        background: color-mix(in srgb, var(--moss-color-accent) 20%, transparent);
-      }
-
-      .activate-tools-button {
-        background: var(--moss-color-surface-hover);
-        border-radius: 12px;
-        border: solid 1px transparent;
-      }
-      .activate-tools-button:hover {
-        border: solid 1px var(--moss-color-success);
       }
 
       .dimmed-tool {
@@ -1282,70 +1068,15 @@ export class GroupAppletsSidebar extends LitElement {
         color: var(--moss-color-text);
       }
 
-      .online-list {
-        padding: 4px;
-        position: absolute;
-        top: 4px;
-        left: 190px;
-        width: 200px;
-        background-color: var(--moss-color-surface-raised);
-        color: var(--moss-color-text);
-        border-radius: var(--border-radius, 8px);
-        z-index: 10;
-        min-height: 100px;
-        max-height: calc(100vh - 50px);
-        overflow-y: auto;
-        overflow-x: hidden;
-        border: solid 1px color-mix(in srgb, var(--moss-color-text) 20%, transparent);
-        scrollbar-width: thin;
-      }
-
-      .online-list::-webkit-scrollbar {
-        width: 6px;
-      }
-
-      .online-list::-webkit-scrollbar-track {
-        background: transparent;
-      }
-
-      .online-list::-webkit-scrollbar-thumb {
-        background: color-mix(in srgb, var(--moss-color-text) 20%, transparent);
-        border-radius: 3px;
-      }
-
-      .online-list::-webkit-scrollbar-thumb:hover {
-        background: color-mix(in srgb, var(--moss-color-text) 30%, transparent);
-      }
-
-      .unjoined-tools-indicator {
-        position: absolute;
-        top: -3px;
-        right: -4px;
-        height: 14px;
-        min-width: 18px;
-        background: var(--moss-color-accent);
-        color: var(--moss-color-text-on-accent);
-        font-size: 11px;
-        font-weight: 600;
-        border-radius: 4px;
-      }
-
       .menu-fold-toggle {
         all: unset;
         cursor: pointer;
-        position: absolute;
-        bottom: 5px;
-        right: 18px;
-        opacity: 0.6;
+        color: var(--moss-color-text-muted);
       }
 
       .menu-fold-toggle:focus-visible {
         outline: 2px solid var(--moss-color-accent);
         border-radius: 4px;
-      }
-
-      .menu-fold-toggle:hover {
-        opacity: 1;
       }
 
       .home-notification-dot {
@@ -1382,7 +1113,7 @@ export class GroupAppletsSidebar extends LitElement {
       }
 
       .dropzone-wide {
-        width: 170px;
+        width: 100%;
       }
 
       .dropzone-indicator {
@@ -1399,7 +1130,7 @@ export class GroupAppletsSidebar extends LitElement {
       }
 
       .dropzone-indicator-wide {
-        width: 168px;
+        width: 100%;
       }
     `,
   ];

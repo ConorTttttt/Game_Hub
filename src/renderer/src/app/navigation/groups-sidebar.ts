@@ -213,7 +213,7 @@ export class GroupsSidebar extends LitElement {
         .map(
           ([groupDnaHash, groupProfile]) => html`
             <group-context .groupDnaHash=${groupDnaHash} .debug=${true}>
-              <div style="height: 70px; position: relative; margin: 0; padding: 0;">
+              <div style="height: 62px; position: relative; margin: 0; padding: 0;">
                 <group-sidebar-button
                   id="${`groupIcon#${encodeHashToBase64(groupDnaHash)}`}"
                   draggable="true"
@@ -396,7 +396,7 @@ export class GroupsSidebar extends LitElement {
             }}
           >
             <div class="column center-content" style="height: 100%;">
-              ${plusIcon(26)}
+              ${plusIcon(22)}
             </div>
           </sl-button>
         </sl-tooltip>
@@ -460,16 +460,19 @@ export class GroupsSidebar extends LitElement {
 
       .add-group-button {
         all: unset;
-        color: var(--moss-color-accent);
-        background: var(--moss-dark-button);
-        border-radius: 8px;
-        cursor: pointer;
+        box-sizing: border-box;
         height: 48px;
         width: 48px;
+        border: 1px dashed var(--moss-color-text-subtle);
+        border-radius: 24px;
+        cursor: pointer;
+        color: var(--moss-color-text);
+        background: var(--moss-color-surface);
       }
 
       .add-group-button:hover {
-        background: var(--moss-purple-semi-transparent);
+        border-color: var(--moss-color-accent);
+        color: var(--moss-color-accent);
       }
 
       .add-group-button:focus-visible {

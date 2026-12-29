@@ -207,10 +207,7 @@ export function validateValue(
       const list = value as string[];
       if (option.kind === 'stringChoiceList') {
         const allowed = option.choices.map((choice) => choice.value);
-        if (
-          new Set(list).size !== list.length ||
-          !list.every((item) => allowed.includes(item))
-        )
+        if (new Set(list).size !== list.length || !list.every((item) => allowed.includes(item)))
           return { code: 'not-a-choice' };
       }
       if (option.minItems !== undefined && list.length < option.minItems)

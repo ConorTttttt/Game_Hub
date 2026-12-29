@@ -86,7 +86,7 @@ export class VoiceControls extends LitElement {
         border-radius: 10px;
         font-size: 20px;
         cursor: pointer;
-        color: white; /* color-check-ignore: on the app frame, which is dark in both schemes */
+        color: var(--moss-color-text);
         border: 2px solid transparent;
       }
 

@@ -8,18 +8,16 @@ import '@shoelace-style/shoelace/dist/components/icon/icon.js';
 import '@shoelace-style/shoelace/dist/components/tooltip/tooltip.js';
 
 import { mossStyles } from '../shared-styles.js';
-import { appStoreIcon } from '../ui/icons.js';
 import { badgeText } from './design-feedback/thread-view.js';
 
 /** The action a home-page corner button asks the dashboard to perform. */
-export type HomeAction = 'open-library' | 'open-services' | 'open-settings';
+export type HomeAction = 'open-services' | 'open-settings';
 
 /** Detail of a HomeAction event. */
 export type HomeActionDetail = { origin: HTMLElement };
 
 /**
- * The Library, Services and Settings buttons in the top right corner of the
- * Moss home page. Each button dispatches a bubbling, composed event named after
+ * The Services and Settings buttons in the top bar of the store. Each button dispatches a bubbling, composed event named after
  * its HomeAction; the dashboard owns the views and dialogs they open.
  */
 @localized()
@@ -47,15 +45,6 @@ export class HomeActions extends LitElement {
   render() {
     return html`
       <div class="row items-center actions">
-        <sl-tooltip .content=${msg('Library')} placement="bottom" hoist>
-          <button
-            class="moss-button-icon"
-            aria-label=${msg('Library')}
-            @click=${(e: Event) => this.emit('open-library', e)}
-          >
-            ${appStoreIcon(16)}
-          </button>
-        </sl-tooltip>
         <sl-tooltip
           .content=${this.captureLive
             ? msg('Services: a tool is capturing audio')
@@ -101,29 +90,20 @@ export class HomeActions extends LitElement {
         gap: 8px;
       }
 
-      /* Translucent enough that the dark corner of the home photo shows through. */
       .moss-button-icon {
-        /* Matches the height of the Feedback button in the opposite corner. */
         box-sizing: border-box;
-        width: 33px;
-        height: 33px;
+        width: 34px;
+        height: 34px;
         padding: 6px;
-        font-size: 20px;
-        background: color-mix(in srgb, var(--moss-color-button-bg) 35%, transparent);
+        font-size: 18px;
+        border: 1px solid var(--moss-color-border);
+        border-radius: 8px;
+        color: var(--moss-color-text);
+        background: transparent;
       }
 
       .moss-button-icon:hover {
-        background: color-mix(in srgb, var(--moss-color-button-bg) 60%, transparent);
-      }
-
-      /* The dark scheme's pale buttons need the Feedback button's 60% to keep
-         their dark icons readable against the night photo. */
-      :host-context(html[data-moss-color-scheme='dark']) .moss-button-icon {
-        background: color-mix(in srgb, var(--moss-color-button-bg) 60%, transparent);
-      }
-
-      :host-context(html[data-moss-color-scheme='dark']) .moss-button-icon:hover {
-        background: color-mix(in srgb, var(--moss-color-button-bg) 80%, transparent);
+        background: var(--moss-color-surface-hover);
       }
 
       .badge-anchor {

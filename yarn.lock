@@ -872,6 +872,11 @@
   resolved "https://registry.yarnpkg.com/@fontsource-variable/inter/-/inter-5.3.2.tgz#645bd03c4122c3aec900498e842283d3bd9c45de"
   integrity sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A==
 
+"@fontsource-variable/space-grotesk@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource-variable/space-grotesk/-/space-grotesk-5.3.1.tgz#cb5214cc15b0a015aeef5790aa6d1cd46ddd470e"
+  integrity sha512-GhwnT6YFaclGwj/9pICM7l1TIXxlV1SH4m2hc0dFkkrmonervA/Hl88sMblYVYMFxfDVLaUQ7Hr4xw8lqM4+Dg==
+
 "@fontsource/aileron@^5.3.1":
   version "5.3.1"
   resolved "https://registry.yarnpkg.com/@fontsource/aileron/-/aileron-5.3.1.tgz#12d833a43cfb4cae2485e0087c0bdc72e78cd4d2"
@@ -2430,7 +2435,7 @@
     defer-to-connect "^2.0.0"
 
 "@theweave/api@file:libs/api":
-  version "0.7.0-rc.9"
+  version "0.7.0-rc.11"
   dependencies:
     "@holochain-open-dev/profiles" "^0.702.0"
     "@holochain/client" "^0.21.1"
@@ -2438,7 +2443,7 @@
     js-base64 "^3.9.10"
 
 "@theweave/elements@file:libs/elements":
-  version "0.7.0-rc.6"
+  version "0.7.0-rc.8"
   dependencies:
     "@holochain-open-dev/elements" "^0.701.0"
     "@holochain-open-dev/profiles" "^0.702.0"

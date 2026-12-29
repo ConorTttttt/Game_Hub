@@ -4,18 +4,18 @@
  */
 
 body {
-  --sl-color-primary-0: #ecffb6;
-  --sl-color-primary-50: #d8fc74;
-  --sl-color-primary-100: #a7ea03;
-  --sl-color-primary-200: #95d506;
-  --sl-color-primary-300: #82c009;
-  --sl-color-primary-400: #70ab0c;
-  --sl-color-primary-500: #5d960f;
-  --sl-color-primary-600: #4a8011;
-  --sl-color-primary-700: #386b14;
-  --sl-color-primary-800: #255617;
-  --sl-color-primary-900: #13411a;
-  --sl-color-primary-950: #002c1d;
+  --sl-color-primary-0: #dbeafe;
+  --sl-color-primary-50: #bfdbfe;
+  --sl-color-primary-100: #93c5fd;
+  --sl-color-primary-200: #60a5fa;
+  --sl-color-primary-300: #4d8ff8;
+  --sl-color-primary-400: #3b82f6;
+  --sl-color-primary-500: #2563eb;
+  --sl-color-primary-600: #1d4ed8;
+  --sl-color-primary-700: #1e3a6e;
+  --sl-color-primary-800: #172a4d;
+  --sl-color-primary-900: #14213f;
+  --sl-color-primary-950: #101a30;
   --sl-color-secondary-0: #e2cbd4;
   --sl-color-secondary-50: #d1b7c1;
   --sl-color-secondary-100: #c0a5af;
@@ -48,18 +48,26 @@ body {
  * reversed in the dark scheme too.
  */
 :root[data-moss-color-scheme='dark'] body {
-  --sl-color-primary-0: #002c1d;
-  --sl-color-primary-50: #13411a;
-  --sl-color-primary-100: #255617;
-  --sl-color-primary-200: #386b14;
-  --sl-color-primary-300: #4a8011;
-  --sl-color-primary-400: #5d960f;
-  --sl-color-primary-500: #70ab0c;
-  --sl-color-primary-600: #82c009;
-  --sl-color-primary-700: #95d506;
-  --sl-color-primary-800: #a7ea03;
-  --sl-color-primary-900: #d8fc74;
-  --sl-color-primary-950: #ecffb6;
+  --sl-input-background-color: var(--moss-color-surface-sunken);
+  --sl-input-background-color-hover: var(--moss-color-surface-sunken);
+  --sl-input-background-color-focus: var(--moss-color-surface-sunken);
+  --sl-input-background-color-disabled: var(--moss-color-surface-sunken);
+  --sl-input-border-color: var(--moss-color-border);
+  --sl-panel-background-color: var(--moss-color-surface);
+  --sl-panel-border-color: var(--moss-color-border);
+
+  --sl-color-primary-0: #101a30;
+  --sl-color-primary-50: #14213f;
+  --sl-color-primary-100: #172a4d;
+  --sl-color-primary-200: #1e3a6e;
+  --sl-color-primary-300: #1d4ed8;
+  --sl-color-primary-400: #2563eb;
+  --sl-color-primary-500: #3b82f6;
+  --sl-color-primary-600: #4d8ff8;
+  --sl-color-primary-700: #60a5fa;
+  --sl-color-primary-800: #93c5fd;
+  --sl-color-primary-900: #bfdbfe;
+  --sl-color-primary-950: #dbeafe;
 
   --sl-color-secondary-0: #29070f;
   --sl-color-secondary-50: #3a1921;

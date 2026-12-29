@@ -270,6 +270,6 @@ describe('theme choice', () => {
   it('writes the default theme where the caller does not inherit it', () => {
     const style = fakeStyle();
     applyMossTheme(style, defaultTheme(), 'dark', () => false);
-    expect(style.props.get('--moss-color-panel')).toBe('rgb(38 50 42)');
+    expect(style.props.get('--moss-color-panel')).toBe('rgb(11 14 20)');
   });
 });

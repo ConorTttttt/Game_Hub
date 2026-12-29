@@ -17,13 +17,15 @@ export const surfaceStyles = css`
   }
 
   .moss-dialog::part(panel) {
-    border-radius: 20px;
+    border-radius: 16px;
+    border: 1px solid var(--moss-color-border);
     background: var(--moss-color-surface);
   }
 
   .moss-dialog::part(title) {
-    font-size: 26px;
-    font-weight: 500;
+    font-family: 'Space Grotesk Variable', 'Inter Variable', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
     letter-spacing: -0.56px;
   }
 

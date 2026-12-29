@@ -6,17 +6,17 @@ import { Page, expect } from '@playwright/test';
  */
 
 /**
- * Go to the Moss home page with the sidebar "M" button, which carries
- * aria-label starting with "My Moss" (see main-dashboard.ts).
+ * Go to the Game Store, the home page, with the compass button at the top of
+ * the rail, which carries an aria-label starting with "Game Store" (see main-dashboard.ts).
  */
 export async function goHome(page: Page) {
   // The label gains a suffix while feedback replies are unread.
-  await page.getByRole('button', { name: /^My Moss/ }).click();
+  await page.locator('main-dashboard .home-button').click();
 }
 
 /**
- * Open the settings dialog from the home page. The gear button in the top
- * right corner (see home-actions.ts) is icon-only but carries
+ * Open the settings dialog from the home page. The gear button in the
+ * top bar (see home-actions.ts) is icon-only but carries
  * aria-label="Settings", so role-based lookup works.
  */
 export async function openSettings(page: Page) {

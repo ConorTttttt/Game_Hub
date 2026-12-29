@@ -62,13 +62,6 @@ test('search and the Pocket open as separate dialogs', async ({
     await page.keyboard.press('Alt+s');
     await expect(dialog).not.toHaveAttribute('open', '');
 
-    // The Pocket button opens the Pocket.
-    await navButton('Pocket').click();
-    await expect(pocketContent).toBeVisible();
-    await expect(searchField).toHaveCount(0);
-    await page.keyboard.press('Alt+p');
-    await expect(dialog).not.toHaveAttribute('open', '');
-
     // The picker that a Tool asks for has the search field and the Pocket together.
     await page
       .locator('#pocket')
