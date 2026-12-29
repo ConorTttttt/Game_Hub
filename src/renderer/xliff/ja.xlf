@@ -4967,6 +4967,22 @@
   <source>Everybody in the lobby can read it. Leave it empty for none.</source>
   <target>ロビーの全員が読めます。表示しない場合は空欄にしてください。</target>
 </trans-unit>
+<trans-unit id="s863d82d7db8915fe">
+  <source>You appear offline</source>
+  <target>オフライン表示中です</target>
+</trans-unit>
+<trans-unit id="sececb48b4688a29b">
+  <source>Away</source>
+  <target>退席中</target>
+</trans-unit>
+<trans-unit id="s6259d0bea67c5d8b">
+  <source>Appear offline</source>
+  <target>オフライン表示</target>
+</trans-unit>
+<trans-unit id="sb9814d922b64b632">
+  <source>Nobody in the lobby sees you, unless you post an advert or contact them. Your parties still see when you are online.</source>
+  <target>募集を出すか誰かに連絡しない限り、ロビーの誰にも表示されません。パーティーのメンバーには、引き続きオンライン状況が表示されます。</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

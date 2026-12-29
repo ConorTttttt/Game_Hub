@@ -68,6 +68,7 @@ export class FriendsList extends LitElement {
   private doing(player: OnlinePlayer): string {
     const playing = player.playing && this.gameTitle(player.playing);
     if (playing) return msg(str`In ${playing}`);
+    if (player.away) return msg('Away');
     const games = player.games
       .map((game) => this.gameTitle(game))
       .filter((title) => title)
@@ -97,7 +98,9 @@ export class FriendsList extends LitElement {
     const { friend, player } = view;
     return html`
       <li class="hub-card friend ${player ? 'online' : ''}">
-        <span class="dot ${player ? (player.playing ? 'playing' : 'free') : ''}"></span>
+        <span
+          class="dot ${player ? (player.away ? 'away' : player.playing ? 'playing' : 'free') : ''}"
+        ></span>
         <div class="text">
           <strong>${friend.nickname}</strong>
           <span class="game-card-note">${this.note(view, state)}</span>
@@ -206,6 +209,9 @@ export class FriendsList extends LitElement {
       }
       .dot.free {
         background: var(--moss-color-success);
+      }
+      .dot.away {
+        background: var(--moss-color-warning);
       }
       .dot.playing {
         background: var(--moss-color-accent);

@@ -15,6 +15,7 @@ const player = (nickname: string, over: Partial<OnlinePlayer> = {}): OnlinePlaye
   agent: nickname,
   nickname,
   games: [],
+  away: false,
   text: '',
   playing: undefined,
   lastSeen: NOW,
@@ -100,6 +101,15 @@ describe('advertExpiry', () => {
     expect(advertExpiry(undefined, NOW)).toBe(NOW + hour);
     expect(advertExpiry(NOW + 10, NOW)).toBe(NOW + 10 + hour);
     expect(advertExpiry(NOW - 10, NOW)).toBe(NOW + hour);
+  });
+});
+
+describe('a player who is away', () => {
+  it('comes after the others and does not count as company', () => {
+    const away = player('Ann', { away: true, games: ['salvo'] });
+    const busy = player('Bob', { playing: 'salvo' });
+    expect(sortPlayers([away, busy]).map((p) => p.nickname)).toEqual(['Bob', 'Ann']);
+    expect(rankGames(['salvo'], [away], [])).toMatchObject([{ free: 0 }]);
   });
 });
 

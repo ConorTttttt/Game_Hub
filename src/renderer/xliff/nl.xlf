@@ -4967,6 +4967,22 @@
   <source>Everybody in the lobby can read it. Leave it empty for none.</source>
   <target>Iedereen in de lobby kan dit lezen. Laat leeg voor geen status.</target>
 </trans-unit>
+<trans-unit id="s863d82d7db8915fe">
+  <source>You appear offline</source>
+  <target>Je wordt als offline getoond</target>
+</trans-unit>
+<trans-unit id="sececb48b4688a29b">
+  <source>Away</source>
+  <target>Afwezig</target>
+</trans-unit>
+<trans-unit id="s6259d0bea67c5d8b">
+  <source>Appear offline</source>
+  <target>Als offline tonen</target>
+</trans-unit>
+<trans-unit id="sb9814d922b64b632">
+  <source>Nobody in the lobby sees you, unless you post an advert or contact them. Your parties still see when you are online.</source>
+  <target>Niemand in de lobby ziet je, tenzij je een advertentie plaatst of iemand benadert. Je party’s zien nog steeds wanneer je online bent.</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

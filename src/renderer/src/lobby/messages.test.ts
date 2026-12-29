@@ -11,6 +11,7 @@ describe('parseLobbyMessage', () => {
       type: 'status',
       nickname: 'Rowan',
       games: ['a'],
+      away: false,
       text: '',
       playing: 'a',
       ask: true,

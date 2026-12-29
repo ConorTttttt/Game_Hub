@@ -124,6 +124,58 @@ describe('LobbyStore', () => {
     expect(rowan.state().online).toMatchObject([{ text: '' }]);
   });
 
+  it('shows who is away', async () => {
+    const { rowan, freya } = await rowanAndFreya();
+    await freya.store.setVisibility('away');
+    await settle();
+    expect(rowan.state().online).toMatchObject([{ away: true }]);
+    await freya.store.setVisibility('online');
+    await settle();
+    expect(rowan.state().online).toMatchObject([{ away: false }]);
+  });
+
+  it('hides a player who appears offline, who still sees the others', async () => {
+    const { rowan, freya } = await rowanAndFreya();
+    await freya.store.advertise(salvo);
+    await freya.store.setVisibility('hidden');
+    await settle();
+    expect(rowan.state().online).toEqual([]);
+    expect(network.adverts).toEqual([]);
+    await settle(80_000);
+    expect(rowan.state().online).toEqual([]);
+    expect(freya.state().online).toMatchObject([{ nickname: 'Rowan' }]);
+    await freya.store.setVisibility('online');
+    await settle();
+    expect(rowan.state().online).toMatchObject([{ nickname: 'Freya' }]);
+  });
+
+  it('sends nothing at all when a hidden player comes, meets others and goes', async () => {
+    const rowan = network.player('rowan');
+    const freya = network.player('freya', {}, { visibility: 'hidden', nickname: 'Freya' });
+    const heard = vi.fn();
+    await rowan.store.goOnline('Rowan');
+    const receive = network.receivers.get('rowan')!;
+    network.receivers.set('rowan', (from, content) => {
+      heard();
+      receive(from, content);
+    });
+    await freya.store.goOnline();
+    await settle(60_000);
+    expect(freya.state().online).toHaveLength(1);
+    await freya.store.goOffline();
+    await settle();
+    expect(heard).not.toHaveBeenCalled();
+  });
+
+  it('stays hidden when it hides during a report', async () => {
+    const { rowan, freya } = await rowanAndFreya();
+    const reporting = freya.store.report();
+    await freya.store.setVisibility('hidden');
+    await reporting;
+    await settle();
+    expect(rowan.state().online).toEqual([]);
+  });
+
   it('removes a player who leaves, and one who just disappears', async () => {
     const { rowan, freya } = await rowanAndFreya();
     await freya.store.goOffline();

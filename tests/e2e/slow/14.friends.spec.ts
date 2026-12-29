@@ -77,6 +77,19 @@ test('friends see when the other is online and invite each other to a game', asy
       await expect(lobbyA.locator('.player', { hasText: 'Freya' })).toContainText('Back at 8');
       await shot(A, '4-lobby');
       await openFriends(A);
+
+      await status.getByRole('button', { name: 'Away' }).click();
+      await expect(freya).toContainText('Away', { timeout: 60_000 });
+      await shot(A, '4-away');
+      await status.getByRole('button', { name: 'Appear offline' }).click();
+      await expect(freya).toContainText('Offline', { timeout: 60_000 });
+      // Longer than the time between two reports, which must not show Freya again.
+      await A.waitForTimeout(25_000);
+      await expect(freya).toContainText('Offline');
+      await expect(friendsB.locator('.friend.online', { hasText: 'Rowan' })).toBeVisible();
+      await shot(B, '4-hidden');
+      await status.getByRole('button', { name: 'Online', exact: true }).click();
+      await expect(freya).toContainText('Up for Salvo', { timeout: 60_000 });
     });
 
     await test.step('an invitation brings both into Salvo', async () => {

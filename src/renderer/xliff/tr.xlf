@@ -4967,6 +4967,22 @@
   <source>Everybody in the lobby can read it. Leave it empty for none.</source>
   <target>Lobideki herkes okuyabilir. Durum istemiyorsan boş bırak.</target>
 </trans-unit>
+<trans-unit id="s863d82d7db8915fe">
+  <source>You appear offline</source>
+  <target>Çevrimdışı görünüyorsun</target>
+</trans-unit>
+<trans-unit id="sececb48b4688a29b">
+  <source>Away</source>
+  <target>Uzakta</target>
+</trans-unit>
+<trans-unit id="s6259d0bea67c5d8b">
+  <source>Appear offline</source>
+  <target>Çevrimdışı görün</target>
+</trans-unit>
+<trans-unit id="sb9814d922b64b632">
+  <source>Nobody in the lobby sees you, unless you post an advert or contact them. Your parties still see when you are online.</source>
+  <target>İlan vermediğin veya birine ulaşmadığın sürece lobide kimse seni görmez. Partilerin çevrimiçi olduğunu görmeye devam eder.</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

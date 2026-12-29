@@ -26,6 +26,8 @@ export type LobbyMessage =
       nickname: string;
       /** The games they would play, most of all when somebody else would too. */
       games: ToolCompatibilityId[];
+      /** They are here but not at the computer, or do not want to play now. */
+      away: boolean;
       /** Their own words about how they are. Empty if they wrote none. */
       text: string;
       /** The game they are in now. */
@@ -113,6 +115,7 @@ export function parseLobbyMessage(content: string): LobbyMessage | undefined {
         type: 'status',
         nickname,
         games: m.games.filter((g): g is string => isText(g, 64)).slice(0, MAX_STATUS_GAMES),
+        away: m.away === true,
         text: cleanStatusText(m.text),
         playing: isText(m.playing, 64) ? m.playing : undefined,
         ask: m.ask === true,

@@ -205,15 +205,17 @@ export class FindPlayers extends LitElement {
     const games = this.gameTitles(player.games);
     return html`
       <li class="player">
-        <span class="dot ${inGame ? 'playing' : ''}"></span>
+        <span class="dot ${player.away ? 'away' : inGame ? 'playing' : ''}"></span>
         <div class="text">
           <strong>${player.nickname}</strong>
           <span class="game-card-note"
             >${inGame
               ? msg(str`In ${inGame}`)
-              : games
-                ? msg(str`Up for ${games}`)
-                : msg('Looking around')}</span
+              : player.away
+                ? msg('Away')
+                : games
+                  ? msg(str`Up for ${games}`)
+                  : msg('Looking around')}</span
           >
           ${player.text ? html`<span class="status-text">${player.text}</span>` : ''}
         </div>
@@ -275,7 +277,9 @@ export class FindPlayers extends LitElement {
           <my-status></my-status>
           <footer>
             <span class="game-card-note"
-              >${msg(str`Others see you as ${state.settings.nickname}`)}</span
+              >${state.settings.visibility === 'hidden'
+                ? msg('You appear offline')
+                : msg(str`Others see you as ${state.settings.nickname}`)}</span
             >
             <button
               class="hub-outline-button"
@@ -386,6 +390,9 @@ export class FindPlayers extends LitElement {
       }
       .dot.playing {
         background: var(--moss-color-accent);
+      }
+      .dot.away {
+        background: var(--moss-color-warning);
       }
       .friend {
         flex: 0 0 auto;

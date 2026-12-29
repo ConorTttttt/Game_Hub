@@ -4967,6 +4967,22 @@
   <source>Everybody in the lobby can read it. Leave it empty for none.</source>
   <target>Todos no lobby podem lê-lo. Deixe vazio para não mostrar nenhum.</target>
 </trans-unit>
+<trans-unit id="s863d82d7db8915fe">
+  <source>You appear offline</source>
+  <target>Você aparece offline</target>
+</trans-unit>
+<trans-unit id="sececb48b4688a29b">
+  <source>Away</source>
+  <target>Ausente</target>
+</trans-unit>
+<trans-unit id="s6259d0bea67c5d8b">
+  <source>Appear offline</source>
+  <target>Aparecer offline</target>
+</trans-unit>
+<trans-unit id="sb9814d922b64b632">
+  <source>Nobody in the lobby sees you, unless you post an advert or contact them. Your parties still see when you are online.</source>
+  <target>Ninguém no lobby vê você, a menos que publique um anúncio ou contacte alguém. Os seus grupos continuam a ver quando está online.</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

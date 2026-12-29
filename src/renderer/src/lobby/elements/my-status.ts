@@ -8,9 +8,10 @@ import { customElement, state } from 'lit/decorators.js';
 import { mossStoreContext } from '../../context.js';
 import type { MossStore } from '../../moss-store.js';
 import { hubStyles, mossStyles } from '../../shared-styles.js';
+import type { Visibility } from '../lobby-store.js';
 import { MAX_STATUS_TEXT } from '../messages.js';
 
-/** The words that others see next to my name. */
+/** Whether others see me, and the words next to my name. */
 @localized()
 @customElement('my-status')
 export class MyStatus extends LitElement {
@@ -27,25 +28,47 @@ export class MyStatus extends LitElement {
   @state()
   private _draft: string | undefined;
 
-  private async save(e: Event) {
-    e.preventDefault();
-    if (this._draft === undefined) return;
-    const text = this._draft;
-    this._draft = undefined;
+  private async run(action: () => Promise<void>) {
     try {
-      await this._mossStore.lobby.setStatusText(text);
+      await action();
     } catch (error) {
       console.error('[lobby]', error);
       notifyError(msg('That did not work. Try again in a moment.'));
     }
   }
 
+  private async save(e: Event) {
+    e.preventDefault();
+    if (this._draft === undefined) return;
+    const text = this._draft;
+    this._draft = undefined;
+    await this.run(() => this._mossStore.lobby.setStatusText(text));
+  }
+
+  private renderVisibility(visibility: Visibility, label: string) {
+    const selected = this._lobby.value.settings.visibility === visibility;
+    return html`<button
+      type="button"
+      class="hub-pill ${selected ? 'selected' : ''}"
+      aria-pressed=${selected ? 'true' : 'false'}
+      @click=${() => this.run(() => this._mossStore.lobby.setVisibility(visibility))}
+    >
+      ${label}
+    </button>`;
+  }
+
   render() {
+    const hidden = this._lobby.value.settings.visibility === 'hidden';
     const saved = this._lobby.value.settings.statusText;
     const text = this._draft ?? saved;
     return html`
       <form @submit=${(e: Event) => this.save(e)}>
         <label for="status">${msg('Your status')}</label>
+        <div class="row choices">
+          ${this.renderVisibility('online', msg('Online'))}
+          ${this.renderVisibility('away', msg('Away'))}
+          ${this.renderVisibility('hidden', msg('Appear offline'))}
+        </div>
         <div class="row items-center">
           <input
             id="status"
@@ -59,7 +82,11 @@ export class MyStatus extends LitElement {
             : html`<button class="hub-outline-button" type="submit">${msg('Save')}</button>`}
         </div>
         <span class="game-card-note"
-          >${msg('Everybody in the lobby can read it. Leave it empty for none.')}</span
+          >${hidden
+            ? msg(
+                'Nobody in the lobby sees you, unless you post an advert or contact them. Your parties still see when you are online.',
+              )
+            : msg('Everybody in the lobby can read it. Leave it empty for none.')}</span
         >
       </form>
     `;
@@ -83,6 +110,10 @@ export class MyStatus extends LitElement {
       }
       .row {
         gap: 8px;
+      }
+      .choices {
+        flex-wrap: wrap;
+        margin-bottom: 4px;
       }
       input {
         box-sizing: border-box;

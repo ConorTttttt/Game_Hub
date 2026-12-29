@@ -11,6 +11,7 @@ export type OnlinePlayer = {
   agent: AgentPubKeyB64;
   nickname: string;
   games: ToolCompatibilityId[];
+  away: boolean;
   /** Their own words about how they are, or empty. */
   text: string;
   playing: ToolCompatibilityId | undefined;
@@ -46,11 +47,14 @@ export function stillOnline(players: OnlinePlayer[], now: number): OnlinePlayer[
   return players.filter((player) => now - player.lastSeen < ONLINE_FOR_MS);
 }
 
+/** The lower, the sooner somebody can play with them. */
+const busyness = (player: OnlinePlayer) => (player.away ? 2 : player.playing ? 1 : 0);
+
 /** Free players first, so that whoever can play now is at the top. */
 export function sortPlayers(players: OnlinePlayer[]): OnlinePlayer[] {
   return [...players].sort(
     (a, b) =>
-      Number(!!a.playing) - Number(!!b.playing) ||
+      busyness(a) - busyness(b) ||
       a.nickname.localeCompare(b.nickname, undefined, { sensitivity: 'base' }) ||
       a.agent.localeCompare(b.agent),
   );
@@ -91,7 +95,7 @@ export function rankGames(
       index,
       demand: {
         game,
-        free: players.filter((p) => !p.playing && p.games.includes(game)).length,
+        free: players.filter((p) => busyness(p) === 0 && p.games.includes(game)).length,
         playing: players.filter((p) => p.playing === game).length,
         adverts: adverts.filter((a) => a.game === game).length,
       },
@@ -108,7 +112,7 @@ export function rankGames(
 /** Online friends first, those who can play now at the top. */
 export function sortFriends(friends: Friend[], online: OnlinePlayer[]): FriendInView[] {
   const byAgent = new Map(online.map((player) => [player.agent, player]));
-  const rank = ({ player }: FriendInView) => (!player ? 2 : player.playing ? 1 : 0);
+  const rank = ({ player }: FriendInView) => (player ? busyness(player) : 3);
   return friends
     .map((friend) => ({
       friend,

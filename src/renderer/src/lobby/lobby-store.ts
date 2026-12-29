@@ -29,10 +29,17 @@ const MAX_REQUESTS = 20;
 /** After this long, an invitation says little about whether I am still waiting. */
 const INVITE_FOR_MS = 10 * 60_000;
 
+/**
+ * `hidden`: I am in the lobby and see others, but tell nobody that I am here. What I
+ * do towards somebody, such as an advert or an invitation, still reaches them.
+ */
+export type Visibility = 'online' | 'away' | 'hidden';
+
 export type LobbySettings = {
   /** Whether to be in the lobby whenever Game Hub runs. */
   on: boolean;
   nickname: string;
+  visibility: Visibility;
   /** What I say about myself to the others in the lobby. */
   statusText: string;
   /** The games I would play. */
@@ -43,6 +50,7 @@ export type LobbySettings = {
 export const DEFAULT_LOBBY_SETTINGS: LobbySettings = {
   on: false,
   nickname: '',
+  visibility: 'online',
   statusText: '',
   games: [],
   blocked: [],
@@ -234,19 +242,44 @@ export class LobbyStore {
     this.patch({ invites: [], sentInvites: [] });
     this.knownAdverts = undefined;
     if (!connection) return;
-    // Nobody can answer requests for the adverts of a player who left.
-    for (const advert of adverts.filter((a) => a.author === myKey)) {
+    const mine = adverts.filter((a) => a.author === myKey);
+    if (this.now.settings.visibility === 'hidden') await this.withdrawAll(connection, mine);
+    else await this.leaveSight(connection, mine, online);
+    await this.deps.disconnect();
+  }
+
+  async setVisibility(visibility: Visibility) {
+    const wasHidden = this.now.settings.visibility === 'hidden';
+    this.saveSettings({ visibility });
+    const { connection } = this;
+    if (visibility === 'hidden' && connection && !wasHidden) {
+      const { adverts, myKey, online } = this.now;
+      const mine = adverts.filter((a) => a.author === myKey);
+      this.patch({ adverts: adverts.filter((a) => a.author !== myKey) });
+      await this.leaveSight(connection, mine, online);
+    }
+    await this.report();
+  }
+
+  /** Takes me off the pages of the others. */
+  private async leaveSight(
+    connection: LobbyConnection,
+    adverts: LobbyAdvert[],
+    online: OnlinePlayer[],
+  ) {
+    const bye = JSON.stringify({ type: 'bye' } satisfies LobbyMessage);
+    const others = online.map((p) => p.agent);
+    await connection.send(bye, others).catch(() => {});
+    await this.withdrawAll(connection, adverts);
+  }
+
+  /** Nobody can answer requests for the adverts of a player who is not there. */
+  private async withdrawAll(connection: LobbyConnection, adverts: LobbyAdvert[]) {
+    for (const advert of adverts) {
       await connection
         .withdrawAdvert(advert.hash)
         .catch((e) => console.warn('[lobby] An advert could not be withdrawn', e));
     }
-    await connection
-      .send(
-        JSON.stringify({ type: 'bye' } satisfies LobbyMessage),
-        online.map((p) => p.agent),
-      )
-      .catch(() => {});
-    await this.deps.disconnect();
   }
 
   /** Whether I would play this game. */
@@ -464,25 +497,28 @@ export class LobbyStore {
   }
 
   private status(ask: boolean): LobbyMessage {
-    const { nickname, games, statusText } = this.now.settings;
+    const { nickname, games, statusText, visibility } = this.now.settings;
     return {
       type: 'status',
       nickname,
       games: games.slice(0, MAX_STATUS_GAMES),
+      away: visibility === 'away',
       text: statusText,
       playing: this.deps.playing(),
       ask,
     };
   }
 
-  /** Tells the others that I am here, and forgets those who no longer tell me. */
-  async report() {
-    const connection = this.connection;
-    if (!connection) return;
-    this.patch({ online: stillOnline(this.now.online, Date.now()) });
+  private get visible(): boolean {
+    return this.now.settings.visibility !== 'hidden';
+  }
+
+  private async showMyself(connection: LobbyConnection) {
     await connection.arrive();
-    const { online, settings, adverts, asked } = this.now;
     const recent = await connection.recentAgents();
+    // I may have left or hidden myself in the meantime.
+    if (!this.visible || this.connection !== connection) return;
+    const { online, settings } = this.now;
     // Friends first, so that they see me however full the lobby is, and even if the
     // network has not told either of us yet that the other is here.
     const friends = settings.friends.map((f) => f.agent);
@@ -490,6 +526,15 @@ export class LobbyStore {
       (agent) => agent !== connection.myKey && !settings.blocked.includes(agent),
     );
     await this.send(this.status(true), others.slice(0, MAX_REPORTED_TO));
+  }
+
+  /** Tells the others that I am here unless I hide, and forgets those who no longer tell me. */
+  async report() {
+    const connection = this.connection;
+    if (!connection) return;
+    this.patch({ online: stillOnline(this.now.online, Date.now()) });
+    if (this.visible) await this.showMyself(connection);
+    const { adverts, asked } = this.now;
     // A message can get lost, so an unanswered request is repeated.
     this.dropOldInvites();
     const waiting = [...adverts, ...this.now.invites].filter((a) => asked[a.hash] === 'waiting');
@@ -497,7 +542,7 @@ export class LobbyStore {
     await Promise.all([
       ...waiting.map((advert) => this.sendRequest(advert)),
       ...unanswered.map(({ advert, to }) => this.sendInvite(advert, to)),
-      this.friends.repeat(this.now.online.map((p) => p.agent)),
+      this.visible && this.friends.repeat(this.now.online.map((p) => p.agent)),
     ]);
   }
 
@@ -529,15 +574,16 @@ export class LobbyStore {
   private async handle(from: AgentPubKeyB64, message: LobbyMessage) {
     switch (message.type) {
       case 'status': {
-        const { nickname, games, text, playing } = message;
-        const player = { agent: from, nickname, games, text, playing, lastSeen: Date.now() };
+        const { nickname, games, away, text, playing } = message;
+        const player = { agent: from, nickname, games, away, text, playing, lastSeen: Date.now() };
         const others = this.now.online.filter((p) => p.agent !== from);
         const isNew = others.length === this.now.online.length;
         this.patch({ online: sortPlayers([...others, player]) });
         this.friends.rename(from, nickname);
+        if (!isNew || !this.visible) return;
         // Whoever I do not know yet may not know me either.
-        if (message.ask && isNew) await this.send(this.status(false), [from]);
-        if (isNew) await this.friends.appeared(from);
+        if (message.ask) await this.send(this.status(false), [from]);
+        await this.friends.appeared(from);
         return;
       }
       case 'bye':
