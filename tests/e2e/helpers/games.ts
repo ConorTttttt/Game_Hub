@@ -3,7 +3,7 @@ import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import path from 'node:path';
 
-const GAMES_DIR = path.resolve('games');
+const GAMES_DIR = path.resolve(__dirname, '..', '..', '..', 'games');
 const GAMES_URL = 'https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games';
 
 /** Serves the games folder, with the addresses in the lists pointing to this server. */
