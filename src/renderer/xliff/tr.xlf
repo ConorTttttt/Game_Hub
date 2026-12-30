@@ -1234,22 +1234,6 @@
   <source>Tool already exists</source>
   <target>Araç zaten mevcut</target>
 </trans-unit>
-<trans-unit id="s58b647646001054b">
-  <source>Unhide agent</source>
-  <target>Ajanı göster</target>
-</trans-unit>
-<trans-unit id="s1981f783b23969bc">
-  <source>Hide agent</source>
-  <target>Ajanı gizle</target>
-</trans-unit>
-<trans-unit id="s886897f2fd4edb99">
-  <source>Hidden</source>
-  <target>Gizli</target>
-</trans-unit>
-<trans-unit id="sa3443b99ecf186ea">
-  <source>Unhide</source>
-  <target>Göster</target>
-</trans-unit>
 <trans-unit id="s9df212d89cab196d">
   <source>Hide</source>
   <target>Gizle</target>
@@ -4636,11 +4620,11 @@
   <target>Başlıkları filtrele...</target>
 </trans-unit>
 <trans-unit id="s9dac48bfd767bf4f">
-  <source><x id="0" equiv-text="${nickname}"/> wants to play</source>
+  <source><x id="0" equiv-text="${mask(nickname)}"/> wants to play</source>
   <target><x id="0" equiv-text="${nickname}"/> oynamak istiyor</target>
 </trans-unit>
 <trans-unit id="s5d52f7147e49b817">
-  <source><x id="0" equiv-text="${nickname}"/> is looking for players</source>
+  <source><x id="0" equiv-text="${mask(nickname)}"/> is looking for players</source>
   <target><x id="0" equiv-text="${nickname}"/> oyuncu arıyor</target>
 </trans-unit>
 <trans-unit id="sc8cf4dab98abece0">
@@ -4775,10 +4759,6 @@
   <source>Block this player</source>
   <target>Bu oyuncuyu engelle</target>
 </trans-unit>
-<trans-unit id="sf6664997d38fc2c8">
-  <source>Block <x id="0" equiv-text="${player.nickname}"/></source>
-  <target><x id="0" equiv-text="${player.nickname}"/> adlı oyuncuyu engelle</target>
-</trans-unit>
 <trans-unit id="s866061873dcc19a8">
   <source>Adverts</source>
   <target>İlanlar</target>
@@ -4806,10 +4786,6 @@
 <trans-unit id="s1d1093e9c6fb573c">
   <source>Go offline</source>
   <target>Çevrimdışı ol</target>
-</trans-unit>
-<trans-unit id="sd2624aad01522d95">
-  <source>Unblock all (<x id="0" equiv-text="${blocked}"/>)</source>
-  <target>Tüm engelleri kaldır (<x id="0" equiv-text="${blocked}"/>)</target>
 </trans-unit>
 <trans-unit id="s5763bef937265d60">
   <source>The party could not be set up.</source>
@@ -4848,15 +4824,15 @@
   <target>Arkadaşlar</target>
 </trans-unit>
 <trans-unit id="s9056377fce4102fd">
-  <source><x id="0" equiv-text="${nickname}"/> wants to be friends</source>
+  <source><x id="0" equiv-text="${mask(nickname)}"/> wants to be friends</source>
   <target><x id="0" equiv-text="${nickname}"/> arkadaş olmak istiyor</target>
 </trans-unit>
 <trans-unit id="s7b30bd7d41f33115">
-  <source><x id="0" equiv-text="${nickname}"/> invites you to play</source>
+  <source><x id="0" equiv-text="${mask(nickname)}"/> invites you to play</source>
   <target><x id="0" equiv-text="${nickname}"/> seni oyuna davet ediyor</target>
 </trans-unit>
 <trans-unit id="s966c97c0b53b8f24">
-  <source><x id="0" equiv-text="${nickname}"/> cannot play right now</source>
+  <source><x id="0" equiv-text="${mask(nickname)}"/> cannot play right now</source>
   <target><x id="0" equiv-text="${nickname}"/> şu anda oynayamıyor</target>
 </trans-unit>
 <trans-unit id="s9f57a2661b8a7e2d">
@@ -4872,7 +4848,7 @@
   <target>Arkadaş ekle</target>
 </trans-unit>
 <trans-unit id="s45090688981cea27">
-  <source>Add <x id="0" equiv-text="${player.nickname}"/> as a friend</source>
+  <source>Add <x id="0" equiv-text="${this._mask.value(player.nickname)}"/> as a friend</source>
   <target><x id="0" equiv-text="${player.nickname}"/> adlı oyuncuyu arkadaş ekle</target>
 </trans-unit>
 <trans-unit id="sbe2dc2f6f4707e70">
@@ -4892,7 +4868,7 @@
   <target>Arkadaşı kaldır</target>
 </trans-unit>
 <trans-unit id="s2fa05f91c1baa29b">
-  <source>Remove <x id="0" equiv-text="${friend.nickname}"/></source>
+  <source>Remove <x id="0" equiv-text="${this._mask.value(friend.nickname)}"/></source>
   <target><x id="0" equiv-text="${friend.nickname}"/> adlı arkadaşı kaldır</target>
 </trans-unit>
 <trans-unit id="s2736cb628dbd9e09">
@@ -4982,6 +4958,226 @@
 <trans-unit id="sb9814d922b64b632">
   <source>Nobody in the lobby sees you, unless you post an advert or contact them. Your parties still see when you are online.</source>
   <target>İlan vermediğin veya birine ulaşmadığın sürece lobide kimse seni görmez. Partilerin çevrimiçi olduğunu görmeye devam eder.</target>
+</trans-unit>
+<trans-unit id="sf59d9197d2e50c93">
+  <source>Blocked</source>
+  <target>Engellenenler</target>
+</trans-unit>
+<trans-unit id="sc87cbe0916dcdd2f">
+  <source>Block or report</source>
+  <target>Engelle veya bildir</target>
+</trans-unit>
+<trans-unit id="scbcf8c743b818839">
+  <source>Block or report <x id="0" equiv-text="${this._mask.value(nickname)}"/></source>
+  <target><x id="0" equiv-text="${this._mask.value(nickname)}"/> adlı oyuncuyu engelle veya bildir</target>
+</trans-unit>
+<trans-unit id="saf618625a7cd5d3a">
+  <source>Blocked (<x id="0" equiv-text="${blocked}"/>)</source>
+  <target>Engellenenler (<x id="0" equiv-text="${blocked}"/>)</target>
+</trans-unit>
+<trans-unit id="s7356831f6b343f1e">
+  <source>Harassment or hate</source>
+  <target>Taciz veya nefret</target>
+</trans-unit>
+<trans-unit id="s8769cd46dba4bf4c">
+  <source>Cheating</source>
+  <target>Hile</target>
+</trans-unit>
+<trans-unit id="sb60bbe250aad3fa8">
+  <source>Spam</source>
+  <target>Spam</target>
+</trans-unit>
+<trans-unit id="sd2f405c74cd8a167">
+  <source>Offensive name</source>
+  <target>Rahatsız edici ad</target>
+</trans-unit>
+<trans-unit id="sc5564721201bb714">
+  <source>Something else</source>
+  <target>Başka bir şey</target>
+</trans-unit>
+<trans-unit id="s6e97906eae23b622">
+  <source><x id="0" equiv-text="${this.name}"/> is blocked, and the report is saved on this computer</source>
+  <target><x id="0" equiv-text="${subject.nickname}"/> engellendi ve bildirim bu bilgisayara kaydedildi</target>
+</trans-unit>
+<trans-unit id="sa48ce63669c040f3">
+  <source>The report is saved on this computer</source>
+  <target>Bildirim bu bilgisayara kaydedildi</target>
+</trans-unit>
+<trans-unit id="s2a740004e75f16b3">
+  <source><x id="0" equiv-text="${this.name}"/> is blocked</source>
+  <target><x id="0" equiv-text="${subject.nickname}"/> engellendi</target>
+</trans-unit>
+<trans-unit id="sc982dff2ff54f45a">
+  <source>Block and save report</source>
+  <target>Engelle ve bildirimi kaydet</target>
+</trans-unit>
+<trans-unit id="s826c3d0f1a3fc062">
+  <source>Save report</source>
+  <target>Bildirimi kaydet</target>
+</trans-unit>
+<trans-unit id="s2b2ae20d26f78ac2">
+  <source>Block</source>
+  <target>Engelle</target>
+</trans-unit>
+<trans-unit id="saa29a2ac03cd9d19">
+  <source>Reason</source>
+  <target>Neden</target>
+</trans-unit>
+<trans-unit id="sc8a2247668c2021d">
+  <source>What happened?</source>
+  <target>Ne oldu?</target>
+</trans-unit>
+<trans-unit id="sa3f76392ae728258">
+  <source>What happened? (optional)</source>
+  <target>Ne oldu? (isteğe bağlı)</target>
+</trans-unit>
+<trans-unit id="s2c23ded648df7d8d">
+  <source>The report includes the latest messages that you can see from this player.</source>
+  <target>Bildirim, bu oyuncunun görebildiğin son mesajlarını içerir.</target>
+</trans-unit>
+<trans-unit id="s4b05a5181bd49a37">
+  <source>For now a report stays on this computer, under Settings, Safety. Nobody else receives it.</source>
+  <target>Şimdilik bildirim bu bilgisayarda, Ayarlar, Güvenlik altında kalır. Başka kimse almaz.</target>
+</trans-unit>
+<trans-unit id="se6b8181eb3ca3dd7">
+  <source>You no longer see their adverts, requests or messages in the lobby, and you look offline to them. Adverts that you post stay public.</source>
+  <target>Lobide artık bu oyuncunun ilanlarını, isteklerini ve mesajlarını görmezsin ve ona çevrimdışı görünürsün. Verdiğin ilanlar herkese açık kalır.</target>
+</trans-unit>
+<trans-unit id="s1130c1958c69e6d8">
+  <source>In all your parties you no longer see their messages or hear them, and you look offline to them. Games do not know about it, so you can still meet in a game.</source>
+  <target>Tüm partilerinde artık mesajlarını görmez ve sesini duymazsın, ona çevrimdışı görünürsün. Oyunların bundan haberi olmaz, bu yüzden bir oyunda yine karşılaşabilirsiniz.</target>
+</trans-unit>
+<trans-unit id="s1bd5e3536d23ead3">
+  <source>Write a report</source>
+  <target>Bildirim yaz</target>
+</trans-unit>
+<trans-unit id="s1474084d759fa7d8">
+  <source>Keeps what happened and what they wrote.</source>
+  <target>Ne olduğunu ve oyuncunun ne yazdığını saklar.</target>
+</trans-unit>
+<trans-unit id="sc734b76bcb9a53e7">
+  <source>Safety</source>
+  <target>Güvenlik</target>
+</trans-unit>
+<trans-unit id="s9daaabf7bf504ba1">
+  <source>Word filter</source>
+  <target>Kelime filtresi</target>
+</trans-unit>
+<trans-unit id="s0ad817a01ed7bab9">
+  <source>Covers these words with dots in party chat, lobby names, statuses and adverts. Only you see the difference, and games are not covered.</source>
+  <target>Bu kelimeleri parti sohbetinde ve lobideki adlarda, durumlarda ve ilanlarda noktalarla kapatır. Farkı yalnızca sen görürsün; oyunlar dahil değildir.</target>
+</trans-unit>
+<trans-unit id="s78ed13243c53ba74">
+  <source>Words to cover</source>
+  <target>Kapatılacak kelimeler</target>
+</trans-unit>
+<trans-unit id="s0f297fbdf2ed357e">
+  <source>One word or phrase per line</source>
+  <target>Her satıra bir kelime veya ifade</target>
+</trans-unit>
+<trans-unit id="s2ef09fdfa8df171f">
+  <source>A star at the end covers every ending: “spoil*” also covers “spoiler”.</source>
+  <target>Sondaki yıldız her eki kapsar: “spoil*”, “spoiler” kelimesini de kapatır.</target>
+</trans-unit>
+<trans-unit id="sb2f6ece50890c971">
+  <source>In the lobby</source>
+  <target>Lobide</target>
+</trans-unit>
+<trans-unit id="se77f4c5a3ebe208e">
+  <source>In parties</source>
+  <target>Partilerde</target>
+</trans-unit>
+<trans-unit id="sc79616653b664ba5">
+  <source>Blocked players</source>
+  <target>Engellenen oyuncular</target>
+</trans-unit>
+<trans-unit id="s989672fd9bb1c5a9">
+  <source>You have not blocked anybody.</source>
+  <target>Kimseyi engellemedin.</target>
+</trans-unit>
+<trans-unit id="s34d746b6c0d95f69">
+  <source>Unblock <x id="0" equiv-text="${name}"/></source>
+  <target><x id="0" equiv-text="${name}"/> engelini kaldır</target>
+</trans-unit>
+<trans-unit id="s865b6f4c6920e17f">
+  <source>Unblock</source>
+  <target>Engeli kaldır</target>
+</trans-unit>
+<trans-unit id="s28522c5bd6aba886">
+  <source>What they wrote</source>
+  <target>Yazdıkları</target>
+</trans-unit>
+<trans-unit id="s30b579ce4a4d488d">
+  <source>Your reports</source>
+  <target>Bildirimlerin</target>
+</trans-unit>
+<trans-unit id="s315e1872b06a0cb4">
+  <source>New player report</source>
+  <target>Yeni oyuncu bildirimi</target>
+</trans-unit>
+<trans-unit id="s6799516b71b4b6f0">
+  <source><x id="0" equiv-text="${mask(nickname)}"/> reports <x id="1" equiv-text="${mask(report.player.nickname)}"/></source>
+  <target><x id="0" equiv-text="${mask(nickname)}"/>, <x id="1" equiv-text="${mask(report.player.nickname)}"/> adlı oyuncuyu bildiriyor</target>
+</trans-unit>
+<trans-unit id="sa588d497da3b0889">
+  <source><x id="0" equiv-text="${this.name}"/> is blocked, and the report goes to the moderators</source>
+  <target><x id="0" equiv-text="${this.name}"/> engellendi ve bildirim moderatörlere gidiyor</target>
+</trans-unit>
+<trans-unit id="s8eaa742d7cead3c2">
+  <source>The report goes to the moderators</source>
+  <target>Bildirim moderatörlere gidiyor</target>
+</trans-unit>
+<trans-unit id="s62305dfbc015bd7b">
+  <source>Block and send report</source>
+  <target>Engelle ve bildirimi gönder</target>
+</trans-unit>
+<trans-unit id="saeaf0a9eae29def3">
+  <source>Send report</source>
+  <target>Bildirimi gönder</target>
+</trans-unit>
+<trans-unit id="s0831c51bc004e8ce">
+  <source>Goes to the moderators: <x id="0" equiv-text="${names}"/>. They see your nickname, and get it when you and they are in the lobby at the same time.</source>
+  <target>Moderatörlere gider: <x id="0" equiv-text="${names}"/>. Takma adını görürler ve bildirimi, onlarla aynı anda lobide olduğunda alırlar.</target>
+</trans-unit>
+<trans-unit id="s9e47b904ffff26b1">
+  <source>Reported by <x id="0" equiv-text="${`${sender.nickname} (${sender.from})`}"/></source>
+  <target>Bildiren: <x id="0" equiv-text="${`${sender.nickname} (${sender.from})`}"/></target>
+</trans-unit>
+<trans-unit id="sc01a4c3e9b6df809">
+  <source>Received by <x id="0" equiv-text="${names.join(', ')}"/></source>
+  <target>Alan: <x id="0" equiv-text="${names.join(', ')}"/></target>
+</trans-unit>
+<trans-unit id="sc5e83a15180d81b4">
+  <source>Waiting. It is sent when you and a moderator are in the lobby at the same time.</source>
+  <target>Bekliyor. Sen ve bir moderatör aynı anda lobideyken gönderilir.</target>
+</trans-unit>
+<trans-unit id="s236434d53a3e29dc">
+  <source>Send to moderators</source>
+  <target>Moderatörlere gönder</target>
+</trans-unit>
+<trans-unit id="s84efe6c796a8be87">
+  <source>You have not written a report.</source>
+  <target>Hiç bildirim yazmadın.</target>
+</trans-unit>
+<trans-unit id="s49e6a70f6b75e23a">
+  <source>Reports from players</source>
+  <target>Oyunculardan gelen bildirimler</target>
+</trans-unit>
+<trans-unit id="s73c092108fff90b3">
+  <source>You get these as a moderator, while you are in the lobby. A report is what its sender says, and nobody has checked it.</source>
+  <target>Bunları moderatör olarak, lobideyken alırsın. Bildirim, gönderenin söylediğidir ve kimse doğrulamamıştır.</target>
+</trans-unit>
+<trans-unit id="sc2bd55fb73395599">
+  <source>Your lobby key</source>
+  <target>Lobi anahtarın</target>
+</trans-unit>
+<trans-unit id="sd910dcf4d2273e00">
+  <source>Game Hub needs this key to make you a moderator. It is not secret.</source>
+  <target>Game Hub'ın seni moderatör yapması için bu anahtar gerekir. Gizli değildir.</target>
+</trans-unit>
+<trans-unit id="s3e01fbec9a26281b">
+  <source>Copy key</source>
+  <target>Anahtarı kopyala</target>
 </trans-unit>
 <trans-unit id="s806512d20130df64">
   <source>First match</source>

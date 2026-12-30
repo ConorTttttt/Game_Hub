@@ -74,6 +74,18 @@ export class FoyerStream extends LitElement {
     () => [this.groupStore],
   );
 
+  private _mask = new StoreSubscriber(
+    this,
+    () => this.mossStore.safety.mask,
+    () => [this.mossStore],
+  );
+
+  private _hiddenAgents = new StoreSubscriber(
+    this,
+    () => this.groupStore.hiddenAgents(),
+    () => [this.groupStore],
+  );
+
   @state()
   stream: Stream | undefined;
 
@@ -466,7 +478,9 @@ export class FoyerStream extends LitElement {
       }
     }
     const myPubKey = encodeHashToBase64(this.groupStore.groupClient.myPubKey);
-    return foyerTimeline(this._messages.value, this._cuts?.value ?? []).map((item) => {
+    const hidden = new Set(this._hiddenAgents.value ?? []);
+    const messages = this._messages.value.filter((m) => !hidden.has(encodeHashToBase64(m.from)));
+    return foyerTimeline(messages, this._cuts?.value ?? []).map((item) => {
       if (item.type === 'cut') return this.renderCut(item.cuts);
       const msg = item.message;
       const attachment = msg.payload.type === 'Msg' ? msg.payload.attachment : undefined;
@@ -492,7 +506,9 @@ export class FoyerStream extends LitElement {
                     ${attachment ? this.renderAttachment(attachment, msg.from) : ''}
                     ${attachment && msg.payload.text === fallbackText(attachment)
                       ? ''
-                      : this.renderMessageText(msg.payload.text)}
+                      : this.renderMessageText(
+                          isMyMessage ? msg.payload.text : this._mask.value(msg.payload.text),
+                        )}
                     <div class="msg-meta">
                       <span
                         class="msg-timestamp"

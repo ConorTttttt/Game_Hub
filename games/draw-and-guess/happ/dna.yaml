@@ -1,0 +1,9 @@
+# The game keeps nothing on Holochain. A game file needs a DNA, so this one has no rules.
+manifest_version: '0'
+name: draw-and-guess
+integrity:
+  network_seed: ~
+  properties: ~
+  zomes: []
+coordinator:
+  zomes: []

@@ -22,8 +22,9 @@ function network() {
   const open: FoyerStore[] = [];
 
   const join = (me: AgentPubKey) => {
-    const notified: { notification_type: string }[] = [];
+    const notified: { notification_type: string; body: string }[] = [];
     const heardFrom: AgentPubKey[] = [];
+    const hidden = new Set<string>();
     const mine = new Set<(signal: unknown) => void>();
     listeners.set(encodeHashToBase64(me), mine);
     const client = {
@@ -56,11 +57,15 @@ function network() {
     const groupStore = {
       groupDnaHash: new Uint8Array(39).fill(9),
       getFoyerNotificationSettingsValue: () => ({ mentions: 'high', allMessages: 'low' }),
+      isAgentHidden: (agent: string) => hidden.has(agent),
       peerHeardFrom: (agent: AgentPubKey) => void heardFrom.push(agent),
       mossStore: {
+        safety: { mask: readable((text: string) => text.replace('darn', '••••')) },
         dashboardState: () => readable({ viewType: 'personal' }),
-        handleNotification: async (_from: unknown, [n]: { notification_type: string }[]) =>
-          void notified.push(n),
+        handleNotification: async (
+          _from: unknown,
+          [n]: { notification_type: string; body: string }[],
+        ) => void notified.push(n),
         persistedStore: {
           foyerHistory: () => ({
             load: () => undefined,
@@ -83,7 +88,7 @@ function network() {
       'foyer',
     );
     open.push(store);
-    return { store, notified, heardFrom, texts: () => textsOf(store) };
+    return { store, notified, heardFrom, hidden, texts: () => textsOf(store) };
   };
   return { join, sent, close: () => open.forEach((store) => store.cleanup()) };
 }
@@ -154,6 +159,26 @@ describe('FoyerStore', () => {
     await ana.store.sendMessage(GROUP_STREAM, message('hello'), [BEN]);
     await vi.advanceTimersByTimeAsync(1000);
     expect(ben.heardFrom).toContainEqual(ANA);
+  });
+
+  it('drops the messages of a blocked member without an answer', async () => {
+    const ana = net.join(ANA);
+    const ben = net.join(BEN);
+    ben.hidden.add(encodeHashToBase64(ANA));
+    await ana.store.sendMessage(GROUP_STREAM, message('hello'), [BEN]);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(ben.texts()).toEqual([]);
+    expect(ben.notified).toEqual([]);
+    expect(net.sent).toHaveLength(1);
+  });
+
+  it('covers filtered words in a notification, and keeps the message as it is', async () => {
+    const ana = net.join(ANA);
+    const ben = net.join(BEN);
+    await ana.store.sendMessage(GROUP_STREAM, message('darn it'), [BEN]);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(ben.notified.map((n) => n.body)).toEqual(['•••• it']);
+    expect(ben.texts()).toEqual(['darn it']);
   });
 
   it('is silent after cleanup', async () => {

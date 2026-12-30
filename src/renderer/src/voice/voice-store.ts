@@ -129,6 +129,12 @@ export class VoiceStore {
     this.publish();
   }
 
+  /** Hangs up on a member whom I blocked, in every group. */
+  forgetMember(agent: AgentPubKeyB64): void {
+    for (const room of this.rooms.values()) room.remove(agent);
+    this.publish();
+  }
+
   async toggleMic(): Promise<void> {
     if (!this.joined) return;
     if (this.mic.isOn) this.mic.turnOff();

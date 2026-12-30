@@ -14,6 +14,8 @@ const MOSS_LIST_PATH = '/moss-tools.json';
 const GITHUB = 'https://github.com';
 const GITHUB_PATH = '/github';
 
+type Moderator = { name: string; key: string };
+
 /**
  * Serves the games folder, with the addresses in the lists pointing to this server.
  * The files of the games in the Moss list are fetched from GitHub through this server.
@@ -29,6 +31,8 @@ export async function serveGames() {
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 
+  let moderators: Moderator[] = [];
+
   async function respond(url: string): Promise<Buffer | string | undefined> {
     if (url === MOSS_LIST_PATH) {
       return (await download(MOSS_LIST_SOURCE))
@@ -38,6 +42,7 @@ export async function serveGames() {
     if (url.startsWith(`${GITHUB_PATH}/`)) {
       return download(GITHUB + url.slice(GITHUB_PATH.length));
     }
+    if (url === '/moderators.json') return JSON.stringify({ moderators });
     const file = path.join(GAMES_DIR, path.normalize(url));
     if (!fs.existsSync(file)) return undefined;
     const bytes = fs.readFileSync(file);
@@ -48,7 +53,11 @@ export async function serveGames() {
       .replaceAll(MOSS_LIST_URL, `${base}${MOSS_LIST_PATH}`);
   }
 
-  return { url: `${base}/curations-0.16.json`, close: () => server.close() };
+  return {
+    url: `${base}/curations-0.16.json`,
+    setModerators: (list: Moderator[]) => (moderators = list),
+    close: () => server.close(),
+  };
 }
 
 async function download(url: string): Promise<Buffer> {

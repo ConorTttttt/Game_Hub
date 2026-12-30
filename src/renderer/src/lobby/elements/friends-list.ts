@@ -41,6 +41,12 @@ export class FriendsList extends LitElement {
     () => [this._mossStore],
   );
 
+  private _mask = new StoreSubscriber(
+    this,
+    () => this._mossStore.safety.mask,
+    () => [this._mossStore],
+  );
+
   @query('invite-dialog')
   private _inviteDialog!: InviteDialog;
 
@@ -102,15 +108,17 @@ export class FriendsList extends LitElement {
           class="dot ${player ? (player.away ? 'away' : player.playing ? 'playing' : 'free') : ''}"
         ></span>
         <div class="text">
-          <strong>${friend.nickname}</strong>
+          <strong>${this._mask.value(friend.nickname)}</strong>
           <span class="game-card-note">${this.note(view, state)}</span>
-          ${player?.text ? html`<span class="status-text">${player.text}</span>` : ''}
+          ${player?.text
+            ? html`<span class="status-text">${this._mask.value(player.text)}</span>`
+            : ''}
         </div>
         ${player ? this.renderInvite(player, state) : ''}
         <sl-tooltip content=${msg('Remove friend')}>
           <button
             class="hub-outline-button remove"
-            aria-label=${msg(str`Remove ${friend.nickname}`)}
+            aria-label=${msg(str`Remove ${this._mask.value(friend.nickname)}`)}
             @click=${() => {
               this._removing = friend;
               this._removeDialog.show();
