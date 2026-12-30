@@ -1,23 +1,19 @@
 import { consume } from '@lit/context';
 import { localized, msg, str } from '@lit/localize';
 import { StoreSubscriber } from '@holochain-open-dev/stores';
-import { notify, wrapPathInSvg } from '@holochain-open-dev/elements';
-import { mdiContentCopy, mdiTrashCanOutline } from '@mdi/js';
 import { css, html, LitElement, nothing } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 
-import '@shoelace-style/shoelace/dist/components/icon/icon.js';
 import '@shoelace-style/shoelace/dist/components/switch/switch.js';
-import '@shoelace-style/shoelace/dist/components/tooltip/tooltip.js';
 
 import { mossStoreContext } from '../../context.js';
 import type { MossStore } from '../../moss-store.js';
-import { reasonLabel } from '../../safety/elements/reason-label.js';
-import type { Place, PlayerReport } from '../../safety/safety-store.js';
+import { placeLabel } from '../../safety/elements/reason-label.js';
+import '../../safety/elements/safety-reports.js';
 import { parseWords } from '../../safety/word-filter.js';
 import { hubStyles, mossStyles } from '../../shared-styles.js';
 
-/** The words that I filter, whom I blocked, and the reports that I wrote. */
+/** The words that I filter, whom I blocked, and reports. */
 @localized()
 @customElement('moss-safety-settings')
 export class MossSafetySettings extends LitElement {
@@ -89,10 +85,6 @@ export class MossSafetySettings extends LitElement {
     `;
   }
 
-  private placeLabel(place: Place): string {
-    return place === 'lobby' ? msg('In the lobby') : msg('In parties');
-  }
-
   private renderBlocked() {
     const { blocked, blockedNames } = this._lobby.value.settings;
     const { safety, lobby } = this._mossStore;
@@ -121,7 +113,7 @@ export class MossSafetySettings extends LitElement {
                 return html`<li class="blocked">
                   <span class="text"
                     ><strong>${name}</strong>
-                    <span class="game-card-note">${this.placeLabel(place)}</span></span
+                    <span class="game-card-note">${placeLabel(place)}</span></span
                   >
                   <button
                     class="hub-outline-button"
@@ -137,86 +129,8 @@ export class MossSafetySettings extends LitElement {
     `;
   }
 
-  private time(at: number): string {
-    return new Intl.DateTimeFormat(this._mossStore.persistedStore.locale.value(), {
-      dateStyle: 'medium',
-      timeStyle: 'short',
-    }).format(at);
-  }
-
-  private where({ player }: PlayerReport): string {
-    return player.party?.name || this.placeLabel(player.place);
-  }
-
-  private async copy(report: PlayerReport) {
-    const { player, said, note } = report;
-    const lines = [
-      `${player.nickname} (${player.agent})`,
-      `${this.where(report)}, ${this.time(report.at)}`,
-      reasonLabel(report.reason),
-      note,
-      ...said.map(({ text, at }) => `> ${at ? `${this.time(at)}: ` : ''}${text}`),
-    ];
-    await navigator.clipboard.writeText(lines.filter((line) => line).join('\n'));
-    notify(msg('Copied to clipboard'));
-  }
-
-  private renderReport(report: PlayerReport) {
-    const { id, player, note, said } = report;
-    return html`
-      <li class="report">
-        <div class="text">
-          <strong>${player.nickname} · ${reasonLabel(report.reason)}</strong>
-          <span class="game-card-note">${this.where(report)} · ${this.time(report.at)}</span>
-          ${note ? html`<span>${note}</span>` : nothing}
-          ${said.length > 0
-            ? html`<details>
-                <summary>${msg('What they wrote')}</summary>
-                ${said.map(({ text }) => html`<blockquote>${text}</blockquote>`)}
-              </details>`
-            : nothing}
-        </div>
-        <sl-tooltip content=${msg('Copy')}>
-          <button
-            class="hub-outline-button icon-action"
-            aria-label=${msg('Copy')}
-            @click=${() => this.copy(report)}
-          >
-            <sl-icon .src=${wrapPathInSvg(mdiContentCopy)}></sl-icon>
-          </button>
-        </sl-tooltip>
-        <sl-tooltip content=${msg('Delete')}>
-          <button
-            class="hub-outline-button icon-action"
-            aria-label=${msg('Delete')}
-            @click=${() => this._mossStore.safety.deleteReport(id)}
-          >
-            <sl-icon .src=${wrapPathInSvg(mdiTrashCanOutline)}></sl-icon>
-          </button>
-        </sl-tooltip>
-      </li>
-    `;
-  }
-
-  private renderReports() {
-    const { reports } = this._safety.value;
-    return html`
-      <section>
-        <h3 class="hub-heading">${msg('Your reports')}</h3>
-        <p class="game-card-note">
-          ${msg('They are only on this computer. Copy one to send it to somebody yourself.')}
-        </p>
-        ${reports.length > 0
-          ? html`<ul>
-              ${reports.map((report) => this.renderReport(report))}
-            </ul>`
-          : nothing}
-      </section>
-    `;
-  }
-
   render() {
-    return html`${this.renderFilter()} ${this.renderBlocked()} ${this.renderReports()}`;
+    return html`${this.renderFilter()} ${this.renderBlocked()} <safety-reports></safety-reports>`;
   }
 
   static styles = [
@@ -269,9 +183,6 @@ export class MossSafetySettings extends LitElement {
         padding: 10px 0;
         border-top: 1px solid var(--moss-color-border);
       }
-      .report {
-        align-items: flex-start;
-      }
       .text {
         display: flex;
         flex-direction: column;
@@ -280,20 +191,6 @@ export class MossSafetySettings extends LitElement {
         gap: 2px;
         font-size: 14px;
         overflow-wrap: anywhere;
-      }
-      .icon-action {
-        padding: 0 8px;
-      }
-      summary {
-        cursor: pointer;
-        font-size: 13px;
-      }
-      blockquote {
-        margin: 6px 0 0;
-        padding-left: 10px;
-        border-left: 2px solid var(--moss-color-border);
-        font-size: 13px;
-        white-space: pre-wrap;
       }
     `,
   ];

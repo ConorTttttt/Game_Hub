@@ -15,7 +15,7 @@ import { LobbyStore, type ReadyParty } from './lobby-store.js';
 export const OPEN_PARTY_EVENT = 'lobby-party-ready';
 
 /** Tells me in the window, or with a notification of the system when I look elsewhere. */
-async function tell(title: string, body: string) {
+export async function tell(title: string, body: string) {
   notify(`${title}: ${body}`, 'primary', undefined, 8000);
   if (await window.electronAPI.isMainWindowFocused()) return;
   const notification = {
@@ -93,5 +93,12 @@ export function createLobbyStore(mossStore: MossStore): LobbyStore {
       void tell(title(id), msg(str`${mask(nickname)} invites you to play`)),
     onInviteDeclined: (nickname) =>
       void tell(msg('Friends'), msg(str`${mask(nickname)} cannot play right now`)),
+    receiveReport: (from, content) => mossStore.reportMail.receive(from, content),
+    sendReports: () => {
+      void mossStore.moderators.refreshIfOld();
+      mossStore.reportMail
+        .sendWaiting()
+        .catch((e) => console.warn('[safety] A report could not be sent', e));
+    },
   });
 }

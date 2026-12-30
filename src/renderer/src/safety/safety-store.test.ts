@@ -68,8 +68,13 @@ describe('SafetyStore', () => {
 
   it('keeps a report with what the player wrote, newest first, until I delete it', () => {
     const { store, state, saved } = setup();
-    store.report({ ...mallory, said: [{ text: 'x'.repeat(900), at: 5 }] }, 'harassment', ' rude ');
-    store.report(lobbyMallory, 'spam', '');
+    store.report(
+      { ...mallory, said: [{ text: 'x'.repeat(900), at: 5 }] },
+      'harassment',
+      ' rude ',
+      false,
+    );
+    store.report(lobbyMallory, 'spam', '', false);
     const [second, first] = state().reports;
     expect(second).toMatchObject({ reason: 'spam', player: { place: 'lobby', agent: 'lobby-m' } });
     expect(first).toMatchObject({ reason: 'harassment', note: 'rude' });
@@ -80,7 +85,7 @@ describe('SafetyStore', () => {
 
   it('keeps a limited number of reports', () => {
     const { store, state } = setup();
-    for (let i = 0; i < MAX_REPORTS + 2; i++) store.report(mallory, 'other', `${i}`);
+    for (let i = 0; i < MAX_REPORTS + 2; i++) store.report(mallory, 'other', `${i}`, false);
     expect(state().reports).toHaveLength(MAX_REPORTS);
     expect(state().reports[0].note).toBe(`${MAX_REPORTS + 1}`);
   });

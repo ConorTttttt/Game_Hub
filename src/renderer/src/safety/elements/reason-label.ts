@@ -1,5 +1,5 @@
 import { msg } from '@lit/localize';
-import type { ReportReason } from '../safety-store.js';
+import type { Place, ReportReason } from '../safety-store.js';
 
 export function reasonLabel(reason: ReportReason): string {
   switch (reason) {
@@ -15,3 +15,6 @@ export function reasonLabel(reason: ReportReason): string {
       return msg('Something else');
   }
 }
+
+export const placeLabel = (place: Place): string =>
+  place === 'lobby' ? msg('In the lobby') : msg('In parties');

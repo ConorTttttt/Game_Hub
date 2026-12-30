@@ -105,6 +105,10 @@ export interface LobbyDeps {
   onFriendRequest(request: FriendRequest): void;
   onInvite(invite: LobbyAdvert): void;
   onInviteDeclined(nickname: string): void;
+  /** Reports to moderators also travel in the lobby. Returns whether the message was one. */
+  receiveReport(from: AgentPubKeyB64, content: string): boolean;
+  /** Called regularly while I am in the lobby, for reports that did not arrive yet. */
+  sendReports(): void;
 }
 
 export type JoinRequest = { advert: string; from: AgentPubKeyB64; nickname: string };
@@ -485,6 +489,11 @@ export class LobbyStore {
     return this.connection;
   }
 
+  /** Sends something that is not part of finding players. */
+  sendContent(content: string, to: AgentPubKeyB64[]): Promise<void> {
+    return this.connected().send(content, to);
+  }
+
   private send(message: LobbyMessage, to: AgentPubKeyB64[]): Promise<void> {
     return to.length > 0 ? this.connected().send(JSON.stringify(message), to) : Promise.resolve();
   }
@@ -551,6 +560,7 @@ export class LobbyStore {
     const { adverts, asked } = this.now;
     // A message can get lost, so an unanswered request is repeated.
     this.dropOldInvites();
+    this.deps.sendReports();
     const waiting = [...adverts, ...this.now.invites].filter((a) => asked[a.hash] === 'waiting');
     const unanswered = this.now.sentInvites.filter((i) => i.status === 'waiting');
     await Promise.all([
@@ -579,6 +589,7 @@ export class LobbyStore {
 
   private receive(from: AgentPubKeyB64, content: string) {
     if (!this.connection || from === this.connection.myKey) return;
+    if (this.deps.receiveReport(from, content)) return;
     if (this.now.settings.blocked.includes(from)) return;
     const message = parseLobbyMessage(content);
     if (!message) return;

@@ -5111,9 +5111,73 @@
   <source>Your reports</source>
   <target>Jouw meldingen</target>
 </trans-unit>
-<trans-unit id="sebcb992c89089f78">
-  <source>They are only on this computer. Copy one to send it to somebody yourself.</source>
-  <target>Ze staan alleen op deze computer. Kopieer er een om die zelf naar iemand te sturen.</target>
+<trans-unit id="s315e1872b06a0cb4">
+  <source>New player report</source>
+  <target>Nieuwe melding over een speler</target>
+</trans-unit>
+<trans-unit id="s6799516b71b4b6f0">
+  <source><x id="0" equiv-text="${mask(nickname)}"/> reports <x id="1" equiv-text="${mask(report.player.nickname)}"/></source>
+  <target><x id="0" equiv-text="${mask(nickname)}"/> meldt <x id="1" equiv-text="${mask(report.player.nickname)}"/></target>
+</trans-unit>
+<trans-unit id="sa588d497da3b0889">
+  <source><x id="0" equiv-text="${this.name}"/> is blocked, and the report goes to the moderators</source>
+  <target><x id="0" equiv-text="${this.name}"/> is geblokkeerd en de melding gaat naar de moderators</target>
+</trans-unit>
+<trans-unit id="s8eaa742d7cead3c2">
+  <source>The report goes to the moderators</source>
+  <target>De melding gaat naar de moderators</target>
+</trans-unit>
+<trans-unit id="s62305dfbc015bd7b">
+  <source>Block and send report</source>
+  <target>Blokkeren en melding versturen</target>
+</trans-unit>
+<trans-unit id="saeaf0a9eae29def3">
+  <source>Send report</source>
+  <target>Melding versturen</target>
+</trans-unit>
+<trans-unit id="s0831c51bc004e8ce">
+  <source>Goes to the moderators: <x id="0" equiv-text="${names}"/>. They see your nickname, and get it when you and they are in the lobby at the same time.</source>
+  <target>Gaat naar de moderators: <x id="0" equiv-text="${names}"/>. Ze zien je bijnaam en krijgen de melding wanneer jullie tegelijk in de lobby zijn.</target>
+</trans-unit>
+<trans-unit id="s9e47b904ffff26b1">
+  <source>Reported by <x id="0" equiv-text="${`${sender.nickname} (${sender.from})`}"/></source>
+  <target>Gemeld door <x id="0" equiv-text="${`${sender.nickname} (${sender.from})`}"/></target>
+</trans-unit>
+<trans-unit id="sc01a4c3e9b6df809">
+  <source>Received by <x id="0" equiv-text="${names.join(', ')}"/></source>
+  <target>Ontvangen door <x id="0" equiv-text="${names.join(', ')}"/></target>
+</trans-unit>
+<trans-unit id="sc5e83a15180d81b4">
+  <source>Waiting. It is sent when you and a moderator are in the lobby at the same time.</source>
+  <target>Wacht. Wordt verstuurd wanneer jij en een moderator tegelijk in de lobby zijn.</target>
+</trans-unit>
+<trans-unit id="s236434d53a3e29dc">
+  <source>Send to moderators</source>
+  <target>Naar moderators sturen</target>
+</trans-unit>
+<trans-unit id="s84efe6c796a8be87">
+  <source>You have not written a report.</source>
+  <target>Je hebt geen melding geschreven.</target>
+</trans-unit>
+<trans-unit id="s49e6a70f6b75e23a">
+  <source>Reports from players</source>
+  <target>Meldingen van spelers</target>
+</trans-unit>
+<trans-unit id="s73c092108fff90b3">
+  <source>You get these as a moderator, while you are in the lobby. A report is what its sender says, and nobody has checked it.</source>
+  <target>Je krijgt deze als moderator, terwijl je in de lobby bent. Een melding is wat de afzender zegt, en niemand heeft die gecontroleerd.</target>
+</trans-unit>
+<trans-unit id="sc2bd55fb73395599">
+  <source>Your lobby key</source>
+  <target>Je lobbysleutel</target>
+</trans-unit>
+<trans-unit id="sd910dcf4d2273e00">
+  <source>Game Hub needs this key to make you a moderator. It is not secret.</source>
+  <target>Game Hub heeft deze sleutel nodig om je moderator te maken. Hij is niet geheim.</target>
+</trans-unit>
+<trans-unit id="s3e01fbec9a26281b">
+  <source>Copy key</source>
+  <target>Sleutel kopiëren</target>
 </trans-unit>
 </body>
 </file>

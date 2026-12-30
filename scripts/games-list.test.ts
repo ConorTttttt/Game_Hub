@@ -6,6 +6,7 @@ import {
   DEFAULT_LOOKUP_CURATION_CONFIGS,
   DEFAULT_PRODUCTION_TOOL_CURATION_CONFIGS,
 } from '../src/renderer/src/tool-library/curation-configs';
+import { parseModerators } from '../src/renderer/src/safety/moderators';
 import { GAMES_DIR, GAMES_URL } from './games-list.mjs';
 
 const MOSS_LIST_URL = 'https://lightningrodlabs.org/weave-tool-curation/0.16/tool-list-0.16.json';
@@ -56,5 +57,12 @@ describe('the games list', () => {
   it.each(byOthers)('takes $toolId from the list that Moss publishes', (entry) => {
     expect(entry.toolListUrl).toBe(MOSS_LIST_URL);
     expect(entry.tags.length).toBeGreaterThan(0);
+  });
+});
+
+describe('the list of moderators', () => {
+  it('has only entries that the app accepts, each with its own key', () => {
+    const file = read<{ moderators: unknown[] }>(`${GAMES_URL}/moderators.json`);
+    expect(parseModerators(file)).toEqual(file.moderators);
   });
 });

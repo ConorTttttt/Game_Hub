@@ -24,6 +24,8 @@ type Party = {
   B: Page;
   installForBoth: (title: string) => Promise<{ gameA: FrameLocator; gameB: FrameLocator }>;
   shot: (page: Page, name: string) => Promise<unknown>;
+  /** Changes who gets reports. The app reads it again when the safety settings open. */
+  setModerators: Awaited<ReturnType<typeof serveGames>>['setModerators'];
 };
 
 type PartyOptions = {
@@ -77,7 +79,7 @@ export async function withPartyOfTwo(
       await expect(gameB.locator('body')).toBeVisible({ timeout: NETWORK_TIMEOUT });
       return { gameA, gameB };
     };
-    await play({ A, B, installForBoth, shot });
+    await play({ A, B, installForBoth, shot, setModerators: games.setModerators });
   } catch (e) {
     for (const [i, app] of apps.entries()) await shot(app.mainWindow, `failed-${i}`);
     throw e;

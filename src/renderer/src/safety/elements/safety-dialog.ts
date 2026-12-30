@@ -1,7 +1,7 @@
 import { consume } from '@lit/context';
 import { localized, msg, str } from '@lit/localize';
 import { notify } from '@holochain-open-dev/elements';
-import { get } from '@holochain-open-dev/stores';
+import { get, StoreSubscriber } from '@holochain-open-dev/stores';
 import { css, html, LitElement, nothing } from 'lit';
 import { customElement, query, state } from 'lit/decorators.js';
 
@@ -11,6 +11,8 @@ import { hubStyles, mossStyles } from '../../shared-styles.js';
 import '../../ui/moss-dialog.js';
 import type { MossDialog } from '../../ui/moss-dialog.js';
 import { SAFETY_DIALOG_EVENT } from '../open-safety.js';
+import { recipients } from '../report-mail.js';
+import type { Moderator } from '../moderators.js';
 import {
   MAX_NOTE,
   REPORT_REASONS,
@@ -44,7 +46,14 @@ export class SafetyDialog extends LitElement {
   @state()
   private _note = '';
 
+  private _moderators = new StoreSubscriber(
+    this,
+    () => this._mossStore.moderators.list,
+    () => [this._mossStore],
+  );
+
   private _listener = (e: Event) => {
+    void this._mossStore.moderators.refreshIfOld();
     this._subject = (e as CustomEvent<SafetySubject>).detail;
     this._block = true;
     this._report = false;
@@ -72,25 +81,53 @@ export class SafetyDialog extends LitElement {
     return (this._block || this._report) && (!this._report || !!this._reason);
   }
 
+  /** The moderators who would get this report. */
+  private get receivers(): Moderator[] {
+    if (!this._subject) return [];
+    return recipients(
+      { player: this._subject },
+      this._moderators.value,
+      get(this._mossStore.lobby.state),
+    );
+  }
+
   private confirm() {
     const { safety } = this._mossStore;
     const subject = this._subject;
     if (!subject || !this.ready) return;
-    if (this._report) safety.report(subject, this._reason!, this._note);
+    const sent = this.receivers.length > 0;
+    if (this._report) safety.report(subject, this._reason!, this._note, sent);
     if (this._block) safety.block(subject);
     void this._dialog.hide();
     const done =
       this._report && this._block
-        ? msg(str`${this.name} is blocked, and the report is saved on this computer`)
+        ? sent
+          ? msg(str`${this.name} is blocked, and the report goes to the moderators`)
+          : msg(str`${this.name} is blocked, and the report is saved on this computer`)
         : this._report
-          ? msg('The report is saved on this computer')
+          ? sent
+            ? msg('The report goes to the moderators')
+            : msg('The report is saved on this computer')
           : msg(str`${this.name} is blocked`);
     notify(done);
   }
 
   private confirmLabel(): string {
-    if (this._report && this._block) return msg('Block and save report');
-    return this._report ? msg('Save report') : msg('Block');
+    if (!this._report) return msg('Block');
+    const send = this.receivers.length > 0;
+    if (this._block) return send ? msg('Block and send report') : msg('Block and save report');
+    return send ? msg('Send report') : msg('Save report');
+  }
+
+  private whoGetsIt(): string {
+    const names = this.receivers.map((m) => m.name).join(', ');
+    return names
+      ? msg(
+          str`Goes to the moderators: ${names}. They see your nickname, and get it when you and they are in the lobby at the same time.`,
+        )
+      : msg(
+          'For now a report stays on this computer, under Settings, Safety. Nobody else receives it.',
+        );
   }
 
   private renderReport(subject: SafetySubject) {
@@ -121,9 +158,7 @@ export class SafetyDialog extends LitElement {
           ${subject.said.length > 0
             ? msg('The report includes the latest messages that you can see from this player.')
             : nothing}
-          ${msg(
-            'For now a report stays on this computer, under Settings, Safety. Nobody else receives it.',
-          )}
+          ${this.whoGetsIt()}
         </span>
       </div>
     `;

@@ -5111,9 +5111,73 @@
   <source>Your reports</source>
   <target>Vos signalements</target>
 </trans-unit>
-<trans-unit id="sebcb992c89089f78">
-  <source>They are only on this computer. Copy one to send it to somebody yourself.</source>
-  <target>Ils sont uniquement sur cet ordinateur. Copiez-en un pour l'envoyer vous-même à quelqu'un.</target>
+<trans-unit id="s315e1872b06a0cb4">
+  <source>New player report</source>
+  <target>Nouveau signalement d'un joueur</target>
+</trans-unit>
+<trans-unit id="s6799516b71b4b6f0">
+  <source><x id="0" equiv-text="${mask(nickname)}"/> reports <x id="1" equiv-text="${mask(report.player.nickname)}"/></source>
+  <target><x id="0" equiv-text="${mask(nickname)}"/> signale <x id="1" equiv-text="${mask(report.player.nickname)}"/></target>
+</trans-unit>
+<trans-unit id="sa588d497da3b0889">
+  <source><x id="0" equiv-text="${this.name}"/> is blocked, and the report goes to the moderators</source>
+  <target><x id="0" equiv-text="${this.name}"/> est bloqué, et le signalement est transmis aux modérateurs</target>
+</trans-unit>
+<trans-unit id="s8eaa742d7cead3c2">
+  <source>The report goes to the moderators</source>
+  <target>Le signalement est transmis aux modérateurs</target>
+</trans-unit>
+<trans-unit id="s62305dfbc015bd7b">
+  <source>Block and send report</source>
+  <target>Bloquer et envoyer le signalement</target>
+</trans-unit>
+<trans-unit id="saeaf0a9eae29def3">
+  <source>Send report</source>
+  <target>Envoyer le signalement</target>
+</trans-unit>
+<trans-unit id="s0831c51bc004e8ce">
+  <source>Goes to the moderators: <x id="0" equiv-text="${names}"/>. They see your nickname, and get it when you and they are in the lobby at the same time.</source>
+  <target>Transmis aux modérateurs : <x id="0" equiv-text="${names}"/>. Ils voient votre pseudo et reçoivent le signalement quand vous êtes dans le salon en même temps.</target>
+</trans-unit>
+<trans-unit id="s9e47b904ffff26b1">
+  <source>Reported by <x id="0" equiv-text="${`${sender.nickname} (${sender.from})`}"/></source>
+  <target>Signalé par <x id="0" equiv-text="${`${sender.nickname} (${sender.from})`}"/></target>
+</trans-unit>
+<trans-unit id="sc01a4c3e9b6df809">
+  <source>Received by <x id="0" equiv-text="${names.join(', ')}"/></source>
+  <target>Reçu par <x id="0" equiv-text="${names.join(', ')}"/></target>
+</trans-unit>
+<trans-unit id="sc5e83a15180d81b4">
+  <source>Waiting. It is sent when you and a moderator are in the lobby at the same time.</source>
+  <target>En attente. Il est envoyé quand vous et un modérateur êtes dans le salon en même temps.</target>
+</trans-unit>
+<trans-unit id="s236434d53a3e29dc">
+  <source>Send to moderators</source>
+  <target>Envoyer aux modérateurs</target>
+</trans-unit>
+<trans-unit id="s84efe6c796a8be87">
+  <source>You have not written a report.</source>
+  <target>Vous n'avez rédigé aucun signalement.</target>
+</trans-unit>
+<trans-unit id="s49e6a70f6b75e23a">
+  <source>Reports from players</source>
+  <target>Signalements des joueurs</target>
+</trans-unit>
+<trans-unit id="s73c092108fff90b3">
+  <source>You get these as a moderator, while you are in the lobby. A report is what its sender says, and nobody has checked it.</source>
+  <target>Vous les recevez en tant que modérateur, quand vous êtes dans le salon. Un signalement rapporte ce que dit son auteur, et personne ne l'a vérifié.</target>
+</trans-unit>
+<trans-unit id="sc2bd55fb73395599">
+  <source>Your lobby key</source>
+  <target>Votre clé du salon</target>
+</trans-unit>
+<trans-unit id="sd910dcf4d2273e00">
+  <source>Game Hub needs this key to make you a moderator. It is not secret.</source>
+  <target>Game Hub a besoin de cette clé pour vous nommer modérateur. Elle n'est pas secrète.</target>
+</trans-unit>
+<trans-unit id="s3e01fbec9a26281b">
+  <source>Copy key</source>
+  <target>Copier la clé</target>
 </trans-unit>
 </body>
 </file>

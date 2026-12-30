@@ -29,6 +29,15 @@ export type PlayerReport = {
   reason: ReportReason;
   note: string;
   said: Statement[];
+  /** The moderators who confirmed it. Undefined if it is only for me. */
+  receivedBy?: AgentPubKeyB64[];
+};
+
+/** A report as a moderator got it. Only the sender vouches for what it says. */
+export type ReceivedReport = {
+  report: PlayerReport;
+  from: AgentPubKeyB64;
+  nickname: string;
 };
 
 export type SafetySettings = {
@@ -37,18 +46,28 @@ export type SafetySettings = {
   wordFilter: WordFilter;
   /** Newest first. */
   reports: PlayerReport[];
+  /** What other players sent me as a moderator, newest first. */
+  inbox: ReceivedReport[];
+  /** Reports that I deleted from the inbox, so that they do not come back. */
+  handled: string[];
 };
 
 export const NO_SAFETY: SafetySettings = {
   blockedMembers: [],
   wordFilter: NO_WORD_FILTER,
   reports: [],
+  inbox: [],
+  handled: [],
 };
 
 export const MAX_REPORTS = 100;
 export const MAX_NOTE = 1000;
-const MAX_STATEMENTS = 20;
-const MAX_STATEMENT = 500;
+const MAX_INBOX = 300;
+/** So that one player cannot fill the inbox. */
+export const MAX_INBOX_PER_PLAYER = 10;
+const MAX_HANDLED = 1000;
+export const MAX_STATEMENTS = 20;
+export const MAX_STATEMENT = 500;
 
 export interface SafetyDeps {
   load(): SafetySettings;
@@ -63,7 +82,9 @@ export interface SafetyDeps {
   forgetMember(agent: AgentPubKeyB64): void;
 }
 
-const shorten = (text: string, max: number) =>
+const inboxId = ({ from, report }: ReceivedReport) => `${from}/${report.id}`;
+
+export const shorten = (text: string, max: number) =>
   text.length > max ? `${text.slice(0, max)}…` : text;
 
 /** Whom and what I do not want to see, and my reports. All of it stays on this computer. */
@@ -113,7 +134,8 @@ export class SafetyStore {
     this.save({ wordFilter: { ...get(this._state).wordFilter, ...change } });
   }
 
-  report({ said, ...player }: SafetySubject, reason: ReportReason, note: string) {
+  /** Keeps a report. With `send`, moderators get it too. */
+  report({ said, ...player }: SafetySubject, reason: ReportReason, note: string, send: boolean) {
     const report: PlayerReport = {
       id: crypto.randomUUID(),
       at: Date.now(),
@@ -123,8 +145,46 @@ export class SafetyStore {
       said: said
         .slice(-MAX_STATEMENTS)
         .map((statement) => ({ ...statement, text: shorten(statement.text, MAX_STATEMENT) })),
+      ...(send ? { receivedBy: [] } : {}),
     };
     this.save({ reports: [report, ...get(this._state).reports].slice(0, MAX_REPORTS) });
+  }
+
+  private changeReport(id: string, change: (report: PlayerReport) => PlayerReport) {
+    this.save({ reports: get(this._state).reports.map((r) => (r.id === id ? change(r) : r)) });
+  }
+
+  /** Lets moderators have a report that I kept for myself. */
+  sendReport(id: string) {
+    this.changeReport(id, (report) => ({ receivedBy: [], ...report }));
+  }
+
+  confirmReport(id: string, moderator: AgentPubKeyB64) {
+    this.changeReport(id, (report) =>
+      report.receivedBy && !report.receivedBy.includes(moderator)
+        ? { ...report, receivedBy: [...report.receivedBy, moderator] }
+        : report,
+    );
+  }
+
+  /** `full`: it is not kept, so the sender has to try again later. */
+  receiveReport(received: ReceivedReport): 'new' | 'known' | 'full' {
+    const { inbox, handled } = get(this._state);
+    const id = inboxId(received);
+    if (handled.includes(id) || inbox.some((r) => inboxId(r) === id)) return 'known';
+    const fromSame = inbox.filter((r) => r.from === received.from).length;
+    if (inbox.length >= MAX_INBOX || fromSame >= MAX_INBOX_PER_PLAYER) return 'full';
+    this.save({ inbox: [received, ...inbox] });
+    return 'new';
+  }
+
+  deleteReceived(received: ReceivedReport) {
+    const { inbox, handled } = get(this._state);
+    const id = inboxId(received);
+    this.save({
+      inbox: inbox.filter((r) => inboxId(r) !== id),
+      handled: [...handled, id].slice(-MAX_HANDLED),
+    });
   }
 
   deleteReport(id: string) {

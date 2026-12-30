@@ -14,6 +14,7 @@ import {
   setFoyerRetentionDays,
 } from './groups/foyer-history-storage';
 import { DEFAULT_NOTIFICATION_SOUND_SETTINGS } from './services/notification-audio';
+import type { Moderator } from './safety/moderators.js';
 import { NO_SAFETY, type SafetySettings } from './safety/safety-store.js';
 import { DEFAULT_LOBBY_SETTINGS, type LobbySettings } from './lobby/lobby-store.js';
 import { DEFAULT_VOICE_SETTINGS, type VoiceSettings } from './voice/voice-settings';
@@ -68,6 +69,14 @@ export class PersistedStore {
     value: () => ({ ...NO_SAFETY, ...this.store.getItem<Partial<SafetySettings>>('safety') }),
     set: (value) => {
       this.store.setItem<SafetySettings>('safety', value);
+    },
+  };
+
+  /** Who gets reports, as I last read it online. */
+  moderators: SubStore<Moderator[], Moderator[], []> = {
+    value: () => this.store.getItem<Moderator[]>('moderators') ?? [],
+    set: (value) => {
+      this.store.setItem<Moderator[]>('moderators', value);
     },
   };
 

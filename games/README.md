@@ -5,6 +5,7 @@ players as soon as a change here is merged.
 
 - `curations-0.16.json` picks the games to show and gives them the tags of the store's filter.
 - `tools-0.16.json` describes each game and its versions.
+- `moderators.json` names the players who get reports, see [Moderators](#moderators).
 - `<game>/` holds the cover and the `.webhapp` files.
 
 ## Add a game
@@ -33,3 +34,21 @@ Otherwise check that the licence allows it, host the file here as above, and kee
 the way to build the file next to it. See [ping2pong](ping2pong/README.md).
 
 Then try it with two players: `yarn workspace tests test:e2e:slow -g "ready-made"` runs the ones we have.
+
+## Moderators
+
+`moderators.json` names the players who get the reports about other players. A change counts for
+everybody within an hour of merging it. While the list is empty, reports stay on the computer of
+the player who wrote them.
+
+```json
+{ "moderators": [{ "name": "Freya", "key": "uhCAk…" }] }
+```
+
+- The `name` is what players see when they write a report.
+- The `key` is the one that the moderator copies in Game Hub under Settings, Safety, "Your lobby
+  key". It shows once they have been in the lobby. It is not secret, but it belongs to one
+  computer, so a moderator with two computers needs two entries.
+
+A report goes straight from one computer to the other, so both players have to be in the lobby at
+the same time. Until then it waits with its writer.

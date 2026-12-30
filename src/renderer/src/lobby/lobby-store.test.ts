@@ -74,6 +74,8 @@ class FakeNetwork {
       onFriendRequest: vi.fn(),
       onInvite: vi.fn(),
       onInviteDeclined: vi.fn(),
+      receiveReport: () => false,
+      sendReports: () => {},
       ...over,
     };
     const store = new LobbyStore(deps);
