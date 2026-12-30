@@ -5,6 +5,7 @@ players as soon as a change here is merged.
 
 - `curations-0.16.json` picks the games to show and gives them the tags of the store's filter.
 - `tools-0.16.json` describes each game and its versions.
+- `moderators.json` names the players who get reports, see [Moderators](#moderators).
 - `<game>/` holds the cover and the `.webhapp` files.
 
 ## Add a game
@@ -21,3 +22,33 @@ Do steps 1 and 3 with a new version number. Never change a published file.
 All versions with the same `versionBranch` need the same `.happ`, because players with a
 different one cannot meet. If only the UI changed, pack it with the `.happ` of the published
 version. If the rules of the game changed, add an entry with a new `versionBranch`.
+
+## Add a game from another maker
+
+If the maker's `.webhapp` is in a tool list already, such as the one that Moss publishes, add only
+an entry to `curations-0.16.json` with the `toolListUrl`, `toolId` and `versionBranch` of that list.
+The file, picture and text then stay with the maker, who can also change or remove them. Gamez and
+the Glass Bead Game are added this way.
+
+Otherwise check that the licence allows it, host the file here as above, and keep the licence and
+the way to build the file next to it. See [ping2pong](ping2pong/README.md).
+
+Then try it with two players: `yarn workspace tests test:e2e:slow -g "ready-made"` runs the ones we have.
+
+## Moderators
+
+`moderators.json` names the players who get the reports about other players. A change counts for
+everybody within an hour of merging it. While the list is empty, reports stay on the computer of
+the player who wrote them.
+
+```json
+{ "moderators": [{ "name": "Freya", "key": "uhCAk…" }] }
+```
+
+- The `name` is what players see when they write a report.
+- The `key` is the one that the moderator copies in Game Hub under Settings, Safety, "Your lobby
+  key". It shows once they have been in the lobby. It is not secret, but it belongs to one
+  computer, so a moderator with two computers needs two entries.
+
+A report goes straight from one computer to the other, so both players have to be in the lobby at
+the same time. Until then it waits with its writer.

@@ -1,6 +1,6 @@
 import { consume } from '@lit/context';
 import { localized, msg, str } from '@lit/localize';
-import { StoreSubscriber } from '@holochain-open-dev/stores';
+import { get, StoreSubscriber } from '@holochain-open-dev/stores';
 import { notify, notifyError, wrapPathInSvg } from '@holochain-open-dev/elements';
 import { mdiCamera, mdiContentCopy, mdiDownload, mdiImageOutline } from '@mdi/js';
 import { css, html, LitElement } from 'lit';
@@ -88,17 +88,18 @@ export class FriendCodeDialog extends LitElement {
   }
 
   private describe(added: AddedByCode): string {
+    const name = 'nickname' in added ? get(this._mossStore.safety.mask)(added.nickname) : '';
     switch (added.result) {
       case 'invalid':
         return msg('That is not a friend code of Game Hub.');
       case 'mine':
         return msg('That is your own code.');
       case 'known':
-        return msg(str`${added.nickname} is on your list already.`);
+        return msg(str`${name} is on your list already.`);
       case 'asked':
-        return msg(str`${added.nickname} gets your friend request when you are both online.`);
+        return msg(str`${name} gets your friend request when you are both online.`);
       case 'friends':
-        return msg(str`You and ${added.nickname} are friends now.`);
+        return msg(str`You and ${name} are friends now.`);
     }
   }
 

@@ -180,6 +180,20 @@ describe('VoiceRoom', () => {
     expect(b.calls).toHaveLength(1);
   });
 
+  it('hangs up on a member who is removed', async () => {
+    const [a, b] = ['a', 'b'].map(addNode);
+    a.room.join();
+    b.room.join();
+    await pass(HERE_INTERVAL_MS);
+    expect(a.room.isConnected('b')).toBe(true);
+    lose = () => true;
+    a.room.remove('b');
+    await pass(2000);
+    expect(a.calls[0].call.closed).toBe(true);
+    expect(a.calls).toHaveLength(1);
+    expect(a.room.members()).toEqual([]);
+  });
+
   it('does not answer calls while not in voice', async () => {
     const b = addNode('b');
     await b.room.receive('a', {

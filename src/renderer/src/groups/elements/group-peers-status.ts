@@ -16,6 +16,7 @@ import { GroupStore, IDLE_THRESHOLD, MaybeProfile, OFFLINE_THRESHOLD } from '../
 import { mossStoreContext } from '../../context.js';
 import { MossStore } from '../../moss-store.js';
 
+import { openMemberSafetyDialog } from '../../safety/party-subject.js';
 import '../../self/profile/profile-detail.js';
 import { localTimeFromUtcOffset } from '../../utils.js';
 
@@ -90,15 +91,12 @@ export class GroupPeersStatus extends LitElement {
         <button
           class="context-menu-item"
           @click=${() => {
-            if (isHidden) {
-              this._groupStore.unhideAgent(agent);
-            } else {
-              this._groupStore.hideAgent(agent);
-            }
+            if (isHidden) this._groupStore.unhideAgent(agent);
+            else void openMemberSafetyDialog(this._groupStore, agent);
             this._contextMenuAgent = undefined;
           }}
         >
-          ${isHidden ? msg('Unhide agent') : msg('Hide agent')}
+          ${isHidden ? msg('Unblock') : msg('Block or report')}
         </button>
       </div>
     `;
@@ -357,7 +355,7 @@ export class GroupPeersStatus extends LitElement {
                     this._showHiddenAgents = !this._showHiddenAgents;
                 }}
               >
-                <span>${msg('Hidden')} (${hiddenMembers.length})</span>
+                <span>${msg('Blocked')} (${hiddenMembers.length})</span>
                 <span style="margin-left: 4px;">${this._showHiddenAgents ? '▼' : '▶'}</span>
               </div>
               ${this._showHiddenAgents

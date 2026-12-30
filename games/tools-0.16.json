@@ -30,6 +30,50 @@
           "releasedAt": 1798568982453
         }
       ]
+    },
+    {
+      "id": "ping2pong",
+      "versionBranch": "0.1",
+      "title": "Ping2Pong",
+      "subtitle": "Arcade Pong for two players, live over your party's own network. First to 10 points wins.",
+      "description": "## Overview\n\nPing2Pong is the classic arcade game for two players. Invite someone from your party, or press Play Random to meet whoever is waiting. The first to reach 10 points wins.\n\n## Features\n\n- Live play between the two players, with no game server\n- A leaderboard for your party\n- A chat beside the lobby\n- Play with the arrow keys, W and S, or by dragging your paddle\n\n## Good to know\n\nThe ball runs on the computer of the player who sent the invitation, so a slow connection is felt most by the other player.\n\nMade by [cassieopeanuts](https://github.com/cassieopeanuts/ping2pong) and shared under the MIT licence. Game Hub adds the connection to your party and uses the name that you have there.",
+      "icon": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/ping2pong/cover.jpg",
+      "tags": ["Action", "Real-time"],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "url": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/ping2pong/ping2pong-0.1.0.webhapp",
+          "hashes": {
+            "webhappSha256": "070916ab12640c076f2824c58f0771ee0b6249284d561d97dccea3eaca247701",
+            "happSha256": "f1c3a44b2c2ebdd0073c3fd3a27719e799c9d33aa5d35f4c70192ac151c8c32b",
+            "uiSha256": "6f69f8808a26e86b0310350c4d4255ea036ecfe202d5040dc297551d106ecd49"
+          },
+          "changelog": "First version for Game Hub: play with your party, under the name you have there.",
+          "releasedAt": 1798590366952
+        }
+      ]
+    },
+    {
+      "id": "draw-and-guess",
+      "versionBranch": "0.1",
+      "title": "Draw and Guess",
+      "subtitle": "One player draws an object while everyone else races to guess what it is.",
+      "description": "## Overview\n\nOne player picks one of three words and draws it. Everyone else sees only the number of letters and types guesses against the clock. The faster you guess, the more points you get, and then the next player draws.\n\n## Features\n\n- For two or more players in a party\n- Choose the number of rounds and the time to draw\n- Join at any moment, even in the middle of a match\n- The drawer earns points too when the others guess the word\n\n## Good to know\n\nThis is an early version, and the words are in English. Scores are not kept after you close the game.",
+      "icon": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/draw-and-guess/cover.jpg",
+      "tags": ["Party", "Real-time"],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "url": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/draw-and-guess/draw-and-guess-0.1.0.webhapp",
+          "hashes": {
+            "webhappSha256": "959075001a2184b6e954619814422c7889b04ab309a9f71dfcaa2cbc4c372191",
+            "happSha256": "2efaf230ed69598efebde74dbbea1828700bf194f030a28558a29cf303f11734",
+            "uiSha256": "632b0d1e9e7bcb654368616b7f0497be7b9c2526586697b52901f11b46d0e5b7"
+          },
+          "changelog": "First version.",
+          "releasedAt": 1798599288728
+        }
+      ]
     }
   ]
 }

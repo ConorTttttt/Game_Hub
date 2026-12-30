@@ -462,9 +462,9 @@ async function optionalShot(name: string, capture: () => Promise<void>) {
 }
 
 /**
- * Capture hiding a member: the member's profile dialog with its Hide button,
- * the peer panel's Hidden section, and the same dialog with Unhide. Expects
- * the peers panel to be open. Unhides the member again, so later shots show
+ * Capture blocking a member: the member's profile dialog with its Block button,
+ * the peer panel's Blocked section, and the same dialog with Unblock. Expects
+ * the peers panel to be open. Unblocks the member again, so later shots show
  * the full member list.
  */
 async function captureHideMember(w: Page, nickname: string) {
@@ -483,11 +483,12 @@ async function captureHideMember(w: Page, nickname: string) {
 
   await openProfile(peers.locator('.profile', { hasText: nickname }).first());
   await shot(w, 'member-profile-hide');
-  await dialog.getByRole('button', { name: 'Hide', exact: true }).click();
+  await dialog.getByRole('button', { name: 'Block or report', exact: true }).click();
+  await w.locator('safety-dialog').getByRole('button', { name: 'Block', exact: true }).click();
   await expect(dialogOpen).toHaveCount(0, { timeout: 10_000 });
 
   try {
-    await peers.getByText(/^Hidden \(\d+\)$/).click();
+    await peers.getByText(/^Blocked \(\d+\)$/).click();
     const hiddenRow = peers.locator('.profile', { hasText: nickname }).last();
     await expect(hiddenRow).toBeVisible({ timeout: 10_000 });
     await w.mouse.move(640, 790);
@@ -500,7 +501,7 @@ async function captureHideMember(w: Page, nickname: string) {
     if ((await dialogOpen.count()) === 0) {
       await openProfile(peers.locator('.profile', { hasText: nickname }).last());
     }
-    await dialog.getByRole('button', { name: 'Unhide', exact: true }).click();
+    await dialog.getByRole('button', { name: 'Unblock', exact: true }).click();
     await expect(dialogOpen).toHaveCount(0, { timeout: 10_000 });
   }
 }

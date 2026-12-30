@@ -18,6 +18,30 @@
           "toolId": "salvo",
           "versionBranch": "1.0-alpha",
           "tags": ["Strategy", "Turn-based"]
+        },
+        {
+          "toolListUrl": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/tools-0.16.json",
+          "toolId": "ping2pong",
+          "versionBranch": "0.1",
+          "tags": ["Action", "Real-time"]
+        },
+        {
+          "toolListUrl": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/tools-0.16.json",
+          "toolId": "draw-and-guess",
+          "versionBranch": "0.1",
+          "tags": ["Party", "Real-time"]
+        },
+        {
+          "toolListUrl": "https://lightningrodlabs.org/weave-tool-curation/0.16/tool-list-0.16.json",
+          "toolId": "gamez",
+          "versionBranch": "0.11.x",
+          "tags": ["Strategy", "Turn-based"]
+        },
+        {
+          "toolListUrl": "https://lightningrodlabs.org/weave-tool-curation/0.16/tool-list-0.16.json",
+          "toolId": "glass-bead-game",
+          "versionBranch": "0.5.x",
+          "tags": ["Conversation", "Turn-based"]
         }
       ]
     }

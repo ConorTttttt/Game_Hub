@@ -1,0 +1,15 @@
+manifest_version: '0'
+name: draw-and-guess
+description: Draw an object while the others guess what it is.
+roles:
+  - name: draw-and-guess
+    provisioning:
+      strategy: create
+      deferred: false
+    dna:
+      path: ./draw-and-guess.dna
+      modifiers:
+        network_seed: ~
+        properties: ~
+      installed_hash: ~
+      clone_limit: 0

@@ -57,6 +57,8 @@ import './dialogs/join-group-dialog.js';
 import '../self/cross-group/cross-group-main.js';
 import '../lobby/elements/lobby-requests.js';
 import { OPEN_PARTY_EVENT } from '../lobby/create-lobby-store.js';
+import '../safety/elements/safety-dialog.js';
+import { SAFETY_SETTINGS_EVENT } from '../safety/open-safety.js';
 import type { ReadyParty } from '../lobby/lobby-store.js';
 import '../tool-library/tool-library.js';
 import '../layout/views/asset-view.js';
@@ -742,6 +744,7 @@ export class MainDashboard extends LitElement {
     });
     void initAudioSourceGrantsStore();
     window.addEventListener(OPEN_PARTY_EVENT, this._openPartyListener);
+    window.addEventListener(SAFETY_SETTINGS_EVENT, this._safetySettingsListener);
     void this._mossStore.lobby
       .resume()
       .catch((e) => console.warn('[lobby] Going back online failed', e));
@@ -904,6 +907,7 @@ export class MainDashboard extends LitElement {
   disconnectedCallback(): void {
     super.disconnectedCallback();
     window.removeEventListener(OPEN_PARTY_EVENT, this._openPartyListener);
+    window.removeEventListener(SAFETY_SETTINGS_EVENT, this._safetySettingsListener);
     this.removeEventListener('open-tool-info', this._toolInfoListener);
     this.removeEventListener('open-reenable-tool', this._reenableToolListener);
     this.removeEventListener(GROUP_FRAME_COLOR_EVENT, this._frameColorListener);
@@ -970,6 +974,11 @@ export class MainDashboard extends LitElement {
     if (!appletHash) return;
     this._openApplets = [...this._openApplets, appletHash];
     this._mossStore.setDashboardState({ viewType: 'group', groupHash: groupDnaHash, appletHash });
+  };
+
+  private _safetySettingsListener = () => {
+    this._mossSettings.showSafetyTab();
+    void this.settingsDialog.show();
   };
 
   async openGroup(groupDnaHash: DnaHash) {
@@ -1648,6 +1657,7 @@ export class MainDashboard extends LitElement {
 
       <tool-info-dialog id="tool-info-dialog"></tool-info-dialog>
       <lobby-requests></lobby-requests>
+      <safety-dialog></safety-dialog>
       <reenable-tool-dialog id="reenable-tool-dialog"></reenable-tool-dialog>
 
       <div class="group-viewer column">

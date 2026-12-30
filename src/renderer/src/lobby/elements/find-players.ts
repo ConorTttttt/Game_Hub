@@ -9,6 +9,7 @@ import {
   mdiBullhornOutline,
 } from '@mdi/js';
 import type { ToolCompatibilityId } from '@theweave/moss-types';
+import type { AgentPubKeyB64 } from '@holochain/client';
 import { css, html, LitElement } from 'lit';
 import { customElement, query } from 'lit/decorators.js';
 
@@ -19,6 +20,8 @@ import '@shoelace-style/shoelace/dist/components/tooltip/tooltip.js';
 import { mossStoreContext } from '../../context.js';
 import type { MossStore } from '../../moss-store.js';
 import { hubStyles, mossStyles } from '../../shared-styles.js';
+import { openSafetyDialog, openSafetySettings } from '../../safety/open-safety.js';
+import type { Statement } from '../../safety/safety-store.js';
 import type { LobbyState } from '../lobby-store.js';
 import {
   rankGames,
@@ -48,6 +51,12 @@ export class FindPlayers extends LitElement {
   private _games = new StoreSubscriber(
     this,
     () => this._mossStore.storeGames,
+    () => [this._mossStore],
+  );
+
+  private _mask = new StoreSubscriber(
+    this,
+    () => this._mossStore.safety.mask,
     () => [this._mossStore],
   );
 
@@ -166,12 +175,15 @@ export class FindPlayers extends LitElement {
         <div class="text">
           <strong>${this.gameTitle(advert.game)}</strong>
           <span class="game-card-note"
-            >${advert.nickname} · ${this.when(advert)} ·
+            >${this._mask.value(advert.nickname)} · ${this.when(advert)} ·
             ${msg(str`Players wanted: ${advert.players}`)}</span
           >
-          ${advert.note ? html`<span class="note">${advert.note}</span>` : ''}
+          ${advert.note ? html`<span class="note">${this._mask.value(advert.note)}</span>` : ''}
         </div>
         ${this.renderAdvertAction(advert, state)}
+        ${advert.author === state.myKey
+          ? ''
+          : this.renderSafetyAction(advert.author, advert.nickname, state)}
       </li>
     `;
   }
@@ -191,11 +203,34 @@ export class FindPlayers extends LitElement {
     return html`<sl-tooltip content=${msg('Add friend')}>
       <button
         class="hub-outline-button icon-action"
-        aria-label=${msg(str`Add ${player.nickname} as a friend`)}
+        aria-label=${msg(str`Add ${this._mask.value(player.nickname)} as a friend`)}
         @click=${() =>
           this.run(() => this._mossStore.lobby.addFriend(player.agent, player.nickname))}
       >
         <sl-icon .src=${wrapPathInSvg(mdiAccountPlusOutline)}></sl-icon>
+      </button>
+    </sl-tooltip>`;
+  }
+
+  /** Everything that a player says about themselves in the lobby now. */
+  private said(agent: AgentPubKeyB64, state: LobbyState): Statement[] {
+    const status = state.online.find((p) => p.agent === agent)?.text;
+    const adverts = state.adverts.filter((a) => a.author === agent && a.note);
+    return [
+      ...adverts.map((a) => ({ text: a.note, at: a.postedAt })),
+      ...(status ? [{ text: status }] : []),
+    ];
+  }
+
+  private renderSafetyAction(agent: AgentPubKeyB64, nickname: string, state: LobbyState) {
+    return html`<sl-tooltip content=${msg('Block or report')}>
+      <button
+        class="hub-outline-button icon-action"
+        aria-label=${msg(str`Block or report ${this._mask.value(nickname)}`)}
+        @click=${() =>
+          openSafetyDialog({ place: 'lobby', agent, nickname, said: this.said(agent, state) })}
+      >
+        <sl-icon .src=${wrapPathInSvg(mdiAccountCancelOutline)}></sl-icon>
       </button>
     </sl-tooltip>`;
   }
@@ -207,7 +242,7 @@ export class FindPlayers extends LitElement {
       <li class="player">
         <span class="dot ${player.away ? 'away' : inGame ? 'playing' : ''}"></span>
         <div class="text">
-          <strong>${player.nickname}</strong>
+          <strong>${this._mask.value(player.nickname)}</strong>
           <span class="game-card-note"
             >${inGame
               ? msg(str`In ${inGame}`)
@@ -217,18 +252,12 @@ export class FindPlayers extends LitElement {
                   ? msg(str`Up for ${games}`)
                   : msg('Looking around')}</span
           >
-          ${player.text ? html`<span class="status-text">${player.text}</span>` : ''}
+          ${player.text
+            ? html`<span class="status-text">${this._mask.value(player.text)}</span>`
+            : ''}
         </div>
         ${this.renderFriendAction(player, state)}
-        <sl-tooltip content=${msg('Block this player')}>
-          <button
-            class="hub-outline-button icon-action"
-            aria-label=${msg(str`Block ${player.nickname}`)}
-            @click=${() => this._mossStore.lobby.block(player.agent)}
-          >
-            <sl-icon .src=${wrapPathInSvg(mdiAccountCancelOutline)}></sl-icon>
-          </button>
-        </sl-tooltip>
+        ${this.renderSafetyAction(player.agent, player.nickname, state)}
       </li>
     `;
   }
@@ -288,11 +317,8 @@ export class FindPlayers extends LitElement {
               ${msg('Go offline')}
             </button>
             ${blocked > 0
-              ? html`<button
-                  class="hub-outline-button"
-                  @click=${() => this._mossStore.lobby.unblockAll()}
-                >
-                  ${msg(str`Unblock all (${blocked})`)}
+              ? html`<button class="hub-outline-button" @click=${() => openSafetySettings()}>
+                  ${msg(str`Blocked (${blocked})`)}
                 </button>`
               : ''}
           </footer>

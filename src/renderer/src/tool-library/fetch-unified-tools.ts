@@ -15,17 +15,7 @@ import { groupToolsByBaseId, sortVersionsDescending } from '../utils.js';
 import { DevModeToolLibrary, MossStore } from '../moss-store.js';
 import { toolLibraryFetch } from './library-fetch.js';
 import { mergeLocalTools } from './local-tools.js';
-
-export const DEFAULT_PRODUCTION_TOOL_CURATION_CONFIGS: ToolCurationConfig[] = [
-  {
-    url: 'https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/curations-0.16.json',
-    useLists: ['default'],
-  },
-  {
-    url: 'https://lightningrodlabs.org/weave-tool-curation/0.16/curations-0.16.json',
-    useLists: ['default'],
-  },
-];
+import { DEFAULT_LOOKUP_CURATION_CONFIGS } from './curation-configs.js';
 
 /**
  * Curation files a groups import looks Tools up in: the --tool-curation-url
@@ -43,9 +33,13 @@ export async function importCurationUrls(): Promise<string[]> {
       // fall through to the defaults
     }
   }
-  return DEFAULT_PRODUCTION_TOOL_CURATION_CONFIGS.map((c) => c.url);
+  return DEFAULT_LOOKUP_CURATION_CONFIGS.map((c) => c.url);
 }
 
+/**
+ * Curation files to look up installed Tools and themes in: the dev config, else the
+ * user's saved curation list, else the defaults.
+ */
 export function activeToolCurationConfigs(mossStore: MossStore): ToolCurationConfig[] {
   if (mossStore.appletDevConfig) {
     return mossStore.appletDevConfig.toolCurations;
@@ -56,10 +50,10 @@ export function activeToolCurationConfigs(mossStore: MossStore): ToolCurationCon
       const urls = JSON.parse(json) as string[];
       return urls.map((url) => ({ url, useLists: ['default'] }));
     } catch {
-      return DEFAULT_PRODUCTION_TOOL_CURATION_CONFIGS;
+      return DEFAULT_LOOKUP_CURATION_CONFIGS;
     }
   }
-  return DEFAULT_PRODUCTION_TOOL_CURATION_CONFIGS;
+  return DEFAULT_LOOKUP_CURATION_CONFIGS;
 }
 
 export type FetchedUnifiedTools = {

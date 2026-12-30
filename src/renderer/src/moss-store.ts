@@ -63,6 +63,10 @@ import { foyerImageStore } from './groups/foyer-image-store.js';
 import { GroupStore } from './groups/group-store.js';
 import { createLobbyStore } from './lobby/create-lobby-store.js';
 import type { LobbyStore } from './lobby/lobby-store.js';
+import { createModerators, createReportMail } from './safety/create-report-mail.js';
+import type { Moderators } from './safety/moderators.js';
+import type { ReportMail } from './safety/report-mail.js';
+import { SafetyStore } from './safety/safety-store.js';
 import { createVoiceStore } from './voice/create-voice-store.js';
 import type { VoiceStore } from './voice/voice-store.js';
 import { DnaLocation, HrlLocation, locateHrl } from './processes/hrl/locate-hrl.js';
@@ -274,6 +278,17 @@ export class MossStore {
   readonly storeGames: Writable<Record<ToolCompatibilityId, ToolAndCurationInfo>> = writable({});
 
   readonly lobby: LobbyStore = createLobbyStore(this);
+
+  readonly safety: SafetyStore = new SafetyStore({
+    load: () => this.persistedStore.safety.value(),
+    save: (settings) => this.persistedStore.safety.set(settings),
+    lobby: this.lobby,
+    forgetMember: (agent) => this.voice.forgetMember(agent),
+  });
+
+  readonly moderators: Moderators = createModerators(this);
+
+  readonly reportMail: ReportMail = createReportMail(this);
 
   mossCache: MossCache = new MossCache();
 

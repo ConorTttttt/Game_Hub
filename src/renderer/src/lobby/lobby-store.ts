@@ -46,6 +46,8 @@ export type LobbySettings = {
   /** The games I would play. */
   games: ToolCompatibilityId[];
   blocked: AgentPubKeyB64[];
+  /** The names under which I knew the blocked players. */
+  blockedNames: Record<AgentPubKeyB64, string>;
 } & SavedFriends;
 
 export const DEFAULT_LOBBY_SETTINGS: LobbySettings = {
@@ -55,6 +57,7 @@ export const DEFAULT_LOBBY_SETTINGS: LobbySettings = {
   statusText: '',
   games: [],
   blocked: [],
+  blockedNames: {},
   ...NO_FRIENDS,
 };
 
@@ -103,6 +106,10 @@ export interface LobbyDeps {
   onFriendRequest(request: FriendRequest): void;
   onInvite(invite: LobbyAdvert): void;
   onInviteDeclined(nickname: string): void;
+  /** Reports to moderators also travel in the lobby. Returns whether the message was one. */
+  receiveReport(from: AgentPubKeyB64, content: string): boolean;
+  /** Called regularly while I am in the lobby, for reports that did not arrive yet. */
+  sendReports(): void;
 }
 
 export type JoinRequest = { advert: string; from: AgentPubKeyB64; nickname: string };
@@ -300,16 +307,31 @@ export class LobbyStore {
     await this.report();
   }
 
-  block(agent: AgentPubKeyB64) {
-    void this.friends.remove(agent).catch((e) => console.warn('[lobby]', e));
+  block(agent: AgentPubKeyB64, nickname: string) {
+    void this.leaveSightOf(agent).catch((e) => console.warn('[lobby]', e));
     const { settings, online, requests, invites, sentInvites } = this.now;
-    this.saveSettings({ blocked: [...new Set([...settings.blocked, agent])] });
+    this.saveSettings({
+      blocked: [...new Set([...settings.blocked, agent])],
+      blockedNames: { ...settings.blockedNames, [agent]: nickname },
+    });
     this.patch({
       online: online.filter((p) => p.agent !== agent),
       requests: requests.filter((r) => r.from !== agent),
       invites: invites.filter((i) => i.author !== agent),
       sentInvites: sentInvites.filter((i) => i.to !== agent),
     });
+  }
+
+  /** To a blocked player it looks as if I went offline. */
+  private async leaveSightOf(agent: AgentPubKeyB64) {
+    await this.friends.remove(agent);
+    if (this.connection && this.visible) await this.send({ type: 'bye' }, [agent]);
+  }
+
+  unblock(agent: AgentPubKeyB64) {
+    const { blocked, blockedNames } = this.now.settings;
+    const { [agent]: _, ...names } = blockedNames;
+    this.saveSettings({ blocked: blocked.filter((b) => b !== agent), blockedNames: names });
   }
 
   /** Asks a player to be friends, or agrees if they asked me. */
@@ -328,7 +350,7 @@ export class LobbyStore {
     if (agent === this.connected().myKey) return { result: 'mine' };
     if (this.friends.find(agent)) return { result: 'known', nickname };
     // Whoever enters the code of a player whom they blocked changed their mind.
-    this.saveSettings({ blocked: this.now.settings.blocked.filter((b) => b !== agent) });
+    this.unblock(agent);
     await this.friends.add(agent, nickname);
     return { result: this.friends.isFriend(agent) ? 'friends' : 'asked', nickname };
   }
@@ -420,10 +442,6 @@ export class LobbyStore {
     });
   }
 
-  unblockAll() {
-    this.saveSettings({ blocked: [] });
-  }
-
   async advertise(advert: NewAdvert) {
     const expiresAt = advertExpiry(advert.startsAt, Date.now());
     await this.connected().postAdvert({
@@ -493,6 +511,11 @@ export class LobbyStore {
     return this.connection;
   }
 
+  /** Sends something that is not part of finding players. */
+  sendContent(content: string, to: AgentPubKeyB64[]): Promise<void> {
+    return this.connected().send(content, to);
+  }
+
   private send(message: LobbyMessage, to: AgentPubKeyB64[]): Promise<void> {
     return to.length > 0 ? this.connected().send(JSON.stringify(message), to) : Promise.resolve();
   }
@@ -559,6 +582,7 @@ export class LobbyStore {
     const { adverts, asked } = this.now;
     // A message can get lost, so an unanswered request is repeated.
     this.dropOldInvites();
+    this.deps.sendReports();
     const waiting = [...adverts, ...this.now.invites].filter((a) => asked[a.hash] === 'waiting');
     const unanswered = this.now.sentInvites.filter((i) => i.status === 'waiting');
     await Promise.all([
@@ -587,6 +611,7 @@ export class LobbyStore {
 
   private receive(from: AgentPubKeyB64, content: string) {
     if (!this.connection || from === this.connection.myKey) return;
+    if (this.deps.receiveReport(from, content)) return;
     if (this.now.settings.blocked.includes(from)) return;
     const message = parseLobbyMessage(content);
     if (!message) return;

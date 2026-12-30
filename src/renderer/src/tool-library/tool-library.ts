@@ -11,10 +11,8 @@ import {
   ToolCurator,
 } from '@theweave/moss-types';
 import { UnifiedToolEntry } from '../types.js';
-import {
-  DEFAULT_PRODUCTION_TOOL_CURATION_CONFIGS,
-  fetchUnifiedTools,
-} from './fetch-unified-tools.js';
+import { fetchUnifiedTools } from './fetch-unified-tools.js';
+import { DEFAULT_PRODUCTION_TOOL_CURATION_CONFIGS } from './curation-configs.js';
 
 import '@shoelace-style/shoelace/dist/components/card/card.js';
 import '@shoelace-style/shoelace/dist/components/icon/icon.js';

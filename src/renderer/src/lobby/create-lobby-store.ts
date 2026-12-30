@@ -15,7 +15,7 @@ import { LobbyStore, type ReadyParty } from './lobby-store.js';
 export const OPEN_PARTY_EVENT = 'lobby-party-ready';
 
 /** Tells me in the window, or with a notification of the system when I look elsewhere. */
-async function tell(title: string, body: string) {
+export async function tell(title: string, body: string) {
   notify(`${title}: ${body}`, 'primary', undefined, 8000);
   if (await window.electronAPI.isMainWindowFocused()) return;
   const notification = {
@@ -36,6 +36,7 @@ export function createLobbyStore(mossStore: MossStore): LobbyStore {
     return found;
   };
   const title = (id: ToolCompatibilityId) => game(id).toolInfoAndVersions.title;
+  const mask = (text: string) => get(mossStore.safety.mask)(text);
   let appId: string | undefined;
 
   return new LobbyStore({
@@ -83,14 +84,21 @@ export function createLobbyStore(mossStore: MossStore): LobbyStore {
     loadSettings: () => mossStore.persistedStore.lobbySettings.value(),
     saveSettings: (settings) => mossStore.persistedStore.lobbySettings.set(settings),
     onRequest: ({ nickname }, advert) =>
-      void tell(title(advert.game), msg(str`${nickname} wants to play`)),
+      void tell(title(advert.game), msg(str`${mask(nickname)} wants to play`)),
     onNewAdvert: ({ nickname, game: id }) =>
-      void tell(title(id), msg(str`${nickname} is looking for players`)),
+      void tell(title(id), msg(str`${mask(nickname)} is looking for players`)),
     onFriendRequest: ({ nickname }) =>
-      void tell(msg('Friends'), msg(str`${nickname} wants to be friends`)),
+      void tell(msg('Friends'), msg(str`${mask(nickname)} wants to be friends`)),
     onInvite: ({ nickname, game: id }) =>
-      void tell(title(id), msg(str`${nickname} invites you to play`)),
+      void tell(title(id), msg(str`${mask(nickname)} invites you to play`)),
     onInviteDeclined: (nickname) =>
-      void tell(msg('Friends'), msg(str`${nickname} cannot play right now`)),
+      void tell(msg('Friends'), msg(str`${mask(nickname)} cannot play right now`)),
+    receiveReport: (from, content) => mossStore.reportMail.receive(from, content),
+    sendReports: () => {
+      void mossStore.moderators.refreshIfOld();
+      mossStore.reportMail
+        .sendWaiting()
+        .catch((e) => console.warn('[safety] A report could not be sent', e));
+    },
   });
 }

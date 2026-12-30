@@ -15,6 +15,7 @@ export default defineConfig({
       'libs/api/**/*.test.ts',
       'example/ui/src/**/*.test.ts',
       'services/*/src/**/*.test.ts',
+      'games/*/src/**/*.test.ts',
     ],
     environment: 'node',
   },

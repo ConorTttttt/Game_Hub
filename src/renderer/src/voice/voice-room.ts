@@ -134,7 +134,8 @@ export class VoiceRoom {
     this.deps.onChange();
   }
 
-  private remove(peer: AgentPubKeyB64): void {
+  /** Ends the call with a member and drops them until they are heard from again. */
+  remove(peer: AgentPubKeyB64): void {
     this.hangUp(peer);
     if (this.heard.delete(peer)) this.deps.onChange();
   }
