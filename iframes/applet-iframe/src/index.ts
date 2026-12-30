@@ -64,6 +64,7 @@ import {
   ServiceTransport,
   createLocalModelsApi,
   createMembraneApi,
+  createRealtimeApi,
   createRelayApi,
   describeServices,
   requestAudioSourceDelivery,
@@ -444,6 +445,7 @@ const weaveApi: WeaveServices = {
   services: { describe: () => describeServices(serviceTransport) },
   membrane: createMembraneApi(serviceTransport),
   relay: createRelayApi(serviceTransport),
+  realtime: createRealtimeApi(serviceTransport),
 };
 
 (async () => {
@@ -778,8 +780,8 @@ const handleParentMessageGeneral = async (
 
 /**
  * Sends a request to the host and resolves with the reply and any ports the
- * host transferred alongside it. Every request goes through here; only
- * an Audio Sources `service-call` carries a port today.
+ * host transferred alongside it. Every request goes through here; only an
+ * Audio Sources or realtime `service-call` carries a port.
  */
 async function postMessageWithPorts(
   request: AppletToParentRequest,

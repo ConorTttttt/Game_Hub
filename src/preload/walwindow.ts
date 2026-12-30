@@ -65,3 +65,8 @@ declare global {
 ipcRenderer.on('audio-source-port', (event, payload: AudioSourcePortDelivery) => {
   window.postMessage({ type: 'audio-source-port', ...payload }, '*', event.ports);
 });
+
+// The same relay for a port that belongs to a service call.
+ipcRenderer.on('service-port', (event, payload: { callId: string }) => {
+  window.postMessage({ type: 'service-port', callId: payload.callId }, '*', event.ports);
+});
