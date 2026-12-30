@@ -124,7 +124,7 @@ export class MossThemeMenu extends LitElement {
         <sl-menu-item value="clone">${msg('Clone')}</sl-menu-item>
         <sl-divider></sl-divider>
         <sl-menu-label>${msg('Export')}</sl-menu-label>
-        <sl-menu-item value="export">${msg('Moss theme file')}</sl-menu-item>
+        <sl-menu-item value="export">${msg('Game Hub theme file')}</sl-menu-item>
         ${themeSchemes(theme.definition).map(
           (scheme) =>
             html`<sl-menu-item value=${scheme}>

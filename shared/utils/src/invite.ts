@@ -1,4 +1,4 @@
-import { PartialModifiers, WEAVE_PROTOCOL_VERSION } from '@theweave/moss-types';
+import { PartialModifiers, WEAVE_PROTOCOL_VERSION, weaveVersionLabel } from '@theweave/moss-types';
 import { decodeHashFromBase64, encodeHashToBase64 } from '@holochain/client';
 import { decode, encode } from '@msgpack/msgpack';
 import { Base64 } from 'js-base64';
@@ -32,19 +32,19 @@ export class InviteParseError extends Error {
 
 /**
  * Matches the weave scheme anywhere in a link, so that both the bare deep link
- * (`weave-0.16://invite/...`) and the web forwarding link
- * (`https://theweave.social/wal?weave-0.16://invite/...`) are covered.
+ * (`weave-gamehub-0.16://invite/...`) and the web forwarding link
+ * (`https://theweave.social/wal?weave-gamehub-0.16://invite/...`) are covered.
  */
-const WEAVE_LINK_REGEX = /weave-(\d+\.\d+):\/\/(\S+)/;
+const WEAVE_LINK_REGEX = /weave-((?:gamehub-)?\d+\.\d+):\/\/(\S+)/;
 
 /**
  * The version alone, without requiring a payload, so that even a malformed weave URL
  * can be attributed to the Moss version that made it.
  */
-const WEAVE_LINK_VERSION_REGEX = /weave-(\d+\.\d+):\/\//;
+const WEAVE_LINK_VERSION_REGEX = /weave-((?:gamehub-)?\d+\.\d+):\/\//;
 
 /** Matches a weave URL of any protocol version, for routing decisions. */
-const WEAVE_URL_START_REGEX = /^weave-\d+\.\d+:\/\//;
+const WEAVE_URL_START_REGEX = /^weave-(?:gamehub-)?\d+\.\d+:\/\//;
 
 /**
  * The progenitor as it appears in a link, stopping at the first character that cannot
@@ -65,12 +65,12 @@ export function isWeaveUrl(url: string): boolean {
 }
 
 /**
- * An invite code is a paste-only alternative to an invite link: `moss-<version>-<payload>`
+ * An invite code is a paste-only alternative to an invite link: `gamehub-<version>-<payload>`
  * where payload is url-safe base64 of a msgpack encoded {@link InviteCodePayload}. The
- * version sits outside the payload so that a code from another Moss version can be
- * recognized and reported even if its payload encoding differs.
+ * version sits outside the payload so that a code from another version, or from Moss
+ * (`moss-<version>-<payload>`), can be recognized and reported even if its payload encoding differs.
  */
-const INVITE_CODE_REGEX = /^moss-(\d+\.\d+)-([A-Za-z0-9_-]+)$/;
+const INVITE_CODE_REGEX = /^(?:moss-(?=\d)|(?=gamehub-))((?:gamehub-)?\d+\.\d+)-([A-Za-z0-9_-]+)$/;
 
 type InviteCodePayload = {
   /** network seed */
@@ -158,7 +158,7 @@ export function partialModifiersFromInviteLink(inviteLink: string): PartialModif
   if (version !== WEAVE_PROTOCOL_VERSION) {
     throw new InviteParseError(
       'version-mismatch',
-      `Invite link is for Moss ${version} but this is Moss ${WEAVE_PROTOCOL_VERSION}.`,
+      `Invite link is for ${weaveVersionLabel(version)} but this is ${weaveVersionLabel(WEAVE_PROTOCOL_VERSION)}.`,
       version,
     );
   }
@@ -180,7 +180,7 @@ export function inviteCodeFromPartialModifiers(modifiers: PartialModifiers): str
     s: modifiers.networkSeed,
     p: progenitor ? decodeHashFromBase64(progenitor) : null,
   };
-  return `moss-${WEAVE_PROTOCOL_VERSION}-${Base64.fromUint8Array(encode(payload), true)}`;
+  return `${WEAVE_PROTOCOL_VERSION}-${Base64.fromUint8Array(encode(payload), true)}`;
 }
 
 /** Whether the input has the shape of an invite code, regardless of its version. */
@@ -202,7 +202,7 @@ export function partialModifiersFromInviteCode(inviteCode: string): PartialModif
   if (version !== WEAVE_PROTOCOL_VERSION) {
     throw new InviteParseError(
       'version-mismatch',
-      `Invite code is for Moss ${version} but this is Moss ${WEAVE_PROTOCOL_VERSION}.`,
+      `Invite code is for ${weaveVersionLabel(version)} but this is ${weaveVersionLabel(WEAVE_PROTOCOL_VERSION)}.`,
       version,
     );
   }

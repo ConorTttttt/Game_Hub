@@ -18,9 +18,8 @@ import child_process from 'child_process';
 import { appimagetoolEnv } from './appimagetool-env.mjs';
 import { patchAppRun } from './apprun-patch.mjs';
 
-const electronBuilderYaml = yaml.load(fs.readFileSync('electron-builder.yml', 'utf-8'));
 const packageJson = JSON.parse(fs.readFileSync('package.json'));
-const appId = electronBuilderYaml.appId;
+const appName = packageJson.name;
 const appVersion = packageJson.version;
 
 let arch;
@@ -42,7 +41,7 @@ switch (process.arch) {
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 // AppImage extraction
-const imageFileName = `${appId}-${appVersion}-${app_image_arch}.AppImage`;
+const imageFileName = `${appName}-${appVersion}-${app_image_arch}.AppImage`;
 const imageFilePath = `dist/${imageFileName}`;
 const fileBytesBefore = fs.readFileSync(imageFilePath);
 const sha512_before = crypto.createHash('sha512').update(fileBytesBefore).digest('base64');
@@ -78,13 +77,13 @@ const sha512 = crypto.createHash('sha512').update(fileBytes).digest('base64');
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 // deb: confirm that the postinst installs the AppArmor profile
-const debFileName = `${appId}-${appVersion}-${arch}.deb`;
+const debFileName = `${appName}-${appVersion}-${arch}.deb`;
 const debFilePath = `dist/${debFileName}`;
 const debPostinst = child_process
   .execSync(`dpkg-deb --ctrl-tarfile ${debFilePath} | tar -xO ./postinst`)
   .toString();
-if (!debPostinst.includes(`/etc/apparmor.d/${appId}`)) {
-  throw new Error(`deb postinst does not install the AppArmor profile /etc/apparmor.d/${appId}`);
+if (!debPostinst.includes(`/etc/apparmor.d/${appName}`)) {
+  throw new Error(`deb postinst does not install the AppArmor profile /etc/apparmor.d/${appName}`);
 }
 const debFileBytes = fs.readFileSync(debFilePath);
 const debSha512 = crypto.createHash('sha512').update(debFileBytes).digest('base64');

@@ -190,7 +190,7 @@ export class LookingForPeers extends LitElement {
   async leaveGroup() {
     const confirmation = await dialogMessagebox({
       message:
-        'WARNING: Leaving a group will refresh Moss. Save any unsaved content in Tools of other groups before you proceed.',
+        'WARNING: Leaving a group will refresh Game Hub. Save any unsaved content in Tools of other groups before you proceed.',
       type: 'warning',
       buttons: ['Cancel', 'Continue'],
     });
@@ -312,13 +312,13 @@ export class LookingForPeers extends LitElement {
       case 'no-peers':
         return html`<span class="hint"
           >${msg(
-            "No peers found yet to fetch the group's meta data. Ask one of the members of this group to launch Moss so that you can start synchronizing with them.",
+            "No peers found yet to fetch the group's meta data. Ask one of the members of this group to launch Game Hub so that you can start synchronizing with them.",
           )}</span
         >`;
       case 'unreachable':
         return html`<span class="hint"
           >${msg(
-            'They may be offline, or a network or firewall setting may be blocking the connection. Moss keeps trying.',
+            'They may be offline, or a network or firewall setting may be blocking the connection. Game Hub keeps trying.',
           )}</span
         >`;
       default:

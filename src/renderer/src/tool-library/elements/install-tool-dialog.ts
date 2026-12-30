@@ -371,7 +371,7 @@ export class InstallToolDialog extends LitElement {
     if (!Value.Check(TToolWeaveConfig, res.weaveConfig)) {
       return {
         roles,
-        problem: msg('This Tool declares setup options in a format Moss does not understand.'),
+        problem: msg('This Tool declares setup options in a format Game Hub does not understand.'),
       };
     }
     const options = res.weaveConfig.installOptions ?? [];

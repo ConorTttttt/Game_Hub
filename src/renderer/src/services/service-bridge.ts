@@ -109,7 +109,7 @@ export class ServiceBridge {
         try {
           listener(message);
         } catch (e) {
-          console.warn('[services] Moss service listener threw', e);
+          console.warn('[services] Game Hub service listener threw', e);
         }
       }
       return;

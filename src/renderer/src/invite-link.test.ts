@@ -59,7 +59,7 @@ describe.each([
 describe('invite link shape', () => {
   it('routes through the web page so recipients without Moss land somewhere useful', () => {
     expect(modifiersToInviteUrl(dnaModifiers(PROGENITOR))).toMatch(
-      /^https:\/\/[^?]+\?weave-\d+\.\d+:\/\/invite\//,
+      /^https:\/\/[^?]+\?weave-gamehub-\d+\.\d+:\/\/invite\//,
     );
   });
 

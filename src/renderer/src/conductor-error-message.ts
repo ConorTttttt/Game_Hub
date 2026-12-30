@@ -8,7 +8,7 @@ import { isInitTimeoutError } from '@theweave/utils';
 export function conductorErrorMessage(error: unknown): string {
   if (isInitTimeoutError(error)) {
     return msg(
-      'Moss is still setting up this group. This can take a minute the first time. Use Retry if it does not finish on its own.',
+      'Game Hub is still setting up this group. This can take a minute the first time. Use Retry if it does not finish on its own.',
     );
   }
   const text = error instanceof Error ? error.message : String(error);

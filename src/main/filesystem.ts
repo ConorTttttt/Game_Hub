@@ -596,7 +596,7 @@ export class MossFileSystem {
       const exportToPathResponse = await dialog.showSaveDialog({
         title: 'Export Logs',
         buttonLabel: 'Export',
-        defaultPath: `Moss_${app.getVersion()}_logs_${Date.now()}.zip`,
+        defaultPath: `GameHub_${app.getVersion()}_logs_${Date.now()}.zip`,
       });
       if (exportToPathResponse.filePath) {
         zip.writeZip(exportToPathResponse.filePath);

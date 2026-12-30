@@ -151,7 +151,7 @@ export class AsrModelStore {
     const part = this.partPathFor(entry);
     if (!existsSync(downloaded) && !existsSync(part)) {
       if (this.bundledPathFor(entry))
-        throw new Error(`${id} is bundled with Moss and cannot be deleted`);
+        throw new Error(`${id} is bundled with Game Hub and cannot be deleted`);
       return;
     }
     rmSync(downloaded, { force: true });

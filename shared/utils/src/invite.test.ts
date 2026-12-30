@@ -70,7 +70,7 @@ describe('invite links from an incompatible Moss version', () => {
     const foreignCode = inviteCodeFromPartialModifiers({
       networkSeed: SEED,
       progenitor: PROGENITOR,
-    }).replace(`moss-${WEAVE_PROTOCOL_VERSION}-`, 'moss-0.15-');
+    }).replace(`${WEAVE_PROTOCOL_VERSION}-`, 'moss-0.15-');
     expectVersionMismatch(() => partialModifiersFromInviteString(foreignCode), '0.15');
   });
 
@@ -254,9 +254,20 @@ describe('invite codes', () => {
     );
   });
 
+  it('recognizes the invites of the Moss version with the same number', () => {
+    const number = WEAVE_PROTOCOL_VERSION.replace('gamehub-', '');
+    const code = inviteCodeFromPartialModifiers({ networkSeed: SEED, progenitor: null });
+    const ofMoss = code.replace(`${WEAVE_PROTOCOL_VERSION}-`, `moss-${number}-`);
+    for (const invite of [link(number), ofMoss]) {
+      expect(() => partialModifiersFromInviteString(invite)).toThrowError(
+        expect.objectContaining({ reason: 'version-mismatch', foundVersion: number }),
+      );
+    }
+  });
+
   it('is not a URL and carries the protocol version up front', () => {
     const code = inviteCodeFromPartialModifiers({ networkSeed: SEED, progenitor: PROGENITOR });
-    expect(code.startsWith(`moss-${WEAVE_PROTOCOL_VERSION}-`)).toBe(true);
+    expect(code.startsWith(`${WEAVE_PROTOCOL_VERSION}-`)).toBe(true);
     expect(code).not.toContain('://');
     expect(code).not.toContain(' ');
   });
@@ -290,7 +301,7 @@ describe('invite codes', () => {
 
   it('only ever throws InviteParseError, whatever the payload decodes to', () => {
     // A well-formed code whose payload carries a progenitor of the wrong type.
-    const bogus = `moss-${WEAVE_PROTOCOL_VERSION}-${Base64.fromUint8Array(
+    const bogus = `${WEAVE_PROTOCOL_VERSION}-${Base64.fromUint8Array(
       encode({ s: SEED, p: 'not-bytes' }),
       true,
     )}`;

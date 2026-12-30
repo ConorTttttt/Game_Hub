@@ -379,7 +379,7 @@ export class FoyerStream extends LitElement {
           </p>
           <p>
             ${msg(
-              'By default, Moss keeps the messages you sent and received on this computer for 1 day. You can pick up to 30 days in the Hearth settings. Moss keeps only the newest 500 messages. A line in the conversation shows when you were away.',
+              'By default, Game Hub keeps the messages you sent and received on this computer for 1 day. You can pick up to 30 days in the Hearth settings. Game Hub keeps only the newest 500 messages. A line in the conversation shows when you were away.',
             )}
           </p>
         </div>

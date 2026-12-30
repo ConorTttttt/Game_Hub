@@ -513,7 +513,7 @@ async function captureThemeFiles(w: Page, themes: Locator, mine: Locator) {
     };
   });
   await mine.getByRole('button', { name: 'More actions for Copy of Dusk' }).click();
-  await w.getByRole('menuitem', { name: 'Moss theme file' }).click();
+  await w.getByRole('menuitem', { name: 'Game Hub theme file' }).click();
   const file = await w.evaluate(async () => {
     const [first] = (window as unknown as { __exported: { name: string; text: Promise<string> }[] })
       .__exported;

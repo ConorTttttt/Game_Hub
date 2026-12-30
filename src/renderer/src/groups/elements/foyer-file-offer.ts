@@ -61,7 +61,9 @@ export class FoyerFileOffer extends LitElement {
     const size = fileSize(this.offer.size);
     const status = (text: string) => html`<div class="status">${size} · ${text}</div>`;
     if (this.isMine) {
-      return status(this.isShared ? msg('Available while Moss is open') : msg('No longer shared'));
+      return status(
+        this.isShared ? msg('Available while Game Hub is open') : msg('No longer shared'),
+      );
     }
     const download = this._download.value;
     switch (download.state) {

@@ -10,7 +10,6 @@ import './notification-settings.js';
 import './safety-settings.js';
 import './danger-zone-settings.js';
 import '../../app/design-feedback/feedback-settings.js';
-import { badgeText } from '../../app/design-feedback/thread-view.js';
 
 enum TabsState {
   Profile,
@@ -31,12 +30,10 @@ export class MossSettings extends LitElement {
   @state()
   tabsState: TabsState = TabsState.Profile;
 
-  @state()
-  private _feedbackUnread = 0;
-
-  private _feedbackUnreadUnsub: (() => void) | undefined;
-
-  /** Lets the dashboard land on the Feedback tab before showing the dialog. */
+  /**
+   * Lets the dashboard land on the Feedback tab before showing the dialog. The tab has
+   * no button, because Moss's feedback service files public issues with the Moss team.
+   */
   showFeedbackTab() {
     this.tabsState = TabsState.Feedback;
   }
@@ -44,23 +41,6 @@ export class MossSettings extends LitElement {
   /** Lets a page with players lead to the list of blocked ones. */
   showSafetyTab() {
     this.tabsState = TabsState.Safety;
-  }
-
-  connectedCallback(): void {
-    super.connectedCallback();
-    window.electronAPI
-      .getFeedbackUnreadCount()
-      .then((count) => (this._feedbackUnread = count))
-      .catch((e) => console.warn('Failed to read feedback unread count: ', e));
-    this._feedbackUnreadUnsub = window.electronAPI.onFeedbackUnreadChanged((_, count) => {
-      this._feedbackUnread = count;
-    });
-  }
-
-  disconnectedCallback(): void {
-    super.disconnectedCallback();
-    this._feedbackUnreadUnsub?.();
-    this._feedbackUnreadUnsub = undefined;
   }
 
   renderProfile() {
@@ -154,25 +134,6 @@ export class MossSettings extends LitElement {
           ${msg('Safety')}
         </button>
         <button
-          class="tab ${this.tabsState === TabsState.Feedback ? 'tab-selected' : ''}"
-          @click=${() => {
-            this.tabsState = TabsState.Feedback;
-          }}
-        >
-          <span class="feedback-tab-label">
-            ${msg('Feedback')}
-            ${this._feedbackUnread > 0
-              ? html`<span
-                  class="row center-content feedback-unread-dot ${this._feedbackUnread > 9
-                    ? 'padded'
-                    : ''}"
-                >
-                  ${badgeText(this._feedbackUnread)}
-                </span>`
-              : html``}
-          </span>
-        </button>
-        <button
           class="tab ${this.tabsState === TabsState.DangerZone ? 'tab-selected' : ''}"
           @click=${() => {
             this.tabsState = TabsState.DangerZone;
@@ -193,28 +154,6 @@ export class MossSettings extends LitElement {
       /* Long translations wrap the tabs to a second row instead of cutting them off. */
       .tab-bar {
         flex-wrap: wrap;
-      }
-
-      .feedback-tab-label {
-        position: relative;
-        display: inline-block;
-      }
-
-      .feedback-unread-dot {
-        position: absolute;
-        top: -4px;
-        right: -22px;
-        font-weight: bold;
-        background: var(--moss-color-accent);
-        border-radius: 4px;
-        height: 16px;
-        min-width: 18px;
-        color: var(--moss-color-text-on-accent);
-        font-size: 12px;
-      }
-
-      .feedback-unread-dot.padded {
-        padding: 0 4px;
       }
     `,
   ];

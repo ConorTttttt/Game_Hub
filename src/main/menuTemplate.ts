@@ -19,7 +19,7 @@ export function mossMenuTemplate(
   handlers: MossMenuHandlers,
 ): Electron.MenuItemConstructorOptions[] {
   const about: Electron.MenuItemConstructorOptions = {
-    label: 'About Moss',
+    label: 'About Game Hub',
     click: () => handlers.about(),
   };
 
@@ -29,7 +29,7 @@ export function mossMenuTemplate(
   };
 
   const macAppMenu: Electron.MenuItemConstructorOptions = {
-    label: 'Moss',
+    label: 'Game Hub',
     submenu: [
       about,
       { type: 'separator' },
@@ -54,7 +54,7 @@ export function mossMenuTemplate(
   };
 
   const applicationMenu: Electron.MenuItemConstructorOptions = {
-    label: 'Moss',
+    label: 'Game Hub',
     submenu: [restart, { label: 'Quit', type: 'normal', click: () => handlers.quit() }],
   };
 

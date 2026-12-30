@@ -167,7 +167,7 @@ export class MossRelayService extends LitElement {
       about: { label: msg('About the relay'), open: () => this._aboutDialog.show() },
       switch: registrySwitch(this.description),
       note: msg(
-        'When a direct connection fails, Tools that use WebRTC can connect through a relay. A steward sets up the relay for a group. Moss contacts it only for Tools that you allow.',
+        'When a direct connection fails, Tools that use WebRTC can connect through a relay. A steward sets up the relay for a group. Game Hub contacts it only for Tools that you allow.',
       ),
       setup: this.renderSetup(),
       access: html`<moss-service-access

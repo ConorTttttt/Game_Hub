@@ -8,7 +8,7 @@ const PROGENITOR = 'uhCAkReDO1vypDyq42CVJoQmZiE3bF1uGIrIVpWgBVZw2HJ6YJ1y8';
 
 const inviteCode = () =>
   inviteCodeFromPartialModifiers({ networkSeed: SEED, progenitor: PROGENITOR });
-const inviteLink = `weave-0.16://invite/${SEED}&progenitor=${PROGENITOR}`;
+const inviteLink = `weave-gamehub-0.16://invite/${SEED}&progenitor=${PROGENITOR}`;
 
 describe('shouldWarnAboutQuoting', () => {
   it('does not warn about an invite code, which never needs quoting', () => {

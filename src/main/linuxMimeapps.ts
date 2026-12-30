@@ -1,11 +1,10 @@
 import fs from 'fs';
 import path from 'path';
 
-/** Desktop entry ids of every packaged Moss version start with this. */
-const MOSS_DESKTOP_ID_PREFIX = 'org.lightningrodlabs.moss';
+/** The desktop entry that the installers create. Entries of a Moss install are not ours. */
+const DESKTOP_ID = 'gamehub.desktop';
 
-const isMossDesktopId = (id: string): boolean =>
-  id.startsWith(MOSS_DESKTOP_ID_PREFIX) && id.endsWith('.desktop');
+const isMossDesktopId = (id: string): boolean => id === DESKTOP_ID;
 
 /**
  * Returns the mimeapps.list content with Moss removed from every `text/html` handler
@@ -50,7 +49,7 @@ export function repairLinuxHtmlDefault(env: NodeJS.ProcessEnv, homeDir: string):
       const repaired = withoutMossHtmlHandler(fs.readFileSync(file, 'utf-8'));
       if (repaired === null) continue;
       fs.writeFileSync(file, repaired, 'utf-8');
-      console.log(`Removed Moss as text/html handler from ${file}`);
+      console.log(`Removed Game Hub as text/html handler from ${file}`);
     } catch (e) {
       console.warn(`Failed to repair text/html handler in ${file}: `, e);
     }

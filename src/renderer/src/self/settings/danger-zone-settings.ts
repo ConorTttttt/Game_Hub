@@ -209,7 +209,7 @@ export class MossDangerZoneSettings extends LitElement {
                   >
                     <span style="flex: 1; font-size: 13px; color: var(--moss-color-text);">
                       ${msg(
-                        'Changing these settings will relaunch Moss. All peers must use the same bootstrap server to connect.',
+                        'Changing these settings will relaunch Game Hub. All peers must use the same bootstrap server to connect.',
                       )}
                     </span>
                     <div class="row" style="gap: 8px; margin-left: 12px; flex-shrink: 0;">
@@ -251,7 +251,7 @@ export class MossDangerZoneSettings extends LitElement {
             style="background: color-mix(in srgb, var(--moss-color-danger) 30%, var(--moss-color-surface)); padding: 10px 15px; border-radius: 8px; margin-top: 12px;"
           >
             <span style="margin-right: 20px; flex: 1;">
-              ${msg('Fully reset Moss and')} <b>${msg('delete all associated data')}</b>
+              ${msg('Fully reset Game Hub and')} <b>${msg('delete all associated data')}</b>
             </span>
             <sl-button
               variant="danger"

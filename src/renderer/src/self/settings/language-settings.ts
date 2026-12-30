@@ -52,7 +52,7 @@ export class MossLanguageSettings extends LitElement {
     return html`
       <div class="column flex-1">
         <div style="margin-bottom: 24px; opacity: 0.8;">
-          ${msg('Select your preferred language for the Moss interface.')}
+          ${msg('Select your preferred language for the Game Hub interface.')}
         </div>
 
         <div class="row items-center">

@@ -29,7 +29,7 @@ import { LegacyImportOffer, LegacyProfileCopyResult, LegacyProfileInfo } from '.
 import './app/legacy-import-card.js';
 import './app/legacy-import-summary.js';
 import { localized, msg } from '@lit/localize';
-import { arrowLeftShortIcon, createGroupIcon, mossIcon } from './ui/icons.js';
+import { arrowLeftShortIcon, createGroupIcon } from './ui/icons.js';
 import './ui/moss-select-avatar.js';
 import './ui/moss-select-avatar-fancy.js';
 import { defaultIcons } from './ui/defaultIcons.js';
@@ -42,7 +42,6 @@ import { inviteErrorMessage } from './invite-error.js';
 import { notify, notifyError } from '@holochain-open-dev/elements';
 import { safeSetInterval, SafeIntervalHandle } from './utils.js';
 import { buildHeadlessWeaveClient } from './applets/applet-host.js';
-import { FEEDBACK_EMAIL } from './app/design-feedback/feedback-email.js';
 import SlRadioGroup from '@shoelace-style/shoelace/dist/components/radio-group/radio-group.js';
 import {
   PartialModifiers,
@@ -286,7 +285,7 @@ export class MossApp extends LitElement {
               return null;
             });
           this._importGroupsProgress = undefined;
-          this.loadingText = msg('Opening Moss...');
+          this.loadingText = msg('Opening Game Hub...');
           // Show what was carried over before Moss opens, so nothing is skipped silently.
           if (this._didImportLegacyProfile) {
             this._legacyImportResults = importResults ?? [];
@@ -658,8 +657,10 @@ export class MossApp extends LitElement {
   /** Logo and greeting shown at the top of every first-launch page. */
   private renderWelcomeHeader() {
     return html`
-      <div style="margin-bottom: 20px;">${mossIcon(58)}</div>
-      <div class="dialog-title">${msg('Welcome to Moss.')}</div>
+      <div style="margin-bottom: 20px;">
+        <img src="icon.png" alt="" style="width: 72px; height: 72px;" />
+      </div>
+      <div class="dialog-title">${msg('Welcome to Game Hub.')}</div>
     `;
   }
 
@@ -748,7 +749,7 @@ export class MossApp extends LitElement {
           <div class="column center-content hint" style="margin-bottom: 16px; align-self: center;">
             <div style="margin-bottom: 3px;">${msg('An invite looks like:')}</div>
             <div class="">${WEAVE_WEB_PREFIX}${WEAVE_URL_PREFIX}invite...</div>
-            <div class="">${msg('or')} moss-${WEAVE_PROTOCOL_VERSION}-...</div>
+            <div class="">${msg('or')} ${WEAVE_PROTOCOL_VERSION}-...</div>
           </div>
 
           <div class="row items-center">
@@ -851,10 +852,9 @@ export class MossApp extends LitElement {
         <div style="max-width: 600px; text-align: center; margin-bottom: 40px;">
           <span
             >${msg(
-              'If you want to support us in finding the problem, please export the logs and send them to ',
+              'To help find the problem, export the logs and send them to the person who gave you Game Hub.',
             )}</span
           >
-          <a href="mailto:${FEEDBACK_EMAIL}">${FEEDBACK_EMAIL}</a>
         </div>
         <div class="row items-center">
           <button

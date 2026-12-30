@@ -26,10 +26,6 @@
   <source>ERROR</source>
   <target>エラー</target>
 </trans-unit>
-<trans-unit id="sbb588bb505779122">
-  <source>Feedback</source>
-  <target>フィードバック</target>
-</trans-unit>
 <trans-unit id="sb5137a7885462e4e">
   <source>Installing...</source>
   <target>インストール中...</target>
@@ -334,10 +330,6 @@
   <source>Looking for peers...</source>
   <target>ピアを検索中...</target>
 </trans-unit>
-<trans-unit id="s5e63e3491c0af038">
-  <source>No peers found yet to fetch the group's meta data. Ask one of the members of this group to launch Moss so that you can start synchronizing with them.</source>
-  <target>グループのメタデータを取得するためのピアがまだ見つかりません。このグループのメンバーの1人にMossを起動してもらい、同期を開始してください。</target>
-</trans-unit>
 <trans-unit id="sde1c98062b1c6d22">
   <source>The group ID is: </source>
   <target>グループIDは: </target>
@@ -538,10 +530,6 @@
   <source>Disables this group for yourself and you will stop synchronizing data with other members of this group. You can re-enable it again later.</source>
   <target>このグループを自分用に無効化すると、このグループの他のメンバーとのデータ同期が停止します。後で再度有効化できます。</target>
 </trans-unit>
-<trans-unit id="s399a70b452ca4dbf">
-  <source>Leave the group forever. You cannot join it again with this instance of Moss and all your data associated to this group and its Tools will be deleted from your computer. Other members of the group can keep using the group and any Tools they joined.</source>
-  <target>グループから永久に退出します。このMossインスタンスで再度参加することはできず、このグループとそのツールに関連するすべてのデータがコンピュータから削除されます。グループの他のメンバーは、グループと参加したツールを引き続き使用できます。</target>
-</trans-unit>
 <trans-unit id="sc3ac225273c8316b">
   <source>General</source>
   <target>一般</target>
@@ -642,10 +630,6 @@
   <source>Failed to change language.</source>
   <target>言語の変更に失敗しました。</target>
 </trans-unit>
-<trans-unit id="sb210f3f516da46a4">
-  <source>Select your preferred language for the Moss interface.</source>
-  <target>Mossインターフェースの優先言語を選択してください。</target>
-</trans-unit>
 <trans-unit id="sefcf950b3cc4fc3b">
   <source>Language</source>
   <target>言語</target>
@@ -657,10 +641,6 @@
 <trans-unit id="secbfe3119ef57156">
   <source>Factory Reset</source>
   <target>工場出荷時リセット</target>
-</trans-unit>
-<trans-unit id="s4a4cb96bfa2fb8bb">
-  <source>Fully reset Moss and</source>
-  <target>Mossを完全にリセットし、</target>
 </trans-unit>
 <trans-unit id="s8456f5387d5d6727">
   <source>delete all associated data</source>
@@ -850,10 +830,6 @@
   <source>may take up to 1-2 minutes</source>
   <target>1〜2分かかる場合があります</target>
 </trans-unit>
-<trans-unit id="s5a5e67d875579d70">
-  <source>Welcome to Moss.</source>
-  <target>Mossへようこそ。</target>
-</trans-unit>
 <trans-unit id="s4dcc66195b1ddc69">
   <source>What brought you here today?</source>
   <target>今日は何をお探しですか?</target>
@@ -878,10 +854,6 @@
   <source>Holochain failed to start up and crashed :(</source>
   <target>Holochainの起動に失敗してクラッシュしました :(</target>
 </trans-unit>
-<trans-unit id="scf5e435555ee676b">
-  <source>If you want to support us in finding the problem, please export the logs and send them to </source>
-  <target>問題の特定にご協力いただける場合は、ログをエクスポートして次のアドレスに送信してください: </target>
-</trans-unit>
 <trans-unit id="s025d191d3f77cdf8">
   <source>Open Logs</source>
   <target>ログを開く</target>
@@ -889,14 +861,6 @@
 <trans-unit id="s07e9dc65d473e7f2">
   <source>Export Logs</source>
   <target>ログをエクスポート</target>
-</trans-unit>
-<trans-unit id="sca4075a9f1d3cbaa">
-  <source>Moss Setup</source>
-  <target>Mossセットアップ</target>
-</trans-unit>
-<trans-unit id="sad273202fc27c4b7">
-  <source>Choose whether you want to set up Moss with or without a password.</source>
-  <target>パスワードありまたはなしでMossをセットアップするかを選択してください。</target>
 </trans-unit>
 <trans-unit id="sdbd1191439f543ae">
   <source>The password will be used to encrypt your data locally on your device.</source>
@@ -1394,10 +1358,6 @@
   <source>Relay URL</source>
   <target>リレー URL</target>
 </trans-unit>
-<trans-unit id="sad66f11e998ae637">
-  <source>Changing these settings will relaunch Moss. All peers must use the same bootstrap server to connect.</source>
-  <target>これらの設定を変更すると Moss が再起動します。接続するには、すべてのピアが同じブートストラップサーバーを使用する必要があります。</target>
-</trans-unit>
 <trans-unit id="s76c11f3845111b1d">
   <source>Reset to Defaults</source>
   <target>デフォルトに戻す</target>
@@ -1812,14 +1772,6 @@
   <source>Could not read that invite. Paste the full invite link or invite code you were given.</source>
   <target>この招待を読み取れませんでした。受け取った招待リンクまたは招待コードをそのまま貼り付けてください。</target>
 </trans-unit>
-<trans-unit id="sdf4f11d3455629da">
-  <source>This invite is for Moss <x id="0" equiv-text="${e.foundVersion}"/> and cannot be used to join a group from Moss <x id="1" equiv-text="${WEAVE_PROTOCOL_VERSION}"/>. Ask for an invite created in Moss <x id="2" equiv-text="${WEAVE_PROTOCOL_VERSION}"/>, or install Moss <x id="3" equiv-text="${e.foundVersion}"/> to join that group.</source>
-  <target>この招待は Moss <x id="0" equiv-text="${e.foundVersion}"/> 用のため、Moss <x id="1" equiv-text="${WEAVE_PROTOCOL_VERSION}"/> からグループに参加することはできません。Moss <x id="2" equiv-text="${WEAVE_PROTOCOL_VERSION}"/> で作成された招待を依頼するか、そのグループに参加するには Moss <x id="3" equiv-text="${e.foundVersion}"/> をインストールしてください。</target>
-</trans-unit>
-<trans-unit id="s7764f8028784b176">
-  <source>This invite was created by a different version of Moss and cannot be used to join a group from Moss <x id="0" equiv-text="${WEAVE_PROTOCOL_VERSION}"/>.</source>
-  <target>この招待は別のバージョンの Moss で作成されたため、Moss <x id="0" equiv-text="${WEAVE_PROTOCOL_VERSION}"/> からグループに参加することはできません。</target>
-</trans-unit>
 <trans-unit id="s28a58167e7be42b9">
   <source>This invite is incomplete. Ask the sender for the full invite link or code.</source>
   <target>この招待は不完全です。送信者に完全な招待リンクまたはコードを依頼してください。</target>
@@ -1827,10 +1779,6 @@
 <trans-unit id="s96b539f3c8f5720f">
   <source>This invite is damaged. Ask the sender for a new invite link or code.</source>
   <target>この招待は破損しています。送信者に新しい招待リンクまたはコードを依頼してください。</target>
-</trans-unit>
-<trans-unit id="s09d6fe2b6d1ed2e0">
-  <source>That does not look like a Moss invite. Paste the full invite link or invite code you were given.</source>
-  <target>これは Moss の招待ではないようです。受け取った招待リンクまたは招待コードをそのまま貼り付けてください。</target>
 </trans-unit>
 <trans-unit id="s5ba3a1c7131f3035">
   <source>paste invite link or code here</source>
@@ -1847,10 +1795,6 @@
 <trans-unit id="sa2d0771ad945ebc6">
   <source>About invites:</source>
   <target>招待について:</target>
-</trans-unit>
-<trans-unit id="sc876ae441f06b330">
-  <source>Currently Moss invites work according to the rule "Here is my home address, the door is open." Everyone with the link or code can join the group, so be careful where you share them.</source>
-  <target>現在、Mossの招待は「ここが私の家の住所です。ドアは開いています」というルールで機能します。リンクまたはコードを持っている人は誰でもグループに参加できるため、共有する場所には注意してください。</target>
 </trans-unit>
 <trans-unit id="sb94744303c6e9e17">
   <source>Search or enter <x id="0" equiv-text="${WEAVE_URL_PREFIX}"/> URL</source>
@@ -1875,10 +1819,6 @@
 <trans-unit id="s1c04b89dde1527e6">
   <source>Invite Link or Code</source>
   <target>招待リンクまたはコード</target>
-</trans-unit>
-<trans-unit id="s63f2ae9fc0f5f2e6">
-  <source>This link was created by Moss <x id="0" equiv-text="${foundVersion}"/> and points to content Moss <x id="1" equiv-text="${WEAVE_PROTOCOL_VERSION}"/> cannot open. Open it in Moss <x id="2" equiv-text="${foundVersion}"/>.</source>
-  <target>このリンクは Moss <x id="0" equiv-text="${foundVersion}"/> で作成されており、Moss <x id="1" equiv-text="${WEAVE_PROTOCOL_VERSION}"/> では開けないコンテンツを指しています。Moss <x id="2" equiv-text="${foundVersion}"/> で開いてください。</target>
 </trans-unit>
 <trans-unit id="sb53f7a197981b790">
   <source>yes</source>
@@ -2172,11 +2112,6 @@
   <source>All transcription happens on this computer. Your audio is turned into text by a speech model that runs locally, and nothing is sent to a server for processing.</source>
   <target>文字起こしはすべてこのコンピューター上で行われます。音声はローカルで動作する音声モデルによってテキストに変換され、処理のためにサーバーへ送信されることはありません。</target>
 </trans-unit>
-<trans-unit id="h609db4d1e0221068">
-  <source>Moss uses
-                <x id="0" equiv-text="&lt;a href=&quot;https://en.wikipedia.org/wiki/Whisper_(speech_recognition_system)&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;"/>Whisper<x id="1" equiv-text="&lt;/a&gt;"/>, an open speech recognition model, running through whisper.cpp.</source>
-  <target>Moss は whisper.cpp を通じて動作するオープンな音声認識モデル <x id="0" equiv-text="&lt;a href=&quot;https://en.wikipedia.org/wiki/Whisper_(speech_recognition_system)&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;"/>Whisper<x id="1" equiv-text="&lt;/a&gt;"/> を使用します。</target>
-</trans-unit>
 <trans-unit id="sadf9ac04abb2c03e">
   <source>Technical details</source>
   <target>技術的な詳細</target>
@@ -2188,10 +2123,6 @@
 <trans-unit id="s07834c31529b12b6">
   <source>Per-app capture:</source>
   <target>アプリ単位のキャプチャ:</target>
-</trans-unit>
-<trans-unit id="s0f1c76735eee1f15">
-  <source>Excludes Moss playback:</source>
-  <target>Moss の再生音を除外:</target>
 </trans-unit>
 <trans-unit id="s4851f8219fef1d32">
   <source>Capturing</source>
@@ -2213,18 +2144,6 @@
   <source>About audio capture</source>
   <target>音声キャプチャについて</target>
 </trans-unit>
-<trans-unit id="s77f0fa1e262cd813">
-  <source>Moss can pass audio that is playing on this computer to a tool — the sound of a meeting app, for example, or everything coming out of your speakers.</source>
-  <target>Moss はこのコンピューターで再生されている音声をツールに渡すことができます。たとえば会議アプリの音や、スピーカーから出るすべての音です。</target>
-</trans-unit>
-<trans-unit id="s74b7cab081fc7b15">
-  <source>Every request opens a picker where you choose exactly which source that tool may capture. Moss does not send the audio anywhere itself; what a tool does with the audio it receives is up to that tool.</source>
-  <target>要求のたびにピッカーが開き、そのツールがキャプチャしてよいソースを正確に選べます。Moss 自体が音声をどこかへ送ることはありません。受け取った音声をツールがどう扱うかは、そのツール次第です。</target>
-</trans-unit>
-<trans-unit id="s3e58e7d8979a34db">
-  <source>All system audio (except Moss)</source>
-  <target>システムの全音声（Moss を除く）</target>
-</trans-unit>
 <trans-unit id="sb9e464752a8fd655">
   <source>playing</source>
   <target>再生中</target>
@@ -2236,10 +2155,6 @@
 <trans-unit id="sbd2faa0a5f99ce98">
   <source>Share audio with <x id="0" equiv-text="${toolName}"/></source>
   <target><x id="0" equiv-text="${toolName}"/> と音声を共有</target>
-</trans-unit>
-<trans-unit id="s438d605febf22fef">
-  <source>Choose what this Tool can hear. Sound from Moss itself is never shared.</source>
-  <target>このツールが聞ける音声を選んでください。Moss 自体の音声は共有されません。</target>
 </trans-unit>
 <trans-unit id="s4c9d128b1348f3b7">
   <source>No applications with audio output were found.</source>
@@ -2305,10 +2220,6 @@
   <source>Found <x id="0" equiv-text="${p.peersFound}"/> peer(s), but cannot reach them yet</source>
   <target><x id="0" equiv-text="${p.peersFound}"/> 人のピアが見つかりましたが、まだ接続できません</target>
 </trans-unit>
-<trans-unit id="s3f98f7ff0de7a4ce">
-  <source>They may be offline, or a network or firewall setting may be blocking the connection. Moss keeps trying.</source>
-  <target>オフラインか、ネットワークやファイアウォールの設定が接続を妨げている可能性があります。Moss は試行を続けます。</target>
-</trans-unit>
 <trans-unit id="s4a0394fb54f76154">
   <source>Connected to <x id="0" equiv-text="${Math.max(p.peersConnected, 1)}"/> peer(s). Syncing...</source>
   <target><x id="0" equiv-text="${Math.max(p.peersConnected, 1)}"/> 人のピアに接続しました。同期中...</target>
@@ -2373,10 +2284,6 @@
   <source>Each group is announced by a fingerprint, not by its name. Only a device that already knows the group’s network identity can tell which group a fingerprint belongs to, and it must still prove that knowledge before any group data is exchanged.</source>
   <target>各グループは名前ではなくフィンガープリントで告知されます。フィンガープリントがどのグループのものかを判別できるのは、そのグループのネットワーク上の識別情報をすでに知っているデバイスだけで、その場合もグループのデータを交換する前にその知識を証明する必要があります。</target>
 </trans-unit>
-<trans-unit id="se5eed50148694c3f">
-  <source>Other devices on the network can see that this device runs Moss and how to reach it. Leave this off on networks you do not trust.</source>
-  <target>ネットワーク上の他のデバイスは、このデバイスで Moss が動作していることと、その接続先を知ることができます。信頼できないネットワークではオフのままにしてください。</target>
-</trans-unit>
 <trans-unit id="s3882bc1206db08e6">
   <source>Saved setting:</source>
   <target>保存された設定:</target>
@@ -2425,10 +2332,6 @@
   <source>Multilingual</source>
   <target>多言語</target>
 </trans-unit>
-<trans-unit id="sfe1bb68c9a596303">
-  <source>Choose which speech model Moss runs. Larger models are more accurate but slower and use more memory.</source>
-  <target>Moss が実行する音声モデルを選びます。大きいモデルは精度が高いものの、遅くメモリを多く使います。</target>
-</trans-unit>
 <trans-unit id="s8aefa57686098031">
   <source>Switch speech model?</source>
   <target>音声モデルを切り替えますか？</target>
@@ -2465,9 +2368,6 @@
   <source>large-v3-turbo is nearly as accurate as large-v3 and several times faster. Try it before large-v3.</source>
   <target>large-v3-turbo は large-v3 とほぼ同じ精度で、数倍高速です。large-v3 の前にこちらを試してください。</target>
 </trans-unit>
-<trans-unit id="sc5f399d737cf70aa">
-  <source>Moss is still setting up this group. This can take a minute the first time. Use Retry if it does not finish on its own.</source>
-<target>Moss はまだこのグループを設定中です。初回は1分ほどかかることがあります。自動で完了しない場合は「再試行」を使ってください。</target></trans-unit>
 <trans-unit id="sb604ee6d1ab938d8">
   <source>The group did not answer in time. Use Retry.</source>
 <target>グループが時間内に応答しませんでした。「再試行」を使ってください。</target></trans-unit>
@@ -2598,10 +2498,6 @@
 <trans-unit id="s6757de553888d8d7">
   <source>The earlier profile had no groups to import.</source>
   <target>以前のプロファイルには、インポートするグループがありませんでした。</target>
-</trans-unit>
-<trans-unit id="s60b10efe9189daef">
-  <source>Opening Moss...</source>
-  <target>Moss を開いています...</target>
 </trans-unit>
 <trans-unit id="sae5d87e99fe081e0">
   <source>Required</source>
@@ -2856,10 +2752,6 @@
 <trans-unit id="s0b649cba8d604c76">
   <source>Check availability</source>
   <target>利用可能か確認</target>
-</trans-unit>
-<trans-unit id="s153347f345efeefe">
-  <source>Moss asks the system about audio capture only when you run this check.</source>
-  <target>Moss は、この確認を実行したときにのみ音声キャプチャについてシステムに問い合わせます。</target>
 </trans-unit>
 <trans-unit id="s9f7452dd75d54d31">
   <source>error</source>
@@ -3382,14 +3274,6 @@
   <source>Set a color for <x id="0" equiv-text="${role}"/></source>
   <target><x id="0" equiv-text="${role}"/> の色を設定</target>
 </trans-unit>
-<trans-unit id="s8e372f8a804eaa0f">
-  <source>More colors for Moss</source>
-  <target>Moss 用のその他の色</target>
-</trans-unit>
-<trans-unit id="sfee16e1bf12ccd9d">
-  <source>Moss derives these colors from the ones above. A color that you set here applies to Moss only. Tools do not receive it.</source>
-  <target>Moss はこれらの色を上の色から導きます。ここで設定した色は Moss にだけ適用され、Tool には渡されません。</target>
-</trans-unit>
 <trans-unit id="s93c64dae6be9963c">
   <source>Add dark colors</source>
   <target>ダークの色を追加</target>
@@ -3409,10 +3293,6 @@
 <trans-unit id="s5314124788080e36">
   <source>Remove the light colors</source>
   <target>ライトの色を削除</target>
-</trans-unit>
-<trans-unit id="s30adc9e91e835eb1">
-  <source>This theme has colors for one scheme. In the other scheme, Moss uses the next theme in line.</source>
-  <target>このテーマには一方のスキームの色しかありません。もう一方のスキームでは、Moss は次の候補のテーマを使います。</target>
 </trans-unit>
 <trans-unit id="se5a6e06a597e6177">
   <source><x id="0" equiv-text="${problems.length}"/> color pairs are hard to read. You can still save.</source>
@@ -3450,10 +3330,6 @@
   <source>The file is not a JSON file.</source>
   <target>このファイルは JSON ファイルではありません。</target>
 </trans-unit>
-<trans-unit id="s31278234d3a54b6a">
-  <source>Moss cannot use this theme file.</source>
-  <target>Moss はこのテーマファイルを使用できません。</target>
-</trans-unit>
 <trans-unit id="se93ae0a45546a0b1">
   <source>The file has no color for a role of a theme.</source>
   <target>このファイルには、テーマのロールに使える色がありません。</target>
@@ -3473,10 +3349,6 @@
 <trans-unit id="s293aa6a6446fb153">
   <source>Export</source>
   <target>エクスポート</target>
-</trans-unit>
-<trans-unit id="scb2f12bdda39f60c">
-  <source>Moss theme file</source>
-  <target>Moss テーマファイル</target>
 </trans-unit>
 <trans-unit id="s8a12966ed8170217">
   <source>Design tokens, dark</source>
@@ -3578,10 +3450,6 @@
   <source>Stewards set the group default.</source>
   <target>グループの既定は世話人が設定します。</target>
 </trans-unit>
-<trans-unit id="s8718ee209a6555fd">
-  <source>The Library has more themes to add. A theme that has only light or only dark colors applies in that color scheme. In the other one, Moss uses its default colors.</source>
-  <target>ライブラリにはほかのテーマもあります。ライトまたはダークの色しかないテーマは、その配色でのみ適用されます。もう一方では、Moss は既定の色を使います。</target>
-</trans-unit>
 <trans-unit id="sb79d1b845297240f">
   <source>Show each group in its default theme</source>
   <target>各グループを既定のテーマで表示</target>
@@ -3625,10 +3493,6 @@
 <trans-unit id="sbeb49d25c8f597fb">
   <source>Send file</source>
   <target>ファイルを送信</target>
-</trans-unit>
-<trans-unit id="s0efddc00e76a4551">
-  <source>Available while Moss is open</source>
-  <target>Moss を開いている間は利用可能</target>
 </trans-unit>
 <trans-unit id="s209ea341a698436c">
   <source>No longer shared</source>
@@ -3689,10 +3553,6 @@
 <trans-unit id="s558ea0bb62198b37">
   <source>to open the Pocket</source>
   <target>でポケットを開く</target>
-</trans-unit>
-<trans-unit id="s8d226ff63dc64568">
-  <source>By default, Moss keeps the messages you sent and received on this computer for 1 day. You can pick up to 30 days in the Hearth settings. Moss keeps only the newest 500 messages. A line in the conversation shows when you were away.</source>
-  <target>Moss は、送受信したメッセージを既定で 1 日間このコンピューターに保存します。設定（囲炉裏）で最大 30 日まで選べます。保存されるのは最新の 500 件のみです。会話内の線は、不在だった時間を示します。</target>
 </trans-unit>
 <trans-unit id="sa1fbae1eaf1fdf0e">
   <source>Hearth Settings</source>
@@ -3774,10 +3634,6 @@
   <source>No tool is capturing audio right now.</source>
   <target>現在、音声をキャプチャしているツールはありません。</target>
 </trans-unit>
-<trans-unit id="sfec1f0f977d91d5c">
-  <source>Tools can ask to capture audio playing on this computer. You choose the source each time a tool asks. Moss does not send the audio anywhere itself.</source>
-  <target>ツールはこのコンピューターで再生中の音声のキャプチャを求めることができます。ソースは要求のたびにあなたが選びます。Moss 自体が音声をどこかへ送ることはありません。</target>
-</trans-unit>
 <trans-unit id="sf762eeda668a17ca">
   <source>Tools get no lasting access. Each time a tool asks, you pick the source it may capture.</source>
   <target>ツールに継続的なアクセスは与えられません。要求のたびに、そのツールがキャプチャできるソースをあなたが選びます。</target>
@@ -3786,17 +3642,9 @@
   <source>Turning Audio Sources off stops tools from asking at all. A capture that is already running can be stopped under Activity.</source>
   <target>オーディオソースをオフにすると、ツールは要求できなくなります。実行中のキャプチャは「アクティビティ」で停止できます。</target>
 </trans-unit>
-<trans-unit id="sdaf9e3ade2fabfa9">
-  <source>Only Moss uses this service. Tools cannot call it.</source>
-  <target>このサービスは Moss だけが使います。ツールからは呼び出せません。</target>
-</trans-unit>
 <trans-unit id="sb178e7bfe04ed521">
   <source>No gateway is set up.</source>
   <target>ゲートウェイが設定されていません。</target>
-</trans-unit>
-<trans-unit id="sb605fde5d18d683e">
-  <source>Tools in a group can publish to a web gateway that you set up for that group, and read what the public sends to it. Moss contacts only the gateways listed under Setup, and only for tools you allow.</source>
-  <target>グループのツールは、そのグループ用に設定したウェブゲートウェイに公開し、一般の人がそこへ送った内容を読むことができます。Moss は「セットアップ」に表示されたゲートウェイにだけ、許可したツールのためにだけ接続します。</target>
 </trans-unit>
 <trans-unit id="saeff3596e1ac31b6">
   <source>Setup</source>
@@ -3818,17 +3666,9 @@
   <source>This service has no page yet.</source>
   <target>このサービスにはまだページがありません。</target>
 </trans-unit>
-<trans-unit id="s9298a8fc014c4cd7">
-  <source>Moss runs speech-to-text on this computer. Your audio does not leave this device. Tools ask for access the first time they need it.</source>
-  <target>Moss はこのコンピューター上で音声をテキストに変換します。音声がこのデバイスの外に出ることはありません。ツールは初めて必要になったときにアクセスを求めます。</target>
-</trans-unit>
 <trans-unit id="s86227346a6153aea">
   <source>A tool only gets access after you allow it, the first time it asks. You can withdraw that under Tool access, and turning Transcription off stops every tool at once.</source>
   <target>ツールは、初めて求めたときにあなたが許可して初めてアクセスできます。「ツールのアクセス」で取り消すことができ、文字起こしをオフにするとすべてのツールが一度に停止します。</target>
-</trans-unit>
-<trans-unit id="s6ece56f47078f85e">
-  <source>You joined over the local network. To keep working with the members of this group on this network when the internet or the Moss servers are unreachable, turn on Local Network.</source>
-  <target>ローカルネットワーク経由で参加しました。インターネットや Moss サーバーに接続できないときも、このネットワークでこのグループのメンバーと作業を続けるには、ローカルネットワークをオンにしてください。</target>
 </trans-unit>
 <trans-unit id="s45c78b98771d4be8">
   <source>While it is on, this device announces itself on the local network.</source>
@@ -3842,10 +3682,6 @@
   <source>Turn on Local Network</source>
   <target>ローカルネットワークをオンにする</target>
 </trans-unit>
-<trans-unit id="sb5e4020e459a50f1">
-  <source>Local Network turns on the next time Moss starts. You can relaunch now from Services → Local Network.</source>
-  <target>ローカルネットワークは次回 Moss の起動時にオンになります。今すぐ再起動するには「サービス → ローカルネットワーク」から行えます。</target>
-</trans-unit>
 <trans-unit id="s091d3d07b5b3076f">
   <source>OK</source>
   <target>OK</target>
@@ -3854,33 +3690,9 @@
   <source>Keep working without servers?</source>
   <target>サーバーなしで作業を続けますか？</target>
 </trans-unit>
-<trans-unit id="s53e7cbb5788b9685">
-  <source>Local Network turns on when Moss relaunches.</source>
-  <target>Moss の再起動時にローカルネットワークがオンになります。</target>
-</trans-unit>
-<trans-unit id="s70ca20bde03f4f31">
-  <source>Local Network turns off when Moss relaunches.</source>
-  <target>Moss の再起動時にローカルネットワークがオフになります。</target>
-</trans-unit>
-<trans-unit id="s5376d25a2d295f81">
-  <source>Moss was started with --disable-mdns, so Local Network is off for this launch whatever the switch says.</source>
-  <target>Moss は --disable-mdns 付きで起動されたため、スイッチの表示にかかわらず、この起動ではローカルネットワークはオフです。</target>
-</trans-unit>
 <trans-unit id="s774a762f1c83982b">
   <source>About Local Network</source>
   <target>ローカルネットワークについて</target>
-</trans-unit>
-<trans-unit id="sa232be837290d556">
-  <source>Find members of your groups on this network without the Moss servers, so you can keep working together when the internet or the servers are unreachable. While this is on, this device announces itself on the local network.</source>
-  <target>Moss サーバーを使わずに、このネットワーク上のグループのメンバーを見つけます。インターネットやサーバーに接続できないときも一緒に作業を続けられます。オンの間、このデバイスはローカルネットワーク上で自身を告知します。</target>
-</trans-unit>
-<trans-unit id="sa6f4dace1b7c8a55">
-  <source>Normally Moss finds the other members of a group through a bootstrap server and connects to them through a relay server on the internet. Local Network adds a second way that needs neither server: devices on the same network find each other directly, using mDNS, the same mechanism printers and speakers use to show up on your network.</source>
-  <target>通常、Moss はブートストラップサーバーでグループの他のメンバーを見つけ、インターネット上のリレーサーバーを通じて接続します。ローカルネットワークは、どちらのサーバーも必要としない二つ目の方法を加えます。同じネットワーク上のデバイスが、プリンターやスピーカーがネットワークに表示されるのと同じ仕組みである mDNS を使って直接見つけ合います。</target>
-</trans-unit>
-<trans-unit id="sd80216cef2d330b2">
-  <source>Joining a group with a local network invite does not need this switch. Moss listens for invites on the network only while the invite or join dialog is open. This switch is for afterwards: it lets the members of your groups keep finding each other on this network.</source>
-  <target>ローカルネットワークの招待でグループに参加するのに、このスイッチは必要ありません。Moss がネットワーク上で招待を待ち受けるのは、招待または参加のダイアログが開いている間だけです。このスイッチは参加後のためのもので、グループのメンバーがこのネットワーク上で互いを見つけ続けられるようにします。</target>
 </trans-unit>
 <trans-unit id="s345225942629a6d6">
   <source>Failed to save the relay.</source>
@@ -3913,10 +3725,6 @@
 <trans-unit id="s2712969d455feaf0">
   <source>About the relay</source>
   <target>リレーについて</target>
-</trans-unit>
-<trans-unit id="sb925b2d28bf34186">
-  <source>When a direct connection fails, Tools that use WebRTC can connect through a relay. A steward sets up the relay for a group. Moss contacts it only for Tools that you allow.</source>
-  <target>直接接続できないとき、WebRTC を使う Tool はリレーを通して接続できます。スチュワードがグループのリレーを設定します。Moss は、あなたが許可した Tool のためにだけリレーに接続します。</target>
 </trans-unit>
 <trans-unit id="s4e218eb516ac85ca">
   <source>Tools that use WebRTC, for example for calls or screen sharing, connect people directly. When a network blocks a direct connection, a TURN server forwards the traffic instead.</source>
@@ -4234,10 +4042,6 @@
 <trans-unit id="sa6a8f8e2c116e121">
   <source>Could not add the Tool (see console for details).</source>
   <target>ツールを追加できませんでした（詳細はコンソールを参照）。</target>
-</trans-unit>
-<trans-unit id="s027e678023dec8ca">
-  <source>This Tool declares setup options in a format Moss does not understand.</source>
-  <target>このツールは Moss が理解できない形式でセットアップオプションを宣言しています。</target>
 </trans-unit>
 <trans-unit id="sfdc0c9ed5a54260c">
   <source>Setup options</source>
@@ -5414,6 +5218,203 @@
 <trans-unit id="sf7eb0d3e299eea6e">
   <source>Matches</source>
   <target>対戦</target>
+</trans-unit>
+<trans-unit id="sc8279ef0075b1820">
+  <source>Game Hub is based on Moss.</source>
+  <target>Game Hub は Moss をベースにしています。</target>
+</trans-unit>
+<trans-unit id="sad3ea3ad3956abad">
+  <source>You joined over the local network. To keep working with the members of this group on this network when the internet or the Game Hub servers are unreachable, turn on Local Network.</source>
+  <target>ローカルネットワーク経由で参加しました。インターネットや Game Hub サーバーに接続できないときも、このネットワークでこのグループのメンバーと作業を続けるには、ローカルネットワークをオンにしてください。</target>
+</trans-unit>
+<trans-unit id="s6ded1911ccbd6eea">
+  <source>Local Network turns on the next time Game Hub starts. You can relaunch now from Services → Local Network.</source>
+  <target>ローカルネットワークは次回 Game Hub の起動時にオンになります。今すぐ再起動するには「サービス → ローカルネットワーク」から行えます。</target>
+</trans-unit>
+<trans-unit id="s7631766db41acc76">
+  <source>All system audio (except Game Hub)</source>
+  <target>システムの全音声（Game Hub を除く）</target>
+</trans-unit>
+<trans-unit id="s6d1d7685f9fd4c4c">
+  <source>Choose what this Tool can hear. Sound from Game Hub itself is never shared.</source>
+  <target>このツールが聞ける音声を選んでください。Game Hub 自体の音声は共有されません。</target>
+</trans-unit>
+<trans-unit id="sa524871941627763">
+  <source>Game Hub is still setting up this group. This can take a minute the first time. Use Retry if it does not finish on its own.</source>
+  <target>Game Hub はまだこのグループを設定中です。初回は1分ほどかかることがあります。自動で完了しない場合は「再試行」を使ってください。</target>
+</trans-unit>
+<trans-unit id="s60fd720c48ac62b2">
+  <source>Available while Game Hub is open</source>
+  <target>Game Hub を開いている間は利用可能</target>
+</trans-unit>
+<trans-unit id="sd7ba602455228e46">
+  <source>By default, Game Hub keeps the messages you sent and received on this computer for 1 day. You can pick up to 30 days in the Hearth settings. Game Hub keeps only the newest 500 messages. A line in the conversation shows when you were away.</source>
+  <target>Game Hub は、送受信したメッセージを既定で 1 日間このコンピューターに保存します。設定（囲炉裏）で最大 30 日まで選べます。保存されるのは最新の 500 件のみです。会話内の線は、不在だった時間を示します。</target>
+</trans-unit>
+<trans-unit id="s9967015cebbcd475">
+  <source>Currently Game Hub invites work according to the rule "Here is my home address, the door is open." Everyone with the link or code can join the group, so be careful where you share them.</source>
+  <target>現在、Mossの招待は「ここが私の家の住所です。ドアは開いています」というルールで機能します。リンクまたはコードを持っている人は誰でもグループに参加できるため、共有する場所には注意してください。</target>
+</trans-unit>
+<trans-unit id="s9a71eb062eb71a21">
+  <source>No peers found yet to fetch the group's meta data. Ask one of the members of this group to launch Game Hub so that you can start synchronizing with them.</source>
+  <target>グループのメタデータを取得するためのピアがまだ見つかりません。このグループのメンバーの1人にMossを起動してもらい、同期を開始してください。</target>
+</trans-unit>
+<trans-unit id="s04b931076e9ad719">
+  <source>They may be offline, or a network or firewall setting may be blocking the connection. Game Hub keeps trying.</source>
+  <target>オフラインか、ネットワークやファイアウォールの設定が接続を妨げている可能性があります。Game Hub は試行を続けます。</target>
+</trans-unit>
+<trans-unit id="sddbca55f30b9d5e4">
+  <source>Leave the group forever. You cannot join it again with this instance of Game Hub and all your data associated to this group and its Tools will be deleted from your computer. Other members of the group can keep using the group and any Tools they joined.</source>
+  <target>グループから永久に退出します。このMossインスタンスで再度参加することはできず、このグループとそのツールに関連するすべてのデータがコンピュータから削除されます。グループの他のメンバーは、グループと参加したツールを引き続き使用できます。</target>
+</trans-unit>
+<trans-unit id="s8999663c65859bc4">
+  <source>This link was created by <x id="0" equiv-text="${foundApp}"/> and points to content <x id="1" equiv-text="${THIS_APP}"/> cannot open. Open it in <x id="2" equiv-text="${foundApp}"/>.</source>
+  <target>このリンクは <x id="0" equiv-text="${foundApp}"/> で作成されており、<x id="1" equiv-text="${THIS_APP}"/> では開けないコンテンツを指しています。<x id="2" equiv-text="${foundApp}"/> で開いてください。</target>
+</trans-unit>
+<trans-unit id="sadfd36c31d0b57f4">
+  <source>This invite is for <x id="0" equiv-text="${foundApp}"/> and cannot be used to join a group from <x id="1" equiv-text="${THIS_APP}"/>. Ask for an invite created in <x id="2" equiv-text="${THIS_APP}"/>, or install <x id="3" equiv-text="${foundApp}"/> to join that group.</source>
+  <target>この招待は <x id="0" equiv-text="${foundApp}"/> 用のため、<x id="1" equiv-text="${THIS_APP}"/> からグループに参加することはできません。<x id="2" equiv-text="${THIS_APP}"/> で作成された招待を依頼するか、そのグループに参加するには <x id="3" equiv-text="${foundApp}"/> をインストールしてください。</target>
+</trans-unit>
+<trans-unit id="s9e1f16ff946f4c69">
+  <source>This invite was created by a different version of Game Hub and cannot be used to join a group from <x id="0" equiv-text="${THIS_APP}"/>.</source>
+  <target>この招待は別のバージョンの Game Hub で作成されたため、<x id="0" equiv-text="${THIS_APP}"/> からグループに参加することはできません。</target>
+</trans-unit>
+<trans-unit id="se01eddb51ea13027">
+  <source>That does not look like a Game Hub invite. Paste the full invite link or invite code you were given.</source>
+  <target>これは Game Hub の招待ではないようです。受け取った招待リンクまたは招待コードをそのまま貼り付けてください。</target>
+</trans-unit>
+<trans-unit id="sa3b97663af4f2932">
+  <source>Opening Game Hub...</source>
+  <target>Game Hub を開いています...</target>
+</trans-unit>
+<trans-unit id="s447333f33a1999d1">
+  <source>Welcome to Game Hub.</source>
+  <target>Mossへようこそ。</target>
+</trans-unit>
+<trans-unit id="s4e8058d238525ddb">
+  <source>To help find the problem, export the logs and send them to the person who gave you Game Hub.</source>
+  <target>問題の特定にご協力いただける場合は、ログをエクスポートして、Game Hub を渡してくれた人に送ってください。</target>
+</trans-unit>
+<trans-unit id="saf5a2b957d1d8539">
+  <source>Game Hub asks the system about audio capture only when you run this check.</source>
+  <target>Game Hub は、この確認を実行したときにのみ音声キャプチャについてシステムに問い合わせます。</target>
+</trans-unit>
+<trans-unit id="sa45495c2f5ad9e22">
+  <source>Excludes Game Hub playback:</source>
+  <target>Game Hub の再生音を除外:</target>
+</trans-unit>
+<trans-unit id="sbc8deda6743d3831">
+  <source>Tools can ask to capture audio playing on this computer. You choose the source each time a tool asks. Game Hub does not send the audio anywhere itself.</source>
+  <target>ツールはこのコンピューターで再生中の音声のキャプチャを求めることができます。ソースは要求のたびにあなたが選びます。Game Hub 自体が音声をどこかへ送ることはありません。</target>
+</trans-unit>
+<trans-unit id="s9d3676e7ec8a7658">
+  <source>Game Hub can pass audio that is playing on this computer to a tool — the sound of a meeting app, for example, or everything coming out of your speakers.</source>
+  <target>Game Hub はこのコンピューターで再生されている音声をツールに渡すことができます。たとえば会議アプリの音や、スピーカーから出るすべての音です。</target>
+</trans-unit>
+<trans-unit id="s9cfabb9e5b05fac0">
+  <source>Every request opens a picker where you choose exactly which source that tool may capture. Game Hub does not send the audio anywhere itself; what a tool does with the audio it receives is up to that tool.</source>
+  <target>要求のたびにピッカーが開き、そのツールがキャプチャしてよいソースを正確に選べます。Game Hub 自体が音声をどこかへ送ることはありません。受け取った音声をツールがどう扱うかは、そのツール次第です。</target>
+</trans-unit>
+<trans-unit id="sf072c9e60903e04e">
+  <source>Local Network turns on when Game Hub relaunches.</source>
+  <target>Game Hub の再起動時にローカルネットワークがオンになります。</target>
+</trans-unit>
+<trans-unit id="s90fd497352662b6a">
+  <source>Local Network turns off when Game Hub relaunches.</source>
+  <target>Game Hub の再起動時にローカルネットワークがオフになります。</target>
+</trans-unit>
+<trans-unit id="sc28323acbf276e88">
+  <source>Game Hub was started with --disable-mdns, so Local Network is off for this launch whatever the switch says.</source>
+  <target>Game Hub は --disable-mdns 付きで起動されたため、スイッチの表示にかかわらず、この起動ではローカルネットワークはオフです。</target>
+</trans-unit>
+<trans-unit id="s24f5aee985b969af">
+  <source>Find members of your groups on this network without the Game Hub servers, so you can keep working together when the internet or the servers are unreachable. While this is on, this device announces itself on the local network.</source>
+  <target>Game Hub サーバーを使わずに、このネットワーク上のグループのメンバーを見つけます。インターネットやサーバーに接続できないときも一緒に作業を続けられます。オンの間、このデバイスはローカルネットワーク上で自身を告知します。</target>
+</trans-unit>
+<trans-unit id="s8dd6fe679f468174">
+  <source>Only Game Hub uses this service. Tools cannot call it.</source>
+  <target>このサービスは Game Hub だけが使います。ツールからは呼び出せません。</target>
+</trans-unit>
+<trans-unit id="s682f604d5524755c">
+  <source>Normally Game Hub finds the other members of a group through a bootstrap server and connects to them through a relay server on the internet. Local Network adds a second way that needs neither server: devices on the same network find each other directly, using mDNS, the same mechanism printers and speakers use to show up on your network.</source>
+  <target>通常、Game Hub はブートストラップサーバーでグループの他のメンバーを見つけ、インターネット上のリレーサーバーを通じて接続します。ローカルネットワークは、どちらのサーバーも必要としない二つ目の方法を加えます。同じネットワーク上のデバイスが、プリンターやスピーカーがネットワークに表示されるのと同じ仕組みである mDNS を使って直接見つけ合います。</target>
+</trans-unit>
+<trans-unit id="s66ae93ca9a8ae5ed">
+  <source>Joining a group with a local network invite does not need this switch. Game Hub listens for invites on the network only while the invite or join dialog is open. This switch is for afterwards: it lets the members of your groups keep finding each other on this network.</source>
+  <target>ローカルネットワークの招待でグループに参加するのに、このスイッチは必要ありません。Game Hub がネットワーク上で招待を待ち受けるのは、招待または参加のダイアログが開いている間だけです。このスイッチは参加後のためのもので、グループのメンバーがこのネットワーク上で互いを見つけ続けられるようにします。</target>
+</trans-unit>
+<trans-unit id="s9c148a5f9af3c86c">
+  <source>Other devices on the network can see that this device runs Game Hub and how to reach it. Leave this off on networks you do not trust.</source>
+  <target>ネットワーク上の他のデバイスは、このデバイスで Game Hub が動作していることと、その接続先を知ることができます。信頼できないネットワークではオフのままにしてください。</target>
+</trans-unit>
+<trans-unit id="sfc7795d0bfc93483">
+  <source>Tools in a group can publish to a web gateway that you set up for that group, and read what the public sends to it. Game Hub contacts only the gateways listed under Setup, and only for tools you allow.</source>
+  <target>グループのツールは、そのグループ用に設定したウェブゲートウェイに公開し、一般の人がそこへ送った内容を読むことができます。Game Hub は「セットアップ」に表示されたゲートウェイにだけ、許可したツールのためにだけ接続します。</target>
+</trans-unit>
+<trans-unit id="sd7e9f3468540a2ff">
+  <source>When a direct connection fails, Tools that use WebRTC can connect through a relay. A steward sets up the relay for a group. Game Hub contacts it only for Tools that you allow.</source>
+  <target>直接接続できないとき、WebRTC を使う Tool はリレーを通して接続できます。スチュワードがグループのリレーを設定します。Game Hub は、あなたが許可した Tool のためにだけリレーに接続します。</target>
+</trans-unit>
+<trans-unit id="s6113190f9ebe29a0">
+  <source>Choose which speech model Game Hub runs. Larger models are more accurate but slower and use more memory.</source>
+  <target>Game Hub が実行する音声モデルを選びます。大きいモデルは精度が高いものの、遅くメモリを多く使います。</target>
+</trans-unit>
+<trans-unit id="sbc1e3494fdafba52">
+  <source>Game Hub runs speech-to-text on this computer. Your audio does not leave this device. Tools ask for access the first time they need it.</source>
+  <target>Game Hub はこのコンピューター上で音声をテキストに変換します。音声がこのデバイスの外に出ることはありません。ツールは初めて必要になったときにアクセスを求めます。</target>
+</trans-unit>
+<trans-unit id="h499e91c3d60b6289">
+  <source>Game Hub uses
+                <x id="0" equiv-text="&lt;a href=&quot;https://en.wikipedia.org/wiki/Whisper_(speech_recognition_system)&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;"/>Whisper<x id="1" equiv-text="&lt;/a&gt;"/>, an open speech recognition model, running through whisper.cpp.</source>
+  <target>Game Hub は whisper.cpp を通じて動作するオープンな音声認識モデル <x id="0" equiv-text="&lt;a href=&quot;https://en.wikipedia.org/wiki/Whisper_(speech_recognition_system)&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;"/>Whisper<x id="1" equiv-text="&lt;/a&gt;"/> を使用します。</target>
+</trans-unit>
+<trans-unit id="se32dd429747080d0">
+  <source>The Library has more themes to add. A theme that has only light or only dark colors applies in that color scheme. In the other one, Game Hub uses its default colors.</source>
+  <target>ライブラリにはほかのテーマもあります。ライトまたはダークの色しかないテーマは、その配色でのみ適用されます。もう一方では、Game Hub は既定の色を使います。</target>
+</trans-unit>
+<trans-unit id="s65ed0759934d7288">
+  <source>Changing these settings will relaunch Game Hub. All peers must use the same bootstrap server to connect.</source>
+  <target>これらの設定を変更すると Game Hub が再起動します。接続するには、すべてのピアが同じブートストラップサーバーを使用する必要があります。</target>
+</trans-unit>
+<trans-unit id="s1c7d7c24d4a09568">
+  <source>Fully reset Game Hub and</source>
+  <target>Mossを完全にリセットし、</target>
+</trans-unit>
+<trans-unit id="sb0f06960d78b9985">
+  <source>Select your preferred language for the Game Hub interface.</source>
+  <target>Mossインターフェースの優先言語を選択してください。</target>
+</trans-unit>
+<trans-unit id="s73131c4288b32691">
+  <source>Game Hub Setup</source>
+  <target>Mossセットアップ</target>
+</trans-unit>
+<trans-unit id="s825399eb0a5de254">
+  <source>Choose whether you want to set up Game Hub with or without a password.</source>
+  <target>パスワードありまたはなしでMossをセットアップするかを選択してください。</target>
+</trans-unit>
+<trans-unit id="s01e00ae0601a3b58">
+  <source>More colors for Game Hub</source>
+  <target>Game Hub 用のその他の色</target>
+</trans-unit>
+<trans-unit id="sf11f63f74281e095">
+  <source>Game Hub derives these colors from the ones above. A color that you set here applies to Game Hub only. Tools do not receive it.</source>
+  <target>Game Hub はこれらの色を上の色から導きます。ここで設定した色は Game Hub にだけ適用され、Tool には渡されません。</target>
+</trans-unit>
+<trans-unit id="s4eb4277006e30514">
+  <source>This theme has colors for one scheme. In the other scheme, Game Hub uses the next theme in line.</source>
+  <target>このテーマには一方のスキームの色しかありません。もう一方のスキームでは、Game Hub は次の候補のテーマを使います。</target>
+</trans-unit>
+<trans-unit id="s233e493b955bc541">
+  <source>Game Hub cannot use this theme file.</source>
+  <target>Game Hub はこのテーマファイルを使用できません。</target>
+</trans-unit>
+<trans-unit id="s7e937ea896eea79d">
+  <source>Game Hub theme file</source>
+  <target>Game Hub テーマファイル</target>
+</trans-unit>
+<trans-unit id="s3dda4a2812ff51ab">
+  <source>This Tool declares setup options in a format Game Hub does not understand.</source>
+  <target>このツールは Game Hub が理解できない形式でセットアップオプションを宣言しています。</target>
 </trans-unit>
 </body>
 </file>

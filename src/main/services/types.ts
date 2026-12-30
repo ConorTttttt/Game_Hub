@@ -116,5 +116,5 @@ export function callerKey(caller: ServiceCaller): string {
 }
 
 export function callerName(caller: ServiceCaller): string {
-  return caller.kind === 'moss' ? 'Moss' : caller.name;
+  return caller.kind === 'moss' ? 'Game Hub' : caller.name;
 }

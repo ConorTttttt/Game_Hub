@@ -22,7 +22,7 @@ import {
 } from './audioMixer';
 
 export const SYSTEM_ROW_ID = 'system';
-export const SYSTEM_ROW_NAME = 'All system output (except Moss)';
+export const SYSTEM_ROW_NAME = 'All system output (except Game Hub)';
 
 /** The main-process end of a grant's MessageChannel (structurally `MessagePortMain`). */
 export interface GrantPort {

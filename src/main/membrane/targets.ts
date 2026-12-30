@@ -85,7 +85,7 @@ function validate(t: MembraneTarget): void {
   if (!ID_PATTERN.test(t.id)) throw new Error('A target id is letters, digits, - and _');
   if (!ID_PATTERN.test(t.groupId)) throw new Error('A group id is letters, digits, - and _');
   if (typeof t.mossGroupId !== 'string' || !t.mossGroupId) {
-    throw new Error('A target belongs to a Moss group');
+    throw new Error('A target belongs to a Game Hub group');
   }
   if (!t.name.trim()) throw new Error('A target needs a name');
   if (!t.publishKey) throw new Error('A target needs a publish key');

@@ -762,7 +762,7 @@ export class DebuggingPanel extends LitElement {
     return html`
       <div class="column" style="margin-top: 10px; margin-bottom: 20px;">
         <div class="row items-center" style="margin-bottom: 10px; gap: 8px;">
-          <h3 style="margin: 0;">Memory: Moss UI</h3>
+          <h3 style="margin: 0;">Memory: Game Hub UI</h3>
           <sl-button
             size="small"
             style="margin-left: 12px;"
@@ -1785,8 +1785,8 @@ export class DebuggingPanel extends LitElement {
           <div class="row items-center">
             <div>
               ${window.__ZOME_CALL_LOGGING_ENABLED__
-                ? 'Disable zome call logging (will reload Moss)'
-                : 'Enable zome call logging (will reload Moss)'}
+                ? 'Disable zome call logging (will reload Game Hub)'
+                : 'Enable zome call logging (will reload Game Hub)'}
             </div>
             <sl-switch
               style="margin-bottom: 5px; margin-left: 12px;"

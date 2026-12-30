@@ -78,7 +78,7 @@ export class DangerTone extends LitElement {
   async leaveGroup() {
     const confirmation = await dialogMessagebox({
       message:
-        'WARNING: Leaving a group will refresh Moss. Save any unsaved content in Tools of other groups before you proceed.',
+        'WARNING: Leaving a group will refresh Game Hub. Save any unsaved content in Tools of other groups before you proceed.',
       type: 'warning',
       buttons: ['Cancel', 'Continue'],
     });
@@ -403,7 +403,7 @@ export class DangerTone extends LitElement {
           </button>
           <div style="margin-left: 40px;">
             ${msg(
-              'Leave the group forever. You cannot join it again with this instance of Moss and all your data associated to this group and its Tools will be deleted from your computer. Other members of the group can keep using the group and any Tools they joined.',
+              'Leave the group forever. You cannot join it again with this instance of Game Hub and all your data associated to this group and its Tools will be deleted from your computer. Other members of the group can keep using the group and any Tools they joined.',
             )}
           </div>
         </div>

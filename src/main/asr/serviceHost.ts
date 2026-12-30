@@ -46,9 +46,9 @@ export function createAsrServiceHost(deps: AsrServiceHostDeps): ServiceHost {
     },
     consentPrompt: (caller: ServiceCaller) => ({
       title: 'Allow local transcription?',
-      message: `${caller.kind === 'moss' ? 'Moss' : caller.name} wants to transcribe audio locally`,
+      message: `${caller.kind === 'moss' ? 'Game Hub' : caller.name} wants to transcribe audio locally`,
       detail:
-        'Moss will run the on-device speech-to-text model for this tool. ' +
+        'Game Hub will run the on-device speech-to-text model for this tool. ' +
         'Audio stays on this device and is never sent to an external service. ' +
         'You can revoke this permission later in Services → Transcription.',
     }),

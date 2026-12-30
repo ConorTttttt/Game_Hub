@@ -52,7 +52,7 @@ export function wireUpRelay(
     'relay-config-set',
     (_e, mossGroupId: string, relay: RelayConfigIpc | undefined) => {
       if (typeof mossGroupId !== 'string' || mossGroupId === '') {
-        throw new Error('A Moss group id is required');
+        throw new Error('A Game Hub group id is required');
       }
       if (relay === undefined || relay === null) {
         return setGroupRelay(configs, services, mossGroupId, undefined);

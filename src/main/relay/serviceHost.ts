@@ -131,7 +131,7 @@ export function createRelayServiceHost(deps: RelayHostDeps): ServiceHost {
           : `${callerName(caller)} wants to use the relay of this group`,
         detail:
           'When a network blocks a direct WebRTC connection, a relay (a TURN server) forwards ' +
-          `the traffic instead. To get access, Moss contacts ${destinations.join(', ')} and ` +
+          `the traffic instead. To get access, Game Hub contacts ${destinations.join(', ')} and ` +
           'sends it your key in this group, with a signature, and the ID of the group. The ' +
           'operator of that server sees your IP address and when you ask. The relay sees who ' +
           'you connect to and how much you send, but not the content. You can revoke this ' +

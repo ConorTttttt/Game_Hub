@@ -1,10 +1,8 @@
-appId: org.lightningrodlabs.moss-0.16
-# Installed artifacts carry the breaking version so that Moss versions with incompatible
-# group DNAs install side by side: the deb's /opt directory and the Windows executable
-# metadata derive from productName. It doubles as a path segment, hence no spaces or
-# punctuation; the labels people see are set per platform below. The running app presents
-# itself as plain "Moss" via app.setName(). Guarded by a unit test.
-productName: moss-0.16
+appId: io.github.conortttttt.gamehub
+# A path segment: it names the deb's /opt directory, hence no spaces or punctuation. The
+# labels people see are set per platform below, and the running app presents itself as
+# "Game Hub" via app.setName(). Guarded by a unit test.
+productName: gamehub
 directories:
   buildResources: build
 files:
@@ -19,20 +17,19 @@ protocols:
   # Must match WEAVE_URL_SCHEME in shared/types/src/const.ts (guarded by a unit test).
   - name: Weave URL
     schemes:
-      - weave-0.16
+      - weave-gamehub-0.16
 win:
-  executableName: moss
+  executableName: gamehub
 nsis:
   artifactName: ${name}-${version}-setup.${ext}
-  shortcutName: Moss 0.16
-  uninstallDisplayName: Moss 0.16
+  shortcutName: Game Hub
+  uninstallDisplayName: Game Hub
   createDesktopShortcut: always
 mac:
   # macOS shows CFBundleName in the menu bar and Electron locates its helper bundles by
   # it, and both derive from productName, so the mac build scripts pass
-  # `-c.productName=Moss`. The bundle name comes from executableName instead and keeps
-  # the version so that two Moss versions can sit in /Applications together.
-  executableName: moss-0.16
+  # `-c.productName="Game Hub"`. The bundle name comes from executableName.
+  executableName: Game Hub
   entitlementsInherit: build/entitlements.mac.plist
   # Merged into Info.plist key by key, so this must be a map rather than a list of maps.
   extendInfo:
@@ -41,7 +38,7 @@ mac:
     NSAudioCaptureUsageDescription: Application requests permission to capture audio playing on this computer when a tool asks to share it.
     NSDocumentsFolderUsageDescription: Application requests access to the user's Documents folder.
     NSDownloadsFolderUsageDescription: Application requests access to the user's Downloads folder.
-    NSLocalNetworkUsageDescription: Moss uses the local network to connect directly to the people in your groups and to find groups near you.
+    NSLocalNetworkUsageDescription: Game Hub uses the local network to connect directly to the people in your groups and to find groups near you.
   notarize: false
   # electron-builder deletes Electron's LICENSES.chromium.html from mac builds; ship a
   # copy in Contents/Resources so the About window can open the Chromium notices.
@@ -53,13 +50,13 @@ dmg:
 linux:
   desktop:
     entry:
-      Name: Moss 0.16
+      Name: Game Hub
   target:
     - AppImage
     - deb
     # - snap
-  maintainer: lightningrodlabs.org
-  category: Utility
+  maintainer: ConorTttttt
+  category: Game
   icon: ./build/icon.icns
   artifactName: ${name}-${version}-${arch}.${ext}
 npmRebuild: false

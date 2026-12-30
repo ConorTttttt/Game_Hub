@@ -48,8 +48,8 @@ interface SessionRecord {
 /** Text that a forced close sends with the session's closing. */
 export const CLOSE_REASONS = {
   frameGone: 'The session closed with its view',
-  switchedOff: 'The service was switched off in Moss settings',
-  revoked: 'Access was revoked in Moss settings',
+  switchedOff: 'The service was switched off in Game Hub settings',
+  revoked: 'Access was revoked in Game Hub settings',
 } as const;
 export type CloseReason = (typeof CLOSE_REASONS)[keyof typeof CLOSE_REASONS];
 
@@ -111,7 +111,7 @@ export class ServiceRegistry {
     const enabled = this.isEnabled(host.id);
     if (spec.consent !== 'none' && !enabled) {
       if (spec.disabledReply) return spec.disabledReply();
-      throw new Error(`${host.name} is switched off in Moss settings`);
+      throw new Error(`${host.name} is switched off in Game Hub settings`);
     }
 
     const key = callerKey(origin.caller);

@@ -1,6 +1,8 @@
 import { msg, str } from '@lit/localize';
 import { InviteParseError, isInviteLink } from '@theweave/utils';
-import { WEAVE_PROTOCOL_VERSION } from '@theweave/moss-types';
+import { WEAVE_PROTOCOL_VERSION, weaveVersionLabel } from '@theweave/moss-types';
+
+const THIS_APP = weaveVersionLabel(WEAVE_PROTOCOL_VERSION);
 
 /**
  * Explains a weave link made by a Moss version whose group DNA this version cannot
@@ -11,11 +13,16 @@ import { WEAVE_PROTOCOL_VERSION } from '@theweave/moss-types';
 export function foreignVersionLinkMessage(link: string, foundVersion: string): string {
   if (isInviteLink(link)) {
     return inviteErrorMessage(
-      new InviteParseError('version-mismatch', `Link is for Moss ${foundVersion}.`, foundVersion),
+      new InviteParseError(
+        'version-mismatch',
+        `Link is for ${weaveVersionLabel(foundVersion)}.`,
+        foundVersion,
+      ),
     );
   }
+  const foundApp = weaveVersionLabel(foundVersion);
   return msg(
-    str`This link was created by Moss ${foundVersion} and points to content Moss ${WEAVE_PROTOCOL_VERSION} cannot open. Open it in Moss ${foundVersion}.`,
+    str`This link was created by ${foundApp} and points to content ${THIS_APP} cannot open. Open it in ${foundApp}.`,
   );
 }
 
@@ -33,14 +40,15 @@ export function inviteErrorMessage(e: unknown): string {
       'Could not read that invite. Paste the full invite link or invite code you were given.',
     );
   }
+  const foundApp = e.foundVersion && weaveVersionLabel(e.foundVersion);
   switch (e.reason) {
     case 'version-mismatch':
-      return e.foundVersion
+      return foundApp
         ? msg(
-            str`This invite is for Moss ${e.foundVersion} and cannot be used to join a group from Moss ${WEAVE_PROTOCOL_VERSION}. Ask for an invite created in Moss ${WEAVE_PROTOCOL_VERSION}, or install Moss ${e.foundVersion} to join that group.`,
+            str`This invite is for ${foundApp} and cannot be used to join a group from ${THIS_APP}. Ask for an invite created in ${THIS_APP}, or install ${foundApp} to join that group.`,
           )
         : msg(
-            str`This invite was created by a different version of Moss and cannot be used to join a group from Moss ${WEAVE_PROTOCOL_VERSION}.`,
+            str`This invite was created by a different version of Game Hub and cannot be used to join a group from ${THIS_APP}.`,
           );
     case 'invalid-seed':
       return msg('This invite is incomplete. Ask the sender for the full invite link or code.');
@@ -49,7 +57,7 @@ export function inviteErrorMessage(e: unknown): string {
     case 'wrong-format':
     default:
       return msg(
-        'That does not look like a Moss invite. Paste the full invite link or invite code you were given.',
+        'That does not look like a Game Hub invite. Paste the full invite link or invite code you were given.',
       );
   }
 }

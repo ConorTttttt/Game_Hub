@@ -36,7 +36,7 @@ export function importErrorMessage(error: ImportError): string {
     case 'not-json':
       return msg('The file is not a JSON file.');
     case 'not-a-theme':
-      return msg('Moss cannot use this theme file.');
+      return msg('Game Hub cannot use this theme file.');
     case 'no-roles':
       return msg('The file has no color for a role of a theme.');
     case 'no-scheme':
@@ -138,7 +138,7 @@ export class MossThemeExport extends LitElement {
         ${msg('Export')}
       </button>
       <sl-menu @sl-select=${(e: CustomEvent) => this.export(e.detail.item.value as string)}>
-        <sl-menu-item value="theme">${msg('Moss theme file')}</sl-menu-item>
+        <sl-menu-item value="theme">${msg('Game Hub theme file')}</sl-menu-item>
         ${themeSchemes(this.theme.definition).map(
           (scheme) =>
             html`<sl-menu-item value=${scheme}>

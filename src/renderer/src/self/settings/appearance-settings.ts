@@ -106,7 +106,7 @@ export class MossAppearanceSettings extends LitElement {
         ></moss-theme-picker>
         <div class="hint">
           ${msg(
-            'The Library has more themes to add. A theme that has only light or only dark colors applies in that color scheme. In the other one, Moss uses its default colors.',
+            'The Library has more themes to add. A theme that has only light or only dark colors applies in that color scheme. In the other one, Game Hub uses its default colors.',
           )}
         </div>
         <sl-switch

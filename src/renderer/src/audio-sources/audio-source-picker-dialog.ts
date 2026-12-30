@@ -57,7 +57,7 @@ export class AudioSourcePickerDialog extends LitElement {
   }
 
   private _rowName(row: AudioSourceRow) {
-    return row.kind === 'system' ? msg('All system audio (except Moss)') : row.name;
+    return row.kind === 'system' ? msg('All system audio (except Game Hub)') : row.name;
   }
 
   private _rowStatus(row: AudioSourceRow) {
@@ -102,7 +102,7 @@ export class AudioSourcePickerDialog extends LitElement {
         <span slot="header">${msg(str`Share audio with ${toolName}`)}</span>
         <div slot="content" class="column">
           <div class="description">
-            ${msg('Choose what this Tool can hear. Sound from Moss itself is never shared.')}
+            ${msg('Choose what this Tool can hear. Sound from Game Hub itself is never shared.')}
           </div>
           <div class="sources column">
             ${system.map((r) => this._renderRow(r))}

@@ -107,7 +107,7 @@ export class MossAbout extends LitElement {
     return html`
       <div class="column about">
         <img class="moss-icon" src="icon.png" alt="" />
-        <h1>Moss</h1>
+        <h1>Game Hub</h1>
         ${this.info
           ? html`<div class="muted">
               ${msg(str`Version ${this.info.mossVersion}`)} · Holochain
@@ -115,6 +115,7 @@ export class MossAbout extends LitElement {
             </div>`
           : ''}
         <p class="copyright">
+          ${msg('Game Hub is based on Moss.')}<br />
           © ${years} ${COPYRIGHT_HOLDER}<br />
           ${msg('License:')}
           <a href=${CAL_URL} target="_blank">Cryptographic Autonomy License 1.0</a>

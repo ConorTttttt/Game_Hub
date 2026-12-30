@@ -77,8 +77,8 @@ export class MossLocalNetworkService extends LitElement {
       <div class="row service-row" style="align-items: center; margin-top: 12px;">
         <span style="flex: 1;">
           ${info.saved
-            ? msg('Local Network turns on when Moss relaunches.')
-            : msg('Local Network turns off when Moss relaunches.')}
+            ? msg('Local Network turns on when Game Hub relaunches.')
+            : msg('Local Network turns off when Game Hub relaunches.')}
         </span>
         <sl-button
           size="small"
@@ -96,7 +96,7 @@ export class MossLocalNetworkService extends LitElement {
     if (!this.info?.disabledByFlag) return html``;
     return html`<p class="service-note">
       ${msg(
-        'Moss was started with --disable-mdns, so Local Network is off for this launch whatever the switch says.',
+        'Game Hub was started with --disable-mdns, so Local Network is off for this launch whatever the switch says.',
       )}
     </p>`;
   }
@@ -113,12 +113,12 @@ export class MossLocalNetworkService extends LitElement {
           onChange: (checked) => void this.onEnabledChange(checked),
         },
         note: msg(
-          'Find members of your groups on this network without the Moss servers, so you can keep working together when the internet or the servers are unreachable. While this is on, this device announces itself on the local network.',
+          'Find members of your groups on this network without the Game Hub servers, so you can keep working together when the internet or the servers are unreachable. While this is on, this device announces itself on the local network.',
         ),
         notices: html`${this.renderFlagNote()} ${this.renderPendingRelaunch()}
         ${this.error ? html`<div class="service-error">${this.error}</div>` : ''}`,
         access: html`<p class="service-empty">
-          ${msg('Only Moss uses this service. Tools cannot call it.')}
+          ${msg('Only Game Hub uses this service. Tools cannot call it.')}
         </p>`,
       })}
       ${this.renderAboutDialog()}
@@ -132,12 +132,12 @@ export class MossLocalNetworkService extends LitElement {
         <div slot="content" class="column service-about" style="gap: 16px;">
           <p>
             ${msg(
-              'Normally Moss finds the other members of a group through a bootstrap server and connects to them through a relay server on the internet. Local Network adds a second way that needs neither server: devices on the same network find each other directly, using mDNS, the same mechanism printers and speakers use to show up on your network.',
+              'Normally Game Hub finds the other members of a group through a bootstrap server and connects to them through a relay server on the internet. Local Network adds a second way that needs neither server: devices on the same network find each other directly, using mDNS, the same mechanism printers and speakers use to show up on your network.',
             )}
           </p>
           <p>
             ${msg(
-              'Joining a group with a local network invite does not need this switch. Moss listens for invites on the network only while the invite or join dialog is open. This switch is for afterwards: it lets the members of your groups keep finding each other on this network.',
+              'Joining a group with a local network invite does not need this switch. Game Hub listens for invites on the network only while the invite or join dialog is open. This switch is for afterwards: it lets the members of your groups keep finding each other on this network.',
             )}
           </p>
           <p>
@@ -147,7 +147,7 @@ export class MossLocalNetworkService extends LitElement {
           </p>
           <p>
             ${msg(
-              'Other devices on the network can see that this device runs Moss and how to reach it. Leave this off on networks you do not trust.',
+              'Other devices on the network can see that this device runs Game Hub and how to reach it. Leave this off on networks you do not trust.',
             )}
           </p>
           <sl-details summary=${msg('Technical details')}>

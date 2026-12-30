@@ -418,10 +418,10 @@ export class MossThemeEditor extends LitElement {
       Object.entries(colors).filter(([role]) => !MOSS_ONLY_ROLES.includes(role)),
     );
     const derived = mossRoleColors(vocabularyOnly);
-    return html`<sl-details class="moss-roles" summary=${msg('More colors for Moss')}>
+    return html`<sl-details class="moss-roles" summary=${msg('More colors for Game Hub')}>
       <span class="note">
         ${msg(
-          'Moss derives these colors from the ones above. A color that you set here applies to Moss only. Tools do not receive it.',
+          'Game Hub derives these colors from the ones above. A color that you set here applies to Game Hub only. Tools do not receive it.',
         )}
       </span>
       ${MOSS_ONLY_ROLES.map((role) => this.renderMossRole(draft, role, derived))}
@@ -461,7 +461,7 @@ export class MossThemeEditor extends LitElement {
           </button>`
         : html`<span class="note">
             ${msg(
-              'This theme has colors for one scheme. In the other scheme, Moss uses the next theme in line.',
+              'This theme has colors for one scheme. In the other scheme, Game Hub uses the next theme in line.',
             )}
           </span>`}
     </div>`;
@@ -483,7 +483,7 @@ export class MossThemeEditor extends LitElement {
           aria-pressed=${inGroup ? 'false' : 'true'}
           @click=${() => this.setPlace({ type: 'window' })}
         >
-          ${msg('Moss')}
+          ${msg('Game Hub')}
         </button>
         <button
           type="button"

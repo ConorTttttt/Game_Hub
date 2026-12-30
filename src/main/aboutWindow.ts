@@ -40,7 +40,7 @@ export function openAboutWindow(): void {
     maximizable: false,
     fullscreenable: false,
     autoHideMenuBar: true,
-    title: 'About Moss',
+    title: 'About Game Hub',
     webPreferences: {
       preload: path.resolve(__dirname, '../preload/about.js'),
       safeDialogs: true,

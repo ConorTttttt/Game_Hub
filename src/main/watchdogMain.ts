@@ -61,7 +61,7 @@ lines.on('close', async () => {
   });
   if (stopped.length > 0) {
     log(
-      `Moss ${registry.mossPid} is gone; stopped ${stopped
+      `Game Hub ${registry.mossPid} is gone; stopped ${stopped
         .map((l) => `${l.name} ${l.pid}`)
         .join(', ')}`,
     );

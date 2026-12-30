@@ -5,6 +5,5 @@
     "sha256": "1652a22e2eeda45d31fdb86adae9277f145877f6e40ed3ca4b0bb209f655b93e"
   },
   "whisperServer": "1.8.4",
-  "binariesAppendix": "moss-0.16",
-  "feedbackWorkerUrl": "https://moss-design-feedback.eric-114.workers.dev"
+  "binariesAppendix": "moss-0.16"
 }

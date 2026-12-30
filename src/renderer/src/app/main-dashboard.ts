@@ -1187,7 +1187,7 @@ export class MainDashboard extends LitElement {
                   @disable-group=${async (e: CustomEvent) => {
                     const confirmation = await dialogMessagebox({
                       message:
-                        'WARNING: Disabling a group will refresh Moss. Save any unsaved content in Tools of other groups before you proceed.',
+                        'WARNING: Disabling a group will refresh Game Hub. Save any unsaved content in Tools of other groups before you proceed.',
                       type: 'warning',
                       buttons: ['Cancel', 'Continue'],
                     });

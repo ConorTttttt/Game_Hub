@@ -57,7 +57,7 @@ export function createMembraneServiceHost(targets: MembraneTargetStore): Service
     },
     consentPrompt: (caller, scope, destinations) => {
       const target = targets.get(scope);
-      const who = caller.kind === 'moss' ? 'Moss' : caller.name;
+      const who = caller.kind === 'moss' ? 'Game Hub' : caller.name;
       return {
         title: 'Allow publishing to the web?',
         message: `${who} wants to use the membrane "${target?.name ?? scope}"`,

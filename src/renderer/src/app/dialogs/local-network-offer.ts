@@ -52,7 +52,7 @@ export class MossLocalNetworkOffer extends LitElement {
     return html`
       <p>
         ${msg(
-          'You joined over the local network. To keep working with the members of this group on this network when the internet or the Moss servers are unreachable, turn on Local Network.',
+          'You joined over the local network. To keep working with the members of this group on this network when the internet or the Game Hub servers are unreachable, turn on Local Network.',
         )}
       </p>
       <p style="opacity: 0.7; font-size: 13px;">
@@ -71,7 +71,7 @@ export class MossLocalNetworkOffer extends LitElement {
     return html`
       <p>
         ${msg(
-          'Local Network turns on the next time Moss starts. You can relaunch now from Services → Local Network.',
+          'Local Network turns on the next time Game Hub starts. You can relaunch now from Services → Local Network.',
         )}
       </p>
       <div class="row" style="justify-content: flex-end;">

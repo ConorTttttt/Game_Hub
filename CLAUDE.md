@@ -14,6 +14,8 @@ Moss is a Holochain-based runtime for composable peer-to-peer collaboration tool
 - **Holochain 0.7.2 binaries (lair 0.9.0); zomes build against HDK 0.7.1 / HDI 0.8.1** — authoritative source is `moss.config.json` and the workspace `Cargo.toml`, not this file. When you change the version, update those, not a copy here.
 - The 0.7 upgrade is in progress; see `plans/holochain-0.7-upgrade.md` and `plans/forward-port-0.6-to-0.7.md` for status (both describe work that has largely landed — treat their prose as historical, verify against code).
 
+- **This fork is Game Hub.** Its identity is separate from Moss: package name and data folder `gamehub`, app ID `io.github.conortttttt.gamehub`, link scheme `weave-gamehub-0.16`, updates from the releases of `ConorTttttt/Game_Hub`, and its own version numbers. Text that players see says "Game Hub"; code identifiers keep `moss`. `src/main/installLocation.test.ts` guards this. Test installers: run the `release-check` workflow and take them from the run, or `publish-dev` to make a prerelease.
+
 ## Requirements, Tradeoffs & Dev Instructions
 
 0. When reporting on status, or asking questions don't add the emotional tags at the beginning and end of phrases, (you can tell you are doing this if there's an exclamation point at the end of the phrase/sentence). Just code related information.
@@ -321,7 +323,7 @@ defineConfig({
 
 ### File System Layout
 
-Profile data is rooted at Electron's `userData` path (Linux: `~/.config/org.lightningrodlabs.moss-<breaking-version>/`), then `<breaking-version>/<profile>/` (default profile is `default`). See `FileSystemStore.connect` and the dir assignments in `src/main/filesystem.ts`:
+Profile data is rooted at Electron's `userData` path (Linux: `~/.config/gamehub/`), then `<breaking-version>/<profile>/` (default profile is `default`). See `FileSystemStore.connect` and the dir assignments in `src/main/filesystem.ts`:
 
 ```
 <userData>/<breaking-version>/<profile>/

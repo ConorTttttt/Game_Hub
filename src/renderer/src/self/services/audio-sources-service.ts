@@ -71,7 +71,9 @@ export class MossAudioSourcesService extends LitElement {
             >${msg('Check availability')}</sl-button
           >
           <span
-            >${msg('Moss asks the system about audio capture only when you run this check.')}</span
+            >${msg(
+              'Game Hub asks the system about audio capture only when you run this check.',
+            )}</span
           >
         </div>
         ${this.renderAvailability(a)}
@@ -98,7 +100,7 @@ export class MossAudioSourcesService extends LitElement {
               ? html` (${a.perAppReason})`
               : ''}
           </div>
-          <div><b>${msg('Excludes Moss playback:')}</b> ${this.yesNo(a.canExcludeSelf)}</div>
+          <div><b>${msg('Excludes Game Hub playback:')}</b> ${this.yesNo(a.canExcludeSelf)}</div>
         `;
     }
   }
@@ -144,7 +146,7 @@ export class MossAudioSourcesService extends LitElement {
         about: { label: msg('About audio capture'), open: () => this._aboutDialog.show() },
         switch: registrySwitch(this.description),
         note: msg(
-          'Tools can ask to capture audio playing on this computer. You choose the source each time a tool asks. Moss does not send the audio anywhere itself.',
+          'Tools can ask to capture audio playing on this computer. You choose the source each time a tool asks. Game Hub does not send the audio anywhere itself.',
         ),
         access: html`<p class="service-empty">
           ${msg(
@@ -164,12 +166,12 @@ export class MossAudioSourcesService extends LitElement {
         <div slot="content" class="column info-about" style="gap: 16px;">
           <p>
             ${msg(
-              'Moss can pass audio that is playing on this computer to a tool — the sound of a meeting app, for example, or everything coming out of your speakers.',
+              'Game Hub can pass audio that is playing on this computer to a tool — the sound of a meeting app, for example, or everything coming out of your speakers.',
             )}
           </p>
           <p>
             ${msg(
-              'Every request opens a picker where you choose exactly which source that tool may capture. Moss does not send the audio anywhere itself; what a tool does with the audio it receives is up to that tool.',
+              'Every request opens a picker where you choose exactly which source that tool may capture. Game Hub does not send the audio anywhere itself; what a tool does with the audio it receives is up to that tool.',
             )}
           </p>
           <p>

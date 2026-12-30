@@ -334,9 +334,11 @@ hashWebhapp
   });
 
 program
-  .name(ranViaCli ? '@theweave/cli' : 'Moss')
+  .name(ranViaCli ? '@theweave/cli' : 'Game Hub')
   .description(
-    ranViaCli ? 'Running Moss Tools in development mode.' : 'Running Moss via the command line.',
+    ranViaCli
+      ? 'Running Game Hub Tools in development mode.'
+      : 'Running Game Hub via the command line.',
   )
   .version(appVersion)
   .action(() => {
@@ -344,7 +346,7 @@ program
   }) // This just needs to be here for the program to run also if no command is provided
   .option(
     '-p, --profile <string>',
-    'Runs Moss with a custom profile with its own dedicated data store.',
+    'Runs Game Hub with a custom profile with its own dedicated data store.',
   )
   .option(
     '--fork <string>',
@@ -352,7 +354,7 @@ program
   )
   .option(
     '--update',
-    'Offers to import older Moss versions of the --profile being launched, as a plain launch does for the default profile.',
+    'Offers to import older Game Hub versions of the --profile being launched, as a plain launch does for the default profile.',
   )
   .option(
     '-n, --network-seed <string>',
@@ -360,7 +362,7 @@ program
   )
   .option(
     '-c, --dev-config <path>',
-    'Runs Moss in Tool developer mode based on the configuration file at the specified path.',
+    'Runs Game Hub in Tool developer mode based on the configuration file at the specified path.',
   )
   .option(
     '--dev-data-dir <path>',
@@ -368,7 +370,7 @@ program
   )
   .option(
     '--holochain-path <path>',
-    'Runs Moss with the holochain binary at the provided path. Use with caution since this may potentially corrupt your databases if the binary you use is not compatible with existing databases.',
+    'Runs Game Hub with the holochain binary at the provided path. Use with caution since this may potentially corrupt your databases if the binary you use is not compatible with existing databases.',
   )
   .option('--holochain-rust-log <string>', 'RUST_LOG value to pass to the holochain binary')
   .option('--holochain-wasm-log <string>', 'WASM_LOG value to pass to the holochain binary')
@@ -470,7 +472,7 @@ if (!RUNNING_WITH_COMMAND) {
     showInspectElement: true,
     append: (_defaultActions, _parameters, browserWindow) => [
       {
-        label: 'Reload Moss',
+        label: 'Reload Game Hub',
         click: () => (browserWindow as BrowserWindow).reload(),
       },
     ],
@@ -572,7 +574,7 @@ if (!RUNNING_WITH_COMMAND) {
 
   // Set the display name after filesystem paths are established so the storage directory
   // continues to derive from package.json's `name` field rather than the display name.
-  app.setName(process.env.NODE_ENV === 'development' ? 'Moss-dev' : 'Moss');
+  app.setName(process.env.NODE_ENV === 'development' ? 'Game Hub-dev' : 'Game Hub');
 
   const APPLET_IFRAME_SCRIPT = fs.readFileSync(
     path.resolve(__dirname, '../applet-iframe/index.mjs'),
@@ -834,8 +836,8 @@ if (!RUNNING_WITH_COMMAND) {
         );
 
         new Notification({
-          title: 'Moss keeps running in the background',
-          body: 'To close Moss and stop synching with peers, Quit from the icon in the system tray.',
+          title: 'Game Hub keeps running in the background',
+          body: 'To close Game Hub and stop synching with peers, Quit from the icon in the system tray.',
           icon: notificationIcon,
         })
           .on('click', async () => {
@@ -843,7 +845,7 @@ if (!RUNNING_WITH_COMMAND) {
             const response = await dialog.showMessageBox(MAIN_WINDOW!, {
               type: 'info',
               message:
-                'Moss keeps running in the background if you close the Window.\n This is to keep synchronizing data with peers.\n\nDo you want to quit Moss fully?',
+                'Game Hub keeps running in the background if you close the Window.\n This is to keep synchronizing data with peers.\n\nDo you want to quit Game Hub fully?',
               buttons: ['Keep Running', 'Quit'],
               defaultId: 0,
               cancelId: 1,
@@ -894,16 +896,16 @@ if (!RUNNING_WITH_COMMAND) {
       // keep the event loop awake, and nothing else runs here meanwhile.
       const response = dialog.showMessageBoxSync({
         type: 'warning',
-        title: 'Moss is already running',
-        message: `Moss is already running for profile "${profileName}" (process ${liveOwner.pid}).`,
+        title: 'Game Hub is already running',
+        message: `Game Hub is already running for profile "${profileName}" (process ${liveOwner.pid}).`,
         detail:
-          'Use the running Moss, or stop it and continue here. Stop it only if that Moss is stuck; stopping a healthy one loses unsaved work.',
-        buttons: ['Use the running Moss', 'Stop it and continue'],
+          'Use the running Game Hub, or stop it and continue here. Stop it only if that Game Hub is stuck; stopping a healthy one loses unsaved work.',
+        buttons: ['Use the running Game Hub', 'Stop it and continue'],
         defaultId: 0,
         cancelId: 0,
       });
       WE_EMITTER.emitMossLog(
-        `User chose to ${response === 0 ? 'use the running Moss' : 'stop it and continue'}`,
+        `User chose to ${response === 0 ? 'use the running Game Hub' : 'stop it and continue'}`,
       );
       if (response === 0) {
         app.exit(0);
@@ -986,7 +988,7 @@ if (!RUNNING_WITH_COMMAND) {
                 dialog.showMessageBoxSync(requestingWindow, {
                   type: 'error',
                   message:
-                    "Audio permission has been denied ealier. You need to allow audio for Moss in your Computer's System Preferences and restart Moss to allow audio.",
+                    "Audio permission has been denied ealier. You need to allow audio for Game Hub in your Computer's System Preferences and restart Game Hub to allow audio.",
                 });
                 return;
               } else if (audioAccess !== 'granted') {
@@ -995,7 +997,7 @@ if (!RUNNING_WITH_COMMAND) {
                   dialog.showMessageBoxSync(requestingWindow, {
                     type: 'error',
                     message:
-                      "Audio permission has been denied. You need to allow audio for Moss in your Computer's System Preferences and restart Moss if you want to allow audio.",
+                      "Audio permission has been denied. You need to allow audio for Game Hub in your Computer's System Preferences and restart Game Hub if you want to allow audio.",
                   });
                   return;
                 }
@@ -1007,7 +1009,7 @@ if (!RUNNING_WITH_COMMAND) {
                 dialog.showMessageBoxSync(requestingWindow, {
                   type: 'error',
                   message:
-                    "Video permission has been denied ealier. You need to allow video for Moss in your Computer's System Preferences and restart Moss to allow video.",
+                    "Video permission has been denied ealier. You need to allow video for Game Hub in your Computer's System Preferences and restart Game Hub to allow video.",
                 });
                 return;
               } else if (videoAccess !== 'granted') {
@@ -1016,7 +1018,7 @@ if (!RUNNING_WITH_COMMAND) {
                   dialog.showMessageBoxSync(requestingWindow, {
                     type: 'error',
                     message:
-                      "Video permission has been denied. You need to allow video for Moss in your Computer's System Preferences and restart Moss if you want to allow video.",
+                      "Video permission has been denied. You need to allow video for Game Hub in your Computer's System Preferences and restart Game Hub if you want to allow video.",
                   });
                   return;
                 }
@@ -1107,7 +1109,7 @@ if (!RUNNING_WITH_COMMAND) {
     );
 
     SYSTRAY = new Tray(SYSTRAY_ICON_DEFAULT);
-    SYSTRAY.setToolTip(`Moss (${semver.major(appVersion)}.${semver.minor(appVersion)})`);
+    SYSTRAY.setToolTip(`Game Hub (${semver.major(appVersion)}.${semver.minor(appVersion)})`);
 
     const notificationIcon = nativeImage.createFromPath(path.join(ICONS_DIRECTORY, '128x128.png'));
 
@@ -1263,7 +1265,7 @@ if (!RUNNING_WITH_COMMAND) {
       });
       autoUpdater.setFeedURL({
         provider: 'generic',
-        url: 'https://github.com/lightningrodlabs/moss/releases/latest/download',
+        url: 'https://github.com/ConorTttttt/Game_Hub/releases/latest/download',
       });
 
       // Check for dev update config (for local testing)
@@ -1399,7 +1401,7 @@ if (!RUNNING_WITH_COMMAND) {
         buttons: ['Cancel', 'Confirm'],
         defaultId: 0,
         cancelId: 0,
-        message: `Are you sure you want to fully reset Moss? This will delete all your Moss related data.`,
+        message: `Are you sure you want to fully reset Game Hub? This will delete all your Game Hub related data.`,
       });
       if (userDecision.response === 1) {
         // Close all windows
@@ -1680,7 +1682,7 @@ if (!RUNNING_WITH_COMMAND) {
     const notifyNewTeamReplies = (n: number): void => {
       if (RUN_OPTIONS.disableOsNotifications || MAIN_WINDOW?.isFocused()) return;
       new Notification({
-        title: 'Moss feedback',
+        title: 'Game Hub feedback',
         body:
           n === 1
             ? 'The team replied to your feedback.'
@@ -3584,7 +3586,7 @@ if (!RUNNING_WITH_COMMAND) {
     if (!isAppQuitting) {
       // If the quitting process takes longer than 15 seconds, force quit.
       setTimeout(() => {
-        WE_EMITTER.emitMossError('FORCE QUITTING. Quitting Moss took longer than 15 seconds.');
+        WE_EMITTER.emitMossError('FORCE QUITTING. Quitting Game Hub took longer than 15 seconds.');
         // ignore beforeunload of all windows
         MAIN_WINDOW?.webContents.on('will-prevent-unload', (e) => {
           e.preventDefault();

@@ -186,7 +186,7 @@ export class InvitePeopleDialog extends LitElement {
       </div>
       <div style="font-size: 12px; opacity: 0.7;">
         ${msg(
-          'Currently Moss invites work according to the rule "Here is my home address, the door is open." Everyone with the link or code can join the group, so be careful where you share them.',
+          'Currently Game Hub invites work according to the rule "Here is my home address, the door is open." Everyone with the link or code can join the group, so be careful where you share them.',
         )}
       </div>
     `;

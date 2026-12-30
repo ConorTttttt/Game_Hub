@@ -24,7 +24,7 @@ describe('deep link scheme registration', () => {
   const schemesInBuildConfig = (): string[] => {
     const yml = fs.readFileSync(path.join(repoRoot, 'electron-builder.yml'), 'utf-8');
     const withoutComments = yml.replace(/#.*$/gm, '');
-    return Array.from(new Set(withoutComments.match(/weave-\d+\.\d+/g) ?? []));
+    return Array.from(new Set(withoutComments.match(/weave-(?:gamehub-)?\d+\.\d+/g) ?? []));
   };
 
   it('electron-builder.yml declares exactly this version scheme', () => {
@@ -39,6 +39,10 @@ describe('deep link scheme registration', () => {
 
   it('never lists the current scheme as superseded, which would release it on startup', () => {
     expect(SUPERSEDED_URL_SCHEMES).not.toContain(WEAVE_URL_SCHEME);
+  });
+
+  it('is not a scheme that Moss claims', () => {
+    expect(WEAVE_URL_SCHEME).toMatch(/^weave-gamehub-\d+\.\d+$/);
   });
 
   it('derives scheme and prefix from the protocol version', () => {

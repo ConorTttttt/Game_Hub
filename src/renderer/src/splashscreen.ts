@@ -172,9 +172,9 @@ export class SplashScreen extends LitElement {
   renderSetup() {
     return html`
       <div class="column items-center" style="font-size: 16px;">
-        <h1>${msg('Moss Setup')}</h1>
+        <h1>${msg('Game Hub Setup')}</h1>
         <div style="max-width: 700px; text-align: center; line-height: 1.5;">
-          ${msg('Choose whether you want to set up Moss with or without a password.')}
+          ${msg('Choose whether you want to set up Game Hub with or without a password.')}
         </div>
         <div style="max-width: 500px; text-align: center; line-height: 1.5;">
           ${msg('The password will be used to encrypt your data locally on your device.')}
@@ -393,7 +393,7 @@ export class SplashScreen extends LitElement {
             style="background: color-mix(in srgb, var(--moss-color-danger) 30%, var(--moss-color-surface)); padding: 10px 5px; border-radius: 5px;"
           >
             <span style="margin-right: 20px;"
-              >${msg('Fully reset Moss and')} <b>${msg('delete all associated data')}</b></span
+              >${msg('Fully reset Game Hub and')} <b>${msg('delete all associated data')}</b></span
             >
             <sl-button
               variant="danger"
@@ -419,8 +419,8 @@ export class SplashScreen extends LitElement {
               class="top-left"
               src="icon.png"
               style="height: 60px; margin-right: 15px;"
-              alt="Moss icon"
-              title="Moss"
+              alt="Game Hub icon"
+              title="Game Hub"
             />`
           : html`<button class="top-left" @click=${() => this.handleGoBack()}>
               < ${msg('Back')}

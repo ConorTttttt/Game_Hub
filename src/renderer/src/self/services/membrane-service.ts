@@ -61,7 +61,7 @@ export class MossMembraneService extends LitElement {
       title: msg('Membrane'),
       switch: registrySwitch(this.description),
       note: msg(
-        'Tools in a group can publish to a web gateway that you set up for that group, and read what the public sends to it. Moss contacts only the gateways listed under Setup, and only for tools you allow.',
+        'Tools in a group can publish to a web gateway that you set up for that group, and read what the public sends to it. Game Hub contacts only the gateways listed under Setup, and only for tools you allow.',
       ),
       setup: this.renderSetup(),
       access: html`<moss-service-access serviceId="membrane"></moss-service-access>`,

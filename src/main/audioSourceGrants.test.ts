@@ -203,7 +203,7 @@ describe('buildAudioSourceRows', () => {
   it('system row first, then playing → silent → unknown, each by name; Moss tree filtered', () => {
     const { rows, pidById } = buildAudioSourceRows(procs, [100, 101]);
     expect(rows.map((r) => r.name)).toEqual([
-      'All system output (except Moss)',
+      'All system output (except Game Hub)',
       'Firefox',
       'Spotify',
       'Zoom',
@@ -212,7 +212,7 @@ describe('buildAudioSourceRows', () => {
     expect(rows[0]).toEqual({
       id: 'system',
       kind: 'system',
-      name: 'All system output (except Moss)',
+      name: 'All system output (except Game Hub)',
       playing: null,
     });
     expect(rows[1].playing).toBe(true);
@@ -236,7 +236,7 @@ describe('buildAudioSourceRows', () => {
       ],
       [],
     );
-    expect(rows.map((r) => r.name)).toEqual(['All system output (except Moss)', 'Firefox']);
+    expect(rows.map((r) => r.name)).toEqual(['All system output (except Game Hub)', 'Firefox']);
     expect([...pidById.values()]).toEqual([3]);
   });
 });

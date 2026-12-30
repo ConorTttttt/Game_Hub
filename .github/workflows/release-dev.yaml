@@ -1,9 +1,8 @@
 name: 'publish-dev'
-# Cuts a test build across all platforms for early real-world testing
-# (primarily the ASR feature). Builds are uploaded to a prerelease
-# tagged v<pkg.version>-test.<run_number> — marked prerelease so the
-# production auto-updater (which reads releases/latest/download) never
-# serves them to existing Moss installs.
+# Cuts a test build of Game Hub for Windows and Linux. The installers are
+# uploaded to a prerelease tagged v<pkg.version>-build.<run_number> — marked
+# prerelease so the auto-updater (which reads releases/latest/download) never
+# serves them.
 #
 # Trigger manually from the Actions tab → "publish-dev" → Run workflow.
 # Testers download installers from the resulting GitHub release page.
@@ -31,7 +30,7 @@ jobs:
         shell: bash
         run: |
           APP_VERSION=$(node -p -e "require('./package.json').version")
-          TAG="v${APP_VERSION}-test.${{ github.run_number }}"
+          TAG="v${APP_VERSION}-build.${{ github.run_number }}"
           echo "APP_VERSION=${APP_VERSION}" >> "$GITHUB_OUTPUT"
           echo "TAG=${TAG}" >> "$GITHUB_OUTPUT"
 
@@ -44,51 +43,23 @@ jobs:
           # --prerelease keeps this out of the auto-updater path. --notes
           # body is editable after the run.
           #
-          # The network-partition warning below is appended unconditionally
-          # rather than left to whoever fills in release_notes. On this branch
-          # it is the single most important thing a tester needs to know, and
-          # a build handed out without it looks to its user like a working
-          # Moss that nobody else is on. It must not be possible to forget.
+          # The notes below are appended to every release, because each
+          # tester needs them.
           gh release create "${{ steps.tag.outputs.TAG }}" \
-            --title "Moss ${{ steps.tag.outputs.APP_VERSION }} (test ${{ github.run_number }})" \
+            --title "Game Hub ${{ steps.tag.outputs.APP_VERSION }} (test ${{ github.run_number }})" \
             --target "${{ github.sha }}" \
             --prerelease \
             --notes "${RELEASE_NOTES}
 
-          ## Read before installing: this build cannot talk to stock Moss
+          ## Before you install
 
-          This is a **hello/PoK + mDNS LAN discovery field-test build**
-          (Holochain \`holochain-0.7.2-mdns.19\`) and it is **network-partitioned
-          from every other Moss install**, on purpose. It runs a patched Holochain
-          that advertises \`HCP2P_PROTO_VER=1002\` instead of the stock protocol
-          version, so stock peers are rejected at preflight, before any app traffic.
-
-          Consequences:
-
-          - You can only see other people running **this exact build**. Everyone in
-            the test cohort must install from this release.
-          - Against anyone on a normal Moss, the failure looks like *nothing is
-            happening* — no error, just an empty-looking network. That is expected.
-          - Do not hand this to anyone outside the test cohort.
-          - The first fire-and-forget message to a brand-new peer is dropped while
-            the hello/PoK handshake completes. It recovers on the next send. Known
-            and expected; not a bug.
-
-          ## LAN discovery (off by default)
-
-          This build can also find peers on your **local network over mDNS**, so
-          two machines on the same Wi-Fi or LAN can find each other and connect
-          directly **even with the bootstrap server and the relay unreachable** —
-          a conference room with no internet, a home network with the uplink
-          pulled. It is **off by default**: turn it on under **Settings > Services >
-          Local Discovery** on every machine that should find the others, then
-          relaunch Moss when the pane offers it. While it is on, the device
-          announces itself on the local network. \`--disable-mdns\` switches it
-          off for a single launch without changing the saved setting.
-
-          Installed version will report as ${{ steps.tag.outputs.APP_VERSION }}. When the
-          real ${{ steps.tag.outputs.APP_VERSION }} ships to stable, auto-update will NOT
-          migrate you (version equality). Install the stable build manually when it's out."
+          - Everyone who plays together must install from this release.
+          - **Windows:** use the \`setup.exe\`. The installer is not signed, so Windows
+            may warn about an unknown publisher: choose **More info**, then **Run anyway**.
+          - **Linux:** use the \`.deb\` on Ubuntu or Debian, or the \`.AppImage\`
+            elsewhere (make it executable first).
+          - Allow Game Hub through the firewall if your system asks.
+          - Game Hub installs next to Moss and does not share its data."
 
   build:
     needs: create-release
@@ -96,6 +67,6 @@ jobs:
       contents: write
     uses: ./.github/workflows/build-app.yaml
     with:
-      sign: true
+      sign: false
       release-tag: ${{ needs.create-release.outputs.tag }}
     secrets: inherit

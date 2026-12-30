@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { WEAVE_PROTOCOL_VERSION } from '@theweave/moss-types';
+import { WEAVE_PROTOCOL_VERSION, weaveVersionLabel } from '@theweave/moss-types';
 import { partialModifiersFromInviteString } from '@theweave/utils';
 import { foreignVersionLinkMessage, inviteErrorMessage } from './invite-error.js';
 
@@ -28,7 +28,7 @@ describe('pasting an invite from an incompatible Moss version', () => {
     it(`explains that a 0.15 ${label} is for another Moss version`, () => {
       const message = messageFor(input);
       expect(message).toContain('Moss 0.15');
-      expect(message).toContain(`Moss ${WEAVE_PROTOCOL_VERSION}`);
+      expect(message).toContain(weaveVersionLabel(WEAVE_PROTOCOL_VERSION));
       // Not a bare "invalid link" — the user needs to know why it cannot work.
       expect(message.toLowerCase()).not.toMatch(/^invalid/);
     });
@@ -71,7 +71,7 @@ describe('links from another Moss version that are not invites', () => {
     const message = foreignVersionLinkMessage('weave-0.15://hrl/uhC0kabc/uhCkkdef', '0.15');
     expect(message).not.toMatch(/invite/i);
     expect(message).toContain('Moss 0.15');
-    expect(message).toContain(`Moss ${WEAVE_PROTOCOL_VERSION}`);
+    expect(message).toContain(weaveVersionLabel(WEAVE_PROTOCOL_VERSION));
   });
 
   it('covers applet and group links too', () => {

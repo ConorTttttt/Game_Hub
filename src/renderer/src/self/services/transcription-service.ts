@@ -222,7 +222,7 @@ export class MossTranscriptionService extends LitElement {
     return html`
       <p class="service-note" style="margin: 0 0 8px 0;">
         ${msg(
-          'Choose which speech model Moss runs. Larger models are more accurate but slower and use more memory.',
+          'Choose which speech model Game Hub runs. Larger models are more accurate but slower and use more memory.',
         )}
       </p>
       <asr-model-list
@@ -268,7 +268,7 @@ export class MossTranscriptionService extends LitElement {
         about: { label: msg('About transcription'), open: () => this._aboutDialog.show() },
         switch: registrySwitch(this.description),
         note: msg(
-          'Moss runs speech-to-text on this computer. Your audio does not leave this device. Tools ask for access the first time they need it.',
+          'Game Hub runs speech-to-text on this computer. Your audio does not leave this device. Tools ask for access the first time they need it.',
         ),
         setup: this.renderSetup(),
         access: html`<moss-service-access serviceId="asr"></moss-service-access>`,
@@ -321,7 +321,7 @@ export class MossTranscriptionService extends LitElement {
           </p>
           <p>
             ${msg(
-              html`Moss uses
+              html`Game Hub uses
                 <a
                   href="https://en.wikipedia.org/wiki/Whisper_(speech_recognition_system)"
                   target="_blank"
