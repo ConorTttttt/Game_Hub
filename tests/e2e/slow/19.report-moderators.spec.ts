@@ -4,7 +4,7 @@ import { goOnline } from '../helpers/lobby';
 import { NETWORK_TIMEOUT, withPartyOfTwo } from '../helpers/party';
 
 /**
- * Slow #17 — Reports reach a moderator.
+ * Slow #19 — Reports reach a moderator.
  *
  * why: a report travels between two running apps, which both read online who the
  * moderators are, and it has to survive that the moderator is not there yet.

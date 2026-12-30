@@ -4,7 +4,7 @@ import { goOnline } from '../helpers/lobby';
 import { NETWORK_TIMEOUT, withPartyOfTwo } from '../helpers/party';
 
 /**
- * Slow #16 — Blocking, the word filter and reports.
+ * Slow #18 — Blocking, the word filter and reports.
  *
  * why: a block has to stop signals that arrive from another running Moss, in
  * the lobby and in parties, and has to look like being offline from there.
