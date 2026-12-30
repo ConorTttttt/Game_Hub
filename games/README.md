@@ -21,3 +21,15 @@ Do steps 1 and 3 with a new version number. Never change a published file.
 All versions with the same `versionBranch` need the same `.happ`, because players with a
 different one cannot meet. If only the UI changed, pack it with the `.happ` of the published
 version. If the rules of the game changed, add an entry with a new `versionBranch`.
+
+## Add a game from another maker
+
+If the maker's `.webhapp` is in a tool list already, such as the one that Moss publishes, add only
+an entry to `curations-0.16.json` with the `toolListUrl`, `toolId` and `versionBranch` of that list.
+The file, picture and text then stay with the maker, who can also change or remove them. Gamez and
+the Glass Bead Game are added this way.
+
+Otherwise check that the licence allows it, host the file here as above, and keep the licence and
+the way to build the file next to it. See [ping2pong](ping2pong/README.md).
+
+Then try it with two players: `yarn workspace tests test:e2e:slow -g "ready-made"` runs the ones we have.

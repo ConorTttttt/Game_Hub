@@ -6,17 +6,53 @@ import path from 'node:path';
 const GAMES_DIR = path.resolve(__dirname, '..', '..', '..', 'games');
 const GAMES_URL = 'https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games';
 
-/** Serves the games folder, with the addresses in the lists pointing to this server. */
+/** The list of the Moss team, which some games come from, and its source on GitHub. */
+const MOSS_LIST_URL = 'https://lightningrodlabs.org/weave-tool-curation/0.16/tool-list-0.16.json';
+const MOSS_LIST_SOURCE =
+  'https://raw.githubusercontent.com/lightningrodlabs/weave-tool-curation/main/0.16/lists/tool-list-0.16.json';
+const MOSS_LIST_PATH = '/moss-tools.json';
+const GITHUB = 'https://github.com';
+const GITHUB_PATH = '/github';
+
+/**
+ * Serves the games folder, with the addresses in the lists pointing to this server.
+ * The files of the games in the Moss list are fetched from GitHub through this server.
+ */
 export async function serveGames() {
   const server = http.createServer((req, res) => {
-    const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-    const file = path.join(GAMES_DIR, path.normalize(req.url ?? '/'));
     res.setHeader('access-control-allow-origin', '*');
-    if (!fs.existsSync(file)) return res.writeHead(404).end();
-    const bytes = fs.readFileSync(file);
-    res.end(file.endsWith('.json') ? bytes.toString().replaceAll(GAMES_URL, base) : bytes);
+    respond(req.url ?? '/').then(
+      (body) => (body ? res.end(body) : res.writeHead(404).end()),
+      (e) => res.writeHead(502).end(String(e)),
+    );
   });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const { port } = server.address() as AddressInfo;
-  return { url: `http://127.0.0.1:${port}/curations-0.16.json`, close: () => server.close() };
+  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+
+  async function respond(url: string): Promise<Buffer | string | undefined> {
+    if (url === MOSS_LIST_PATH) {
+      return (await download(MOSS_LIST_SOURCE))
+        .toString()
+        .replaceAll(`"${GITHUB}/`, `"${base}${GITHUB_PATH}/`);
+    }
+    if (url.startsWith(`${GITHUB_PATH}/`)) {
+      return download(GITHUB + url.slice(GITHUB_PATH.length));
+    }
+    const file = path.join(GAMES_DIR, path.normalize(url));
+    if (!fs.existsSync(file)) return undefined;
+    const bytes = fs.readFileSync(file);
+    if (!file.endsWith('.json')) return bytes;
+    return bytes
+      .toString()
+      .replaceAll(GAMES_URL, base)
+      .replaceAll(MOSS_LIST_URL, `${base}${MOSS_LIST_PATH}`);
+  }
+
+  return { url: `${base}/curations-0.16.json`, close: () => server.close() };
+}
+
+async function download(url: string): Promise<Buffer> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url} answered ${response.status}`);
+  return Buffer.from(await response.arrayBuffer());
 }
