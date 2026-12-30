@@ -1,0 +1,528 @@
+@font-face {
+  font-family: 'Shantell Sans';
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('@fontsource-variable/shantell-sans/files/shantell-sans-latin-wght-normal.woff2')
+    format('woff2');
+}
+
+/* The layout depends on the room that the page gives the game. */
+.dg-root {
+  container: game / inline-size;
+  height: 100%;
+}
+
+/* A desk with a cutting mat, a sheet of paper and pens. It looks the same in light and dark. */
+.dg {
+  --mat: #1d4591;
+  --mat-line: #2b56a8;
+  --deep: #12305f;
+  --ink: #1b1b1f;
+  --soft: #5b6472;
+  --pencil: #ffcf33;
+  --red: #e5383b;
+  --green: #217a34;
+
+  color-scheme: light;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 460px;
+  overflow: auto;
+  padding: 14px;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 232px;
+  gap: 12px 14px;
+  background:
+    linear-gradient(var(--mat-line) 1px, transparent 1px) 0 0 / 100% 28px,
+    linear-gradient(90deg, var(--mat-line) 1px, transparent 1px) 0 0 / 28px 100%,
+    var(--mat);
+  color: #fff;
+  font:
+    500 16px/1.4 'Shantell Sans',
+    'Comic Neue',
+    ui-rounded,
+    system-ui,
+    sans-serif;
+  outline: none;
+}
+.dg *,
+.dg *::before {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.dg [hidden] {
+  display: none !important;
+}
+.dg :is(h1, h2, p, ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dg button,
+.dg input {
+  font: inherit;
+  color: inherit;
+}
+.dg button {
+  cursor: pointer;
+}
+.dg :focus-visible {
+  outline: 3px solid var(--pencil);
+  outline-offset: 2px;
+}
+.dg svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dg button svg,
+.dg .mark svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.dg header {
+  grid-column: 1 / -1;
+  min-height: 52px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.dg h1 {
+  font-size: 32px;
+  font-weight: 750;
+  line-height: 1.05;
+}
+.dg .clock {
+  justify-self: end;
+  min-width: 56px;
+  padding: 4px 12px;
+  border-radius: 14px;
+  background: var(--deep);
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.dg .clock:empty {
+  visibility: hidden;
+}
+.dg .clock[data-late] {
+  background: var(--red);
+}
+.dg .word {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 12px;
+}
+.dg .word strong {
+  font-size: 30px;
+  font-weight: 750;
+  line-height: 1.1;
+  color: var(--pencil);
+}
+.dg .mask {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+}
+.dg .mask span {
+  display: flex;
+  gap: 5px;
+}
+.dg .mask i {
+  width: 21px;
+  border-bottom: 4px solid #fff;
+  font-style: normal;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.dg .desk {
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.dg .paper {
+  position: relative;
+  /* As large as the desk allows, with room for the pens. */
+  width: min(100cqw, (100cqh - 112px) * 10 / 7);
+  aspect-ratio: 10 / 7;
+  flex: none;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 5px 0 #0d254b;
+  overflow: hidden;
+}
+/* The time left, along the edge of the paper. */
+.dg .paper::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 7px;
+  background: var(--pencil);
+  transform: scaleX(var(--left));
+  transform-origin: left;
+  pointer-events: none;
+}
+.dg canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dg[data-drawer][data-phase='drawing'] canvas {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.dg .sheet {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 12px;
+  text-align: center;
+  background: #fff;
+}
+.dg[data-phase='reveal'] .sheet {
+  background: rgb(255 255 255 / 0.9);
+}
+.dg h2 {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.dg .answer {
+  font-size: 44px;
+  font-weight: 800;
+}
+.dg .doodle {
+  overflow: visible;
+  width: min(82%, 400px);
+  min-height: 90px;
+  flex: 0 1 auto;
+}
+.dg .choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+.dg .choices button,
+.dg .go {
+  min-height: 50px;
+  padding: 8px 24px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--pencil);
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  box-shadow: 0 4px 0 #d39e00;
+}
+.dg :is(.choices button, .go):active {
+  translate: 0 3px;
+  box-shadow: 0 1px 0 #d39e00;
+}
+.dg .go:disabled {
+  background: #e3e6ea;
+  color: var(--soft);
+  box-shadow: none;
+  cursor: default;
+}
+.dg .settings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+}
+.dg .settings div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.dg .settings span {
+  margin-right: 4px;
+  color: var(--soft);
+}
+.dg .settings button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+}
+.dg .settings button:hover {
+  background: #eef0f3;
+}
+.dg .settings button[aria-pressed='true'] {
+  background: var(--mat);
+  color: #fff;
+  font-weight: 700;
+}
+.dg .wait {
+  color: var(--soft);
+}
+.dg .gains {
+  width: min(100%, 300px);
+}
+.dg .gains li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+  font-size: 18px;
+}
+.dg .gains .none {
+  color: var(--soft);
+}
+
+.dg .tools {
+  width: 100%;
+  min-height: 96px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 18px;
+}
+.dg:not([data-drawer][data-phase='drawing']) .tools {
+  visibility: hidden;
+}
+.dg .tools > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dg .colors button {
+  width: 34px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: radial-gradient(circle, var(--c) 12px, #fff 12.5px 14px, transparent 14.5px);
+}
+.dg .colors button[aria-pressed='true'],
+.dg .sizes button[aria-pressed='true'] {
+  background-color: var(--pencil);
+}
+.dg .sizes button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--deep);
+}
+.dg .sizes button::before {
+  content: '';
+  display: block;
+  margin: auto;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background: currentColor;
+}
+.dg .sizes button[aria-pressed='true'] {
+  color: var(--ink);
+}
+.dg .actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--deep);
+}
+.dg .actions button:hover {
+  background: #0b2146;
+}
+
+.dg aside {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dg .players {
+  flex: none;
+  max-height: 45%;
+  overflow: auto;
+  display: grid;
+  gap: 4px;
+}
+.dg .players li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 12px;
+  background: var(--deep);
+  overflow-wrap: anywhere;
+}
+.dg .players b {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.dg .players .got {
+  background: var(--green);
+}
+.dg .players [data-away] {
+  opacity: 0.6;
+}
+.dg .mark {
+  display: flex;
+  color: var(--pencil);
+}
+.dg .badge {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  font-weight: 700;
+}
+.dg .big .badge {
+  width: 76px;
+  height: 76px;
+  font-size: 38px;
+}
+.dg .feed {
+  flex: 1;
+  min-height: 80px;
+  overflow: auto;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.dg .feed .right {
+  color: var(--green);
+  font-weight: 700;
+}
+.dg .feed .close {
+  color: #a34700;
+}
+.dg .feed .turn {
+  color: var(--soft);
+}
+.dg .guess {
+  display: flex;
+  gap: 6px;
+}
+.dg .guess input {
+  flex: 1;
+  height: 46px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+}
+.dg .guess input::placeholder {
+  color: var(--soft);
+}
+.dg .guess button {
+  width: 46px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: var(--pencil);
+  color: var(--ink);
+}
+.dg .guess[data-off] {
+  opacity: 0.65;
+}
+
+/* Beside the party chat, or on a small window. */
+@container game (max-width: 640px) {
+  .dg {
+    height: auto;
+    min-height: 100%;
+    grid-template: none / minmax(0, 1fr);
+    align-content: start;
+    padding: 10px;
+  }
+  .dg header {
+    grid-template-columns: auto 1fr auto;
+  }
+  .dg h1 {
+    font-size: 26px;
+  }
+  .dg .round {
+    font-size: 14px;
+    max-width: 62px;
+  }
+  .dg .round:empty {
+    display: none;
+  }
+  .dg .mask i {
+    width: 15px;
+    font-size: 19px;
+  }
+  .dg .desk {
+    container-type: inline-size;
+  }
+  .dg .paper {
+    width: 100cqw;
+  }
+  .dg:not([data-phase='drawing']) .paper {
+    aspect-ratio: auto;
+    min-height: 70cqw;
+  }
+  .dg:not([data-phase='drawing']) .sheet {
+    position: relative;
+    min-height: 70cqw;
+  }
+  .dg:not([data-phase='drawing']) canvas {
+    position: absolute;
+  }
+  .dg:not([data-drawer][data-phase='drawing']) .tools {
+    display: none;
+  }
+  .dg .colors {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .dg .players {
+    max-height: none;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  .dg .feed {
+    height: 120px;
+    flex: none;
+  }
+  .dg .guess {
+    order: -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dg * {
+    transition: none !important;
+  }
+}

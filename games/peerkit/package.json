@@ -1,0 +1,44 @@
+{
+  "name": "@game-hub/peerkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Peerkit for games in Game Hub: players of a party find each other without a relay server",
+  "license": "CAL-1.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/peerkit.js"
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "build:game": "npm run build && ./test-game/build.sh",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@chainsafe/libp2p-noise": "^17.0.0",
+    "@chainsafe/libp2p-yamux": "^8.0.1",
+    "@libp2p/identify": "^4.1.20",
+    "@libp2p/interface": "^3.4.0",
+    "@libp2p/utils": "^7.4.7",
+    "@msgpack/msgpack": "^2.8.0",
+    "@multiformats/multiaddr": "^13.0.3",
+    "@noble/ed25519": "^3.2.0",
+    "@noble/hashes": "^2.4.0",
+    "@peerkit/api": "0.1.0-alpha.16",
+    "@peerkit/peerkit": "0.1.0-alpha.16",
+    "@peerkit/transport-libp2p-core": "0.1.0-alpha.16",
+    "libp2p": "^3.5.4",
+    "main-event": "^1.0.1",
+    "uint8arraylist": "^3.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.8.3",
+    "vitest": "^5.1.2"
+  }
+}

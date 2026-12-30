@@ -58,14 +58,16 @@ export const FIXTURE_TOOL_TITLE = 'Example Applet';
  */
 export const FIXTURE_TOOL_INSTALL_OPTIONS: Record<string, string> = { 'Max posts': '100' };
 
-export async function startToolCurationServer(): Promise<RunningToolCuration> {
-  if (!fs.existsSync(WEBHAPP_PATH)) {
+export async function startToolCurationServer(
+  tool = { webhappPath: WEBHAPP_PATH, title: FIXTURE_TOOL_TITLE },
+): Promise<RunningToolCuration> {
+  if (!fs.existsSync(tool.webhappPath)) {
     throw new Error(
-      `Example webhapp not found at ${WEBHAPP_PATH}. Run \`yarn build:example-applet\` first.`,
+      `Webhapp not found at ${tool.webhappPath}. Run \`yarn build:example-applet\` first.`,
     );
   }
 
-  const webhappBytes = fs.readFileSync(WEBHAPP_PATH);
+  const webhappBytes = fs.readFileSync(tool.webhappPath);
   const hashes = await validateHappOrWebhapp(Array.from(webhappBytes));
 
   const server = http.createServer((req, res) => {
@@ -94,7 +96,7 @@ export async function startToolCurationServer(): Promise<RunningToolCuration> {
       const baseUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
       res.setHeader('content-type', 'application/json');
       res.setHeader('cache-control', 'no-store');
-      res.end(JSON.stringify(toolListBody(baseUrl, hashes)));
+      res.end(JSON.stringify(toolListBody(baseUrl, hashes, tool.title)));
       return;
     }
     if (url === '/example-applet.webhapp') {
@@ -161,6 +163,7 @@ function curationsBody(baseUrl: string) {
 function toolListBody(
   baseUrl: string,
   hashes: { happSha256: string; webhappSha256?: string; uiSha256?: string },
+  title: string,
 ) {
   return {
     developerCollective: {
@@ -174,7 +177,7 @@ function toolListBody(
       {
         id: FIXTURE_TOOL_ID,
         versionBranch: FIXTURE_TOOL_VERSION_BRANCH,
-        title: FIXTURE_TOOL_TITLE,
+        title,
         subtitle: 'Forum-like applet bundled with the Moss repo.',
         description:
           'The example applet built from example/ui — used as the install target for the Playwright smoke suite.',
