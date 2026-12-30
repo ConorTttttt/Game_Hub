@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Draw and Guess</title>
+    <meta
+      name="claude:search"
+      content="A drawing and guessing party game, in the style of Pictionary. One player picks a secret word and draws it while the other types guesses against a clock. This try-out shows two players side by side on a blue cutting mat with white paper, so one person can play both."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: #12305f;
+      }
+      body {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        color: #fff;
+        font:
+          500 16px/1.4 'Shantell Sans',
+          ui-rounded,
+          system-ui,
+          sans-serif;
+      }
+      p {
+        margin: 0;
+        padding: 10px 16px;
+      }
+      #both {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        min-height: 0;
+      }
+      #both > div {
+        height: 100%;
+        min-width: 0;
+        overflow: auto;
+      }
+      @media (max-width: 760px) {
+        body {
+          display: block;
+        }
+        #both {
+          grid-template-columns: 1fr;
+        }
+        #both > div {
+          height: auto;
+        }
+        .dg {
+          height: 640px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <p>Try-out for one person: you play both Rowan and Freya. Press Start on either side.</p>
+    <div id="both">
+      <div id="rowan" data-no-focus></div>
+      <div id="freya" data-no-focus></div>
+    </div>
+    <script type="module" src="/src/try-out.ts"></script>
+  </body>
+</html>
