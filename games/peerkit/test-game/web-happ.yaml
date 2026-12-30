@@ -1,0 +1,7 @@
+---
+manifest_version: '0'
+name: peerkit-test-game
+ui:
+  path: './dist.zip'
+happ:
+  path: '../../../example/workdir/example-applet.happ'

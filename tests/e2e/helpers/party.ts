@@ -30,14 +30,16 @@ type PartyOptions = {
   bootstrap: LaunchOptions['bootstrap'];
   testInfo: TestInfo;
   extraArgs?: string[];
+  /** The store to offer them. By default it has the games of this repository. */
+  openStore?: () => Promise<{ url: string; close: () => unknown }>;
 };
 
-/** Runs a test with Rowan and Freya in one party. Their store has the games of this repository. */
+/** Runs a test with Rowan and Freya in one party. */
 export async function withPartyOfTwo(
-  { bootstrap, testInfo, extraArgs = [] }: PartyOptions,
+  { bootstrap, testInfo, extraArgs = [], openStore = serveGames }: PartyOptions,
   play: (party: Party) => Promise<void>,
 ) {
-  const games = await serveGames();
+  const games = await openStore();
   const apps: LaunchedMoss[] = [];
   const shot = (page: Page, name: string) =>
     page.screenshot({ path: testInfo.outputPath(`${name}.png`) });
@@ -83,6 +85,6 @@ export async function withPartyOfTwo(
     throw e;
   } finally {
     for (const app of apps) await closeMoss(app);
-    games.close();
+    await games.close();
   }
 }
