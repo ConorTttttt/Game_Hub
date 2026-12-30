@@ -2,7 +2,7 @@ import { consume } from '@lit/context';
 import { localized, msg, str } from '@lit/localize';
 import { StoreSubscriber } from '@holochain-open-dev/stores';
 import { notifyError, wrapPathInSvg } from '@holochain-open-dev/elements';
-import { mdiAccountRemoveOutline } from '@mdi/js';
+import { mdiAccountRemoveOutline, mdiQrcode } from '@mdi/js';
 import { css, html, LitElement } from 'lit';
 import { customElement, query, state } from 'lit/decorators.js';
 
@@ -17,6 +17,8 @@ import type { MossDialog } from '../../ui/moss-dialog.js';
 import type { Friend } from '../friends.js';
 import type { LobbyState } from '../lobby-store.js';
 import { sortFriends, type FriendInView, type OnlinePlayer } from '../lobby-view.js';
+import './friend-code-dialog.js';
+import type { FriendCodeDialog } from './friend-code-dialog.js';
 import './invite-dialog.js';
 import type { InviteDialog } from './invite-dialog.js';
 import './lobby-join.js';
@@ -49,6 +51,9 @@ export class FriendsList extends LitElement {
 
   @query('invite-dialog')
   private _inviteDialog!: InviteDialog;
+
+  @query('friend-code-dialog')
+  private _codeDialog!: FriendCodeDialog;
 
   @query('moss-dialog')
   private _removeDialog!: MossDialog;
@@ -136,7 +141,12 @@ export class FriendsList extends LitElement {
     const friends = sortFriends(state.settings.friends, state.online);
     return html`
       ${state.status === 'on'
-        ? html`<my-status class="hub-card"></my-status>`
+        ? html`<my-status class="hub-card"></my-status>
+            <div class="codes">
+              <button class="hub-outline-button" @click=${() => this._codeDialog.show()}>
+                <sl-icon .src=${wrapPathInSvg(mdiQrcode)}></sl-icon>${msg('Friend codes')}
+              </button>
+            </div>`
         : html`<lobby-join></lobby-join>`}
       ${friends.length > 0
         ? html`<ul>
@@ -146,10 +156,11 @@ export class FriendsList extends LitElement {
             <h2 class="hub-heading">${msg('No friends yet')}</h2>
             <p>
               ${msg(
-                'Add players from Find players, or open the profile of a member in one of your parties. Once they accept, you see here when they are online and can invite them to a game.',
+                'Add players from Find players, exchange friend codes, or open the profile of a member in one of your parties. Once they accept, you see here when they are online and can invite them to a game.',
               )}
             </p>
           </div>`}
+      <friend-code-dialog></friend-code-dialog>
       <invite-dialog></invite-dialog>
       <moss-dialog width="480px" contentPadding="32px 40px">
         <span slot="header">${msg('Remove friend')}</span>
@@ -200,6 +211,11 @@ export class FriendsList extends LitElement {
         gap: 2px;
         font-size: 14px;
         overflow-wrap: anywhere;
+      }
+      .codes {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 12px;
       }
       .status-text {
         font-size: 13px;

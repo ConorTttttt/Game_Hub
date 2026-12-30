@@ -4875,10 +4875,6 @@
   <source>No friends yet</source>
   <target>Ainda sem amigos</target>
 </trans-unit>
-<trans-unit id="s1f7cd7dc03ec4835">
-  <source>Add players from Find players, or open the profile of a member in one of your parties. Once they accept, you see here when they are online and can invite them to a game.</source>
-  <target>Adicione jogadores em “Encontrar jogadores” ou abra o perfil de um membro num dos seus grupos. Depois de aceitarem, você vê aqui quando estão online e pode convidá-los para jogar.</target>
-</trans-unit>
 <trans-unit id="s58e2b53836011943">
   <source><x id="0" equiv-text="${this._removing?.nickname ?? ''}"/> is removed from your list, and you from theirs.</source>
   <target><x id="0" equiv-text="${this._removing?.nickname ?? ''}"/> será removido da sua lista, e você da lista dele.</target>
@@ -5178,6 +5174,94 @@
 <trans-unit id="s3e01fbec9a26281b">
   <source>Copy key</source>
   <target>Copiar chave</target>
+</trans-unit>
+<trans-unit id="sdfb2b82b255deef1">
+  <source>Copied.</source>
+  <target>Copiado.</target>
+</trans-unit>
+<trans-unit id="s85a395d3ef46f74d">
+  <source>That is not a friend code of Game Hub.</source>
+  <target>Esse não é um código de amigo do Game Hub.</target>
+</trans-unit>
+<trans-unit id="s3c19e8a299fc3ade">
+  <source>That is your own code.</source>
+  <target>Esse é o seu próprio código.</target>
+</trans-unit>
+<trans-unit id="see9f7efedabf55bd">
+  <source><x id="0" equiv-text="${name}"/> is on your list already.</source>
+  <target><x id="0" equiv-text="${added.nickname}"/> já está na sua lista.</target>
+</trans-unit>
+<trans-unit id="s32af0b51684d64e9">
+  <source><x id="0" equiv-text="${name}"/> gets your friend request when you are both online.</source>
+  <target><x id="0" equiv-text="${added.nickname}"/> recebe o seu pedido de amizade quando ambos estiverem online.</target>
+</trans-unit>
+<trans-unit id="s0d8694a17405eba6">
+  <source>You and <x id="0" equiv-text="${name}"/> are friends now.</source>
+  <target>Você e <x id="0" equiv-text="${added.nickname}"/> agora são amigos.</target>
+</trans-unit>
+<trans-unit id="s6d05def4b51680ad">
+  <source>No QR code was found in that picture.</source>
+  <target>Não foi encontrado nenhum código QR nessa imagem.</target>
+</trans-unit>
+<trans-unit id="s9d6307c8867757e3">
+  <source>Your code</source>
+  <target>O seu código</target>
+</trans-unit>
+<trans-unit id="se92485d1218cc5a3">
+  <source>Your friend code</source>
+  <target>O seu código de amigo</target>
+</trans-unit>
+<trans-unit id="sbb82119495b946b6">
+  <source>Whoever has it can send you a friend request. You still decide.</source>
+  <target>Quem o tiver pode enviar-lhe um pedido de amizade. A decisão é sua.</target>
+</trans-unit>
+<trans-unit id="s72c0f31e407bc313">
+  <source>Copy as text</source>
+  <target>Copiar como texto</target>
+</trans-unit>
+<trans-unit id="sd77ae53af2a3551a">
+  <source>Save picture</source>
+  <target>Guardar imagem</target>
+</trans-unit>
+<trans-unit id="s604fcac91510db2d">
+  <source>Add a friend</source>
+  <target>Adicionar um amigo</target>
+</trans-unit>
+<trans-unit id="scce72a9f44d3bb0c">
+  <source>Hold their code in front of the camera.</source>
+  <target>Coloque o código em frente à câmara.</target>
+</trans-unit>
+<trans-unit id="s7138ff4935b6e570">
+  <source>Stop camera</source>
+  <target>Parar a câmara</target>
+</trans-unit>
+<trans-unit id="s692bb1a2e3dff95f">
+  <source>Scan with camera</source>
+  <target>Ler com a câmara</target>
+</trans-unit>
+<trans-unit id="s61614a42e8339300">
+  <source>Open a picture</source>
+  <target>Abrir uma imagem</target>
+</trans-unit>
+<trans-unit id="s1832cb2a8b15dfa3">
+  <source>Their code as text</source>
+  <target>O código como texto</target>
+</trans-unit>
+<trans-unit id="sb48535c08f53e40c">
+  <source>Or paste their code</source>
+  <target>Ou cole o código</target>
+</trans-unit>
+<trans-unit id="s0bab12e902552dbf">
+  <source>Friend codes</source>
+  <target>Códigos de amigo</target>
+</trans-unit>
+<trans-unit id="s11a5b2c3f898b9b6">
+  <source>Add players from Find players, exchange friend codes, or open the profile of a member in one of your parties. Once they accept, you see here when they are online and can invite them to a game.</source>
+  <target>Adicione jogadores em “Encontrar jogadores”, troquem códigos de amigo ou abra o perfil de um membro num dos seus grupos. Depois de aceitarem, você vê aqui quando estão online e pode convidá-los para jogar.</target>
+</trans-unit>
+<trans-unit id="s11d001a0217a7fa0">
+  <source>No camera could be used.</source>
+  <target>Não foi possível usar nenhuma câmara.</target>
 </trans-unit>
 <trans-unit id="s806512d20130df64">
   <source>First match</source>

@@ -8,6 +8,7 @@ import {
   type LobbySettings,
   type ReadyParty,
 } from './lobby-store.js';
+import { friendCode } from './friend-code.js';
 import type { LobbyAdvert } from './lobby-view.js';
 
 type Receive = (from: AgentPubKeyB64, content: string) => void;
@@ -497,6 +498,43 @@ describe('LobbyStore', () => {
       expect(listOf(rowan)).toEqual([friend('Freya', partyKey(FREYA))]);
       expect(listOf(freya)).toEqual([friend('Rowan', partyKey(ROWAN))]);
       expect(freya.state().friendRequests).toEqual([]);
+    });
+
+    it('become so with a code, also when the other is away at first', async () => {
+      const rowan = network.player(ROWAN);
+      const freya = network.player(FREYA);
+      await rowan.store.goOnline('Rowan');
+      const code = friendCode({ agent: FREYA, nickname: 'Freya' });
+      expect(await rowan.store.addFriendByCode(code)).toEqual({
+        result: 'asked',
+        nickname: 'Freya',
+      });
+      await freya.store.goOnline('Freya');
+      await settle(20_000);
+      const [request] = freya.state().friendRequests;
+      expect(request).toMatchObject({ agent: ROWAN, nickname: 'Rowan' });
+      const back = friendCode({ agent: ROWAN, nickname: 'Rowan' });
+      expect(await freya.store.addFriendByCode(back)).toMatchObject({ result: 'friends' });
+      await settle();
+      expect(listOf(rowan)).toEqual([friend('Freya')]);
+      expect(await rowan.store.addFriendByCode(code)).toMatchObject({ result: 'known' });
+    });
+
+    it('stop being blocked when I enter their code', async () => {
+      const { rowan } = await players();
+      rowan.store.block(FREYA, 'Freya');
+      await settle();
+      await rowan.store.addFriendByCode(friendCode({ agent: FREYA, nickname: 'Freya' }));
+      expect(rowan.state().settings).toMatchObject({ blocked: [], blockedNames: {} });
+      expect(listOf(rowan)).toEqual([{ ...friend('Freya'), state: 'asked' }]);
+    });
+
+    it('refuses my own code and other texts', async () => {
+      const { rowan } = await players();
+      const mine = friendCode({ agent: ROWAN, nickname: 'Rowan' });
+      expect(await rowan.store.addFriendByCode(mine)).toEqual({ result: 'mine' });
+      expect(await rowan.store.addFriendByCode('hello')).toEqual({ result: 'invalid' });
+      expect(listOf(rowan)).toEqual([]);
     });
 
     it('does not take a party member for a friend whose key they claim', async () => {

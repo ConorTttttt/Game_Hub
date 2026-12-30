@@ -2,17 +2,9 @@ import type { Page } from '@playwright/test';
 import { test, expect, launchMoss, closeMoss, LaunchedMoss } from '../fixtures/moss';
 import { waitForState } from '../helpers/bootToReady';
 import { serveGames } from '../helpers/games';
-import { goOnline } from '../helpers/lobby';
+import { goOnline, openFriends } from '../helpers/lobby';
 
 const NETWORK_TIMEOUT = 180_000;
-
-async function openFriends(page: Page) {
-  await page
-    .locator('tool-library')
-    .getByRole('button', { name: /^Friends/ })
-    .click();
-  return page.locator('friends-list');
-}
 
 test('friends see when the other is online and invite each other to a game', async ({
   bootstrapSrv,
