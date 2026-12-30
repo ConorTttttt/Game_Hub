@@ -1,7 +1,7 @@
 # Peerkit for games in Game Hub
 
 Lets a game in the hub use [Peerkit](https://github.com/holochain/peerkit) (0.1.0-alpha.16)
-between the players of a party. Status: proof of concept. No game in the store uses it.
+between the players of a party. [Draw and Guess](../draw-and-guess/README.md) in the store uses it.
 
 Peerkit has no web version yet, and a game is a web page. Its core is plain TypeScript, so
 only the part that opens connections had to be replaced. `PartyTransport` does that with
