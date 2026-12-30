@@ -1098,6 +1098,12 @@ if (!RUNNING_WITH_COMMAND) {
             return;
           }
         }
+        // Games look around with the mouse and fill the screen. Chromium asks for
+        // a click first, and Esc always ends both.
+        if (permission === 'pointerLock' || permission === 'fullscreen') {
+          callback(true);
+          return;
+        }
         if (permission === 'clipboard-sanitized-write') {
           callback(true);
           return;

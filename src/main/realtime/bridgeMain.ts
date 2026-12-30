@@ -22,7 +22,11 @@ function runningHelper(): HelperProcess {
     onLog: (line) => console.error(`[realtime-helper] ${line}`),
     onExit: (reason) => {
       for (const port of ports.values()) {
-        port.postMessage({ event: 'state', state: 'closed', reason: `The network helper ${reason}` });
+        port.postMessage({
+          event: 'state',
+          state: 'closed',
+          reason: `The network helper ${reason}`,
+        });
         port.close();
       }
       ports.clear();
@@ -69,4 +73,3 @@ process.parentPort.on('message', async (e) => {
     reply({ id: request.id, error: error instanceof Error ? error.message : String(error) });
   }
 });
-

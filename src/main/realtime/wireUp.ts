@@ -92,10 +92,13 @@ export function wireUpRealtime(services: ServiceRegistry, opts: RealtimeOptions)
  */
 async function identityOf(appletId: string, opts: RealtimeOptions): Promise<GameIdentity> {
   const appId = appIdFromAppletId(appletId);
-  const app = (await opts.adminWebsocket().listApps({})).find(
-    (a) => a.installed_app_id === appId,
-  );
-  const cell = app && Object.values(app.cell_info).flat().map(getCellId).find((c) => !!c);
+  const app = (await opts.adminWebsocket().listApps({})).find((a) => a.installed_app_id === appId);
+  const cell =
+    app &&
+    Object.values(app.cell_info)
+      .flat()
+      .map(getCellId)
+      .find((c) => !!c);
   if (!cell) throw new Error('The game has no Holochain cell to identify its player');
   const [dna, agent]: [DnaHashB64, AgentPubKeyB64] = [
     encodeHashToBase64(cell[0]),
@@ -107,9 +110,7 @@ async function identityOf(appletId: string, opts: RealtimeOptions): Promise<Game
     sign: async (digest) => {
       const handler = opts.rustHandler();
       if (!handler) throw new Error('Rust handler is not ready');
-      return new Uint8Array(
-        await handler.signZomeCall(Array.from(digest), Array.from(cell[1])),
-      );
+      return new Uint8Array(await handler.signZomeCall(Array.from(digest), Array.from(cell[1])));
     },
   };
 }

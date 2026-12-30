@@ -8,9 +8,7 @@ import { encodeOffer, matchScope, verifyOffer, type Offer, type OfferPolicy } fr
 function player() {
   const { publicKey, privateKey } = generateKeyPairSync('ed25519');
   const raw = publicKey.export({ format: 'der', type: 'spki' }).subarray(-32);
-  const agent = encodeHashToBase64(
-    new Uint8Array([0x84, 0x20, 0x24, ...raw, 0, 0, 0, 0]),
-  );
+  const agent = encodeHashToBase64(new Uint8Array([0x84, 0x20, 0x24, ...raw, 0, 0, 0, 0]));
   return { agent, sign: async (d: Uint8Array) => new Uint8Array(edSign(null, d, privateKey)) };
 }
 

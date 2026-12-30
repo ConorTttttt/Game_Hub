@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { agentInfosInclude } from './players';
 
 const key = (n: number) => new Uint8Array(32).fill(n);
-const agent = (n: number) => encodeHashToBase64(new Uint8Array([0x84, 0x20, 0x24, ...key(n), 0, 0, 0, 0]));
+const agent = (n: number) =>
+  encodeHashToBase64(new Uint8Array([0x84, 0x20, 0x24, ...key(n), 0, 0, 0, 0]));
 const info = (n: number) =>
   JSON.stringify({
     agentInfo: JSON.stringify({ agent: Buffer.from(key(n)).toString('base64url'), url: 'x' }),

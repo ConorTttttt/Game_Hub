@@ -106,11 +106,15 @@ describe.skipIf(!existsSync(binary))('realtime helper', () => {
   }, 30_000);
 
   const relayUrl = process.env.REALTIME_TEST_RELAY;
-  it.skipIf(!relayUrl)('connects through the relay alone', async () => {
-    const [a, b] = await pair({ relayUrl, relayOnly: true });
-    expect(a.address.address).not.toContain('ip:');
-    await Promise.all([a.connectTo(b), b.connectTo(a)]);
-    await until(() => a.stats() !== undefined);
-    expect(a.stats()!.path).toBe('relay');
-  }, 30_000);
+  it.skipIf(!relayUrl)(
+    'connects through the relay alone',
+    async () => {
+      const [a, b] = await pair({ relayUrl, relayOnly: true });
+      expect(a.address.address).not.toContain('ip:');
+      await Promise.all([a.connectTo(b), b.connectTo(a)]);
+      await until(() => a.stats() !== undefined);
+      expect(a.stats()!.path).toBe('relay');
+    },
+    30_000,
+  );
 });

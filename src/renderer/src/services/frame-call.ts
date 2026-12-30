@@ -30,7 +30,9 @@ export async function handleFrameServiceCall(
 }
 
 /** Runs a call whose reply travels to the frame together with a port from main. */
-async function callWithPort(call: (callId: string) => Promise<unknown>): Promise<TransferableReply> {
+async function callWithPort(
+  call: (callId: string) => Promise<unknown>,
+): Promise<TransferableReply> {
   const callId = nanoid(12);
   servicePortReceiver.expect(callId);
   try {
