@@ -213,26 +213,27 @@ jobs:
       # A tester gets these installers, so each one is installed and started here.
       - name: Install and start the app (Linux)
         if: matrix.platform == 'ubuntu-22.04'
+        shell: bash
         run: |
           sudo apt-get install -y xvfb "./${{ steps.installers.outputs.FIRST }}"
-          xvfb-run --auto-servernum node ./scripts/check-installed-app.mjs /usr/bin/gamehub
+          xvfb-run --auto-servernum node ./scripts/check-installed-app.mjs /usr/bin/gamehub 2>&1 | tee dist/first-start.log
 
       - name: Install and start the app (Windows)
         if: matrix.platform == 'windows-2022'
         shell: pwsh
         run: |
           Start-Process -Wait -FilePath "${{ steps.installers.outputs.FIRST }}" -ArgumentList '/S'
-          node ./scripts/check-installed-app.mjs "$env:LOCALAPPDATA\Programs\gamehub\gamehub.exe"
+          node ./scripts/check-installed-app.mjs "$env:LOCALAPPDATA\Programs\gamehub\gamehub.exe" 2>&1 | Tee-Object dist/first-start.log
+          exit $LASTEXITCODE
 
-      - name: Keep the screenshot and the logs of the started app
+      - name: Keep the screenshot and the log of the started app
         if: always() && (matrix.platform == 'ubuntu-22.04' || matrix.platform == 'windows-2022')
         uses: actions/upload-artifact@v7
         with:
           name: first-start-${{ matrix.platform }}
           path: |
             dist/first-page.png
-            ~/.config/gamehub/**/logs/**
-            ~/AppData/Roaming/gamehub/**/logs/**
+            dist/first-start.log
           if-no-files-found: warn
           retention-days: 7
 
