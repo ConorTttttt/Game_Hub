@@ -7,6 +7,7 @@ import '../profile/profile-settings.js';
 import './language-settings.js';
 import './appearance-settings.js';
 import './notification-settings.js';
+import './safety-settings.js';
 import './danger-zone-settings.js';
 import '../../app/design-feedback/feedback-settings.js';
 import { badgeText } from '../../app/design-feedback/thread-view.js';
@@ -16,6 +17,7 @@ enum TabsState {
   Language,
   Appearance,
   Notifications,
+  Safety,
   Feedback,
   DangerZone,
 }
@@ -37,6 +39,11 @@ export class MossSettings extends LitElement {
   /** Lets the dashboard land on the Feedback tab before showing the dialog. */
   showFeedbackTab() {
     this.tabsState = TabsState.Feedback;
+  }
+
+  /** Lets a page with players lead to the list of blocked ones. */
+  showSafetyTab() {
+    this.tabsState = TabsState.Safety;
   }
 
   connectedCallback(): void {
@@ -72,6 +79,10 @@ export class MossSettings extends LitElement {
     return html`<moss-notification-sound-settings></moss-notification-sound-settings>`;
   }
 
+  renderSafety() {
+    return html`<moss-safety-settings></moss-safety-settings>`;
+  }
+
   renderFeedback() {
     return html`<feedback-settings></feedback-settings>`;
   }
@@ -90,6 +101,8 @@ export class MossSettings extends LitElement {
         return this.renderAppearance();
       case TabsState.Notifications:
         return this.renderNotifications();
+      case TabsState.Safety:
+        return this.renderSafety();
       case TabsState.Feedback:
         return this.renderFeedback();
       case TabsState.DangerZone:
@@ -131,6 +144,14 @@ export class MossSettings extends LitElement {
           }}
         >
           ${msg('Notifications')}
+        </button>
+        <button
+          class="tab ${this.tabsState === TabsState.Safety ? 'tab-selected' : ''}"
+          @click=${() => {
+            this.tabsState = TabsState.Safety;
+          }}
+        >
+          ${msg('Safety')}
         </button>
         <button
           class="tab ${this.tabsState === TabsState.Feedback ? 'tab-selected' : ''}"

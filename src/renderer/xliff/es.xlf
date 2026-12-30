@@ -1234,22 +1234,6 @@
   <source>Tool already exists</source>
   <target>La herramienta ya existe</target>
 </trans-unit>
-<trans-unit id="s58b647646001054b">
-  <source>Unhide agent</source>
-  <target>Mostrar agente</target>
-</trans-unit>
-<trans-unit id="s1981f783b23969bc">
-  <source>Hide agent</source>
-  <target>Ocultar agente</target>
-</trans-unit>
-<trans-unit id="s886897f2fd4edb99">
-  <source>Hidden</source>
-  <target>Oculto</target>
-</trans-unit>
-<trans-unit id="sa3443b99ecf186ea">
-  <source>Unhide</source>
-  <target>Mostrar</target>
-</trans-unit>
 <trans-unit id="s9df212d89cab196d">
   <source>Hide</source>
   <target>Ocultar</target>
@@ -4636,11 +4620,11 @@
   <target>Filtrar títulos...</target>
 </trans-unit>
 <trans-unit id="s9dac48bfd767bf4f">
-  <source><x id="0" equiv-text="${nickname}"/> wants to play</source>
+  <source><x id="0" equiv-text="${mask(nickname)}"/> wants to play</source>
   <target><x id="0" equiv-text="${nickname}"/> quiere jugar</target>
 </trans-unit>
 <trans-unit id="s5d52f7147e49b817">
-  <source><x id="0" equiv-text="${nickname}"/> is looking for players</source>
+  <source><x id="0" equiv-text="${mask(nickname)}"/> is looking for players</source>
   <target><x id="0" equiv-text="${nickname}"/> busca jugadores</target>
 </trans-unit>
 <trans-unit id="sc8cf4dab98abece0">
@@ -4775,10 +4759,6 @@
   <source>Block this player</source>
   <target>Bloquear a este jugador</target>
 </trans-unit>
-<trans-unit id="sf6664997d38fc2c8">
-  <source>Block <x id="0" equiv-text="${player.nickname}"/></source>
-  <target>Bloquear a <x id="0" equiv-text="${player.nickname}"/></target>
-</trans-unit>
 <trans-unit id="s866061873dcc19a8">
   <source>Adverts</source>
   <target>Anuncios</target>
@@ -4806,10 +4786,6 @@
 <trans-unit id="s1d1093e9c6fb573c">
   <source>Go offline</source>
   <target>Desconectarse</target>
-</trans-unit>
-<trans-unit id="sd2624aad01522d95">
-  <source>Unblock all (<x id="0" equiv-text="${blocked}"/>)</source>
-  <target>Desbloquear a todos (<x id="0" equiv-text="${blocked}"/>)</target>
 </trans-unit>
 <trans-unit id="s5763bef937265d60">
   <source>The party could not be set up.</source>
@@ -4848,15 +4824,15 @@
   <target>Amigos</target>
 </trans-unit>
 <trans-unit id="s9056377fce4102fd">
-  <source><x id="0" equiv-text="${nickname}"/> wants to be friends</source>
+  <source><x id="0" equiv-text="${mask(nickname)}"/> wants to be friends</source>
   <target><x id="0" equiv-text="${nickname}"/> quiere ser tu amigo</target>
 </trans-unit>
 <trans-unit id="s7b30bd7d41f33115">
-  <source><x id="0" equiv-text="${nickname}"/> invites you to play</source>
+  <source><x id="0" equiv-text="${mask(nickname)}"/> invites you to play</source>
   <target><x id="0" equiv-text="${nickname}"/> te invita a jugar</target>
 </trans-unit>
 <trans-unit id="s966c97c0b53b8f24">
-  <source><x id="0" equiv-text="${nickname}"/> cannot play right now</source>
+  <source><x id="0" equiv-text="${mask(nickname)}"/> cannot play right now</source>
   <target><x id="0" equiv-text="${nickname}"/> no puede jugar ahora</target>
 </trans-unit>
 <trans-unit id="s9f57a2661b8a7e2d">
@@ -4872,7 +4848,7 @@
   <target>Añadir amigo</target>
 </trans-unit>
 <trans-unit id="s45090688981cea27">
-  <source>Add <x id="0" equiv-text="${player.nickname}"/> as a friend</source>
+  <source>Add <x id="0" equiv-text="${this._mask.value(player.nickname)}"/> as a friend</source>
   <target>Añadir a <x id="0" equiv-text="${player.nickname}"/> como amigo</target>
 </trans-unit>
 <trans-unit id="sbe2dc2f6f4707e70">
@@ -4892,7 +4868,7 @@
   <target>Eliminar amigo</target>
 </trans-unit>
 <trans-unit id="s2fa05f91c1baa29b">
-  <source>Remove <x id="0" equiv-text="${friend.nickname}"/></source>
+  <source>Remove <x id="0" equiv-text="${this._mask.value(friend.nickname)}"/></source>
   <target>Eliminar a <x id="0" equiv-text="${friend.nickname}"/></target>
 </trans-unit>
 <trans-unit id="s2736cb628dbd9e09">
@@ -4982,6 +4958,162 @@
 <trans-unit id="sb9814d922b64b632">
   <source>Nobody in the lobby sees you, unless you post an advert or contact them. Your parties still see when you are online.</source>
   <target>Nadie en la sala te ve, salvo que publiques un anuncio o contactes con alguien. Tus grupos siguen viendo cuándo estás en línea.</target>
+</trans-unit>
+<trans-unit id="sf59d9197d2e50c93">
+  <source>Blocked</source>
+  <target>Bloqueados</target>
+</trans-unit>
+<trans-unit id="sc87cbe0916dcdd2f">
+  <source>Block or report</source>
+  <target>Bloquear o denunciar</target>
+</trans-unit>
+<trans-unit id="scbcf8c743b818839">
+  <source>Block or report <x id="0" equiv-text="${this._mask.value(nickname)}"/></source>
+  <target>Bloquear o denunciar a <x id="0" equiv-text="${this._mask.value(nickname)}"/></target>
+</trans-unit>
+<trans-unit id="saf618625a7cd5d3a">
+  <source>Blocked (<x id="0" equiv-text="${blocked}"/>)</source>
+  <target>Bloqueados (<x id="0" equiv-text="${blocked}"/>)</target>
+</trans-unit>
+<trans-unit id="s7356831f6b343f1e">
+  <source>Harassment or hate</source>
+  <target>Acoso u odio</target>
+</trans-unit>
+<trans-unit id="s8769cd46dba4bf4c">
+  <source>Cheating</source>
+  <target>Trampas</target>
+</trans-unit>
+<trans-unit id="sb60bbe250aad3fa8">
+  <source>Spam</source>
+  <target>Spam</target>
+</trans-unit>
+<trans-unit id="sd2f405c74cd8a167">
+  <source>Offensive name</source>
+  <target>Nombre ofensivo</target>
+</trans-unit>
+<trans-unit id="sc5564721201bb714">
+  <source>Something else</source>
+  <target>Otra cosa</target>
+</trans-unit>
+<trans-unit id="s6e97906eae23b622">
+  <source><x id="0" equiv-text="${this.name}"/> is blocked, and the report is saved on this computer</source>
+  <target><x id="0" equiv-text="${subject.nickname}"/> está bloqueado y la denuncia está guardada en este ordenador</target>
+</trans-unit>
+<trans-unit id="sa48ce63669c040f3">
+  <source>The report is saved on this computer</source>
+  <target>La denuncia está guardada en este ordenador</target>
+</trans-unit>
+<trans-unit id="s2a740004e75f16b3">
+  <source><x id="0" equiv-text="${this.name}"/> is blocked</source>
+  <target><x id="0" equiv-text="${subject.nickname}"/> está bloqueado</target>
+</trans-unit>
+<trans-unit id="sc982dff2ff54f45a">
+  <source>Block and save report</source>
+  <target>Bloquear y guardar la denuncia</target>
+</trans-unit>
+<trans-unit id="s826c3d0f1a3fc062">
+  <source>Save report</source>
+  <target>Guardar la denuncia</target>
+</trans-unit>
+<trans-unit id="s2b2ae20d26f78ac2">
+  <source>Block</source>
+  <target>Bloquear</target>
+</trans-unit>
+<trans-unit id="saa29a2ac03cd9d19">
+  <source>Reason</source>
+  <target>Motivo</target>
+</trans-unit>
+<trans-unit id="sc8a2247668c2021d">
+  <source>What happened?</source>
+  <target>¿Qué ha pasado?</target>
+</trans-unit>
+<trans-unit id="sa3f76392ae728258">
+  <source>What happened? (optional)</source>
+  <target>¿Qué ha pasado? (opcional)</target>
+</trans-unit>
+<trans-unit id="s2c23ded648df7d8d">
+  <source>The report includes the latest messages that you can see from this player.</source>
+  <target>La denuncia incluye los últimos mensajes de este jugador que puedes ver.</target>
+</trans-unit>
+<trans-unit id="s4b05a5181bd49a37">
+  <source>For now a report stays on this computer, under Settings, Safety. Nobody else receives it.</source>
+  <target>Por ahora, una denuncia se queda en este ordenador, en Ajustes, Seguridad. Nadie más la recibe.</target>
+</trans-unit>
+<trans-unit id="se6b8181eb3ca3dd7">
+  <source>You no longer see their adverts, requests or messages in the lobby, and you look offline to them. Adverts that you post stay public.</source>
+  <target>Ya no ves sus anuncios, solicitudes ni mensajes en la sala, y para esa persona pareces desconectado. Los anuncios que publiques siguen siendo públicos.</target>
+</trans-unit>
+<trans-unit id="s1130c1958c69e6d8">
+  <source>In all your parties you no longer see their messages or hear them, and you look offline to them. Games do not know about it, so you can still meet in a game.</source>
+  <target>En todos tus grupos dejas de ver sus mensajes y de oírle, y para esa persona pareces desconectado. Los juegos no lo saben, así que aún podéis coincidir en uno.</target>
+</trans-unit>
+<trans-unit id="s1bd5e3536d23ead3">
+  <source>Write a report</source>
+  <target>Escribir una denuncia</target>
+</trans-unit>
+<trans-unit id="s1474084d759fa7d8">
+  <source>Keeps what happened and what they wrote.</source>
+  <target>Guarda lo que pasó y lo que escribió el jugador.</target>
+</trans-unit>
+<trans-unit id="sc734b76bcb9a53e7">
+  <source>Safety</source>
+  <target>Seguridad</target>
+</trans-unit>
+<trans-unit id="s9daaabf7bf504ba1">
+  <source>Word filter</source>
+  <target>Filtro de palabras</target>
+</trans-unit>
+<trans-unit id="s0ad817a01ed7bab9">
+  <source>Covers these words with dots in party chat, lobby names, statuses and adverts. Only you see the difference, and games are not covered.</source>
+  <target>Cubre estas palabras con puntos en el chat de grupo y en los nombres, estados y anuncios de la sala. Solo tú ves la diferencia, y los juegos no se incluyen.</target>
+</trans-unit>
+<trans-unit id="s78ed13243c53ba74">
+  <source>Words to cover</source>
+  <target>Palabras que cubrir</target>
+</trans-unit>
+<trans-unit id="s0f297fbdf2ed357e">
+  <source>One word or phrase per line</source>
+  <target>Una palabra o frase por línea</target>
+</trans-unit>
+<trans-unit id="s2ef09fdfa8df171f">
+  <source>A star at the end covers every ending: “spoil*” also covers “spoiler”.</source>
+  <target>Un asterisco al final cubre cualquier terminación: «spoil*» también cubre «spoiler».</target>
+</trans-unit>
+<trans-unit id="sb2f6ece50890c971">
+  <source>In the lobby</source>
+  <target>En la sala</target>
+</trans-unit>
+<trans-unit id="se77f4c5a3ebe208e">
+  <source>In parties</source>
+  <target>En grupos</target>
+</trans-unit>
+<trans-unit id="sc79616653b664ba5">
+  <source>Blocked players</source>
+  <target>Jugadores bloqueados</target>
+</trans-unit>
+<trans-unit id="s989672fd9bb1c5a9">
+  <source>You have not blocked anybody.</source>
+  <target>No has bloqueado a nadie.</target>
+</trans-unit>
+<trans-unit id="s34d746b6c0d95f69">
+  <source>Unblock <x id="0" equiv-text="${name}"/></source>
+  <target>Desbloquear a <x id="0" equiv-text="${name}"/></target>
+</trans-unit>
+<trans-unit id="s865b6f4c6920e17f">
+  <source>Unblock</source>
+  <target>Desbloquear</target>
+</trans-unit>
+<trans-unit id="s28522c5bd6aba886">
+  <source>What they wrote</source>
+  <target>Lo que escribió</target>
+</trans-unit>
+<trans-unit id="s30b579ce4a4d488d">
+  <source>Your reports</source>
+  <target>Tus denuncias</target>
+</trans-unit>
+<trans-unit id="sebcb992c89089f78">
+  <source>They are only on this computer. Copy one to send it to somebody yourself.</source>
+  <target>Solo están en este ordenador. Copia una para enviársela tú a alguien.</target>
 </trans-unit>
 </body>
 </file>

@@ -201,9 +201,10 @@ export class FoyerStore {
               encodeHashToBase64(this.groupStore.groupDnaHash) &&
             !dashboardState.appletHash;
 
+          const mask = get(this.groupStore.mossStore.safety.mask);
           const notification: FrameNotification = {
-            title: `${msg('from')} ${senderNickname}`,
-            body: message.payload.text,
+            title: `${msg('from')} ${mask(senderNickname)}`,
+            body: mask(message.payload.text),
             notification_type: amIMentioned ? 'mention' : 'message',
             icon_src: undefined,
             urgency,
@@ -280,8 +281,10 @@ export class FoyerStore {
         const from: AgentPubKey = signal.from;
         // @ts-ignore
         const streamId = signal.stream_id;
+        const member = encodeHashToBase64(from);
+        // Without an answer, a blocked member cannot tell that I am here.
+        if (this.groupStore.isAgentHidden(member)) return;
         if (streamId === VOICE_STREAM) {
-          if (this.groupStore.isAgentHidden(encodeHashToBase64(from))) return;
           this.groupStore.mossStore.voice
             // @ts-ignore
             .receive(this.groupStore.groupDnaHash, from, signal.content)
@@ -289,8 +292,6 @@ export class FoyerStore {
           return;
         }
         if (streamId === FRIEND_STREAM) {
-          const member = encodeHashToBase64(from);
-          if (this.groupStore.isAgentHidden(member)) return;
           // @ts-ignore
           this.groupStore.mossStore.lobby.receiveInParty(member, signal.content);
           return;

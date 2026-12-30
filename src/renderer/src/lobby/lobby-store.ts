@@ -45,6 +45,8 @@ export type LobbySettings = {
   /** The games I would play. */
   games: ToolCompatibilityId[];
   blocked: AgentPubKeyB64[];
+  /** The names under which I knew the blocked players. */
+  blockedNames: Record<AgentPubKeyB64, string>;
 } & SavedFriends;
 
 export const DEFAULT_LOBBY_SETTINGS: LobbySettings = {
@@ -54,6 +56,7 @@ export const DEFAULT_LOBBY_SETTINGS: LobbySettings = {
   statusText: '',
   games: [],
   blocked: [],
+  blockedNames: {},
   ...NO_FRIENDS,
 };
 
@@ -294,16 +297,31 @@ export class LobbyStore {
     await this.report();
   }
 
-  block(agent: AgentPubKeyB64) {
-    void this.friends.remove(agent).catch((e) => console.warn('[lobby]', e));
+  block(agent: AgentPubKeyB64, nickname: string) {
+    void this.leaveSightOf(agent).catch((e) => console.warn('[lobby]', e));
     const { settings, online, requests, invites, sentInvites } = this.now;
-    this.saveSettings({ blocked: [...new Set([...settings.blocked, agent])] });
+    this.saveSettings({
+      blocked: [...new Set([...settings.blocked, agent])],
+      blockedNames: { ...settings.blockedNames, [agent]: nickname },
+    });
     this.patch({
       online: online.filter((p) => p.agent !== agent),
       requests: requests.filter((r) => r.from !== agent),
       invites: invites.filter((i) => i.author !== agent),
       sentInvites: sentInvites.filter((i) => i.to !== agent),
     });
+  }
+
+  /** To a blocked player it looks as if I went offline. */
+  private async leaveSightOf(agent: AgentPubKeyB64) {
+    await this.friends.remove(agent);
+    if (this.connection && this.visible) await this.send({ type: 'bye' }, [agent]);
+  }
+
+  unblock(agent: AgentPubKeyB64) {
+    const { blocked, blockedNames } = this.now.settings;
+    const { [agent]: _, ...names } = blockedNames;
+    this.saveSettings({ blocked: blocked.filter((b) => b !== agent), blockedNames: names });
   }
 
   /** Asks a player to be friends, or agrees if they asked me. */
@@ -396,10 +414,6 @@ export class LobbyStore {
       invites: invites.filter((i) => open(i) || asked[i.hash] === 'joining'),
       sentInvites: sentInvites.filter((i) => open(i.advert)),
     });
-  }
-
-  unblockAll() {
-    this.saveSettings({ blocked: [] });
   }
 
   async advertise(advert: NewAdvert) {

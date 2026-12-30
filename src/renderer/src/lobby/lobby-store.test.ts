@@ -279,12 +279,29 @@ describe('LobbyStore', () => {
   it('hears nothing more from a blocked player', async () => {
     const { rowan, freya } = await rowanAndFreya();
     await rowan.store.advertise(salvo);
-    rowan.store.block('freya');
+    rowan.store.block('freya', 'Freya');
+    await settle();
+    expect(freya.state().online).toEqual([]);
     await settle(20_000);
     expect(rowan.state().online).toEqual([]);
+    expect(freya.state().online).toEqual([]);
     await freya.store.ask(freya.state().adverts[0]);
     await settle();
     expect(rowan.deps.onRequest).not.toHaveBeenCalled();
+  });
+
+  it('remembers the name of a blocked player, and sees them again once unblocked', async () => {
+    const { rowan, freya } = await rowanAndFreya();
+    rowan.store.block('freya', 'Freya');
+    expect(rowan.state().settings).toMatchObject({
+      blocked: ['freya'],
+      blockedNames: { freya: 'Freya' },
+    });
+    rowan.store.unblock('freya');
+    expect(rowan.state().settings).toMatchObject({ blocked: [], blockedNames: {} });
+    await settle(20_000);
+    expect(rowan.state().online).toMatchObject([{ nickname: 'Freya' }]);
+    expect(freya.state().online).toMatchObject([{ nickname: 'Rowan' }]);
   });
 
   it('tells me about new adverts for the games that I would play', async () => {
@@ -422,7 +439,7 @@ describe('LobbyStore', () => {
       await freya.store.goOnline('Freya the bold');
       await settle();
       expect(listOf(rowan)).toEqual([friend('Freya the bold')]);
-      rowan.store.block(FREYA);
+      rowan.store.block(FREYA, 'Freya');
       await settle();
       expect(listOf(rowan)).toEqual([]);
       expect(listOf(freya)).toEqual([]);

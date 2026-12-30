@@ -168,6 +168,7 @@ export class GroupStore {
   private _ignoredApplets: Writable<AppletId[]> = writable([]);
 
   private _hiddenAgents: Writable<AgentPubKeyB64[]> = writable([]);
+  private _hiddenAgentsUnsub: (() => void) | undefined;
 
   /**
    * Ephemeral (in-memory) tracking of unread group notifications.
@@ -388,6 +389,10 @@ export class GroupStore {
       this.mossStore.persistedStore.hiddenAgents.value(encodeHashToBase64(groupDnaHash)),
     );
 
+    this._hiddenAgentsUnsub = this.hiddenAgents().subscribe((hidden) =>
+      this.dropHiddenAgents(hidden),
+    );
+
     // Note: Old agent fetching via getAgentsWithProfile removed
     // Now using agentInfo polling instead for faster and more accurate agent discovery
 
@@ -466,6 +471,7 @@ export class GroupStore {
     );
     this._cleanedUp = true;
     this.foyerStore?.cleanup();
+    this._hiddenAgentsUnsub?.();
     this._pingSender.stop();
     if (this._pingIntervalHandle) {
       this._pingIntervalHandle.cancel();
@@ -508,38 +514,26 @@ export class GroupStore {
   }
 
   hiddenAgents(): Readable<AgentPubKeyB64[]> {
-    return derived(this._hiddenAgents, (a) => a);
+    return derived([this._hiddenAgents, this.mossStore.safety.state], ([hidden, safety]) => [
+      ...new Set([...hidden, ...safety.blockedMembers.map((b) => b.agent)]),
+    ]);
   }
 
-  hideAgent(agent: AgentPubKey) {
-    const agentB64 = encodeHashToBase64(agent);
-    if (this.isAgentHidden(agentB64)) return;
-
-    const groupDnaHashB64 = encodeHashToBase64(this.groupDnaHash);
-    const hiddenAgents = [
-      ...this.mossStore.persistedStore.hiddenAgents.value(groupDnaHashB64),
-      agentB64,
-    ];
-    this.mossStore.persistedStore.hiddenAgents.set(hiddenAgents, groupDnaHashB64);
-    this._hiddenAgents.set(hiddenAgents);
-
-    // Remove from peer statuses so online count updates immediately
-    this._peerStatuses.update((statuses) => {
-      if (!statuses || !(agentB64 in statuses)) return statuses;
-      const newStatuses = { ...statuses };
-      delete newStatuses[agentB64];
-      return newStatuses;
-    });
-
-    // Remove from known agents so we stop pinging immediately
-    this._knownAgents.update((known) => {
-      if (!known.has(agentB64)) return known;
-      const newKnown = new Set(known);
-      newKnown.delete(agentB64);
-      return newKnown;
-    });
+  /** Whoever is hidden here counts as offline, and gets no more pings from me. */
+  private dropHiddenAgents(hidden: AgentPubKeyB64[]) {
+    this._peerStatuses.update((statuses) =>
+      statuses && hidden.some((agent) => agent in statuses)
+        ? Object.fromEntries(Object.entries(statuses).filter(([agent]) => !hidden.includes(agent)))
+        : statuses,
+    );
+    this._knownAgents.update((known) =>
+      hidden.some((agent) => known.has(agent))
+        ? new Set([...known].filter((agent) => !hidden.includes(agent)))
+        : known,
+    );
   }
 
+  /** Shows a member again, whether they were hidden in this group or blocked in all. */
   unhideAgent(agent: AgentPubKey) {
     const groupDnaHashB64 = encodeHashToBase64(this.groupDnaHash);
     const agentB64 = encodeHashToBase64(agent);
@@ -547,10 +541,13 @@ export class GroupStore {
     hiddenAgents = hiddenAgents.filter((a) => a !== agentB64);
     this.mossStore.persistedStore.hiddenAgents.set(hiddenAgents, groupDnaHashB64);
     this._hiddenAgents.set(hiddenAgents);
+    this.mossStore.safety.unblockMember(agentB64);
   }
 
   isAgentHidden(agentB64: AgentPubKeyB64): boolean {
-    return get(this._hiddenAgents).includes(agentB64);
+    return (
+      get(this._hiddenAgents).includes(agentB64) || this.mossStore.safety.isMemberBlocked(agentB64)
+    );
   }
 
   async assetSignalHandler(signal: SignalPayloadAssets, sendRemote: boolean): Promise<void> {

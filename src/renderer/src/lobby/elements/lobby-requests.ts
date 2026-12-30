@@ -33,6 +33,12 @@ export class LobbyRequests extends LitElement {
     () => [this._mossStore],
   );
 
+  private _mask = new StoreSubscriber(
+    this,
+    () => this._mossStore.safety.mask,
+    () => [this._mossStore],
+  );
+
   private gameTitle(hash: string): string {
     const advert = findAdvert(this._lobby.value, hash);
     return (advert && this._games.value[advert.game]?.toolInfoAndVersions.title) ?? '';
@@ -55,7 +61,7 @@ export class LobbyRequests extends LitElement {
     return html`
       <div class="hub-card request" role="alert">
         <span class="text">
-          <strong>${request.nickname}</strong>
+          <strong>${this._mask.value(request.nickname)}</strong>
           ${msg(str`wants to play ${this.gameTitle(request.advert)}`)}
         </span>
         <button class="hub-outline-button" @click=${() => this.run(() => lobby.decline(request))}>
@@ -77,7 +83,7 @@ export class LobbyRequests extends LitElement {
     return html`
       <div class="hub-card request" role="alert">
         <span class="text">
-          <strong>${request.nickname}</strong>
+          <strong>${this._mask.value(request.nickname)}</strong>
           ${msg('wants to be friends')}
           <span class="game-card-note"
             >${request.claim ? msg('From one of your parties') : msg('From the lobby')}</span
@@ -106,7 +112,7 @@ export class LobbyRequests extends LitElement {
     return html`
       <div class="hub-card request" role="alert">
         <span class="text">
-          <strong>${invite.nickname}</strong>
+          <strong>${this._mask.value(invite.nickname)}</strong>
           ${msg(str`invites you to ${this.gameTitle(invite.hash)}`)}
           ${status === 'failed'
             ? html`<span class="game-card-note"
