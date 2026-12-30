@@ -33,3 +33,21 @@ Otherwise check that the licence allows it, host the file here as above, and kee
 the way to build the file next to it. See [ping2pong](ping2pong/README.md).
 
 Then try it with two players: `yarn workspace tests test:e2e:slow -g "ready-made"` runs the ones we have.
+
+## Add matches to the match history
+
+A game that calls `reportMatch` of the Weave API when a match ends gets a rating, and its matches
+count for the player's history and achievements:
+
+```ts
+client.reportMatch?.({
+  matchId: encodeHashToBase64(matchHash),
+  players: [
+    { agent: winner, place: 1 },
+    { agent: loser, place: 2 },
+  ],
+});
+```
+
+The game of every player has to report the same `matchId` and places. The match counts once they
+all agree. Game Hub only takes reports from games in this store, in a version listed here.

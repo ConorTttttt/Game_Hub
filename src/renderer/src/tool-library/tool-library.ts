@@ -26,6 +26,7 @@ import '../hub/quick-jump.js';
 import { sortFriends } from '../lobby/lobby-view.js';
 import '../lobby/elements/find-players.js';
 import '../lobby/elements/friends-list.js';
+import '../matches/elements/match-history.js';
 import {
   mdiAccountHeartOutline,
   mdiAccountSearchOutline,
@@ -33,6 +34,7 @@ import {
   mdiCompassOutline,
   mdiFormatListBulleted,
   mdiPaletteOutline,
+  mdiTrophyOutline,
 } from '@mdi/js';
 import { notifyError, wrapPathInSvg } from '@holochain-open-dev/elements';
 import './elements/curation-list-manager.js';
@@ -55,6 +57,7 @@ enum ToolLibraryView {
   Main,
   Players,
   Friends,
+  Matches,
   Installed,
   Themes,
 }
@@ -344,6 +347,8 @@ export class ToolLibrary extends LitElement {
         return html`<find-players></find-players>`;
       case ToolLibraryView.Friends:
         return html`<friends-list></friends-list>`;
+      case ToolLibraryView.Matches:
+        return html`<match-history></match-history>`;
       case ToolLibraryView.Themes:
         return html`<moss-library-themes></moss-library-themes>`;
     }
@@ -359,6 +364,8 @@ export class ToolLibrary extends LitElement {
         return msg('Find players');
       case ToolLibraryView.Friends:
         return msg('Friends');
+      case ToolLibraryView.Matches:
+        return msg('Matches');
       case ToolLibraryView.Themes:
         return msg('Themes');
     }
@@ -441,6 +448,7 @@ export class ToolLibrary extends LitElement {
             mdiAccountHeartOutline,
             this.onlineFriends(),
           )}
+          ${this.renderNavItem(ToolLibraryView.Matches, msg('Matches'), mdiTrophyOutline)}
           <div class="hub-section-title">${msg('Manage')}</div>
           ${this.renderNavItem(ToolLibraryView.Themes, msg('Themes'), mdiPaletteOutline)}
           <button class="hub-nav-item" @click=${() => this._curationListDialog.show()}>

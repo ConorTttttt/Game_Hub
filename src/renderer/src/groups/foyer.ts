@@ -28,6 +28,7 @@ import { FoyerHistory } from './foyer-history';
 import { UnconfirmedMessages } from './foyer-unconfirmed';
 import { mentions } from './elements/foyer-mentions';
 import { FRIEND_STREAM } from '../lobby/messages';
+import { MATCH_STREAM } from '../matches/match-statement';
 import { VOICE_STREAM } from '../voice/voice-signal';
 
 export const time = readable(Date.now(), function start(set) {
@@ -293,6 +294,16 @@ export class FoyerStore {
           if (this.groupStore.isAgentHidden(member)) return;
           // @ts-ignore
           this.groupStore.mossStore.lobby.receiveInParty(member, signal.content);
+          return;
+        }
+        if (streamId === MATCH_STREAM) {
+          const member = encodeHashToBase64(from);
+          if (this.groupStore.isAgentHidden(member)) return;
+          const group = encodeHashToBase64(this.groupStore.groupDnaHash);
+          this.groupStore.mossStore.matches
+            // @ts-ignore
+            .receive(group, this.myPubKeyB64, member, signal.content)
+            .catch((e) => console.warn('[matches] Receiving a result failed', e));
           return;
         }
         // @ts-ignore

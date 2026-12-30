@@ -172,6 +172,12 @@ contextBridge.exposeInMainWorld('electronAPI', {
     ipcRenderer.invoke('join-group', networkSeed, progenitor),
   joinLobby: () => ipcRenderer.invoke('join-lobby'),
   leaveLobby: () => ipcRenderer.invoke('leave-lobby'),
+  loadMatches: () => ipcRenderer.invoke('load-matches'),
+  saveMatches: (history: string) => ipcRenderer.invoke('save-matches', history),
+  matchPublicKey: () => ipcRenderer.invoke('match-public-key'),
+  signMatch: (text: string) => ipcRenderer.invoke('sign-match', text),
+  verifyMatch: (text: string, signature: string, publicKey: string) =>
+    ipcRenderer.invoke('verify-match', text, signature, publicKey),
   installGroupHapp: (useProgenitor: boolean, customGroupSeed: string | undefined = undefined) =>
     ipcRenderer.invoke('install-group-happ', useProgenitor, customGroupSeed),
   silentExportGroupsData: () => ipcRenderer.invoke('silent-export-groups-data'),

@@ -35,6 +35,7 @@ import {
   Hrl,
   WAL,
   FrameNotification,
+  MatchResult,
   RenderView,
   RenderInfo,
   RenderLocation,
@@ -374,6 +375,12 @@ const weaveApi: WeaveServices = {
     postMessage({
       type: 'notify-frame',
       notifications,
+    }),
+
+  reportMatch: (result: MatchResult) =>
+    postMessage({
+      type: 'report-match',
+      result,
     }),
 
   userSelectScreen: () =>

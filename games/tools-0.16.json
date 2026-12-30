@@ -16,8 +16,22 @@
       "subtitle": "A naval battle for two players. Hide your fleet, take turns to fire, and check afterwards that nobody cheated.",
       "description": "## Overview\n\nSalvo is a naval battle for two players. Invite someone from your party, place five ships on a 10×10 grid, and take turns to fire. The first to sink the other fleet wins.\n\n## Features\n\n- Your ship layout stays on your computer until the game ends. Only a fingerprint of it is shared, so nobody can move a ship.\n- After the game both fleets are revealed and every answer is checked.\n- Optional time limit for each turn.\n\n## Good to know\n\nThis is an alpha. Both players need Game Hub open for a move to arrive.",
       "icon": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/salvo/cover.jpg",
-      "tags": ["Strategy", "Turn-based"],
+      "tags": [
+        "Strategy",
+        "Turn-based"
+      ],
       "versions": [
+        {
+          "version": "1.0.0-alpha.3",
+          "url": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/salvo/salvo-1.0.0-alpha.3.webhapp",
+          "hashes": {
+            "webhappSha256": "0ba9067751795eadbb9219b674660609197396620c2928558a4331bf09970705",
+            "happSha256": "e1c308774ed1eaabafef816db273eb803c85c778765c20dca1157b91ae17d4d4",
+            "uiSha256": "4b419ea60c90ecc85b17a5c5eb811e2af943a3ec3440408d25efc26135a8d7e4"
+          },
+          "changelog": "Finished matches are added to the match history of Game Hub.",
+          "releasedAt": 1798593499684
+        },
         {
           "version": "1.0.0-alpha.2",
           "url": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/salvo/salvo-1.0.0-alpha.2.webhapp",
@@ -38,8 +52,22 @@
       "subtitle": "Arcade Pong for two players, live over your party's own network. First to 10 points wins.",
       "description": "## Overview\n\nPing2Pong is the classic arcade game for two players. Invite someone from your party, or press Play Random to meet whoever is waiting. The first to reach 10 points wins.\n\n## Features\n\n- Live play between the two players, with no game server\n- A leaderboard for your party\n- A chat beside the lobby\n- Play with the arrow keys, W and S, or by dragging your paddle\n\n## Good to know\n\nThe ball runs on the computer of the player who sent the invitation, so a slow connection is felt most by the other player.\n\nMade by [cassieopeanuts](https://github.com/cassieopeanuts/ping2pong) and shared under the MIT licence. Game Hub adds the connection to your party and uses the name that you have there.",
       "icon": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/ping2pong/cover.jpg",
-      "tags": ["Action", "Real-time"],
+      "tags": [
+        "Action",
+        "Real-time"
+      ],
       "versions": [
+        {
+          "version": "0.1.1",
+          "url": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/ping2pong/ping2pong-0.1.1.webhapp",
+          "hashes": {
+            "webhappSha256": "58c4321a13496025337479649fe8bc18f6a22fc38de857e3e134bcd7e6d8bb9f",
+            "happSha256": "f1c3a44b2c2ebdd0073c3fd3a27719e799c9d33aa5d35f4c70192ac151c8c32b",
+            "uiSha256": "9154e2dd3f0d9d3aac80eea4627cbdd0c0fa07aa994d342864b07ff8ba30c435"
+          },
+          "changelog": "Finished matches are added to the match history of Game Hub.",
+          "releasedAt": 1798593500082
+        },
         {
           "version": "0.1.0",
           "url": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/ping2pong/ping2pong-0.1.0.webhapp",

@@ -37,6 +37,24 @@ describe('AppletToParentRequest schema: service-call', () => {
   });
 });
 
+describe('AppletToParentRequest schema: report-match', () => {
+  const player = (place: number) => ({ agent: new Uint8Array(39), place });
+  const accepts = (result: unknown) =>
+    Value.Check(AppletToParentRequest, { type: 'report-match', result });
+
+  it('takes a result with or without a start', () => {
+    const result = { matchId: 'm', players: [player(1), player(2)] };
+    expect(accepts(result)).toBe(true);
+    expect(accepts({ ...result, startedAt: 1000 })).toBe(true);
+  });
+
+  it('refuses a match without an opponent, an id or a proper place', () => {
+    expect(accepts({ matchId: 'm', players: [player(1)] })).toBe(false);
+    expect(accepts({ matchId: '', players: [player(1), player(2)] })).toBe(false);
+    expect(accepts({ matchId: 'm', players: [player(0), player(2)] })).toBe(false);
+  });
+});
+
 describe('AppletToParentRequest schema: user-select-screen-area', () => {
   it('accepts the bare request', () => {
     expect(Value.Check(AppletToParentRequest, { type: 'user-select-screen-area' })).toBe(true);

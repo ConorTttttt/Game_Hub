@@ -8,7 +8,8 @@ Moss, so the file here is built from commit `43f48be` with `game-hub.patch`. The
 - lets invitations and moves reach the other player (`signals.rs`);
 - waits for a match that is still on its way to the other computer;
 - ends a match that was cut off, so that its players can start a new one;
-- keeps the leaderboard up to date while it is open.
+- keeps the leaderboard up to date while it is open;
+- reports finished matches to the match history of Game Hub (since 0.1.1).
 
 ## Build
 

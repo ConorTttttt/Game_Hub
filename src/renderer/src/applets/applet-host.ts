@@ -41,6 +41,7 @@ import { isGroupScopedService } from '../services/group-scoped.js';
 import { serviceBridge } from '../services/singletons.js';
 import { servicesState } from '../services/services-state.js';
 import { MossStore } from '../moss-store.js';
+import { reportMatch } from '../matches/create-match-store.js';
 // import { AppletNotificationSettings } from './types.js';
 import {
   AppletHash,
@@ -558,6 +559,12 @@ export async function handleAppletIframeMessage(
 
           return openViews.openAsset(message.request.wal, message.request.mode);
       }
+    case 'report-match': {
+      if (source.type === 'cross-group') {
+        throw new Error('Matches can only be reported from a party.');
+      }
+      return reportMatch(mossStore, source.appletHash, message.result);
+    }
     case 'user-select-screen':
       return selectScreenOrWindow();
     case 'user-select-screen-area':

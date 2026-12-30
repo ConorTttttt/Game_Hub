@@ -24,6 +24,7 @@ import {
   Hrl,
   WeaveLocation,
   FrameNotification,
+  MatchResult,
   RecordInfo,
   PeerStatusUpdate,
   UnsubscribeFunction,
@@ -481,6 +482,19 @@ export interface WeaveServices {
    */
   notifyFrame: (notifications: Array<FrameNotification>) => Promise<any>;
   /**
+   * Tells the host how a match ended, for the match history, rating and achievements of
+   * the player. The game of every player has to report the match, because it only counts
+   * once all of them report the same result.
+   *
+   * Reporting the same result again changes nothing, so a game can also report matches
+   * that ended while it was closed. Reporting another result replaces the first. Leave
+   * out matches that were called off. Rejects when the result is not valid, or when the
+   * host does not know the game from its store.
+   *
+   * Absent on hosts without the feature: call it as `client.reportMatch?.(...)`.
+   */
+  reportMatch?: (result: MatchResult) => Promise<void>;
+  /**
    * Let's the user select a Screen or Window and returns the selected id. Useful
    * for screen sharing applications.
    */
@@ -587,8 +601,8 @@ export class WeaveClient implements WeaveServices {
 
   /**
    * A client carrying the optional features this host offers. `captureAudioSources`,
-   * `userSelectScreenArea` and `setShownApplets` are only present when the host exposes them, so Tools feature-detect it on the
-   * client rather than on the host object.
+   * `userSelectScreenArea`, `setShownApplets` and `reportMatch` are only present when the
+   * host exposes them, so Tools feature-detect them on the client rather than on the host object.
    */
   private static fromHost(): WeaveClient {
     const client = new WeaveClient();
@@ -596,6 +610,8 @@ export class WeaveClient implements WeaveServices {
     if (hostCapture) client.captureAudioSources = (opts) => hostCapture(opts);
     const hostSelectArea = window.__WEAVE_API__?.userSelectScreenArea;
     if (hostSelectArea) client.userSelectScreenArea = () => hostSelectArea();
+    const hostReportMatch = window.__WEAVE_API__?.reportMatch;
+    if (hostReportMatch) client.reportMatch = (result) => hostReportMatch(result);
     const hostSetShown = window.__WEAVE_API__?.setShownApplets;
     if (hostSetShown) client.setShownApplets = (appletHashes) => hostSetShown(appletHashes);
     return client;
@@ -732,6 +748,8 @@ export class WeaveClient implements WeaveServices {
 
   /** Present only when the host offers selecting a portion of a screen. */
   userSelectScreenArea?: () => Promise<ScreenSelection>;
+
+  reportMatch?: (result: MatchResult) => Promise<void>;
 
   /** Present only when the host offers audio-source capture; a refusal at request time is an `AudioSourceUnavailableError`. */
   captureAudioSources?: (opts?: CaptureAudioSourcesOptions) => Promise<AudioSourceCapture | null>;

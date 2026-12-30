@@ -93,6 +93,7 @@ import { WeEmitter } from './weEmitter';
 import { HolochainManager } from './holochainManager';
 import { setupLogs } from './logs';
 import { joinLobby, leaveLobby } from './lobby';
+import { MatchFiles } from './match-files';
 import { DEFAULT_APPS_DIRECTORY, ICONS_DIRECTORY } from './paths';
 import {
   breakingVersion,
@@ -2794,6 +2795,14 @@ if (!RUNNING_WITH_COMMAND) {
       joinLobby(HOLOCHAIN_MANAGER!.adminWebsocket, path.join(DEFAULT_APPS_DIRECTORY, 'lobby.happ')),
     );
     ipcMain.handle('leave-lobby', () => leaveLobby(HOLOCHAIN_MANAGER!.adminWebsocket));
+    const matchFiles = new MatchFiles(WE_FILE_SYSTEM.profileDataDir);
+    ipcMain.handle('load-matches', () => matchFiles.load());
+    ipcMain.handle('save-matches', (_e, history: string) => matchFiles.save(history));
+    ipcMain.handle('match-public-key', () => matchFiles.publicKey());
+    ipcMain.handle('sign-match', (_e, text: string) => matchFiles.sign(text));
+    ipcMain.handle('verify-match', (_e, text: string, signature: string, publicKey: string) =>
+      MatchFiles.verify(text, signature, publicKey),
+    );
     const toolAssetDirs = (): ToolAssetDirs => ({
       happsDir: WE_FILE_SYSTEM.happsDir,
       uisDir: WE_FILE_SYSTEM.uisDir,

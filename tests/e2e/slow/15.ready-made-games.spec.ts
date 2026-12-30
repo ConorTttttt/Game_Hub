@@ -1,4 +1,5 @@
 import { test, expect } from '../fixtures/moss';
+import { openMatches } from '../helpers/matches';
 import { NETWORK_TIMEOUT, withPartyOfTwo } from '../helpers/party';
 
 // why: these games come from other makers. Each test checks what the store promises:
@@ -55,6 +56,16 @@ test('two party members play Ping2Pong to the end', async ({ bootstrapSrv }, tes
         timeout: NETWORK_TIMEOUT,
       });
       await shot(B, 'pong-4-leaderboard');
+    });
+
+    await test.step('the match is confirmed in the history of both', async () => {
+      for (const page of [A, B]) {
+        const matches = await openMatches(page);
+        await expect(matches.locator('.match')).toHaveCount(1, { timeout: NETWORK_TIMEOUT });
+        await expect(matches.locator('.rating')).toContainText('Ping2Pong', {
+          timeout: NETWORK_TIMEOUT,
+        });
+      }
     });
   });
 });

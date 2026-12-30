@@ -311,6 +311,26 @@ export const AppletToParentRequest = Type.Union([
   ),
   Type.Object(
     {
+      type: Type.Literal('report-match'),
+      result: Type.Object(
+        {
+          matchId: Type.String({ minLength: 1, maxLength: 100 }),
+          players: Type.Array(
+            Type.Object(
+              { agent: AgentPubKey, place: Type.Integer({ minimum: 1, maximum: 16 }) },
+              { additionalProperties: false },
+            ),
+            { minItems: 2, maxItems: 16 },
+          ),
+          startedAt: Type.Optional(Type.Number({ minimum: 0 })),
+        },
+        { additionalProperties: false },
+      ),
+    },
+    { additionalProperties: false },
+  ),
+  Type.Object(
+    {
       type: Type.Literal('user-select-screen'),
     },
     { additionalProperties: false },

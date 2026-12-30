@@ -362,6 +362,22 @@ export type ZomeCallLogInfo = {
   durationMs: number;
 };
 
+/** How a match ended, as a game reports it with `reportMatch`. */
+export type MatchResult = {
+  /**
+   * Names the match. The game of each player has to report the same id, for example the
+   * hash of the match in base64. At most 100 characters.
+   */
+  matchId: string;
+  /**
+   * All players of the match, 2 to 16. 1 is the best place, and players with the same
+   * place are level: in a draw everybody has place 1.
+   */
+  players: { agent: AgentPubKey; place: number }[];
+  /** When the match started, in milliseconds since 1970. Without it, the time of the report. */
+  startedAt?: number;
+};
+
 export type AppletToParentRequest =
   | {
       type: 'ready';
@@ -426,6 +442,10 @@ export type AppletToParentRequest =
     }
   | {
       type: 'applet-participants';
+    }
+  | {
+      type: 'report-match';
+      result: MatchResult;
     }
   | {
       type: 'user-select-screen';
