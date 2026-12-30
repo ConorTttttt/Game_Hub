@@ -6,7 +6,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
+    "build:try": "tsc --noEmit && vite build --mode try",
+    "pack": "./pack.sh",
     "test": "vitest run"
   },
   "devDependencies": {
@@ -15,5 +18,9 @@
     "vite": "^6.4.0",
     "vite-plugin-singlefile": "^2.0.3",
     "vitest": "^3.2.0"
+  },
+  "dependencies": {
+    "@game-hub/peerkit": "file:../peerkit",
+    "@theweave/api": "0.7.0-rc.11"
   }
 }

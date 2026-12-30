@@ -237,7 +237,8 @@ export class Game {
   private receive(from: PlayerId, m: Message): void {
     const isNew = from !== this.me && !this.isPresent(from);
     if (from !== this.me) {
-      const name = m.t === 'here' ? m.name : (this.seen.get(from)?.name ?? this.peerName(from));
+      const claimed = m.t === 'here' ? m.name : (this.seen.get(from)?.name ?? '');
+      const name = this.link.peers().find((p) => p.id === from)?.name || claimed;
       this.seen.set(from, { at: this.now(), name: cleanName(name) });
     }
     if (isNew) {
@@ -306,10 +307,6 @@ export class Game {
         if (this.isDrawer && m.from < this.inkSent)
           this.sendInk([from], m.from, this.drawing.ops.slice(m.from, this.inkSent));
     }
-  }
-
-  private peerName(id: PlayerId): string {
-    return this.link.peers().find((p) => p.id === id)?.name ?? 'Player';
   }
 
   private isDrawing(id: PlayerId, turn: number | undefined): boolean {

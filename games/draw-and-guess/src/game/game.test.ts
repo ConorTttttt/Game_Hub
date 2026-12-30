@@ -46,7 +46,7 @@ class World {
   }
 
   run(ms: number): void {
-    for (const end = this.time + ms; this.time < end;) {
+    for (const end = this.time + ms; this.time < end; ) {
       this.time += 10;
       const due = this.queue.filter((m) => m.at <= this.time).sort((a, b) => a.at - b.at);
       this.queue = this.queue.filter((m) => m.at > this.time);

@@ -2,14 +2,19 @@
 
 One player gets the name of an object and draws it. The others type guesses against the clock.
 
-It is not in the store yet, because the part that connects it to a party is missing (see below).
+It runs over [Peerkit](../peerkit/README.md), between the players of a party who have it open.
 
 ```bash
+(cd ../peerkit && npm install --ignore-scripts && npm run build)
 npm install
-npm run dev     # try it: two players in one page
-npm test        # the rules, with lost messages and players who leave
-npm run build   # the same page as one file, dist/index.html
+npm run dev        # try it alone: two players in one page
+npm test           # the rules, with lost messages and players who leave
+npm run build:try  # that page as one file, dist-try/try.html
+npm run pack       # draw-and-guess.webhapp, for the store (see games/README.md)
 ```
+
+`yarn workspace tests test:e2e:slow -g "Draw and Guess"` plays a match between two hubs with the
+version that is in the store list.
 
 ## Rules
 
@@ -23,8 +28,9 @@ npm run build   # the same page as one file, dist/index.html
 
 - `src/game` holds the words, rules, score and drawing. It uses neither the page nor a network.
 - `src/ui` shows it: `mount(element, game)`.
-- `src/game/link.ts` is all that the game needs from a network. Connecting the game to a party
-  means writing one `Link`, for Peerkit or for Holochain signals. `fake-network.ts` is an example.
+- `src/game/link.ts` is all that the game needs from a network. `src/party.ts` provides it with
+  Peerkit, and `fake-network.ts` within one page.
+- `happ` is an empty Holochain app, because a game file needs one. Nothing is stored in it.
 
 One player, the host, keeps the time and the score, and sends the whole state after each change. If
 the host leaves, the next player goes on from there. Steps of a drawing are numbered, and a player

@@ -3,6 +3,7 @@ export type PlayerId = string;
 
 export interface Peer {
   id: PlayerId;
+  /** Empty while the network does not know it. */
   name: string;
 }
 

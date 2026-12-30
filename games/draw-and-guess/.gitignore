@@ -1,2 +1,7 @@
 node_modules
 dist
+dist-try
+dist.zip
+*.dna
+*.happ
+/draw-and-guess.webhapp

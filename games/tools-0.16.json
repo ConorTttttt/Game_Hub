@@ -52,6 +52,28 @@
           "releasedAt": 1798590366952
         }
       ]
+    },
+    {
+      "id": "draw-and-guess",
+      "versionBranch": "0.1",
+      "title": "Draw and Guess",
+      "subtitle": "One player draws an object while everyone else races to guess what it is.",
+      "description": "## Overview\n\nOne player picks one of three words and draws it. Everyone else sees only the number of letters and types guesses against the clock. The faster you guess, the more points you get, and then the next player draws.\n\n## Features\n\n- For two or more players in a party\n- Choose the number of rounds and the time to draw\n- Join at any moment, even in the middle of a match\n- The drawer earns points too when the others guess the word\n\n## Good to know\n\nThis is an early version, and the words are in English. Scores are not kept after you close the game.",
+      "icon": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/draw-and-guess/cover.jpg",
+      "tags": ["Party", "Real-time"],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "url": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/draw-and-guess/draw-and-guess-0.1.0.webhapp",
+          "hashes": {
+            "webhappSha256": "959075001a2184b6e954619814422c7889b04ab309a9f71dfcaa2cbc4c372191",
+            "happSha256": "2efaf230ed69598efebde74dbbea1828700bf194f030a28558a29cf303f11734",
+            "uiSha256": "632b0d1e9e7bcb654368616b7f0497be7b9c2526586697b52901f11b46d0e5b7"
+          },
+          "changelog": "First version.",
+          "releasedAt": 1798599288728
+        }
+      ]
     }
   ]
 }
