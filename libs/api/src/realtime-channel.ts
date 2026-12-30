@@ -96,7 +96,8 @@ export class RealtimeChannel {
         this.listeners.state.forEach((l) => l(event.state, event.reason ?? undefined));
         return;
       case 'stats': {
-        const { event: _tag, ...stats } = event;
+        const { rttMs, path, packetsSent, packetsLost } = event;
+        const stats = { rttMs, path, packetsSent, packetsLost };
         this.latestStats = stats;
         this.listeners.stats.forEach((l) => l(stats));
         return;

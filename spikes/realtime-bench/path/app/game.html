@@ -1,0 +1,13 @@
+<script src="run.js"></script><script>
+const out=(name,r)=>parent.postMessage({t:'result',name,r},'*');
+async function rtc(secs){ const a=new RTCPeerConnection(),b=new RTCPeerConnection(); a.onicecandidate=e=>e.candidate&&b.addIceCandidate(e.candidate); b.onicecandidate=e=>e.candidate&&a.addIceCandidate(e.candidate);
+ b.ondatachannel=e=>{e.channel.binaryType='arraybuffer';e.channel.onmessage=m=>e.channel.send(m.data)}; const c=a.createDataChannel('s',{ordered:false,maxRetransmits:0}); c.binaryType='arraybuffer';
+ const o=await a.createOffer(); await a.setLocalDescription(o); await b.setRemoteDescription(o); const n=await b.createAnswer(); await b.setLocalDescription(n); await a.setRemoteDescription(n); await new Promise(r=>c.onopen=r);
+ return measure(u=>c.send(u),cb=>c.onmessage=e=>cb(new Uint8Array(e.data)),secs);}
+addEventListener('message',async e=>{const d=e.data; if(d?.t!=='port')return; const port=e.ports[0];
+ if(d.kind==='page')out(d.name,await overPort(port,d.secs));
+ else if(d.kind==='worker'){const w=new Worker('worker.js');w.onmessage=m=>out(d.name,m.data);w.postMessage(d,[port]);}
+ else if(d.kind==='ws'){const s=new WebSocket('ws://127.0.0.1:'+d.port);s.binaryType='arraybuffer';await new Promise(r=>s.onopen=r);out(d.name,await measure(u=>s.send(u),cb=>s.onmessage=e=>cb(new Uint8Array(e.data)),d.secs));}
+ else if(d.kind==='rtc')out(d.name,await rtc(d.secs));
+}); parent.postMessage({t:'ready'},'*');
+</script>
