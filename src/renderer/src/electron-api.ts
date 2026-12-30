@@ -318,6 +318,13 @@ declare global {
       /** Starts the public lobby, under a key that nothing else uses, and returns its app id. */
       joinLobby: () => Promise<InstalledAppId>;
       leaveLobby: () => Promise<void>;
+      /** The match history as JSON. Undefined before the first match. */
+      loadMatches: () => Promise<string | undefined>;
+      saveMatches: (history: string) => Promise<void>;
+      /** The key that signs my match results, and nothing else. */
+      matchPublicKey: () => Promise<string>;
+      signMatch: (text: string) => Promise<string>;
+      verifyMatch: (text: string, signature: string, publicKey: string) => Promise<boolean>;
       silentExportGroupsData: () => Promise<void>;
       exportGroupsData: () => Promise<void>;
       importGroupsData: (curationUrls: string[]) => Promise<GroupImportResult>;

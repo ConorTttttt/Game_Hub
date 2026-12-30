@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { WeaveClient } from './api';
-import type { ScreenSelection } from './types';
+import type { MatchResult, ScreenSelection } from './types';
 
 function fakeWindow(weaveApi: Record<string, unknown>) {
   vi.stubGlobal('window', {
@@ -29,6 +29,18 @@ describe('WeaveClient optional host features', () => {
     const client = await WeaveClient.connect();
     await expect(client.userSelectScreenArea!()).resolves.toEqual(selection);
     expect(hostSelect).toHaveBeenCalledOnce();
+  });
+
+  it('reports matches only to a host that takes them', async () => {
+    fakeWindow({});
+    expect((await WeaveClient.connect()).reportMatch).toBeUndefined();
+    const hostReport = vi.fn(async (_result: MatchResult) => {});
+    fakeWindow({ reportMatch: hostReport });
+    const result = { matchId: 'm', players: [{ agent: new Uint8Array(39), place: 1 }] };
+    await (
+      await WeaveClient.connect()
+    ).reportMatch!(result);
+    expect(hostReport).toHaveBeenCalledWith(result);
   });
 
   it('has no setShownApplets when the host does not offer it', async () => {

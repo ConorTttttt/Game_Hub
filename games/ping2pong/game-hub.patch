@@ -1146,10 +1146,29 @@ index ac2cb78..ee767b3 100644
        } else if (myWaitingGame) {
          statusMessage = "Already waiting for an opponent in your game.";
 diff --git a/ui/src/ping_2_pong/game/PongGame.svelte b/ui/src/ping_2_pong/game/PongGame.svelte
-index b4b8cdb..fea6319 100644
+index b4b8cdb..4794d50 100644
 --- a/ui/src/ping_2_pong/game/PongGame.svelte
 +++ b/ui/src/ping_2_pong/game/PongGame.svelte
-@@ -338,6 +338,15 @@
+@@ -7,10 +7,18 @@
+   import type { Game, Score } from "../ping_2_pong/types";
+   import { getOrFetchProfile, type DisplayProfile } from "../../stores/profilesStore";
+   import { HOLOCHAIN_ROLE_NAME, HOLOCHAIN_ZOME_NAME } from "../../holochainConfig";
++  import { reportResult } from "../../weave";
+   import { playPaddleHit, playWallBounce, playPointScored, playGameOver } from "../../utils/audio";
+ 
+   const dispatch = createEventDispatcher();
+ 
++  /** Both players report, because the match only counts once their results agree. */
++  function reportWinner() {
++    if (!winner || !liveGame?.player_2) return;
++    const firstWon = encodeHashToBase64(winner) === encodeHashToBase64(liveGame.player_1);
++    void reportResult(gameId, winner, firstWon ? liveGame.player_2 : liveGame.player_1);
++  }
++
+   export let gameId: ActionHash;
+   export let playerKey: AgentPubKey;
+ 
+@@ -338,6 +346,15 @@
  
    let lastSentPaddleY: number | null = null;
  
@@ -1165,7 +1184,7 @@ index b4b8cdb..fea6319 100644
    function updatePaddleInput() {
      if (gameOver || !liveGame) return;
  
-@@ -484,6 +493,7 @@
+@@ -484,6 +501,7 @@
              if (encodeHashToBase64(s.player) !== meB64) {
                if (isPlayer1) paddle2Y = s.paddle_y;
                else paddle1Y = s.paddle_y;
@@ -1173,7 +1192,7 @@ index b4b8cdb..fea6319 100644
              }
              break;
  
-@@ -500,6 +510,7 @@
+@@ -500,6 +518,7 @@
  
            case "BallUpdate":
              if (!isPlayer1) {
@@ -1181,6 +1200,22 @@ index b4b8cdb..fea6319 100644
                const oldDx = ball.dx;
                const oldDy = ball.dy;
                ball.x = s.ball_x;
+@@ -609,6 +628,7 @@
+       if (score.player1 >= WINNING_SCORE || score.player2 >= WINNING_SCORE) {
+         winner = score.player1 >= WINNING_SCORE ? liveGame.player_1 : liveGame.player_2;
+         gameOver = true;
++        reportWinner();
+         handleLocalGameOver();
+       } else {
+         ball.x = CANVAS_WIDTH / 2;
+@@ -727,6 +747,7 @@
+     if (gameOver) return;
+     gameOver = true;
+     winner = remoteWinner;
++    reportWinner();
+   }
+ 
+   async function requestExit() {
 diff --git a/ui/src/registration.ts b/ui/src/registration.ts
 new file mode 100644
 index 0000000..83492db
@@ -1240,12 +1275,12 @@ index 0000000..3aed409
 +}
 diff --git a/ui/src/weave.ts b/ui/src/weave.ts
 new file mode 100644
-index 0000000..226ebd1
+index 0000000..cea6114
 --- /dev/null
 +++ b/ui/src/weave.ts
-@@ -0,0 +1,28 @@
+@@ -0,0 +1,65 @@
 +import { WeaveClient, isWeaveContext } from "@theweave/api";
-+import type { AppClient } from "@holochain/client";
++import { encodeHashToBase64, type ActionHash, type AgentPubKey, type AppClient } from "@holochain/client";
 +
 +export { isWeaveContext };
 +
@@ -1270,6 +1305,43 @@ index 0000000..226ebd1
 +  } catch (e) {
 +    console.warn("Could not read the name used in the party:", e);
 +    return undefined;
++  }
++}
++
++/** The part of the host's interface that hosts without a match history lack. */
++type MatchHost = {
++  reportMatch?: (result: {
++    matchId: string;
++    players: { agent: AgentPubKey; place: number }[];
++  }) => Promise<void>;
++};
++
++const REPORT_TRIES = 5;
++const REPORT_AGAIN_AFTER_MS = 5000;
++
++/** Adds a finished match to the match history that the player has in Game Hub. */
++export async function reportResult(
++  gameId: ActionHash,
++  winner: AgentPubKey,
++  loser: AgentPubKey,
++): Promise<void> {
++  const host = (window as { __WEAVE_API__?: MatchHost }).__WEAVE_API__;
++  if (!host?.reportMatch) return;
++  const result = {
++    matchId: encodeHashToBase64(gameId),
++    players: [
++      { agent: winner, place: 1 },
++      { agent: loser, place: 2 },
++    ],
++  };
++  for (let i = 1; i <= REPORT_TRIES; i++) {
++    try {
++      await host.reportMatch(result);
++      return;
++    } catch (e) {
++      console.warn("Game Hub did not take the result:", e);
++      await new Promise((resolve) => setTimeout(resolve, REPORT_AGAIN_AFTER_MS));
++    }
 +  }
 +}
 diff --git a/ui/src/whenArrived.ts b/ui/src/whenArrived.ts

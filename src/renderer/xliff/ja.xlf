@@ -5263,6 +5263,158 @@
   <source>No camera could be used.</source>
   <target>使用できるカメラがありませんでした。</target>
 </trans-unit>
+<trans-unit id="s806512d20130df64">
+  <source>First match</source>
+  <target>初めての対戦</target>
+</trans-unit>
+<trans-unit id="s80c325c515a4a018">
+  <source>Finish a match</source>
+  <target>対戦を最後までプレイする</target>
+</trans-unit>
+<trans-unit id="s906fc46ac26b3e03">
+  <source>First win</source>
+  <target>初勝利</target>
+</trans-unit>
+<trans-unit id="sd0a53ecdc02271bb">
+  <source>Win a match</source>
+  <target>対戦に勝つ</target>
+</trans-unit>
+<trans-unit id="s8750055c3e89484a">
+  <source>On a roll</source>
+  <target>絶好調</target>
+</trans-unit>
+<trans-unit id="s2c64ad3f9ca76e00">
+  <source>Win three matches in a row</source>
+  <target>3連勝する</target>
+</trans-unit>
+<trans-unit id="s2c9893e0d072260a">
+  <source>Explorer</source>
+  <target>探検家</target>
+</trans-unit>
+<trans-unit id="sac0ca8690bb801be">
+  <source>Finish matches in two different games</source>
+  <target>2種類のゲームで対戦を終える</target>
+</trans-unit>
+<trans-unit id="s0507148fc025c4ff">
+  <source>Good company</source>
+  <target>よき仲間</target>
+</trans-unit>
+<trans-unit id="s5670a9b4fea06f9f">
+  <source>Play five different people</source>
+  <target>5人の異なる相手と対戦する</target>
+</trans-unit>
+<trans-unit id="s22db37220940ed88">
+  <source>Rivals</source>
+  <target>ライバル</target>
+</trans-unit>
+<trans-unit id="sd7ec7e996fe60222">
+  <source>Play the same person ten times</source>
+  <target>同じ相手と10回対戦する</target>
+</trans-unit>
+<trans-unit id="s2fc7f5d31204979e">
+  <source>Giant-killer</source>
+  <target>ジャイアントキリング</target>
+</trans-unit>
+<trans-unit id="s28f195c8319733bb">
+  <source>Beat somebody rated at least <x id="0" equiv-text="${GIANT_BY}"/> points higher</source>
+  <target>レートが<x id="0" equiv-text="${GIANT_BY}"/>以上高い相手に勝つ</target>
+</trans-unit>
+<trans-unit id="se308026e8e424457">
+  <source>Regular</source>
+  <target>常連</target>
+</trans-unit>
+<trans-unit id="s48263b26d7ebc21c">
+  <source>Finish ten matches</source>
+  <target>10回対戦する</target>
+</trans-unit>
+<trans-unit id="sa32988faf943d834">
+  <source>Veteran</source>
+  <target>ベテラン</target>
+</trans-unit>
+<trans-unit id="s0115c8b6b781a758">
+  <source>Finish a hundred matches</source>
+  <target>100回対戦する</target>
+</trans-unit>
+<trans-unit id="sc4c2775aaa2a0c9b">
+  <source>Achievement unlocked: <x id="0" equiv-text="${title}"/></source>
+  <target>実績を解除しました：<x id="0" equiv-text="${title}"/></target>
+</trans-unit>
+<trans-unit id="sb2b44de8a70ae954">
+  <source><x id="0" equiv-text="${progress}"/> of <x id="1" equiv-text="${goal}"/></source>
+  <target><x id="0" equiv-text="${progress}"/> / <x id="1" equiv-text="${goal}"/></target>
+</trans-unit>
+<trans-unit id="sd5d24d6be8f3083b">
+  <source>Unlocked on <x id="0" equiv-text="${day}"/></source>
+  <target>解除日：<x id="0" equiv-text="${day}"/></target>
+</trans-unit>
+<trans-unit id="sa3c633840a11619e">
+  <source>Place <x id="0" equiv-text="${match.myPlace}"/></source>
+  <target><x id="0" equiv-text="${match.myPlace}"/>位</target>
+</trans-unit>
+<trans-unit id="s74be1d19e63c03ef">
+  <source>Won</source>
+  <target>勝ち</target>
+</trans-unit>
+<trans-unit id="s1c0ea772de28e773">
+  <source>Draw</source>
+  <target>引き分け</target>
+</trans-unit>
+<trans-unit id="s4f5ee9b48a97e21b">
+  <source>Lost</source>
+  <target>負け</target>
+</trans-unit>
+<trans-unit id="s76819b8b284f0ee2">
+  <source>Waiting for the other side to confirm</source>
+  <target>相手の確認待ち</target>
+</trans-unit>
+<trans-unit id="sdc6635de3527bbbb">
+  <source>The players report different results</source>
+  <target>プレイヤーの報告結果が一致しません</target>
+</trans-unit>
+<trans-unit id="s87307162de23f8ea">
+  <source>Unknown player</source>
+  <target>不明なプレイヤー</target>
+</trans-unit>
+<trans-unit id="sac931ecdd7d5a23a">
+  <source>Against <x id="0" equiv-text="${names}"/></source>
+  <target>対戦相手：<x id="0" equiv-text="${names}"/></target>
+</trans-unit>
+<trans-unit id="s0849ebc631b8e7e9">
+  <source><x id="0" equiv-text="${won}"/> won, <x id="1" equiv-text="${lost}"/> lost, <x id="2" equiv-text="${drew}"/> drawn</source>
+  <target><x id="0" equiv-text="${won}"/>勝 <x id="1" equiv-text="${lost}"/>敗 <x id="2" equiv-text="${drew}"/>分</target>
+</trans-unit>
+<trans-unit id="saee247050ebdbfa3">
+  <source>Still settling: <x id="0" equiv-text="${left}"/> more to play</source>
+  <target>暫定：あと<x id="0" equiv-text="${left}"/>戦で確定</target>
+</trans-unit>
+<trans-unit id="sdb40b6460d181059">
+  <source>Ratings</source>
+  <target>レート</target>
+</trans-unit>
+<trans-unit id="sbd007d9e47e04731">
+  <source>Achievements</source>
+  <target>実績</target>
+</trans-unit>
+<trans-unit id="s1d1f743fa7419f42">
+  <source>Match history</source>
+  <target>対戦履歴</target>
+</trans-unit>
+<trans-unit id="s4e08e3471b94c378">
+  <source>No matches yet. Games that report their results add them here.</source>
+  <target>まだ対戦がありません。結果を報告するゲームの対戦がここに追加されます。</target>
+</trans-unit>
+<trans-unit id="sb2c57b2d347203dd">
+  <source>Show more</source>
+  <target>もっと見る</target>
+</trans-unit>
+<trans-unit id="s1f525bd20ec221f8">
+  <source>Your matches are kept on this computer. Only the players of a match are told its result and the rating you had before it. A match counts once all of them confirm it.</source>
+  <target>対戦の記録はこのコンピューターに保存されます。結果と対戦前のレートが伝わるのは、その対戦のプレイヤーだけです。全員が確認すると対戦が成立します。</target>
+</trans-unit>
+<trans-unit id="sf7eb0d3e299eea6e">
+  <source>Matches</source>
+  <target>対戦</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

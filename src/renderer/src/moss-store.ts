@@ -63,6 +63,8 @@ import { foyerImageStore } from './groups/foyer-image-store.js';
 import { GroupStore } from './groups/group-store.js';
 import { createLobbyStore } from './lobby/create-lobby-store.js';
 import type { LobbyStore } from './lobby/lobby-store.js';
+import { createMatchStore } from './matches/create-match-store.js';
+import type { MatchStore } from './matches/match-store.js';
 import { createModerators, createReportMail } from './safety/create-report-mail.js';
 import type { Moderators } from './safety/moderators.js';
 import type { ReportMail } from './safety/report-mail.js';
@@ -278,6 +280,8 @@ export class MossStore {
   readonly storeGames: Writable<Record<ToolCompatibilityId, ToolAndCurationInfo>> = writable({});
 
   readonly lobby: LobbyStore = createLobbyStore(this);
+
+  readonly matches: MatchStore = createMatchStore(this);
 
   readonly safety: SafetyStore = new SafetyStore({
     load: () => this.persistedStore.safety.value(),

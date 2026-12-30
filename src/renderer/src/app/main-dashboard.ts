@@ -748,6 +748,7 @@ export class MainDashboard extends LitElement {
     void this._mossStore.lobby
       .resume()
       .catch((e) => console.warn('[lobby] Going back online failed', e));
+    this._mossStore.matches.start();
 
     // Received from WAL windows on request when the main window is reloaded
     window.electronAPI.onIframeStoreSync((_e, payload) => {
