@@ -73,7 +73,7 @@ test('the color scheme setting reaches Moss and an open Tool', async ({
     const opened = moss.app.waitForEvent('window', { timeout: 15_000 });
     await moss.app.evaluate(({ Menu }) => {
       const items = (Menu.getApplicationMenu()?.items ?? []).flatMap((m) => m.submenu?.items ?? []);
-      items.find((i) => i.label === 'About Moss')?.click();
+      items.find((i) => i.label === 'About Game Hub')?.click();
     });
     const about = await opened;
     await about.waitForLoadState('domcontentloaded');
