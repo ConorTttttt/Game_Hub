@@ -1,17 +1,9 @@
 import fs from 'node:fs';
 import type { Frame } from '@playwright/test';
 
-import { closeMoss, expect, launchMoss, test, type LaunchedMoss } from '../fixtures/moss';
+import { closeMoss, expect, test, type LaunchedMoss } from '../fixtures/moss';
 import { startToolCurationServer } from '../fixtures/toolCuration';
-import { waitForState } from '../helpers/bootToReady';
 import {
-  createGroupFromMainDashboard,
-  enterSpace,
-  getCurrentGroupInviteLink,
-  joinGroupByInviteLink,
-} from '../helpers/groups';
-import {
-  allowRealtime,
   frameCount,
   gameFrame,
   join,
@@ -24,9 +16,9 @@ import {
   type Summary,
 } from '../helpers/realtimeGame';
 import { goHome } from '../helpers/settings';
-import { expectPeerCount, installToolFromLibrary, openToolInGroup } from '../helpers/tools';
+import { openToolInGroup } from '../helpers/tools';
+import { twoPlayersInGame } from '../helpers/twoPlayers';
 
-const NETWORK_TIMEOUT = 120_000;
 const SECONDS = 10;
 /** The length of the two direct matches; raise it for a measurement worth quoting. */
 const DIRECT_SECONDS = Number(process.env.REALTIME_SECONDS ?? SECONDS);
@@ -38,17 +30,6 @@ test('two players exchange 60 packets a second over MoQ', async ({ bootstrapSrv 
   const store = await startToolCurationServer(REALTIME_GAME);
   const apps: LaunchedMoss[] = [];
   const report: Record<string, unknown> = {};
-  const launch = async (name: string): Promise<LaunchedMoss> => {
-    const moss = await launchMoss({
-      profileName: `pw-realtime-${name}-${Date.now()}`,
-      bootstrap: bootstrapSrv,
-      toolCurationUrl: store.curationUrl,
-    });
-    apps.push(moss);
-    await waitForState(moss.mainWindow, ['Running']);
-    await allowRealtime(moss);
-    return moss;
-  };
   const match = async (
     name: string,
     players: [Frame, Frame],
@@ -78,20 +59,16 @@ test('two players exchange 60 packets a second over MoQ', async ({ bootstrapSrv 
   };
 
   try {
-    const [A, B] = await Promise.all([launch('ada'), launch('bo')]);
+    const [A, B] = await twoPlayersInGame(
+      {
+        profile: 'realtime',
+        title: REALTIME_GAME.title,
+        bootstrap: bootstrapSrv,
+        curationUrl: store.curationUrl,
+      },
+      apps,
+    );
     const [pageA, pageB] = [A.mainWindow, B.mainWindow];
-    await createGroupFromMainDashboard(pageA, { name: 'Harbour' });
-    await enterSpace(pageA, 'Ada');
-    const invite = await getCurrentGroupInviteLink(pageA);
-    await installToolFromLibrary(pageA, { toolName: REALTIME_GAME.title, groupName: 'Harbour' });
-    await openToolInGroup(pageA, REALTIME_GAME.title);
-    await joinGroupByInviteLink(pageB, invite);
-    await enterSpace(pageB, 'Bo');
-    await expectPeerCount(pageA, 2, NETWORK_TIMEOUT);
-    await pageB
-      .locator('party-overview joinable-game-card')
-      .getByRole('button', { name: 'Install' })
-      .click({ timeout: NETWORK_TIMEOUT });
     const players: [Frame, Frame] = [await gameFrame(pageA), await gameFrame(pageB)];
 
     await test.step('direct, from the page', async () => {

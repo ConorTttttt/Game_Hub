@@ -3,6 +3,7 @@ import path from 'node:path';
 import { expect, type Frame, type Page } from '@playwright/test';
 
 import type { LaunchedMoss } from '../fixtures/moss';
+import { goHome } from './settings';
 import type { MatchResult } from '../fixtures/realtime-game/src/match';
 
 export const REALTIME_GAME = {
@@ -28,14 +29,18 @@ interface GameWindow {
   };
 }
 
-/** Switches the service on and answers its permission dialog with Allow. */
+/** Switches the service on in the Services dialog, and answers its permission dialog with Allow. */
 export async function allowRealtime(moss: LaunchedMoss): Promise<void> {
-  await moss.mainWindow.evaluate(async () => {
-    const { electronAPI } = window as unknown as {
-      electronAPI: { servicesSetEnabled(id: string, on: boolean): Promise<void> };
-    };
-    await electronAPI.servicesSetEnabled('realtime', true);
-  });
+  const page = moss.mainWindow;
+  await goHome(page);
+  await page.getByRole('button', { name: 'Services' }).first().click();
+  const panel = page.locator('moss-services-panel');
+  const entry = panel.locator('.service-nav-item', { hasText: 'Game Connections' });
+  await entry.click();
+  await panel.locator('moss-realtime-service sl-switch').click();
+  await expect(entry).toContainText('On');
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
   await moss.app.evaluate(({ dialog }) => {
     dialog.showMessageBox = async () => ({ response: 1, checkboxChecked: false });
   });

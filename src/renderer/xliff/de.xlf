@@ -4983,6 +4983,14 @@
   <source>Nobody in the lobby sees you, unless you post an advert or contact them. Your parties still see when you are online.</source>
   <target>Niemand in der Lobby sieht dich, außer du postest eine Anzeige oder kontaktierst jemanden. Deine Partys sehen weiterhin, wenn du online bist.</target>
 </trans-unit>
+<trans-unit id="sb5aeddea3b96b09e">
+  <source>Game Connections</source>
+  <target>Spielverbindungen</target>
+</trans-unit>
+<trans-unit id="s9867b1d90458c662">
+  <source>Games can connect you directly to the players you play with, for fast matches. Those players can see your IP address. Each game asks you first.</source>
+  <target>Spiele können dich für schnelle Partien direkt mit deinen Mitspielern verbinden. Diese können deine IP-Adresse sehen. Jedes Spiel fragt dich vorher.</target>
+</trans-unit>
 </body>
 </file>
 </xliff>
