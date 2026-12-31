@@ -5608,6 +5608,26 @@
   <source>Microphone and speaker</source>
   <target>Micrófono y altavoz</target>
 </trans-unit>
+<trans-unit id="se22f269b05e8e9dd">
+  <source>Remove background noise</source>
+  <target>Eliminar el ruido de fondo</target>
+</trans-unit>
+<trans-unit id="sac913b682ab08f29">
+  <source>Filters out typing, fans and other noise around you, on your own computer. Switch it off to share music or other sounds.</source>
+  <target>Filtra el tecleo, los ventiladores y otros ruidos a tu alrededor, en tu propio ordenador. Desactívalo para compartir música u otros sonidos.</target>
+</trans-unit>
+<trans-unit id="s61a0805854a21e58">
+  <source>Your connection is weak: the sound is bad with most of the party.</source>
+  <target>Tu conexión es débil: el sonido es malo con la mayor parte del grupo.</target>
+</trans-unit>
+<trans-unit id="sf8e26208067d26bf">
+  <source>Poor connection: <x id="0" equiv-text="${lossPercent}"/>% packet loss, ping <x id="1" equiv-text="${pingMs}"/> ms</source>
+  <target>Conexión mala: <x id="0" equiv-text="${lossPercent}"/> % de paquetes perdidos, ping <x id="1" equiv-text="${pingMs}"/> ms</target>
+</trans-unit>
+<trans-unit id="s0a5406936b5253bb">
+  <source>Weak connection: <x id="0" equiv-text="${lossPercent}"/>% packet loss, ping <x id="1" equiv-text="${pingMs}"/> ms</source>
+  <target>Conexión débil: <x id="0" equiv-text="${lossPercent}"/> % de paquetes perdidos, ping <x id="1" equiv-text="${pingMs}"/> ms</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

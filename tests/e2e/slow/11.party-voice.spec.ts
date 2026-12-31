@@ -58,7 +58,26 @@ test('two members hear each other in voice', async ({ bootstrapSrv }, testInfo) 
     await ben.waitForTimeout(3000);
     await expect(ben.locator('voice-party .talking')).toHaveCount(0);
 
+    // The noise filter runs in the built app. It would take the beeps of the fake
+    // microphone for noise, so it is off for the rest of the call.
+    const warnings: string[] = [];
+    ann.on('console', (message) => warnings.push(message.text()));
+    const micLabel = () =>
+      ann.evaluate(() => {
+        const app = document.querySelector('moss-app') as unknown as {
+          _mossStore: { voice: { mic: { currentTrack: MediaStreamTrack | null } } };
+        };
+        return app._mossStore.voice.mic.currentTrack?.label;
+      });
     await ann.getByRole('button', { name: 'Turn microphone on' }).click();
+    await expect.poll(micLabel).toBe('MediaStreamAudioDestinationNode');
+    expect(warnings.filter((text) => text.includes('noise filter'))).toEqual([]);
+    const openVoiceSettings = () =>
+      ann.locator('voice-party').getByRole('button', { name: 'Microphone and speaker' }).click();
+    await openVoiceSettings();
+    await ann.locator('voice-device-settings sl-switch').click();
+    await expect.poll(micLabel).toMatch(/Fake/);
+    await ann.keyboard.press('Escape');
     // The other member, not Ben himself, is shown as talking.
     await expect(members(ben).nth(1)).toHaveClass(/talking/, { timeout: 20_000 });
 
@@ -97,16 +116,7 @@ test('two members hear each other in voice', async ({ bootstrapSrv }, testInfo) 
     await microphone.selectOption({ index: 2 });
     await devices.locator('select').last().selectOption({ index: 1 });
     const chosen = await microphone.locator('option:checked').innerText();
-    await expect
-      .poll(() =>
-        ann.evaluate(() => {
-          const app = document.querySelector('moss-app') as unknown as {
-            _mossStore: { voice: { mic: { currentTrack: MediaStreamTrack | null } } };
-          };
-          return app._mossStore.voice.mic.currentTrack?.label;
-        }),
-      )
-      .toBe(chosen.trim());
+    await expect.poll(micLabel).toBe(chosen.trim());
     await devices.getByRole('button', { name: 'Test microphone and speaker' }).click();
     await expect(devices.getByRole('button', { name: 'Playing it back...' })).toBeVisible({
       timeout: 15_000,
@@ -117,8 +127,11 @@ test('two members hear each other in voice', async ({ bootstrapSrv }, testInfo) 
     });
     await expect(devices.locator('.error')).toHaveCount(0);
     await ann.keyboard.press('Escape');
-    // Ben still hears Ann through the new microphone.
+    // Ben still hears Ann through the new microphone, and not when it is off.
+    await ann.getByRole('button', { name: 'Turn microphone off' }).click();
     await expect(members(ben).nth(1)).not.toHaveClass(/talking/, { timeout: 20_000 });
+    await ann.getByRole('button', { name: 'Turn microphone on' }).click();
+    await expect.poll(micLabel).toBe(chosen.trim());
     await expect(members(ben).nth(1)).toHaveClass(/talking/, { timeout: 20_000 });
 
     // why: Playwright's keyboard skips the main process, which follows this key.

@@ -2306,6 +2306,11 @@
     argparse "~1.0.9"
     string-argv "~0.3.1"
 
+"@sapphi-red/web-noise-suppressor@0.4.2":
+  version "0.4.2"
+  resolved "https://registry.yarnpkg.com/@sapphi-red/web-noise-suppressor/-/web-noise-suppressor-0.4.2.tgz#1ab6c3967cd106ba08922907c5119e57e25e01e2"
+  integrity sha512-1JXsxjW3nJpLo4Kndk2IupmSlEFNOC2qvUPKt/U4F65UFoERoBAMJF3RKinmTC2jyCfeHQWkVBO3VZDTfPWDPg==
+
 "@scoped-elements/cytoscape@^0.2.7":
   version "0.2.7"
   resolved "https://registry.yarnpkg.com/@scoped-elements/cytoscape/-/cytoscape-0.2.7.tgz#fe0033c82729b431bac65b2bf34d11624709d697"

@@ -25,6 +25,7 @@
     "@lit/localize": "^0.12.0",
     "@mdi/js": "^7.2.96",
     "@msgpack/msgpack": "^2.7.2",
+    "@sapphi-red/web-noise-suppressor": "0.4.2",
     "compare-versions": "6.1.1",
     "dompurify": "3.5.1",
     "golden-layout": "^2.6.0",

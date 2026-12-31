@@ -5,7 +5,14 @@ import { localized, msg, str } from '@lit/localize';
 import { StoreSubscriber } from '@holochain-open-dev/stores';
 import { notifyError, wrapPathInSvg } from '@holochain-open-dev/elements';
 import { decodeHashFromBase64, encodeHashToBase64, type AgentPubKeyB64 } from '@holochain/client';
-import { mdiHeadset, mdiTuneVariant, mdiVolumeHigh, mdiVolumeMedium, mdiVolumeOff } from '@mdi/js';
+import {
+  mdiHeadset,
+  mdiTuneVariant,
+  mdiVolumeHigh,
+  mdiVolumeMedium,
+  mdiVolumeOff,
+  mdiWifiAlert,
+} from '@mdi/js';
 
 import '@shoelace-style/shoelace/dist/components/icon/icon.js';
 import type SlRange from '@shoelace-style/shoelace/dist/components/range/range.js';
@@ -19,6 +26,7 @@ import type { MossStore } from '../../moss-store.js';
 import { hubStyles, mossStyles } from '../../shared-styles.js';
 import '../../self/profile/profile-detail.js';
 import { openVoiceSettings } from '../open-voice-settings.js';
+import type { ConnectionProblem } from '../connection-quality.js';
 import { MAX_IN_VOICE } from '../voice-room.js';
 import { MAX_VOLUME } from '../voice-settings.js';
 
@@ -68,7 +76,13 @@ export class VoiceParty extends LitElement {
     }
   }
 
-  private renderMember(agent: AgentPubKeyB64, talking: boolean, connected: boolean, isMe = false) {
+  private renderMember(
+    agent: AgentPubKeyB64,
+    talking: boolean,
+    connected: boolean,
+    isMe = false,
+    problem: ConnectionProblem | undefined = undefined,
+  ) {
     const group = encodeHashToBase64(this._groupStore.groupDnaHash);
     const canAdjust = !isMe && this._voice.value.joinedGroup === group;
     return html`
@@ -77,10 +91,35 @@ export class VoiceParty extends LitElement {
           <profile-detail-moss no-additional-fields .agentPubKey=${decodeHashFromBase64(agent)}>
             ${isMe ? html`<div slot="action">&nbsp;(${msg('me')})</div>` : ''}
           </profile-detail-moss>
+          ${problem ? this.renderProblem(problem) : ''}
+          ${isMe && this._voice.value.myConnectionIsWeak
+            ? this.renderWarning(
+                msg('Your connection is weak: the sound is bad with most of the party.'),
+                'weak',
+              )
+            : ''}
           ${canAdjust ? this.renderVolumeButton(agent) : ''}
         </div>
       </sl-tooltip>
       ${canAdjust && this._volumeOf === agent ? this.renderVolume(agent) : ''}
+    `;
+  }
+
+  private renderProblem({ level, lossPercent, pingMs }: ConnectionProblem) {
+    const label =
+      level === 'poor'
+        ? msg(str`Poor connection: ${lossPercent}% packet loss, ping ${pingMs} ms`)
+        : msg(str`Weak connection: ${lossPercent}% packet loss, ping ${pingMs} ms`);
+    return this.renderWarning(label, level);
+  }
+
+  private renderWarning(label: string, level: ConnectionProblem['level']) {
+    return html`
+      <sl-tooltip .content=${label} placement="right" hoist>
+        <span class="connection ${level}" role="img" aria-label=${label} tabindex="0">
+          <sl-icon .src=${wrapPathInSvg(mdiWifiAlert)}></sl-icon>
+        </span>
+      </sl-tooltip>
     `;
   }
 
@@ -210,7 +249,9 @@ export class VoiceParty extends LitElement {
             true,
           )
         : ''}
-      ${members.map((m) => this.renderMember(m.agent, m.talking, m.connected || !joined))}
+      ${members.map((m) =>
+        this.renderMember(m.agent, m.talking, m.connected || !joined, false, m.problem),
+      )}
       ${joined
         ? this.renderSettings()
         : html`
@@ -249,6 +290,21 @@ export class VoiceParty extends LitElement {
         flex: 1;
         min-width: 0;
         overflow: hidden;
+      }
+
+      .connection {
+        display: flex;
+        flex-shrink: 0;
+        padding: 5px;
+        font-size: 18px;
+      }
+
+      .connection.weak {
+        color: var(--moss-color-warning);
+      }
+
+      .connection.poor {
+        color: var(--moss-color-danger);
       }
 
       .icon-button {

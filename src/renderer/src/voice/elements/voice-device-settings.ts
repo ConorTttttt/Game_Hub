@@ -4,6 +4,8 @@ import { customElement, state } from 'lit/decorators.js';
 import { localized, msg, str } from '@lit/localize';
 import { StoreSubscriber } from '@holochain-open-dev/stores';
 
+import '@shoelace-style/shoelace/dist/components/switch/switch.js';
+
 import { mossStoreContext } from '../../context.js';
 import type { MossStore } from '../../moss-store.js';
 import { hubStyles, mossStyles } from '../../shared-styles.js';
@@ -69,13 +71,12 @@ export class VoiceDeviceSettings extends LitElement {
   }
 
   private async runTest() {
-    const { microphone, speaker } = this._voice.value.settings;
     let loudest = 0;
     this._error = undefined;
     this._heardNothing = false;
     this._level = 0;
     this._phase = 'recording';
-    this._test = new MicTest({ microphone, speaker }, (phase, level) => {
+    this._test = new MicTest(this._voice.value.settings, (phase, level) => {
       loudest = Math.max(loudest, level);
       this._phase = phase;
       this._level = level;
@@ -191,6 +192,17 @@ export class VoiceDeviceSettings extends LitElement {
         settings.speaker,
         (device) => store.chooseSpeaker(device),
       )}
+      <sl-switch
+        .checked=${settings.noiseRemoval}
+        ?disabled=${this._phase !== undefined}
+        @sl-change=${(e: Event) => store.setNoiseRemoval((e.target as HTMLInputElement).checked)}
+        >${msg('Remove background noise')}</sl-switch
+      >
+      <p class="game-card-note">
+        ${msg(
+          'Filters out typing, fans and other noise around you, on your own computer. Switch it off to share music or other sounds.',
+        )}
+      </p>
       ${this.renderTest()}
     `;
   }

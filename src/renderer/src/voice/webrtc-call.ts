@@ -1,3 +1,4 @@
+import { ConnectionQuality, readCounters, type ConnectionProblem } from './connection-quality.js';
 import type { Microphone } from './microphone.js';
 import type { VoiceChannel, VoiceMixer } from './voice-mixer.js';
 import type { VoiceCall } from './voice-room.js';
@@ -15,6 +16,7 @@ export class WebRtcCall implements VoiceCall {
   private pc: RTCPeerConnection | undefined;
   private channel: VoiceChannel | undefined;
   private closed = false;
+  private readonly quality = new ConnectionQuality();
   private readonly stopFollowingMic: () => void;
 
   constructor(
@@ -64,6 +66,18 @@ export class WebRtcCall implements VoiceCall {
 
   isTalking(): boolean {
     return this.channel?.isTalking() ?? false;
+  }
+
+  /** To be called every `MEASURE_INTERVAL_MS`. */
+  async measure(): Promise<void> {
+    if (!this.pc || !this.isConnected()) return;
+    const reports: Array<Record<string, unknown>> = [];
+    (await this.pc.getStats()).forEach((report) => reports.push(report));
+    this.quality.add(readCounters(reports));
+  }
+
+  problem(): ConnectionProblem | undefined {
+    return this.isConnected() ? this.quality.problem() : undefined;
   }
 
   setVolume(volume: number): void {

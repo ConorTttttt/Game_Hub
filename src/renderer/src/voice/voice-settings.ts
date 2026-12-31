@@ -9,6 +9,8 @@ export interface VoiceSettings {
   /** The chosen devices. Without one, the default of the system is used. */
   microphone?: AudioDevice;
   speaker?: AudioDevice;
+  /** Whether typing, fans and other noise around me are filtered out. */
+  noiseRemoval: boolean;
   /** How loud I hear each member. 1 is unchanged, and those are not listed. */
   volumes: Record<AgentPubKeyB64, number>;
 }
@@ -16,6 +18,7 @@ export interface VoiceSettings {
 export const DEFAULT_VOICE_SETTINGS: VoiceSettings = {
   micMode: 'open',
   pushToTalkKey: 'Backquote',
+  noiseRemoval: true,
   volumes: {},
 };
 

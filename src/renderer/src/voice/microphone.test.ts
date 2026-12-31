@@ -1,15 +1,21 @@
 import { describe, expect, it, vi } from 'vitest';
-import { Microphone } from './microphone.js';
+import { Microphone, type MicInput } from './microphone.js';
 
-function fakeTrack() {
-  return { enabled: true, onended: null, stop: vi.fn() } as unknown as MediaStreamTrack;
+function fakeInput() {
+  let ended = () => {};
+  return {
+    track: { enabled: true } as MediaStreamTrack,
+    onEnded: (listener: () => void) => (ended = listener),
+    close: vi.fn(),
+    unplug: () => ended(),
+  };
 }
 
 describe('Microphone', () => {
   it('is off at first, and releases the device when turned off', async () => {
-    const track = fakeTrack();
+    const input = fakeInput();
     const mic = new Microphone(
-      async () => track,
+      async () => input,
       () => {},
     );
     const tracks: Array<MediaStreamTrack | null> = [];
@@ -18,28 +24,28 @@ describe('Microphone', () => {
     await mic.turnOn();
     expect(mic.isLive).toBe(true);
     mic.turnOff();
-    expect(track.stop).toHaveBeenCalled();
+    expect(input.close).toHaveBeenCalled();
     expect(mic.isLive).toBe(false);
-    expect(tracks).toEqual([track, null]);
+    expect(tracks).toEqual([input.track, null]);
   });
 
   it('releases the device when turned off while it opens', async () => {
-    const track = fakeTrack();
-    let open!: (t: MediaStreamTrack) => void;
+    const input = fakeInput();
+    let open!: (t: MicInput) => void;
     const mic = new Microphone(
       () => new Promise((r) => (open = r)),
       () => {},
     );
     const turningOn = mic.turnOn();
     mic.turnOff();
-    open(track);
+    open(input);
     await turningOn;
-    expect(track.stop).toHaveBeenCalled();
+    expect(input.close).toHaveBeenCalled();
     expect(mic.isOn).toBe(false);
   });
 
   it('keeps one device when turned off and on again while it opens', async () => {
-    const opens: Array<(t: MediaStreamTrack) => void> = [];
+    const opens: Array<(t: MicInput) => void> = [];
     const mic = new Microphone(
       () => new Promise((r) => opens.push(r)),
       () => {},
@@ -47,17 +53,17 @@ describe('Microphone', () => {
     const first = mic.turnOn();
     mic.turnOff();
     const second = mic.turnOn();
-    const [a, b] = [fakeTrack(), fakeTrack()];
+    const [a, b] = [fakeInput(), fakeInput()];
     opens[0](a);
     opens[1](b);
     await Promise.all([first, second]);
-    expect(mic.currentTrack).toBe(b);
-    expect(a.stop).toHaveBeenCalled();
+    expect(mic.currentTrack).toBe(b.track);
+    expect(a.close).toHaveBeenCalled();
   });
 
   it('sends only while the key is held in push-to-talk', async () => {
     const mic = new Microphone(
-      async () => fakeTrack(),
+      async () => fakeInput(),
       () => {},
     );
     mic.setMode('push-to-talk');
@@ -77,7 +83,7 @@ describe('Microphone', () => {
     const mic = new Microphone(
       async () => {
         if (fail) throw new Error('denied');
-        return fakeTrack();
+        return fakeInput();
       },
       () => {},
     );
@@ -90,18 +96,18 @@ describe('Microphone', () => {
   });
 
   it('turns off when the device goes away', async () => {
-    const track = fakeTrack();
+    const input = fakeInput();
     const mic = new Microphone(
-      async () => track,
+      async () => input,
       () => {},
     );
     await mic.turnOn();
-    track.onended?.(new Event('ended'));
+    input.unplug();
     expect(mic.isOn).toBe(false);
   });
 
   it('moves to another device without a gap', async () => {
-    const [a, b] = [fakeTrack(), fakeTrack()];
+    const [a, b] = [fakeInput(), fakeInput()];
     const opened = [a, b];
     const mic = new Microphone(
       async () => opened.shift()!,
@@ -113,19 +119,19 @@ describe('Microphone', () => {
     const tracks: Array<MediaStreamTrack | null> = [];
     mic.onTrack((t) => tracks.push(t));
     await mic.reopen();
-    expect(tracks).toEqual([b]);
-    expect(a.stop).toHaveBeenCalled();
-    a.onended?.(new Event('ended'));
-    expect(mic.currentTrack).toBe(b);
+    expect(tracks).toEqual([b.track]);
+    expect(a.close).toHaveBeenCalled();
+    a.unplug();
+    expect(mic.currentTrack).toBe(b.track);
   });
 
   it('keeps the device it has when another one does not open', async () => {
-    const track = fakeTrack();
+    const input = fakeInput();
     let fail = false;
     const mic = new Microphone(
       async () => {
         if (fail) throw new Error('busy');
-        return track;
+        return input;
       },
       () => {},
     );
@@ -133,7 +139,7 @@ describe('Microphone', () => {
     fail = true;
     await mic.reopen();
     expect(mic.error).toBe('busy');
-    expect(mic.currentTrack).toBe(track);
+    expect(mic.currentTrack).toBe(input.track);
     mic.turnOff();
     expect(mic.isOn).toBe(false);
   });

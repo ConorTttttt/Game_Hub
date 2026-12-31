@@ -8,6 +8,11 @@ import {
 } from '@holochain/client';
 import { writable, type Readable } from '@holochain-open-dev/stores';
 import type { AudioDevice } from './audio-devices.js';
+import {
+  isMyConnection,
+  MEASURE_INTERVAL_MS,
+  type ConnectionProblem,
+} from './connection-quality.js';
 import { voiceIceServers } from './ice-servers.js';
 import { captureMicrophone, Microphone } from './microphone.js';
 import { VoiceMixer, type MixerChannel } from './voice-mixer.js';
@@ -23,6 +28,8 @@ export interface VoiceMember {
   agent: AgentPubKeyB64;
   connected: boolean;
   talking: boolean;
+  /** What is wrong with the connection between us, if anything. */
+  problem: ConnectionProblem | undefined;
 }
 
 export interface VoiceState {
@@ -36,6 +43,8 @@ export interface VoiceState {
   micLive: boolean;
   micError: string | undefined;
   talking: boolean;
+  /** Whether the connections are bad because of my side. */
+  myConnectionIsWeak: boolean;
   deafened: boolean;
   settings: VoiceSettings;
 }
@@ -68,12 +77,13 @@ export class VoiceStore {
   private deafened = false;
   private settings: VoiceSettings;
   private talkingTimer: ReturnType<typeof setInterval> | undefined;
+  private measureTimer: ReturnType<typeof setInterval> | undefined;
   private lastState = '';
 
   constructor(private readonly deps: VoiceStoreDeps) {
     this.settings = deps.loadSettings();
     this.mic = new Microphone(
-      () => captureMicrophone(this.settings.microphone),
+      () => captureMicrophone(this.settings),
       () => this.publish(),
     );
     this.mic.setMode(this.settings.micMode);
@@ -112,6 +122,7 @@ export class VoiceStore {
     this.joined = id;
     room.join();
     this.talkingTimer = setInterval(() => this.publish(), TALKING_POLL_MS);
+    this.measureTimer = setInterval(() => this.measure(), MEASURE_INTERVAL_MS);
     this.publish();
   }
 
@@ -120,6 +131,7 @@ export class VoiceStore {
     const room = this.rooms.get(this.joined);
     this.joined = undefined;
     clearInterval(this.talkingTimer);
+    clearInterval(this.measureTimer);
     this.mic.turnOff();
     room?.leave();
     this.calls.clear();
@@ -172,6 +184,11 @@ export class VoiceStore {
     void this.mic.reopen();
   }
 
+  setNoiseRemoval(noiseRemoval: boolean): void {
+    this.changeSettings({ noiseRemoval });
+    void this.mic.reopen();
+  }
+
   chooseSpeaker(speaker: AudioDevice | undefined): void {
     this.changeSettings({ speaker });
     this.useSpeaker();
@@ -185,6 +202,12 @@ export class VoiceStore {
 
   private volumeOf(agent: AgentPubKeyB64): number {
     return this.settings.volumes[agent] ?? 1;
+  }
+
+  private measure(): void {
+    for (const call of this.calls.values()) {
+      call.measure().catch((e) => console.warn('[voice] Measuring a call failed', e));
+    }
   }
 
   private useSpeaker(): void {
@@ -246,6 +269,7 @@ export class VoiceStore {
           agent,
           connected,
           talking: connected && (this.calls.get(agent)?.isTalking() ?? false),
+          problem: connected ? this.calls.get(agent)?.problem() : undefined,
         };
       });
       full[id] = room.isFull();
@@ -258,6 +282,9 @@ export class VoiceStore {
       micLive: this.mic.isLive,
       micError: this.mic.error,
       talking: this.mic.isLive && (this.myLevel?.isTalking() ?? false),
+      myConnectionIsWeak: isMyConnection(
+        (members[this.joined ?? ''] ?? []).filter((m) => m.connected).map((m) => m.problem),
+      ),
       deafened: this.deafened,
       settings: this.settings,
     };

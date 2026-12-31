@@ -1,6 +1,17 @@
-import { microphoneIdFor, type AudioDevice } from './audio-devices.js';
+import { microphoneIdFor } from './audio-devices.js';
+import type { VoiceSettings } from './voice-settings.js';
 
 export type MicMode = 'open' | 'push-to-talk';
+
+/** An open microphone. */
+export interface MicInput {
+  /** What the others hear. */
+  track: MediaStreamTrack;
+  /** Called when the device goes away by itself. */
+  onEnded(listener: () => void): void;
+  /** Releases the device. */
+  close(): void;
+}
 
 /**
  * My microphone in voice. It is off until I turn it on, and off means that the
@@ -9,7 +20,7 @@ export type MicMode = 'open' | 'push-to-talk';
  */
 export class Microphone {
   error: string | undefined;
-  private track: MediaStreamTrack | undefined;
+  private input: MicInput | undefined;
   private wanted = false;
   /** Counts the attempts to open a device: only the newest one may be used. */
   private attempt = 0;
@@ -18,21 +29,21 @@ export class Microphone {
   private readonly listeners = new Set<(track: MediaStreamTrack | null) => void>();
 
   constructor(
-    private readonly capture: () => Promise<MediaStreamTrack>,
+    private readonly capture: () => Promise<MicInput>,
     private readonly onChange: () => void,
   ) {}
 
   get isOn(): boolean {
-    return this.track !== undefined;
+    return this.input !== undefined;
   }
 
   /** Whether the others can hear me now. */
   get isLive(): boolean {
-    return this.track?.enabled ?? false;
+    return this.input?.track.enabled ?? false;
   }
 
   get currentTrack(): MediaStreamTrack | null {
-    return this.track ?? null;
+    return this.input?.track ?? null;
   }
 
   onTrack(listener: (track: MediaStreamTrack | null) => void): () => void {
@@ -55,9 +66,7 @@ export class Microphone {
     this.wanted = false;
     this.held = false;
     this.attempt++;
-    if (!this.track) return;
-    this.release();
-    this.use(undefined);
+    if (this.input) this.use(undefined);
   }
 
   setMode(mode: MicMode): void {
@@ -76,9 +85,9 @@ export class Microphone {
   private async open(): Promise<void> {
     const attempt = ++this.attempt;
     this.error = undefined;
-    let track: MediaStreamTrack;
+    let input: MicInput;
     try {
-      track = await this.capture();
+      input = await this.capture();
     } catch (e) {
       if (attempt !== this.attempt) return;
       this.wanted = this.isOn;
@@ -88,43 +97,71 @@ export class Microphone {
     }
     // The person can turn it off, or choose another device, while this one opens.
     if (attempt !== this.attempt) {
-      track.stop();
+      input.close();
       return;
     }
-    track.onended = () => {
-      if (this.track === track) this.turnOff();
-    };
-    this.release();
-    this.use(track);
+    input.onEnded(() => {
+      if (this.input === input) this.turnOff();
+    });
+    this.use(input);
   }
 
-  private release(): void {
-    if (!this.track) return;
-    this.track.onended = null;
-    this.track.stop();
-  }
-
-  private use(track: MediaStreamTrack | undefined): void {
-    this.track = track;
+  private use(input: MicInput | undefined): void {
+    const previous = this.input;
+    this.input = input;
     this.applyMode();
-    for (const listener of this.listeners) listener(track ?? null);
+    for (const listener of this.listeners) listener(input?.track ?? null);
+    previous?.close();
   }
 
   private applyMode(): void {
-    if (this.track) this.track.enabled = this.mode === 'open' || this.held;
+    if (this.input) this.input.track.enabled = this.mode === 'open' || this.held;
     this.onChange();
   }
 }
 
 /** Opens the chosen microphone, or the default one of the system if it is not plugged in. */
 export async function captureMicrophone(
-  device: AudioDevice | undefined,
+  settings: Pick<VoiceSettings, 'microphone' | 'noiseRemoval'>,
+): Promise<MicInput> {
+  const deviceId = await microphoneIdFor(settings.microphone);
+  if (!settings.noiseRemoval) return deviceInput(await openDevice(deviceId, true));
+  // Chromium's own, milder noise suppression would only disturb the filter.
+  const device = await openDevice(deviceId, false);
+  try {
+    const { filterNoise } = await import('./noise-filter.js');
+    const { track, close } = await filterNoise(device);
+    return {
+      ...deviceInput(device),
+      track,
+      close: () => {
+        close();
+        device.stop();
+      },
+    };
+  } catch (e) {
+    console.warn('[voice] The noise filter does not work here', e);
+    device.stop();
+    return deviceInput(await openDevice(deviceId, true));
+  }
+}
+
+function deviceInput(track: MediaStreamTrack): MicInput {
+  return {
+    track,
+    onEnded: (listener) => track.addEventListener('ended', listener),
+    close: () => track.stop(),
+  };
+}
+
+async function openDevice(
+  deviceId: string | undefined,
+  noiseSuppression: boolean,
 ): Promise<MediaStreamTrack> {
-  const deviceId = await microphoneIdFor(device);
   const stream = await navigator.mediaDevices.getUserMedia({
     audio: {
       echoCancellation: true,
-      noiseSuppression: true,
+      noiseSuppression,
       autoGainControl: true,
       // `ideal` is not enough: Chromium then still opens the default one.
       ...(deviceId && { deviceId: { exact: deviceId } }),
