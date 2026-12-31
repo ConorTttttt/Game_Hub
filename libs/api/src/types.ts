@@ -372,6 +372,24 @@ export type QuickMatch = {
   opponent: AgentPubKey;
 };
 
+/** A match from the hub's public list of open matches, once it began. */
+export type OpenMatch = {
+  /** Every player gets the same id. It fits the `matchId` of `reportMatch`. */
+  id: string;
+  /** `duel`, `coop`, `gun_game`, `teams` (2v2) or `free_for_all`. Hubs can add more. */
+  mode: string;
+  /** The version of the Tool that all players have. */
+  version: string;
+  /** The players' keys in this Tool. The first one hosts. In `teams`, seats 0 and 2 play 1 and 3. */
+  players: AgentPubKey[];
+  /** The players' names, in the same order. They come from strangers. */
+  names: string[];
+  /** The place of this player in `players`. */
+  seat: number;
+  /** All of this as text that is the same for every player, for them to sign. */
+  roster: string;
+};
+
 /** How a match ended, as a game reports it with `reportMatch`. */
 export type MatchResult = {
   /**
@@ -461,6 +479,10 @@ export type AppletToParentRequest =
       /** Reply: a `QuickMatch`, or null. */
       type: 'quick-match';
       finished: number;
+    }
+  | {
+      /** Reply: an `OpenMatch`, or null. */
+      type: 'open-match';
     }
   | {
       type: 'user-select-screen';

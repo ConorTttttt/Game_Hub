@@ -67,6 +67,13 @@ describe('AppletToParentRequest schema: user-select-screen-area', () => {
   });
 });
 
+describe('AppletToParentRequest schema: open-match', () => {
+  it('takes no arguments', () => {
+    expect(Value.Check(AppletToParentRequest, { type: 'open-match' })).toBe(true);
+    expect(Value.Check(AppletToParentRequest, { type: 'open-match', id: 'x' })).toBe(false);
+  });
+});
+
 describe('AppletToParentRequest schema: quick-match', () => {
   it('accepts the number of the last finished round and nothing else', () => {
     const check = (finished: unknown) =>

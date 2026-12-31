@@ -32,6 +32,7 @@ export async function serveGames() {
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 
   let moderators: Moderator[] = [];
+  let extraTool: { id: string; title: string } | undefined;
 
   async function respond(url: string): Promise<Buffer | string | undefined> {
     if (url === MOSS_LIST_PATH) {
@@ -47,14 +48,15 @@ export async function serveGames() {
     if (!fs.existsSync(file)) return undefined;
     const bytes = fs.readFileSync(file);
     if (!file.endsWith('.json')) return bytes;
-    return bytes
-      .toString()
+    return withExtraTool(bytes.toString(), extraTool)
       .replaceAll(GAMES_URL, base)
       .replaceAll(MOSS_LIST_URL, `${base}${MOSS_LIST_PATH}`);
   }
 
   return {
     url: `${base}/curations-0.16.json`,
+    /** Adds a game that is not in the store yet. It is a copy of Salvo under another name. */
+    setExtraTool: (tool: { id: string; title: string }) => (extraTool = tool),
     setModerators: (list: Moderator[]) => (moderators = list),
     close: () => server.close(),
   };
@@ -64,4 +66,16 @@ async function download(url: string): Promise<Buffer> {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${url} answered ${response.status}`);
   return Buffer.from(await response.arrayBuffer());
+}
+
+/** Copies the entry of Salvo, both in the list of games and in the curation that names them. */
+function withExtraTool(json: string, extra: { id: string; title: string } | undefined): string {
+  if (!extra) return json;
+  const list = JSON.parse(json);
+  const salvo = list.tools?.find((tool: { id: string }) => tool.id === 'salvo');
+  if (salvo) list.tools.push({ ...salvo, ...extra });
+  const curated: { toolId: string }[] | undefined = list.curationLists?.default.tools;
+  const entry = curated?.find(({ toolId }) => toolId === 'salvo');
+  if (entry) curated!.push({ ...entry, toolId: extra.id });
+  return JSON.stringify(list);
 }

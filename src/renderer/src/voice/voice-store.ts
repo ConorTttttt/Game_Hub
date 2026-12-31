@@ -7,7 +7,7 @@ import {
   type DnaHashB64,
 } from '@holochain/client';
 import { writable, type Readable } from '@holochain-open-dev/stores';
-import { voiceIceServers } from './ice-servers.js';
+import { voiceConnection } from './ice-servers.js';
 import { captureMicrophone, Microphone } from './microphone.js';
 import { VoiceMixer, type MixerChannel } from './voice-mixer.js';
 import { VoiceRoom } from './voice-room.js';
@@ -44,11 +44,16 @@ export interface VoiceStoreDeps {
   send(group: DnaHash, content: string, to: AgentPubKey[]): Promise<void>;
   onlinePeers(group: DnaHashB64): AgentPubKeyB64[];
   callService(service: string, op: string, args?: unknown): Promise<unknown>;
+  /** Whether the group has strangers in it from whom I hide my IP address. */
+  hidesAddress(group: DnaHashB64): Promise<boolean>;
   /** Watches a key in every window, or none. */
   watchPushToTalkKey(code: string | null): void;
   loadSettings(): VoiceSettings;
   saveSettings(settings: VoiceSettings): void;
 }
+
+/** Voice would tell strangers my IP address, and the group has no relay to prevent it. */
+export class AddressWouldShow extends Error {}
 
 /**
  * Voice in all groups. I can be in voice with one group at a time. This
@@ -99,6 +104,7 @@ export class VoiceStore {
     if (this.joined === id) return;
     const room = await this.room(group);
     if (room.isFull()) throw new Error('This voice party is full');
+    await this.connection(id);
     this.leave();
     this.mixer = new VoiceMixer();
     this.mixer.setDeafened(this.deafened);
@@ -191,12 +197,15 @@ export class VoiceStore {
     return room;
   }
 
+  private async connection(group: DnaHashB64): Promise<RTCConfiguration> {
+    const hide = await this.deps.hidesAddress(group);
+    const connection = await voiceConnection(this.deps.callService, group, hide);
+    if (!connection) throw new AddressWouldShow();
+    return connection;
+  }
+
   private createCall(group: DnaHashB64, peer: AgentPubKeyB64): WebRtcCall {
-    const call = new WebRtcCall(
-      () => voiceIceServers(this.deps.callService, group),
-      this.mic,
-      this.mixer!,
-    );
+    const call = new WebRtcCall(() => this.connection(group), this.mic, this.mixer!);
     this.calls.set(peer, call);
     return call;
   }

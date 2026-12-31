@@ -222,9 +222,7 @@ export async function launch(
     );
 
   // launch holochain
-  const conductorBinary = runOptions.customBinary
-    ? runOptions.customBinary
-    : HOLOCHAIN_BINARY;
+  const conductorBinary = runOptions.customBinary ? runOptions.customBinary : HOLOCHAIN_BINARY;
   let holochainManager: HolochainManager;
   try {
     holochainManager = await HolochainManager.launch(
@@ -239,6 +237,7 @@ export async function launch(
       runOptions.bootstrapUrl!,
       runOptions.relayUrl!,
       runOptions.mdnsEnabled,
+      runOptions.relayOnly,
       runOptions.holochainRustLog,
       runOptions.holochainWasmLog,
       (pid) => recordChild('conductor', pid, conductorBinary),

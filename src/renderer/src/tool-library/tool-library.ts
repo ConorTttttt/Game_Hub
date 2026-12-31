@@ -27,6 +27,7 @@ import { sortFriends } from '../lobby/lobby-view.js';
 import '../lobby/elements/find-players.js';
 import '../lobby/elements/friends-list.js';
 import '../matches/elements/match-history.js';
+import '../open-matches/elements/open-matches-page.js';
 import '../quick-match/elements/play-now-card.js';
 import '../quick-match/elements/play-now-waiting.js';
 import {
@@ -35,6 +36,7 @@ import {
   mdiBookshelf,
   mdiCompassOutline,
   mdiFormatListBulleted,
+  mdiSwordCross,
   mdiPaletteOutline,
   mdiTrophyOutline,
 } from '@mdi/js';
@@ -57,6 +59,7 @@ import { NamedUrl, UrlListManager } from './elements/curation-list-manager';
 
 enum ToolLibraryView {
   Main,
+  OpenMatches,
   Players,
   Friends,
   Matches,
@@ -112,6 +115,12 @@ export class ToolLibrary extends LitElement {
   private _quickMatch = new StoreSubscriber(
     this,
     () => this.mossStore.quickMatch.state,
+    () => [this.mossStore],
+  );
+
+  private _openMatches = new StoreSubscriber(
+    this,
+    () => this.mossStore.openMatches.state,
     () => [this.mossStore],
   );
 
@@ -357,6 +366,8 @@ export class ToolLibrary extends LitElement {
           : this.renderMainView();
       case ToolLibraryView.Installed:
         return this.renderMainView();
+      case ToolLibraryView.OpenMatches:
+        return html`<open-matches-page></open-matches-page>`;
       case ToolLibraryView.Players:
         return html`<find-players></find-players>`;
       case ToolLibraryView.Friends:
@@ -374,6 +385,8 @@ export class ToolLibrary extends LitElement {
         return msg('Game Store');
       case ToolLibraryView.Installed:
         return msg('Installed Library');
+      case ToolLibraryView.OpenMatches:
+        return msg('Open matches');
       case ToolLibraryView.Players:
         return msg('Find players');
       case ToolLibraryView.Friends:
@@ -449,6 +462,12 @@ export class ToolLibrary extends LitElement {
             msg('Installed Library'),
             mdiBookshelf,
             this.gamesOfPage(ToolLibraryView.Installed).length,
+          )}
+          ${this.renderNavItem(
+            ToolLibraryView.OpenMatches,
+            msg('Open matches'),
+            mdiSwordCross,
+            this._lobby.value.status === 'on' ? this._openMatches.value.matches.length : undefined,
           )}
           ${this.renderNavItem(
             ToolLibraryView.Players,

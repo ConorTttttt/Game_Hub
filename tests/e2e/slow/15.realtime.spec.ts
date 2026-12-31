@@ -71,6 +71,14 @@ test('two players exchange 60 packets a second over MoQ', async ({ bootstrapSrv 
     const [pageA, pageB] = [A.mainWindow, B.mainWindow];
     const players: [Frame, Frame] = [await gameFrame(pageA), await gameFrame(pageB)];
 
+    await test.step('through the relay until the player shows their address', async () => {
+      const [a] = await match('address-hidden', players);
+      expect(a.path).toBe('relay');
+      for (const page of [pageA, pageB]) {
+        await page.evaluate(() => window.electronAPI.setHideAddress(false));
+      }
+    });
+
     await test.step('direct, from the page', async () => {
       const [a] = await match('direct-page', players, { seconds: DIRECT_SECONDS });
       expect(a.path).toBe('direct');

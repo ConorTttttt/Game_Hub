@@ -25,6 +25,7 @@ import {
   WeaveLocation,
   FrameNotification,
   MatchResult,
+  OpenMatch,
   QuickMatch,
   RecordInfo,
   PeerStatusUpdate,
@@ -514,6 +515,14 @@ export interface WeaveServices {
    */
   quickMatch?: (finished: number) => Promise<QuickMatch | null>;
   /**
+   * The match from the hub's public list that this party was made for, or null. A game
+   * that supports it starts the match with these players and no others.
+   *
+   * A `duel` also shows up in `quickMatch`, so a game that has only those needs nothing
+   * else. Absent on hosts without the feature.
+   */
+  openMatch?: () => Promise<OpenMatch | null>;
+  /**
    * Let's the user select a Screen or Window and returns the selected id. Useful
    * for screen sharing applications.
    */
@@ -620,7 +629,7 @@ export class WeaveClient implements WeaveServices {
 
   /**
    * A client carrying the optional features this host offers. `captureAudioSources`,
-   * `userSelectScreenArea`, `setShownApplets`, `reportMatch` and `quickMatch` are only present
+   * `userSelectScreenArea`, `setShownApplets`, `reportMatch`, `quickMatch` and `openMatch` are only present
    * when the host exposes them, so Tools feature-detect them on the client rather than on the host object.
    */
   private static fromHost(): WeaveClient {
@@ -633,6 +642,8 @@ export class WeaveClient implements WeaveServices {
     if (hostReportMatch) client.reportMatch = (result) => hostReportMatch(result);
     const hostQuickMatch = window.__WEAVE_API__?.quickMatch;
     if (hostQuickMatch) client.quickMatch = (finished) => hostQuickMatch(finished);
+    const hostOpenMatch = window.__WEAVE_API__?.openMatch;
+    if (hostOpenMatch) client.openMatch = () => hostOpenMatch();
     const hostSetShown = window.__WEAVE_API__?.setShownApplets;
     if (hostSetShown) client.setShownApplets = (appletHashes) => hostSetShown(appletHashes);
     return client;
@@ -778,6 +789,8 @@ export class WeaveClient implements WeaveServices {
   reportMatch?: (result: MatchResult) => Promise<void>;
 
   quickMatch?: (finished: number) => Promise<QuickMatch | null>;
+
+  openMatch?: () => Promise<OpenMatch | null>;
 
   /** Present only when the host offers audio-source capture; a refusal at request time is an `AudioSourceUnavailableError`. */
   captureAudioSources?: (opts?: CaptureAudioSourcesOptions) => Promise<AudioSourceCapture | null>;

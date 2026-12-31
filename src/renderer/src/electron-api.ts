@@ -201,6 +201,8 @@ declare global {
       getNetworkOverrides: () => Promise<NetworkOverridesInfo>;
       setNetworkOverrides: (overrides: NetworkOverrides) => Promise<void>;
       clearNetworkOverrides: () => Promise<void>;
+      getHideAddress: () => Promise<HideAddressInfo>;
+      setHideAddress: (enabled: boolean) => Promise<void>;
       getLanDiscovery: () => Promise<LanDiscoveryInfo>;
       setLanDiscovery: (enabled: boolean) => Promise<void>;
       setNativeThemeSource: (source: 'system' | 'light' | 'dark') => Promise<void>;
@@ -545,6 +547,16 @@ export interface LanDiscoveryInfo {
   running: boolean;
   /** This launch was started with --disable-mdns, which overrides `saved`. */
   disabledByFlag: boolean;
+}
+
+/** Whether other players are kept from learning my IP address. */
+export interface HideAddressInfo {
+  /** Applies to new matches at once. */
+  saved: boolean;
+  /** Whether this version of Game Hub can hide it in the lobby and in parties too. */
+  lobbyCovered: boolean;
+  /** Whether it is hidden there in this launch. A change needs a relaunch. */
+  lobbyRunning: boolean;
 }
 
 export interface ConductorInfo {

@@ -53,6 +53,22 @@ describe('WeaveClient optional host features', () => {
     expect(hostQuickMatch).toHaveBeenCalledWith(1);
   });
 
+  it('asks for the match of the public list only a host that has one', async () => {
+    fakeWindow({});
+    expect((await WeaveClient.connect()).openMatch).toBeUndefined();
+    const match = {
+      id: 'a',
+      mode: 'teams',
+      version: '1',
+      players: [],
+      names: [],
+      seat: 0,
+      roster: '{}',
+    };
+    fakeWindow({ openMatch: vi.fn(async () => match) });
+    await expect((await WeaveClient.connect()).openMatch!()).resolves.toEqual(match);
+  });
+
   it('has no setShownApplets when the host does not offer it', async () => {
     fakeWindow({});
     const client = await WeaveClient.connect();

@@ -65,7 +65,10 @@ import { createLobbyStore } from './lobby/create-lobby-store.js';
 import type { LobbyStore } from './lobby/lobby-store.js';
 import { createMatchStore } from './matches/create-match-store.js';
 import type { MatchStore } from './matches/match-store.js';
+import { matchParties, type MatchParties } from './quick-match/match-parties.js';
 import { createQuickMatch } from './quick-match/create-quick-match.js';
+import { createOpenMatches } from './open-matches/create-open-matches.js';
+import type { OpenMatches } from './open-matches/open-matches.js';
 import { createGameNights } from './quick-match/create-game-nights.js';
 import type { GameNights } from './quick-match/game-nights.js';
 import type { QuickMatch } from './quick-match/quick-match.js';
@@ -285,7 +288,20 @@ export class MossStore {
 
   readonly lobby: LobbyStore = createLobbyStore(this);
 
+  readonly matchParties: MatchParties = matchParties(this);
+
   readonly quickMatch: QuickMatch = createQuickMatch(this);
+
+  readonly openMatches: OpenMatches = createOpenMatches(this);
+
+  /** Whether this party was made for a match with players from the lobby. */
+  isMatchWithStrangers(party: DnaHashB64): boolean {
+    const parties = [
+      get(this.quickMatch.state).pairing?.party,
+      get(this.openMatches.state).playing?.party,
+    ];
+    return parties.some((p) => !!p && encodeHashToBase64(p.groupDnaHash) === party);
+  }
 
   readonly gameNights: GameNights = createGameNights(this);
 

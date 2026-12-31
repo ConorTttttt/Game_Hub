@@ -336,6 +336,7 @@ export const AppletToParentRequest = Type.Union([
     },
     { additionalProperties: false },
   ),
+  Type.Object({ type: Type.Literal('open-match') }, { additionalProperties: false }),
   Type.Object(
     {
       type: Type.Literal('user-select-screen'),

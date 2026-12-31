@@ -20,7 +20,7 @@ export class MossRealtimeService extends LitElement {
       title: msg('Game Connections'),
       switch: registrySwitch(this.description),
       note: msg(
-        'Games can connect you directly to the players you play with, for fast matches. Those players can see your IP address. Each game asks you first.',
+        'Games can connect you to the players you play with, for fast matches. Those players can see your IP address only if you switch off Hide my IP address. Each game asks you first.',
       ),
       access: html`<moss-service-access serviceId="realtime"></moss-service-access>`,
     });

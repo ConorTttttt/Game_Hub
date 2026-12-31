@@ -16,6 +16,8 @@
 export type IrohTransportSettings = {
   relayAllowPlainText?: boolean;
   enableLanDiscovery?: boolean;
+  /** Connect through the relay only, so that peers never learn this device's address. */
+  relayOnly?: boolean;
 };
 
 /** kitsune2's mDNS bootstrap module settings. */
@@ -37,6 +39,11 @@ export type AdvancedSettingsOptions = {
   isPackaged: boolean;
   /** Whether peers should be discovered over mDNS on the local network. */
   mdnsEnabled: boolean;
+  /**
+   * Whether to hide this device's address from peers. Only a kitsune2 build that
+   * has the option obeys it, see `relayOnlyHolochain` in moss.config.json.
+   */
+  relayOnly: boolean;
 };
 
 /**
@@ -58,7 +65,7 @@ export type AdvancedSettingsOptions = {
  */
 export function composeAdvancedSettings(
   existing: AdvancedSettings | undefined,
-  { isPackaged, mdnsEnabled }: AdvancedSettingsOptions,
+  { isPackaged, mdnsEnabled, relayOnly }: AdvancedSettingsOptions,
 ): AdvancedSettings {
   const advanced: AdvancedSettings = { ...existing };
   const irohTransport: IrohTransportSettings = { ...advanced.irohTransport };
@@ -67,10 +74,13 @@ export function composeAdvancedSettings(
   // the iroh transport refuses unless plain text is explicitly allowed.
   if (!isPackaged) irohTransport.relayAllowPlainText = true;
 
-  irohTransport.enableLanDiscovery = mdnsEnabled;
+  // LAN discovery announces the very addresses that relayOnly hides.
+  const lanDiscovery = mdnsEnabled && !relayOnly;
+  irohTransport.relayOnly = relayOnly;
+  irohTransport.enableLanDiscovery = lanDiscovery;
 
   advanced.irohTransport = irohTransport;
-  advanced.mdnsBootstrap = { enabled: mdnsEnabled };
+  advanced.mdnsBootstrap = { enabled: lanDiscovery };
   advanced.coreBootstrap = { backoffMaxMs: 30000 };
   advanced.coreSpace = { reSignExpireTimeMs: 30000, reSignFreqMs: 30000 };
 

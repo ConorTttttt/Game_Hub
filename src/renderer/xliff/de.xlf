@@ -5560,9 +5560,241 @@
   <source>Game Connections</source>
   <target>Spielverbindungen</target>
 </trans-unit>
-<trans-unit id="s9867b1d90458c662">
-  <source>Games can connect you directly to the players you play with, for fast matches. Those players can see your IP address. Each game asks you first.</source>
-  <target>Spiele können dich für schnelle Partien direkt mit deinen Mitspielern verbinden. Diese können deine IP-Adresse sehen. Jedes Spiel fragt dich vorher.</target>
+<trans-unit id="s69575d5852827045">
+  <source><x id="0" equiv-text="${mask(nickname)}"/> wants to join your match</source>
+  <target><x id="0" equiv-text="${mask(nickname)}"/> möchte bei deinem Match mitspielen</target>
+</trans-unit>
+<trans-unit id="s222ea872702f7494">
+  <source><x id="0" equiv-text="${mask(nickname)}"/> joined your match</source>
+  <target><x id="0" equiv-text="${mask(nickname)}"/> spielt bei deinem Match mit</target>
+</trans-unit>
+<trans-unit id="s55eaceb0293b9b64">
+  <source>Your match starts now</source>
+  <target>Dein Match startet jetzt</target>
+</trans-unit>
+<trans-unit id="s94c7ae8361564585">
+  <source>The store has no game with open matches at the moment.</source>
+  <target>Der Store hat gerade kein Spiel mit offenen Matches.</target>
+</trans-unit>
+<trans-unit id="s71f06bb47186bc4b">
+  <source>Open a match</source>
+  <target>Match öffnen</target>
+</trans-unit>
+<trans-unit id="s01d69de2b9460d7d">
+  <source>Kind of match</source>
+  <target>Art des Matches</target>
+</trans-unit>
+<trans-unit id="se88b926bc641735d">
+  <source>I decide who joins</source>
+  <target>Ich entscheide, wer mitspielt</target>
+</trans-unit>
+<trans-unit id="s84dbe92fd40ad02c">
+  <source>Open match</source>
+  <target>Match öffnen</target>
+</trans-unit>
+<trans-unit id="sbe502bdc5027afc2">
+  <source>Open place</source>
+  <target>Freier Platz</target>
+</trans-unit>
+<trans-unit id="sa67da98d39fcbc68">
+  <source>Everybody is here. The match starts as soon as the game is ready for all.</source>
+  <target>Alle sind da. Das Match startet, sobald das Spiel bei allen bereit ist.</target>
+</trans-unit>
+<trans-unit id="s7b275085bb64ff44">
+  <source>You can start now, or wait for more players.</source>
+  <target>Du kannst jetzt starten oder auf weitere Spieler warten.</target>
+</trans-unit>
+<trans-unit id="sc943c85980aafcb1">
+  <source>Your match is on the list. It starts by itself when it is full.</source>
+  <target>Dein Match steht auf der Liste. Es startet von selbst, wenn es voll ist.</target>
+</trans-unit>
+<trans-unit id="scb6a9c1a1757adbc">
+  <source>You</source>
+  <target>Du</target>
+</trans-unit>
+<trans-unit id="s6b05f9d8801fc14f">
+  <source>Host</source>
+  <target>Gastgeber</target>
+</trans-unit>
+<trans-unit id="s9c13a2548d254014">
+  <source>Ready</source>
+  <target>Bereit</target>
+</trans-unit>
+<trans-unit id="s835089e71cdec321">
+  <source>Getting the game ready</source>
+  <target>Das Spiel wird vorbereitet</target>
+</trans-unit>
+<trans-unit id="s0da209ee27ab6024">
+  <source>Want to join</source>
+  <target>Möchten mitspielen</target>
+</trans-unit>
+<trans-unit id="s9cdb9055e6be162f">
+  <source>Let <x id="0" equiv-text="${this._mask.value(nickname)}"/> in</source>
+  <target><x id="0" equiv-text="${this._mask.value(nickname)}"/> mitspielen lassen</target>
+</trans-unit>
+<trans-unit id="s6939bfae6a06a991">
+  <source>Let in</source>
+  <target>Zulassen</target>
+</trans-unit>
+<trans-unit id="s3dac6d0c5cbff45c">
+  <source>Turn <x id="0" equiv-text="${this._mask.value(nickname)}"/> down</source>
+  <target><x id="0" equiv-text="${this._mask.value(nickname)}"/> ablehnen</target>
+</trans-unit>
+<trans-unit id="sed11cbf32f0dd44f">
+  <source>Start now</source>
+  <target>Jetzt starten</target>
+</trans-unit>
+<trans-unit id="s2cc50a787a722cc2">
+  <source>Close match</source>
+  <target>Match schließen</target>
+</trans-unit>
+<trans-unit id="s00cf3d2e895d8d83">
+  <source>Asking <x id="0" equiv-text="${host}"/> for a place</source>
+  <target><x id="0" equiv-text="${host}"/> wird nach einem Platz gefragt</target>
+</trans-unit>
+<trans-unit id="s9fcbd844bd1c4818">
+  <source><x id="0" equiv-text="${host}"/> decides who joins. Waiting for an answer.</source>
+  <target><x id="0" equiv-text="${host}"/> entscheidet, wer mitspielt. Warten auf eine Antwort.</target>
+</trans-unit>
+<trans-unit id="s470b72ec89aad861">
+  <source>You have a place. The match starts when everybody is ready.</source>
+  <target>Du hast einen Platz. Das Match startet, wenn alle bereit sind.</target>
+</trans-unit>
+<trans-unit id="sbd41749ad68126b8">
+  <source>Somebody else got the last place.</source>
+  <target>Jemand anderes hat den letzten Platz bekommen.</target>
+</trans-unit>
+<trans-unit id="s6dc93910edfb5413">
+  <source><x id="0" equiv-text="${host}"/> did not let you in this time.</source>
+  <target><x id="0" equiv-text="${host}"/> hat dich diesmal nicht mitspielen lassen.</target>
+</trans-unit>
+<trans-unit id="sc5f83e0f5646cb90">
+  <source>The two of you have different versions of the game. Restart Game Hub to get the newest one.</source>
+  <target>Ihr habt verschiedene Versionen des Spiels. Starte Game Hub neu, um die neueste zu bekommen.</target>
+</trans-unit>
+<trans-unit id="s31b53cd30c9bf497">
+  <source>The match could not be set up.</source>
+  <target>Das Match konnte nicht eingerichtet werden.</target>
+</trans-unit>
+<trans-unit id="sd19d2a66f012d64b">
+  <source><x id="0" equiv-text="${host}"/> does not answer.</source>
+  <target><x id="0" equiv-text="${host}"/> antwortet nicht.</target>
+</trans-unit>
+<trans-unit id="sbc17d0a5b1a673f6">
+  <source>This match is no longer open.</source>
+  <target>Dieses Match ist nicht mehr offen.</target>
+</trans-unit>
+<trans-unit id="sd82d106c870d0528">
+  <source>Back to the list</source>
+  <target>Zurück zur Liste</target>
+</trans-unit>
+<trans-unit id="s44884c18175dce3d">
+  <source>1v1</source>
+  <target>1 gegen 1</target>
+</trans-unit>
+<trans-unit id="s00ee33f3546a5ac9">
+  <source>Co-op</source>
+  <target>Koop</target>
+</trans-unit>
+<trans-unit id="sed948d421fd80555">
+  <source>Gun game</source>
+  <target>Gun Game</target>
+</trans-unit>
+<trans-unit id="s61113e1828402ab1">
+  <source>2v2</source>
+  <target>2 gegen 2</target>
+</trans-unit>
+<trans-unit id="s9cd3b05790afb36f">
+  <source>Free-for-all</source>
+  <target>Jeder gegen jeden</target>
+</trans-unit>
+<trans-unit id="se4d14fe127f83b7f">
+  <source>Leave the match? The others go on without you.</source>
+  <target>Das Match verlassen? Die anderen spielen ohne dich weiter.</target>
+</trans-unit>
+<trans-unit id="s16f7c6faf9ad6107">
+  <source>Players you meet can see your IP address. You can hide it under Services, Hide my IP address.</source>
+  <target>Spieler, die du triffst, können deine IP-Adresse sehen. Du kannst sie unter Dienste, Meine IP-Adresse verbergen, verbergen.</target>
+</trans-unit>
+<trans-unit id="s34b48fedc977fac5">
+  <source>Other players cannot see your IP address.</source>
+  <target>Andere Spieler können deine IP-Adresse nicht sehen.</target>
+</trans-unit>
+<trans-unit id="s97c6ef21dc39ca7f">
+  <source>Other players can still find out your IP address while you are in the lobby or in a party. Only the fast connections of some games hide it so far.</source>
+  <target>Andere Spieler können deine IP-Adresse noch herausfinden, solange du in der Lobby oder in einer Party bist. Bisher verbergen sie nur die schnellen Verbindungen mancher Spiele.</target>
+</trans-unit>
+<trans-unit id="s4265b45b047c2c71">
+  <source>Other version of the game</source>
+  <target>Andere Version des Spiels</target>
+</trans-unit>
+<trans-unit id="sb0e97584dc715a5c">
+  <source>Full</source>
+  <target>Voll</target>
+</trans-unit>
+<trans-unit id="sffc129340a23c922">
+  <source>Ask to join the match of <x id="0" equiv-text="${name}"/></source>
+  <target>Anfragen, beim Match von <x id="0" equiv-text="${name}"/> mitzuspielen</target>
+</trans-unit>
+<trans-unit id="s27b9593a5017ca26">
+  <source>Join the match of <x id="0" equiv-text="${name}"/></source>
+  <target>Beim Match von <x id="0" equiv-text="${name}"/> mitspielen</target>
+</trans-unit>
+<trans-unit id="sba23b47cc04b6306">
+  <source><x id="0" equiv-text="${taken}"/> of <x id="1" equiv-text="${most}"/> players</source>
+  <target><x id="0" equiv-text="${taken}"/> von <x id="1" equiv-text="${most}"/> Spielern</target>
+</trans-unit>
+<trans-unit id="sc7d63ee722883d3b">
+  <source>Join a match</source>
+  <target>Einem Match beitreten</target>
+</trans-unit>
+<trans-unit id="sb49a0528511a1c0a">
+  <source>No open matches right now. Open one, and players in the lobby see it here.</source>
+  <target>Gerade gibt es keine offenen Matches. Öffne eins, dann sehen es die Spieler in der Lobby hier.</target>
+</trans-unit>
+<trans-unit id="s634df768482324dc">
+  <source>You are in a match. Leave it to open or join another one.</source>
+  <target>Du bist in einem Match. Verlasse es, um ein anderes zu öffnen oder ihm beizutreten.</target>
+</trans-unit>
+<trans-unit id="sa689accb64d45759">
+  <source>Your match could not be set up.</source>
+  <target>Dein Match konnte nicht eingerichtet werden.</target>
+</trans-unit>
+<trans-unit id="sff7228f300115de3">
+  <source>This does not cover the lobby and your parties yet. While you are online there, other players can still find out your IP address.</source>
+  <target>Das gilt noch nicht für die Lobby und deine Partys. Solange du dort online bist, können andere Spieler deine IP-Adresse noch herausfinden.</target>
+</trans-unit>
+<trans-unit id="s7d9ddf6d8e6050af">
+  <source>There is no voice in matches with players from the lobby while this is on.</source>
+  <target>Solange das an ist, gibt es keine Sprachverbindung in Matches mit Spielern aus der Lobby.</target>
+</trans-unit>
+<trans-unit id="s1782307aad8547cf">
+  <source>For the lobby and your parties this changes when Game Hub relaunches.</source>
+  <target>Für die Lobby und deine Partys ändert sich das, wenn Game Hub neu startet.</target>
+</trans-unit>
+<trans-unit id="s538d70d18ced94fa">
+  <source>Hide my IP address</source>
+  <target>Meine IP-Adresse verbergen</target>
+</trans-unit>
+<trans-unit id="sf0af0ff35ab403f6">
+  <source>Game Hub connects you to other players through its relay, so that they cannot see your IP address. The relay itself can. Matches can react a little slower.</source>
+  <target>Game Hub verbindet dich über sein Relay mit anderen Spielern, damit sie deine IP-Adresse nicht sehen können. Das Relay selbst sieht sie. Matches können etwas langsamer reagieren.</target>
+</trans-unit>
+<trans-unit id="s7a9b0737cc8dbc94">
+  <source>Games cannot switch this off.</source>
+  <target>Spiele können das nicht ausschalten.</target>
+</trans-unit>
+<trans-unit id="s2509a1e45e8f40ec">
+  <source>Games can connect you to the players you play with, for fast matches. Those players can see your IP address only if you switch off Hide my IP address. Each game asks you first.</source>
+  <target>Spiele können dich für schnelle Matches mit deinen Mitspielern verbinden. Diese sehen deine IP-Adresse nur, wenn du „Meine IP-Adresse verbergen“ ausschaltest. Jedes Spiel fragt dich zuerst.</target>
+</trans-unit>
+<trans-unit id="sd935ecc42cfecfe8">
+  <source>Open matches</source>
+  <target>Offene Matches</target>
+</trans-unit>
+<trans-unit id="s45aca05a664acd76">
+  <source>Voice would show the other players your IP address. To talk to them anyway, switch off "Hide my IP address" in Services.</source>
+  <target>Die Sprachverbindung würde den anderen Spielern deine IP-Adresse zeigen. Um trotzdem mit ihnen zu sprechen, schalte „Meine IP-Adresse verbergen“ unter Dienste aus.</target>
 </trans-unit>
 </body>
 </file>

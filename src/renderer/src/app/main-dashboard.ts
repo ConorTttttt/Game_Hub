@@ -57,6 +57,7 @@ import './dialogs/join-group-dialog.js';
 import '../self/cross-group/cross-group-main.js';
 import '../lobby/elements/lobby-requests.js';
 import { OPEN_PARTY_EVENT } from '../lobby/create-lobby-store.js';
+import '../open-matches/elements/open-match-bar.js';
 import '../quick-match/elements/quick-match-bar.js';
 import '../safety/elements/safety-dialog.js';
 import { SAFETY_SETTINGS_EVENT } from '../safety/open-safety.js';
@@ -1667,6 +1668,9 @@ export class MainDashboard extends LitElement {
         <quick-match-bar
           ?inParty=${this._dashboardState.value.viewType === 'group'}
         ></quick-match-bar>
+        <open-match-bar
+          ?inParty=${this._dashboardState.value.viewType === 'group'}
+        ></open-match-bar>
         <div class="row" style="flex: 1; min-height: 0;">
           <!-- PERSONAL VIEW -->
           ${this.renderToolCrossGroupViews()} ${this.renderMossViews()}

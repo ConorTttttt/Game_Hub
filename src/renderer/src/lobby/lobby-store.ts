@@ -110,6 +110,8 @@ export interface LobbyDeps {
   receiveReport(from: AgentPubKeyB64, content: string): boolean;
   /** What Play now sends also travels in the lobby. Returns whether the message was one. */
   receiveQuickMatch(from: AgentPubKeyB64, content: string): boolean;
+  /** So does what the list of open matches sends. Returns whether the message was one. */
+  receiveOpenMatches(from: AgentPubKeyB64, content: string): boolean;
   /** Called regularly while I am in the lobby, for reports that did not arrive yet. */
   sendReports(): void;
 }
@@ -623,6 +625,7 @@ export class LobbyStore {
     if (this.deps.receiveReport(from, content)) return;
     if (this.now.settings.blocked.includes(from)) return;
     if (this.deps.receiveQuickMatch(from, content)) return;
+    if (this.deps.receiveOpenMatches(from, content)) return;
     const message = parseLobbyMessage(content);
     if (!message) return;
     this.handle(from, message).catch((e) => console.warn('[lobby] A message failed', e));

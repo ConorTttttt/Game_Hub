@@ -5560,9 +5560,241 @@
   <source>Game Connections</source>
   <target>Spelverbindingen</target>
 </trans-unit>
-<trans-unit id="s9867b1d90458c662">
-  <source>Games can connect you directly to the players you play with, for fast matches. Those players can see your IP address. Each game asks you first.</source>
-  <target>Spellen kunnen je voor snelle wedstrijden rechtstreeks verbinden met de spelers met wie je speelt. Die spelers kunnen je IP-adres zien. Elk spel vraagt het je eerst.</target>
+<trans-unit id="s69575d5852827045">
+  <source><x id="0" equiv-text="${mask(nickname)}"/> wants to join your match</source>
+  <target><x id="0" equiv-text="${mask(nickname)}"/> wil meedoen met je match</target>
+</trans-unit>
+<trans-unit id="s222ea872702f7494">
+  <source><x id="0" equiv-text="${mask(nickname)}"/> joined your match</source>
+  <target><x id="0" equiv-text="${mask(nickname)}"/> doet mee met je match</target>
+</trans-unit>
+<trans-unit id="s55eaceb0293b9b64">
+  <source>Your match starts now</source>
+  <target>Je match begint nu</target>
+</trans-unit>
+<trans-unit id="s94c7ae8361564585">
+  <source>The store has no game with open matches at the moment.</source>
+  <target>De winkel heeft op dit moment geen spel met open matches.</target>
+</trans-unit>
+<trans-unit id="s71f06bb47186bc4b">
+  <source>Open a match</source>
+  <target>Open een match</target>
+</trans-unit>
+<trans-unit id="s01d69de2b9460d7d">
+  <source>Kind of match</source>
+  <target>Soort match</target>
+</trans-unit>
+<trans-unit id="se88b926bc641735d">
+  <source>I decide who joins</source>
+  <target>Ik bepaal wie meedoet</target>
+</trans-unit>
+<trans-unit id="s84dbe92fd40ad02c">
+  <source>Open match</source>
+  <target>Match openen</target>
+</trans-unit>
+<trans-unit id="sbe502bdc5027afc2">
+  <source>Open place</source>
+  <target>Vrije plek</target>
+</trans-unit>
+<trans-unit id="sa67da98d39fcbc68">
+  <source>Everybody is here. The match starts as soon as the game is ready for all.</source>
+  <target>Iedereen is er. De match begint zodra het spel bij iedereen klaar is.</target>
+</trans-unit>
+<trans-unit id="s7b275085bb64ff44">
+  <source>You can start now, or wait for more players.</source>
+  <target>Je kunt nu beginnen of op meer spelers wachten.</target>
+</trans-unit>
+<trans-unit id="sc943c85980aafcb1">
+  <source>Your match is on the list. It starts by itself when it is full.</source>
+  <target>Je match staat op de lijst. Hij begint vanzelf als hij vol is.</target>
+</trans-unit>
+<trans-unit id="scb6a9c1a1757adbc">
+  <source>You</source>
+  <target>Jij</target>
+</trans-unit>
+<trans-unit id="s6b05f9d8801fc14f">
+  <source>Host</source>
+  <target>Host</target>
+</trans-unit>
+<trans-unit id="s9c13a2548d254014">
+  <source>Ready</source>
+  <target>Klaar</target>
+</trans-unit>
+<trans-unit id="s835089e71cdec321">
+  <source>Getting the game ready</source>
+  <target>Spel wordt klaargezet</target>
+</trans-unit>
+<trans-unit id="s0da209ee27ab6024">
+  <source>Want to join</source>
+  <target>Willen meedoen</target>
+</trans-unit>
+<trans-unit id="s9cdb9055e6be162f">
+  <source>Let <x id="0" equiv-text="${this._mask.value(nickname)}"/> in</source>
+  <target><x id="0" equiv-text="${this._mask.value(nickname)}"/> toelaten</target>
+</trans-unit>
+<trans-unit id="s6939bfae6a06a991">
+  <source>Let in</source>
+  <target>Toelaten</target>
+</trans-unit>
+<trans-unit id="s3dac6d0c5cbff45c">
+  <source>Turn <x id="0" equiv-text="${this._mask.value(nickname)}"/> down</source>
+  <target><x id="0" equiv-text="${this._mask.value(nickname)}"/> afwijzen</target>
+</trans-unit>
+<trans-unit id="sed11cbf32f0dd44f">
+  <source>Start now</source>
+  <target>Nu beginnen</target>
+</trans-unit>
+<trans-unit id="s2cc50a787a722cc2">
+  <source>Close match</source>
+  <target>Match sluiten</target>
+</trans-unit>
+<trans-unit id="s00cf3d2e895d8d83">
+  <source>Asking <x id="0" equiv-text="${host}"/> for a place</source>
+  <target><x id="0" equiv-text="${host}"/> om een plek vragen</target>
+</trans-unit>
+<trans-unit id="s9fcbd844bd1c4818">
+  <source><x id="0" equiv-text="${host}"/> decides who joins. Waiting for an answer.</source>
+  <target><x id="0" equiv-text="${host}"/> bepaalt wie meedoet. Wachten op antwoord.</target>
+</trans-unit>
+<trans-unit id="s470b72ec89aad861">
+  <source>You have a place. The match starts when everybody is ready.</source>
+  <target>Je hebt een plek. De match begint als iedereen klaar is.</target>
+</trans-unit>
+<trans-unit id="sbd41749ad68126b8">
+  <source>Somebody else got the last place.</source>
+  <target>Iemand anders kreeg de laatste plek.</target>
+</trans-unit>
+<trans-unit id="s6dc93910edfb5413">
+  <source><x id="0" equiv-text="${host}"/> did not let you in this time.</source>
+  <target><x id="0" equiv-text="${host}"/> liet je deze keer niet meedoen.</target>
+</trans-unit>
+<trans-unit id="sc5f83e0f5646cb90">
+  <source>The two of you have different versions of the game. Restart Game Hub to get the newest one.</source>
+  <target>Jullie hebben verschillende versies van het spel. Start Game Hub opnieuw voor de nieuwste.</target>
+</trans-unit>
+<trans-unit id="s31b53cd30c9bf497">
+  <source>The match could not be set up.</source>
+  <target>De match kon niet worden klaargezet.</target>
+</trans-unit>
+<trans-unit id="sd19d2a66f012d64b">
+  <source><x id="0" equiv-text="${host}"/> does not answer.</source>
+  <target><x id="0" equiv-text="${host}"/> antwoordt niet.</target>
+</trans-unit>
+<trans-unit id="sbc17d0a5b1a673f6">
+  <source>This match is no longer open.</source>
+  <target>Deze match is niet meer open.</target>
+</trans-unit>
+<trans-unit id="sd82d106c870d0528">
+  <source>Back to the list</source>
+  <target>Terug naar de lijst</target>
+</trans-unit>
+<trans-unit id="s44884c18175dce3d">
+  <source>1v1</source>
+  <target>1 tegen 1</target>
+</trans-unit>
+<trans-unit id="s00ee33f3546a5ac9">
+  <source>Co-op</source>
+  <target>Co-op</target>
+</trans-unit>
+<trans-unit id="sed948d421fd80555">
+  <source>Gun game</source>
+  <target>Gun game</target>
+</trans-unit>
+<trans-unit id="s61113e1828402ab1">
+  <source>2v2</source>
+  <target>2 tegen 2</target>
+</trans-unit>
+<trans-unit id="s9cd3b05790afb36f">
+  <source>Free-for-all</source>
+  <target>Ieder voor zich</target>
+</trans-unit>
+<trans-unit id="se4d14fe127f83b7f">
+  <source>Leave the match? The others go on without you.</source>
+  <target>De match verlaten? De anderen gaan zonder jou verder.</target>
+</trans-unit>
+<trans-unit id="s16f7c6faf9ad6107">
+  <source>Players you meet can see your IP address. You can hide it under Services, Hide my IP address.</source>
+  <target>Spelers die je ontmoet kunnen je IP-adres zien. Je kunt het verbergen onder Diensten, Mijn IP-adres verbergen.</target>
+</trans-unit>
+<trans-unit id="s34b48fedc977fac5">
+  <source>Other players cannot see your IP address.</source>
+  <target>Andere spelers kunnen je IP-adres niet zien.</target>
+</trans-unit>
+<trans-unit id="s97c6ef21dc39ca7f">
+  <source>Other players can still find out your IP address while you are in the lobby or in a party. Only the fast connections of some games hide it so far.</source>
+  <target>Andere spelers kunnen je IP-adres nog achterhalen terwijl je in de lobby of in een party bent. Alleen de snelle verbindingen van sommige spellen verbergen het tot nu toe.</target>
+</trans-unit>
+<trans-unit id="s4265b45b047c2c71">
+  <source>Other version of the game</source>
+  <target>Andere versie van het spel</target>
+</trans-unit>
+<trans-unit id="sb0e97584dc715a5c">
+  <source>Full</source>
+  <target>Vol</target>
+</trans-unit>
+<trans-unit id="sffc129340a23c922">
+  <source>Ask to join the match of <x id="0" equiv-text="${name}"/></source>
+  <target>Vragen om mee te doen met de match van <x id="0" equiv-text="${name}"/></target>
+</trans-unit>
+<trans-unit id="s27b9593a5017ca26">
+  <source>Join the match of <x id="0" equiv-text="${name}"/></source>
+  <target>Meedoen met de match van <x id="0" equiv-text="${name}"/></target>
+</trans-unit>
+<trans-unit id="sba23b47cc04b6306">
+  <source><x id="0" equiv-text="${taken}"/> of <x id="1" equiv-text="${most}"/> players</source>
+  <target><x id="0" equiv-text="${taken}"/> van <x id="1" equiv-text="${most}"/> spelers</target>
+</trans-unit>
+<trans-unit id="sc7d63ee722883d3b">
+  <source>Join a match</source>
+  <target>Doe mee met een match</target>
+</trans-unit>
+<trans-unit id="sb49a0528511a1c0a">
+  <source>No open matches right now. Open one, and players in the lobby see it here.</source>
+  <target>Nu geen open matches. Open er een, dan zien spelers in de lobby hem hier.</target>
+</trans-unit>
+<trans-unit id="s634df768482324dc">
+  <source>You are in a match. Leave it to open or join another one.</source>
+  <target>Je zit in een match. Verlaat hem om een andere te openen of mee te doen.</target>
+</trans-unit>
+<trans-unit id="sa689accb64d45759">
+  <source>Your match could not be set up.</source>
+  <target>Je match kon niet worden klaargezet.</target>
+</trans-unit>
+<trans-unit id="sff7228f300115de3">
+  <source>This does not cover the lobby and your parties yet. While you are online there, other players can still find out your IP address.</source>
+  <target>Dit geldt nog niet voor de lobby en je party's. Terwijl je daar online bent, kunnen andere spelers je IP-adres achterhalen.</target>
+</trans-unit>
+<trans-unit id="s7d9ddf6d8e6050af">
+  <source>There is no voice in matches with players from the lobby while this is on.</source>
+  <target>Zolang dit aan staat, is er geen spraak in matches met spelers uit de lobby.</target>
+</trans-unit>
+<trans-unit id="s1782307aad8547cf">
+  <source>For the lobby and your parties this changes when Game Hub relaunches.</source>
+  <target>Voor de lobby en je party's verandert dit als Game Hub opnieuw start.</target>
+</trans-unit>
+<trans-unit id="s538d70d18ced94fa">
+  <source>Hide my IP address</source>
+  <target>Mijn IP-adres verbergen</target>
+</trans-unit>
+<trans-unit id="sf0af0ff35ab403f6">
+  <source>Game Hub connects you to other players through its relay, so that they cannot see your IP address. The relay itself can. Matches can react a little slower.</source>
+  <target>Game Hub verbindt je via zijn relay met andere spelers, zodat zij je IP-adres niet kunnen zien. De relay zelf wel. Matches kunnen iets trager reageren.</target>
+</trans-unit>
+<trans-unit id="s7a9b0737cc8dbc94">
+  <source>Games cannot switch this off.</source>
+  <target>Spellen kunnen dit niet uitzetten.</target>
+</trans-unit>
+<trans-unit id="s2509a1e45e8f40ec">
+  <source>Games can connect you to the players you play with, for fast matches. Those players can see your IP address only if you switch off Hide my IP address. Each game asks you first.</source>
+  <target>Spellen kunnen je verbinden met je medespelers, voor snelle matches. Zij zien je IP-adres alleen als je Mijn IP-adres verbergen uitzet. Elk spel vraagt het je eerst.</target>
+</trans-unit>
+<trans-unit id="sd935ecc42cfecfe8">
+  <source>Open matches</source>
+  <target>Open matches</target>
+</trans-unit>
+<trans-unit id="s45aca05a664acd76">
+  <source>Voice would show the other players your IP address. To talk to them anyway, switch off "Hide my IP address" in Services.</source>
+  <target>Spraak zou je IP-adres aan de andere spelers tonen. Wil je toch met ze praten, zet dan "Mijn IP-adres verbergen" uit bij Diensten.</target>
 </trans-unit>
 </body>
 </file>

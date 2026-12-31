@@ -6,8 +6,8 @@ import {
   type AdvancedSettings,
 } from './conductorNetworkConfig';
 
-const PACKAGED_MDNS_ON = { isPackaged: true, mdnsEnabled: true };
-const PACKAGED_MDNS_OFF = { isPackaged: true, mdnsEnabled: false };
+const PACKAGED_MDNS_ON = { isPackaged: true, mdnsEnabled: true, relayOnly: false };
+const PACKAGED_MDNS_OFF = { isPackaged: true, mdnsEnabled: false, relayOnly: false };
 
 describe('composeAdvancedSettings', () => {
   it('turns both halves of LAN discovery on when mDNS is enabled', () => {
@@ -44,6 +44,7 @@ describe('composeAdvancedSettings', () => {
     expect(advanced.irohTransport).toEqual({
       someOtherKitsuneKey: 'keep me',
       enableLanDiscovery: true,
+      relayOnly: false,
     });
   });
 
@@ -51,6 +52,12 @@ describe('composeAdvancedSettings', () => {
     const previous: AdvancedSettings = { someOtherModule: { tuning: 1 } };
     const advanced = composeAdvancedSettings(previous, PACKAGED_MDNS_ON);
     expect(advanced.someOtherModule).toEqual({ tuning: 1 });
+  });
+
+  it('hides the address from peers, and does not announce it on the local network then', () => {
+    const advanced = composeAdvancedSettings(undefined, { ...PACKAGED_MDNS_ON, relayOnly: true });
+    expect(advanced.irohTransport).toEqual({ relayOnly: true, enableLanDiscovery: false });
+    expect(advanced.mdnsBootstrap).toEqual({ enabled: false });
   });
 
   it('does not mutate the settings it was given', () => {
@@ -61,8 +68,8 @@ describe('composeAdvancedSettings', () => {
 
   it('allows plain-text relays only in a dev build', () => {
     expect(
-      composeAdvancedSettings(undefined, { isPackaged: false, mdnsEnabled: true }).irohTransport
-        ?.relayAllowPlainText,
+      composeAdvancedSettings(undefined, { isPackaged: false, mdnsEnabled: true, relayOnly: false })
+        .irohTransport?.relayAllowPlainText,
     ).toBe(true);
     expect(
       composeAdvancedSettings(undefined, PACKAGED_MDNS_ON).irohTransport?.relayAllowPlainText,

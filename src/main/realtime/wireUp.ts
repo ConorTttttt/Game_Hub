@@ -24,6 +24,7 @@ export interface RealtimeOptions {
   rustHandler(): WeRustHandler | undefined;
   adminWebsocket(): AdminWebsocket;
   relayUrls(): string[];
+  hideAddress(): boolean;
   /** Accept offers with loopback addresses: two hubs on one development machine. */
   allowLoopback: boolean;
 }
@@ -60,6 +61,7 @@ export function wireUpRealtime(services: ServiceRegistry, opts: RealtimeOptions)
           agent,
         ),
       relayUrls: opts.relayUrls,
+      hideAddress: opts.hideAddress,
       allowLoopback: opts.allowLoopback,
       open: async (session, args) => {
         const { port1, port2 } = new MessageChannelMain();

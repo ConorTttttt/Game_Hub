@@ -8,14 +8,21 @@ import { SERVICES_STATE_CHANGED } from '../../services/services-state.js';
 import { mossServices } from '../../services/singletons.js';
 import { mossStyles } from '../../shared-styles.js';
 import { serviceStyles } from './service-styles.js';
-import { LOCAL_NETWORK_ID, serviceNav, type ServiceNavEntry } from './service-nav.js';
+import {
+  HIDE_ADDRESS_ID,
+  LOCAL_NETWORK_ID,
+  serviceNav,
+  type ServiceNavEntry,
+} from './service-nav.js';
 import { LOCAL_NETWORK_CHANGED } from './local-network-service.js';
+import { HIDE_ADDRESS_CHANGED } from './hide-address-service.js';
 import './transcription-service.js';
 import './audio-sources-service.js';
 import './relay-service.js';
 import './membrane-service.js';
 import './realtime-service.js';
 import './local-network-service.js';
+import './hide-address-service.js';
 
 /**
  * The body of the Services dialog: every service Moss offers on this device
@@ -28,6 +35,7 @@ import './local-network-service.js';
 export class MossServicesPanel extends LitElement {
   @state() private services: ServiceDescription[] = [];
   @state() private lanEnabled: boolean | undefined;
+  @state() private hideAddress: boolean | undefined;
   @state() private selected = 'asr';
   @state() private error: string | undefined;
 
@@ -38,6 +46,9 @@ export class MossServicesPanel extends LitElement {
     this.addEventListener(LOCAL_NETWORK_CHANGED, (e) => {
       this.lanEnabled = (e as CustomEvent<boolean>).detail;
     });
+    this.addEventListener(HIDE_ADDRESS_CHANGED, (e) => {
+      this.hideAddress = (e as CustomEvent<boolean>).detail;
+    });
   }
 
   connectedCallback(): void {
@@ -46,13 +57,17 @@ export class MossServicesPanel extends LitElement {
     void this.reload();
   }
 
-  /** Reads the services and the Local Network choice again, for a dialog that opens again. */
+  /** Reads the services and Game Hub's own settings again, for a dialog that opens again. */
   async reload(): Promise<void> {
     await Promise.all([
       this.refresh(),
       window.electronAPI
         .getLanDiscovery()
         .then((info) => (this.lanEnabled = info.saved))
+        .catch(() => undefined),
+      window.electronAPI
+        .getHideAddress()
+        .then((info) => (this.hideAddress = info.saved))
         .catch(() => undefined),
     ]);
   }
@@ -91,6 +106,8 @@ export class MossServicesPanel extends LitElement {
         return msg('Game Connections');
       case LOCAL_NETWORK_ID:
         return msg('Local Network');
+      case HIDE_ADDRESS_ID:
+        return msg('Hide my IP address');
       default:
         return this.services.find((s) => s.id === id)?.name ?? id;
     }
@@ -130,6 +147,8 @@ export class MossServicesPanel extends LitElement {
         return html`<moss-realtime-service .description=${description}></moss-realtime-service>`;
       case LOCAL_NETWORK_ID:
         return html`<moss-local-network-service></moss-local-network-service>`;
+      case HIDE_ADDRESS_ID:
+        return html`<moss-hide-address-service></moss-hide-address-service>`;
       default:
         return html`<p class="service-empty">${msg('This service has no page yet.')}</p>`;
     }
@@ -139,7 +158,9 @@ export class MossServicesPanel extends LitElement {
     return html`
       <div class="row services-layout">
         <nav class="column service-nav" aria-label=${msg('Services')}>
-          ${serviceNav(this.services, this.lanEnabled).map((e) => this.renderNavItem(e))}
+          ${serviceNav(this.services, this.lanEnabled, this.hideAddress).map((e) =>
+            this.renderNavItem(e),
+          )}
         </nav>
         <div class="column service-page">
           ${this.error ? html`<div class="service-error">${this.error}</div>` : this.renderPage()}

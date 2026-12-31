@@ -18,6 +18,8 @@ export interface RealtimeHostDeps {
   /** Whether the agent is in the network of this DNA, according to the conductor. */
   isPlayerOf(dna: DnaHashB64, agent: AgentPubKeyB64): Promise<boolean>;
   relayUrls(): string[];
+  /** The person hides their IP address. A game can ask for that too, but never undo it. */
+  hideAddress(): boolean;
   allowLoopback: boolean;
   open(session: number, args: Record<string, unknown>): Promise<HelperAddress>;
   /** Hands the game's window the port of the session that `open` made. */
@@ -57,7 +59,7 @@ export function createRealtimeServiceHost(deps: RealtimeHostDeps): ServiceHost {
       agent: identity.agent,
       scope: matchScope(identity.dna, args.match),
       relayUrl: deps.relayUrls()[0],
-      relayOnly: args.relayOnly,
+      relayOnly: args.relayOnly || deps.hideAddress(),
     });
     try {
       const expiresAt = deps.now() + OFFER_LIFETIME_MS;
@@ -112,10 +114,13 @@ export function createRealtimeServiceHost(deps: RealtimeHostDeps): ServiceHost {
       close: { consent: 'none', session: 'closes', callers: ['applet'], parse: parseSession },
     },
     consentPrompt: (caller) => ({
-      title: 'Connect directly to other players?',
-      message: `${callerName(caller)} wants to connect directly to the players you play with`,
+      title: 'Connect to other players?',
+      message: `${callerName(caller)} wants to connect to the players you play with`,
       detail:
-        'Players you connect to can see your IP address. The game can reach only players in ' +
+        (deps.hideAddress()
+          ? 'Players you connect to cannot see your IP address. '
+          : 'Players you connect to can see your IP address. ') +
+        'The game can reach only players in ' +
         'its own network, not other addresses. You can revoke this permission later in Services.',
     }),
     handle: async (op, rawArgs, ctx) => {

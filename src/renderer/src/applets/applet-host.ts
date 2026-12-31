@@ -1,4 +1,5 @@
 import { withSigningScopeRefresh } from './signing-scope';
+import { asQuickMatch } from '../open-matches/open-matches.js';
 import { get, toPromise } from '@holochain-open-dev/stores';
 import {
   type AssetInfo,
@@ -567,8 +568,17 @@ export async function handleAppletIframeMessage(
     }
     case 'quick-match': {
       if (source.type === 'cross-group') return null;
-      const task = mossStore.quickMatch.forGame(source.appletHash, message.finished);
+      const task =
+        mossStore.quickMatch.forGame(source.appletHash, message.finished) ??
+        asQuickMatch(mossStore.openMatches.forGame(source.appletHash));
       return task ? { ...task, opponent: decodeHashFromBase64(task.opponent) } : null;
+    }
+    case 'open-match': {
+      if (source.type === 'cross-group') return null;
+      const match = mossStore.openMatches.forGame(source.appletHash);
+      if (!match) return null;
+      const { id, mode, version, roster, players, names, seat } = match;
+      return { id, mode, version, roster, players: players.map(decodeHashFromBase64), names, seat };
     }
     case 'user-select-screen':
       return selectScreenOrWindow();

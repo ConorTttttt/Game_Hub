@@ -5560,9 +5560,241 @@
   <source>Game Connections</source>
   <target>ゲーム接続</target>
 </trans-unit>
-<trans-unit id="s9867b1d90458c662">
-  <source>Games can connect you directly to the players you play with, for fast matches. Those players can see your IP address. Each game asks you first.</source>
-  <target>ゲームは、高速な対戦のために、一緒に遊ぶプレイヤーと直接接続できます。相手のプレイヤーにはあなたのIPアドレスが見えます。各ゲームは最初に許可を求めます。</target>
+<trans-unit id="s69575d5852827045">
+  <source><x id="0" equiv-text="${mask(nickname)}"/> wants to join your match</source>
+  <target><x id="0" equiv-text="${mask(nickname)}"/>さんがあなたの試合に参加を希望しています</target>
+</trans-unit>
+<trans-unit id="s222ea872702f7494">
+  <source><x id="0" equiv-text="${mask(nickname)}"/> joined your match</source>
+  <target><x id="0" equiv-text="${mask(nickname)}"/>さんがあなたの試合に参加しました</target>
+</trans-unit>
+<trans-unit id="s55eaceb0293b9b64">
+  <source>Your match starts now</source>
+  <target>試合が始まります</target>
+</trans-unit>
+<trans-unit id="s94c7ae8361564585">
+  <source>The store has no game with open matches at the moment.</source>
+  <target>現在、公開試合に対応したゲームはストアにありません。</target>
+</trans-unit>
+<trans-unit id="s71f06bb47186bc4b">
+  <source>Open a match</source>
+  <target>試合を公開する</target>
+</trans-unit>
+<trans-unit id="s01d69de2b9460d7d">
+  <source>Kind of match</source>
+  <target>試合の種類</target>
+</trans-unit>
+<trans-unit id="se88b926bc641735d">
+  <source>I decide who joins</source>
+  <target>参加者を自分で決める</target>
+</trans-unit>
+<trans-unit id="s84dbe92fd40ad02c">
+  <source>Open match</source>
+  <target>試合を公開</target>
+</trans-unit>
+<trans-unit id="sbe502bdc5027afc2">
+  <source>Open place</source>
+  <target>空き</target>
+</trans-unit>
+<trans-unit id="sa67da98d39fcbc68">
+  <source>Everybody is here. The match starts as soon as the game is ready for all.</source>
+  <target>全員そろいました。全員のゲームの準備ができると試合が始まります。</target>
+</trans-unit>
+<trans-unit id="s7b275085bb64ff44">
+  <source>You can start now, or wait for more players.</source>
+  <target>今すぐ開始することも、他のプレイヤーを待つこともできます。</target>
+</trans-unit>
+<trans-unit id="sc943c85980aafcb1">
+  <source>Your match is on the list. It starts by itself when it is full.</source>
+  <target>試合が一覧に載りました。満員になると自動で始まります。</target>
+</trans-unit>
+<trans-unit id="scb6a9c1a1757adbc">
+  <source>You</source>
+  <target>あなた</target>
+</trans-unit>
+<trans-unit id="s6b05f9d8801fc14f">
+  <source>Host</source>
+  <target>ホスト</target>
+</trans-unit>
+<trans-unit id="s9c13a2548d254014">
+  <source>Ready</source>
+  <target>準備完了</target>
+</trans-unit>
+<trans-unit id="s835089e71cdec321">
+  <source>Getting the game ready</source>
+  <target>ゲームを準備中</target>
+</trans-unit>
+<trans-unit id="s0da209ee27ab6024">
+  <source>Want to join</source>
+  <target>参加希望</target>
+</trans-unit>
+<trans-unit id="s9cdb9055e6be162f">
+  <source>Let <x id="0" equiv-text="${this._mask.value(nickname)}"/> in</source>
+  <target><x id="0" equiv-text="${this._mask.value(nickname)}"/>さんを参加させる</target>
+</trans-unit>
+<trans-unit id="s6939bfae6a06a991">
+  <source>Let in</source>
+  <target>許可</target>
+</trans-unit>
+<trans-unit id="s3dac6d0c5cbff45c">
+  <source>Turn <x id="0" equiv-text="${this._mask.value(nickname)}"/> down</source>
+  <target><x id="0" equiv-text="${this._mask.value(nickname)}"/>さんを断る</target>
+</trans-unit>
+<trans-unit id="sed11cbf32f0dd44f">
+  <source>Start now</source>
+  <target>今すぐ開始</target>
+</trans-unit>
+<trans-unit id="s2cc50a787a722cc2">
+  <source>Close match</source>
+  <target>試合を閉じる</target>
+</trans-unit>
+<trans-unit id="s00cf3d2e895d8d83">
+  <source>Asking <x id="0" equiv-text="${host}"/> for a place</source>
+  <target><x id="0" equiv-text="${host}"/>さんに参加を申し込んでいます</target>
+</trans-unit>
+<trans-unit id="s9fcbd844bd1c4818">
+  <source><x id="0" equiv-text="${host}"/> decides who joins. Waiting for an answer.</source>
+  <target>参加者は<x id="0" equiv-text="${host}"/>さんが決めます。返事を待っています。</target>
+</trans-unit>
+<trans-unit id="s470b72ec89aad861">
+  <source>You have a place. The match starts when everybody is ready.</source>
+  <target>席を確保しました。全員の準備ができると試合が始まります。</target>
+</trans-unit>
+<trans-unit id="sbd41749ad68126b8">
+  <source>Somebody else got the last place.</source>
+  <target>最後の席は他のプレイヤーが取りました。</target>
+</trans-unit>
+<trans-unit id="s6dc93910edfb5413">
+  <source><x id="0" equiv-text="${host}"/> did not let you in this time.</source>
+  <target>今回は<x id="0" equiv-text="${host}"/>さんに参加を断られました。</target>
+</trans-unit>
+<trans-unit id="sc5f83e0f5646cb90">
+  <source>The two of you have different versions of the game. Restart Game Hub to get the newest one.</source>
+  <target>ゲームのバージョンが異なります。Game Hubを再起動すると最新版になります。</target>
+</trans-unit>
+<trans-unit id="s31b53cd30c9bf497">
+  <source>The match could not be set up.</source>
+  <target>試合を準備できませんでした。</target>
+</trans-unit>
+<trans-unit id="sd19d2a66f012d64b">
+  <source><x id="0" equiv-text="${host}"/> does not answer.</source>
+  <target><x id="0" equiv-text="${host}"/>さんから応答がありません。</target>
+</trans-unit>
+<trans-unit id="sbc17d0a5b1a673f6">
+  <source>This match is no longer open.</source>
+  <target>この試合はもう公開されていません。</target>
+</trans-unit>
+<trans-unit id="sd82d106c870d0528">
+  <source>Back to the list</source>
+  <target>一覧に戻る</target>
+</trans-unit>
+<trans-unit id="s44884c18175dce3d">
+  <source>1v1</source>
+  <target>1対1</target>
+</trans-unit>
+<trans-unit id="s00ee33f3546a5ac9">
+  <source>Co-op</source>
+  <target>協力プレイ</target>
+</trans-unit>
+<trans-unit id="sed948d421fd80555">
+  <source>Gun game</source>
+  <target>ガンゲーム</target>
+</trans-unit>
+<trans-unit id="s61113e1828402ab1">
+  <source>2v2</source>
+  <target>2対2</target>
+</trans-unit>
+<trans-unit id="s9cd3b05790afb36f">
+  <source>Free-for-all</source>
+  <target>フリーフォーオール</target>
+</trans-unit>
+<trans-unit id="se4d14fe127f83b7f">
+  <source>Leave the match? The others go on without you.</source>
+  <target>試合から抜けますか？他のプレイヤーはそのまま続けます。</target>
+</trans-unit>
+<trans-unit id="s16f7c6faf9ad6107">
+  <source>Players you meet can see your IP address. You can hide it under Services, Hide my IP address.</source>
+  <target>対戦相手はあなたのIPアドレスを見ることができます。「サービス」の「IPアドレスを隠す」で隠せます。</target>
+</trans-unit>
+<trans-unit id="s34b48fedc977fac5">
+  <source>Other players cannot see your IP address.</source>
+  <target>他のプレイヤーはあなたのIPアドレスを見ることができません。</target>
+</trans-unit>
+<trans-unit id="s97c6ef21dc39ca7f">
+  <source>Other players can still find out your IP address while you are in the lobby or in a party. Only the fast connections of some games hide it so far.</source>
+  <target>ロビーやパーティーにいる間は、他のプレイヤーがあなたのIPアドレスを知ることがまだ可能です。今のところ、一部のゲームの高速接続でのみ隠されます。</target>
+</trans-unit>
+<trans-unit id="s4265b45b047c2c71">
+  <source>Other version of the game</source>
+  <target>ゲームのバージョンが違います</target>
+</trans-unit>
+<trans-unit id="sb0e97584dc715a5c">
+  <source>Full</source>
+  <target>満員</target>
+</trans-unit>
+<trans-unit id="sffc129340a23c922">
+  <source>Ask to join the match of <x id="0" equiv-text="${name}"/></source>
+  <target><x id="0" equiv-text="${name}"/>さんの試合に参加を申し込む</target>
+</trans-unit>
+<trans-unit id="s27b9593a5017ca26">
+  <source>Join the match of <x id="0" equiv-text="${name}"/></source>
+  <target><x id="0" equiv-text="${name}"/>さんの試合に参加する</target>
+</trans-unit>
+<trans-unit id="sba23b47cc04b6306">
+  <source><x id="0" equiv-text="${taken}"/> of <x id="1" equiv-text="${most}"/> players</source>
+  <target><x id="0" equiv-text="${taken}"/>/<x id="1" equiv-text="${most}"/>人</target>
+</trans-unit>
+<trans-unit id="sc7d63ee722883d3b">
+  <source>Join a match</source>
+  <target>試合に参加する</target>
+</trans-unit>
+<trans-unit id="sb49a0528511a1c0a">
+  <source>No open matches right now. Open one, and players in the lobby see it here.</source>
+  <target>公開中の試合はありません。試合を公開すると、ロビーのプレイヤーにここで表示されます。</target>
+</trans-unit>
+<trans-unit id="s634df768482324dc">
+  <source>You are in a match. Leave it to open or join another one.</source>
+  <target>試合中です。別の試合を公開・参加するには、今の試合から抜けてください。</target>
+</trans-unit>
+<trans-unit id="sa689accb64d45759">
+  <source>Your match could not be set up.</source>
+  <target>試合を準備できませんでした。</target>
+</trans-unit>
+<trans-unit id="sff7228f300115de3">
+  <source>This does not cover the lobby and your parties yet. While you are online there, other players can still find out your IP address.</source>
+  <target>ロビーとパーティーはまだ対象外です。オンラインの間、他のプレイヤーがあなたのIPアドレスを知る可能性があります。</target>
+</trans-unit>
+<trans-unit id="s7d9ddf6d8e6050af">
+  <source>There is no voice in matches with players from the lobby while this is on.</source>
+  <target>オンの間、ロビーのプレイヤーとの試合ではボイスを使えません。</target>
+</trans-unit>
+<trans-unit id="s1782307aad8547cf">
+  <source>For the lobby and your parties this changes when Game Hub relaunches.</source>
+  <target>ロビーとパーティーには、Game Hubの再起動後に反映されます。</target>
+</trans-unit>
+<trans-unit id="s538d70d18ced94fa">
+  <source>Hide my IP address</source>
+  <target>IPアドレスを隠す</target>
+</trans-unit>
+<trans-unit id="sf0af0ff35ab403f6">
+  <source>Game Hub connects you to other players through its relay, so that they cannot see your IP address. The relay itself can. Matches can react a little slower.</source>
+  <target>Game Hubは中継サーバーを通して他のプレイヤーと接続するため、相手はあなたのIPアドレスを見ることができません。中継サーバー自体には見えます。試合の反応が少し遅くなることがあります。</target>
+</trans-unit>
+<trans-unit id="s7a9b0737cc8dbc94">
+  <source>Games cannot switch this off.</source>
+  <target>ゲームからオフにすることはできません。</target>
+</trans-unit>
+<trans-unit id="s2509a1e45e8f40ec">
+  <source>Games can connect you to the players you play with, for fast matches. Those players can see your IP address only if you switch off Hide my IP address. Each game asks you first.</source>
+  <target>ゲームは高速な試合のために、一緒に遊ぶプレイヤーとあなたを接続できます。相手にIPアドレスが見えるのは「IPアドレスを隠す」をオフにした場合だけです。各ゲームは最初に確認します。</target>
+</trans-unit>
+<trans-unit id="sd935ecc42cfecfe8">
+  <source>Open matches</source>
+  <target>公開試合</target>
+</trans-unit>
+<trans-unit id="s45aca05a664acd76">
+  <source>Voice would show the other players your IP address. To talk to them anyway, switch off "Hide my IP address" in Services.</source>
+  <target>ボイスを使うと、あなたのIPアドレスが他のプレイヤーに知られます。それでも話すには、「サービス」の「IPアドレスを隠す」をオフにしてください。</target>
 </trans-unit>
 </body>
 </file>

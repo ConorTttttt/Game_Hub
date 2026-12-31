@@ -1,6 +1,7 @@
 import { parseLibraryTheme } from '../theme/theme-library.js';
 import { parseThemeShelf } from '../theme/theme-shelf.js';
-import { Profile, ProfilesClient, ProfilesStore } from '@holochain-open-dev/profiles';
+import { Profile, ProfilesStore } from '@holochain-open-dev/profiles';
+import { PrivateProfilesClient } from './private-profiles-client.js';
 import {
   AsyncReadable,
   AsyncStatus,
@@ -267,7 +268,7 @@ export class GroupStore {
     this.files = mossStore.groupFiles(groupDnaHash, this.groupClient);
 
     this.directPeerStatus = new DirectPeerStatus(appWebsocket, groupDnaHash);
-    this.profilesStore = new ProfilesStore(new ProfilesClient(appWebsocket, 'group'));
+    this.profilesStore = new ProfilesStore(new PrivateProfilesClient(appWebsocket, 'group'));
     // A failed profile read must be retryable from the UI while other views keep watching the
     // same store, so the store can be rebuilt in place.
     this.profilesStore.myProfile = reloadableStore(() => this.buildMyProfileStore());

@@ -73,6 +73,29 @@ Salvo for now. While players wait they can practise with the page in
 `src/renderer/public/practice/salvo.html`. It is built in the Salvo repository with
 `npm run build:practice` in `ui/`, from `ui/dist-practice/index.html`. Copy it again when Salvo changes.
 
+## Open matches
+
+The page "Open matches" lists matches that anybody in the lobby can join without a code. A game
+is offered there if `src/renderer/src/open-matches/modes.ts` names it with its kinds of match,
+and the store has it. A game for two that supports `quickMatch` needs nothing else: a `duel`
+arrives there as round 1. Other games ask for the match itself:
+
+```ts
+const match = await client.openMatch?.();
+// null, or { id, mode, version, players, names, seat, roster }
+```
+
+- `players` are the keys of everybody in this game, the host first. `seat` is your own place in it.
+- In `teams`, seats 0 and 2 play seats 1 and 3.
+- `roster` is the same text for all players, so they can sign it together with the result.
+
+## IP addresses
+
+Players hide their IP address unless they switch that off under Services. Connections from
+`client.realtime` then go through the relay, whatever the game asks for. Do not open connections
+of your own, such as WebRTC, and do not load anything from an address that another player sent:
+both would show the address that Game Hub hides.
+
 ## Game nights
 
 `game-nights.json` lists the times each week when players are asked to turn up together, so that

@@ -11,15 +11,8 @@ export const STUN_SERVERS: RTCIceServer[] = [
 
 type ServiceCall = (service: string, op: string, args?: unknown) => Promise<unknown>;
 
-/**
- * The servers that help members to connect. If the group has a relay and the
- * person has switched it on, it carries the audio where a direct connection is
- * blocked. Without one, voice still works on most networks.
- */
-export async function voiceIceServers(
-  callService: ServiceCall,
-  groupId: DnaHashB64,
-): Promise<RTCIceServer[]> {
+/** The relays of the group that the person has switched on. Empty if there is none. */
+async function groupRelays(callService: ServiceCall, groupId: DnaHashB64): Promise<RTCIceServer[]> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     const reply = await Promise.race([
@@ -28,11 +21,29 @@ export async function voiceIceServers(
         timer = setTimeout(() => resolve(undefined), RELAY_TIMEOUT_MS);
       }),
     ]);
-    const relay = (reply as { iceServers?: RelayIceServer[] } | undefined)?.iceServers;
-    return Array.isArray(relay) ? [...STUN_SERVERS, ...relay] : STUN_SERVERS;
+    const relays = (reply as { iceServers?: RelayIceServer[] } | undefined)?.iceServers;
+    return Array.isArray(relays) ? relays : [];
   } catch {
-    return STUN_SERVERS;
+    return [];
   } finally {
     clearTimeout(timer);
   }
+}
+
+/**
+ * How to connect to the other members. If the group has a relay and the person has
+ * switched it on, it carries the audio where a direct connection is blocked. Without
+ * one, voice still works on most networks.
+ *
+ * With `hideAddress`, all audio goes through the relay, because members learn each
+ * other's IP address from a direct connection. Undefined if there is no relay then.
+ */
+export async function voiceConnection(
+  callService: ServiceCall,
+  groupId: DnaHashB64,
+  hideAddress: boolean,
+): Promise<RTCConfiguration | undefined> {
+  const relays = await groupRelays(callService, groupId);
+  if (!hideAddress) return { iceServers: [...STUN_SERVERS, ...relays] };
+  return relays.length > 0 ? { iceServers: relays, iceTransportPolicy: 'relay' } : undefined;
 }

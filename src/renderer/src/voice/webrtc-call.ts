@@ -12,7 +12,7 @@ export class WebRtcCall implements VoiceCall {
   private readonly stopFollowingMic: () => void;
 
   constructor(
-    private readonly iceServers: () => Promise<RTCIceServer[]>,
+    private readonly connection: () => Promise<RTCConfiguration>,
     private readonly mic: Microphone,
     private readonly mixer: VoiceMixer,
   ) {
@@ -63,9 +63,9 @@ export class WebRtcCall implements VoiceCall {
   }
 
   private async connect(): Promise<RTCPeerConnection> {
-    const iceServers = await this.iceServers();
+    const connection = await this.connection();
     if (this.closed) throw new Error('The call has ended');
-    const pc = new RTCPeerConnection({ iceServers });
+    const pc = new RTCPeerConnection(connection);
     pc.ontrack = ({ track, streams }) => {
       if (track.kind !== 'audio' || this.closed) return;
       this.channel?.close();

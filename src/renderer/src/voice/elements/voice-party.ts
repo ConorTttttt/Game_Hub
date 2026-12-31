@@ -10,6 +10,7 @@ import { mdiHeadset } from '@mdi/js';
 import '@shoelace-style/shoelace/dist/components/icon/icon.js';
 import '@shoelace-style/shoelace/dist/components/tooltip/tooltip.js';
 
+import { AddressWouldShow } from '../voice-store.js';
 import { mossStoreContext } from '../../context.js';
 import { groupStoreContext } from '../../groups/context.js';
 import type { GroupStore } from '../../groups/group-store.js';
@@ -54,7 +55,13 @@ export class VoiceParty extends LitElement {
       await this._mossStore.voice.join(this._groupStore.groupDnaHash);
     } catch (e) {
       console.error('Failed to join voice:', e);
-      notifyError(msg('Failed to join voice.'));
+      notifyError(
+        e instanceof AddressWouldShow
+          ? msg(
+              'Voice would show the other players your IP address. To talk to them anyway, switch off "Hide my IP address" in Services.',
+            )
+          : msg('Failed to join voice.'),
+      );
     } finally {
       this._joining = false;
     }

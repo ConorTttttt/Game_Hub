@@ -25,6 +25,12 @@ export function createVoiceStore(mossStore: MossStore): VoiceStore {
         .map(([agent]) => agent);
     },
     callService: (service, op, args) => mossServices().call(service, op, args),
+    hidesAddress: async (group) => {
+      if (!mossStore.isMatchWithStrangers(group)) return false;
+      const { saved, lobbyRunning } = await window.electronAPI.getHideAddress();
+      // Where the party itself shows the address, a voice call has nothing left to hide.
+      return saved && lobbyRunning;
+    },
     watchPushToTalkKey: (code) => {
       window.electronAPI
         .pushToTalkWatch(code)

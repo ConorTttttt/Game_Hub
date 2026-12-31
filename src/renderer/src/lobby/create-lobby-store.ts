@@ -95,6 +95,7 @@ export function createLobbyStore(mossStore: MossStore): LobbyStore {
       void tell(msg('Friends'), msg(str`${mask(nickname)} cannot play right now`)),
     receiveReport: (from, content) => mossStore.reportMail.receive(from, content),
     receiveQuickMatch: (from, content) => mossStore.quickMatch.receive(from, content),
+    receiveOpenMatches: (from, content) => mossStore.openMatches.receive(from, content),
     sendReports: () => {
       void mossStore.moderators.refreshIfOld();
       mossStore.reportMail

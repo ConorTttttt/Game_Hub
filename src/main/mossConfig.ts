@@ -9,6 +9,8 @@ export type MossConfig = {
   whisperServer: string;
   binariesAppendix: string;
   feedbackWorkerUrl?: string;
+  /** Whether the pinned Holochain can hide the player's IP address from its peers. */
+  relayOnlyHolochain?: boolean;
 };
 
 type VersionAndSha256 = {

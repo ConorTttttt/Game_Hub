@@ -51,6 +51,7 @@ import {
 } from './legacyProfiles';
 import { CuratedTool, curatedToolsFromCuration, resolveImportedTool } from './importedTools';
 import { resolveMdnsEnabled } from './conductorNetworkConfig';
+import { readHideAddressSetting, writeHideAddressSetting } from './hideAddressSetting';
 import { readLanDiscoverySetting, writeLanDiscoverySetting } from './lanDiscoverySetting';
 import {
   parseNativeThemeSource,
@@ -1189,6 +1190,10 @@ if (!RUNNING_WITH_COMMAND) {
       disabledByFlag: RUN_OPTIONS.mdnsDisabledByFlag,
     });
 
+    RUN_OPTIONS.relayOnly =
+      MOSS_CONFIG.relayOnlyHolochain === true &&
+      readHideAddressSetting(WE_FILE_SYSTEM.profileConfigDir);
+
     // Host services for tools (Transcription, Audio Sources, ...). Created
     // before any handler that registers a host on it.
     // Dev builds and `--dev` runs may reach services on plain HTTP at localhost.
@@ -1220,6 +1225,7 @@ if (!RUNNING_WITH_COMMAND) {
         rustHandler: () => WE_RUST_HANDLER,
         adminWebsocket: () => HOLOCHAIN_MANAGER!.adminWebsocket,
         relayUrls: () => getNetworkUrls().relay_urls,
+        hideAddress: () => readHideAddressSetting(WE_FILE_SYSTEM.profileConfigDir),
         allowLoopback: !app.isPackaged,
       });
     }
@@ -1488,6 +1494,15 @@ if (!RUNNING_WITH_COMMAND) {
     ipcMain.handle('set-lan-discovery', (_e, enabled: unknown) => {
       if (typeof enabled !== 'boolean') throw new Error('set-lan-discovery expects a boolean');
       writeLanDiscoverySetting(WE_FILE_SYSTEM.profileConfigDir, enabled);
+    });
+    ipcMain.handle('get-hide-address', () => ({
+      saved: readHideAddressSetting(WE_FILE_SYSTEM.profileConfigDir),
+      lobbyCovered: MOSS_CONFIG.relayOnlyHolochain === true,
+      lobbyRunning: RUN_OPTIONS.relayOnly,
+    }));
+    ipcMain.handle('set-hide-address', (_e, enabled: unknown) => {
+      if (typeof enabled !== 'boolean') throw new Error('set-hide-address expects a boolean');
+      writeHideAddressSetting(WE_FILE_SYSTEM.profileConfigDir, enabled);
     });
     ipcMain.handle('set-native-theme-source', (_e, source: unknown) => {
       const preference = parseNativeThemeSource(source);

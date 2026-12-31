@@ -81,6 +81,8 @@ export interface RunOptions {
    * Discovery setting and --disable-mdns (see resolveMdnsEnabled).
    */
   mdnsEnabled: boolean;
+  /** Whether the conductor hides this device's address from its peers in this launch. */
+  relayOnly: boolean;
 }
 
 export function validateArgs(args: CliOpts): RunOptions {
@@ -212,6 +214,7 @@ export function validateArgs(args: CliOpts): RunOptions {
     toolCurationUrl: args.toolCurationUrl,
     mdnsDisabledByFlag: !!args.disableMdns,
     mdnsEnabled: false,
+    relayOnly: false,
   };
 }
 

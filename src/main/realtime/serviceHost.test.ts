@@ -21,6 +21,7 @@ function hub(me: GameIdentity, over: Partial<RealtimeHostDeps> = {}) {
     identityOf: vi.fn(async () => me),
     isPlayerOf: vi.fn(async () => true),
     relayUrls: () => ['https://relay.example/'],
+    hideAddress: () => false,
     allowLoopback: false,
     open: vi.fn(async () => ({ id: 'cd'.repeat(32), address: 'ip:203.0.113.9:40000' })),
     deliverPort: vi.fn(),
@@ -69,6 +70,18 @@ describe('realtime service', () => {
       await expect(a.call('connect', { sessionId, offer: other.offer })).rejects.toThrow(message);
     }
     expect(a.deps.connect).not.toHaveBeenCalled();
+  });
+
+  it('connects through the relay only while I hide my address, whatever the game asks', async () => {
+    let hide = true;
+    const me = hub(identity('dna1'), { hideAddress: () => hide });
+    await me.call('open', { match: 'm1', relayOnly: false });
+    expect(me.deps.open).toHaveBeenLastCalledWith(1, expect.objectContaining({ relayOnly: true }));
+    hide = false;
+    await me.call('open', { match: 'm1' });
+    expect(me.deps.open).toHaveBeenLastCalledWith(2, expect.objectContaining({ relayOnly: false }));
+    await me.call('open', { match: 'm1', relayOnly: true });
+    expect(me.deps.open).toHaveBeenLastCalledWith(3, expect.objectContaining({ relayOnly: true }));
   });
 
   it('leaves no session behind when the start fails', async () => {

@@ -73,6 +73,7 @@ export class HolochainManager {
     bootstrapUrl: string,
     relayUrl: string,
     mdnsEnabled: boolean,
+    relayOnly: boolean,
     rustLog?: string,
     wasmLog?: string,
     onSpawned?: (pid: number) => void,
@@ -127,6 +128,7 @@ export class HolochainManager {
     conductorConfig.network.advanced = composeAdvancedSettings(conductorConfig.network.advanced, {
       isPackaged: app.isPackaged,
       mdnsEnabled,
+      relayOnly,
     });
 
     console.log('Writing conductor-config.yaml...', configPath, conductorConfig);

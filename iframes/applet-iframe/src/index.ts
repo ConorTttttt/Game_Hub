@@ -390,6 +390,8 @@ const weaveApi: WeaveServices = {
       finished,
     }),
 
+  openMatch: () => postMessage({ type: 'open-match' }),
+
   userSelectScreen: () =>
     postMessage({
       type: 'user-select-screen',

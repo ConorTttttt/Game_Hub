@@ -81,6 +81,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   setNetworkOverrides: (overrides: { bootstrapUrl?: string; relayUrl?: string }) =>
     ipcRenderer.invoke('set-network-overrides', overrides),
   clearNetworkOverrides: () => ipcRenderer.invoke('clear-network-overrides'),
+  getHideAddress: () => ipcRenderer.invoke('get-hide-address'),
+  setHideAddress: (enabled: boolean) => ipcRenderer.invoke('set-hide-address', enabled),
   getLanDiscovery: () => ipcRenderer.invoke('get-lan-discovery'),
   setLanDiscovery: (enabled: boolean) => ipcRenderer.invoke('set-lan-discovery', enabled),
   setNativeThemeSource: (source: 'system' | 'light' | 'dark') =>
