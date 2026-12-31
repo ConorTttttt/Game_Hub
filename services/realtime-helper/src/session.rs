@@ -69,8 +69,12 @@ pub struct Session {
     live: Option<Live>,
 }
 
-fn control(out: &Output, session: u32, value: Value) {
-    let _ = out.try_send(frame::encode(frame::CONTROL, session, value.to_string().as_bytes()));
+pub fn control(out: &Output, session: u32, value: Value) {
+    let _ = out.try_send(frame::encode(
+        frame::CONTROL,
+        session,
+        value.to_string().as_bytes(),
+    ));
 }
 
 fn kind_name(kind: Option<ConnectionKind>) -> Option<&'static str> {
@@ -80,35 +84,66 @@ fn kind_name(kind: Option<ConnectionKind>) -> Option<&'static str> {
     })
 }
 
+/// A fresh endpoint with a key of its own, and the address that peers need.
+pub async fn bind(args: &OpenArgs) -> Result<(IrohMeshTransport, Address)> {
+    RaceId::new(args.scope.clone())?;
+    let relay = match &args.relay_url {
+        Some(u) => Some(RelayMap::from(u.parse::<RelayUrl>().context("relay url")?)),
+        None => None,
+    };
+    let has_relay = relay.is_some();
+    let reach = match (relay, args.relay_only) {
+        (Some(map), true) => Reach::RelayOnly(map),
+        (Some(map), false) => Reach::DirectAndRelay(map),
+        (None, false) => Reach::DirectOnly,
+        (None, true) => bail!("relay only, but no relay is configured"),
+    };
+    let transport = IrohMeshTransport::bind(IrohConfig::new(reach), &args.agent).await?;
+    let wait = if has_relay {
+        Duration::from_secs(5)
+    } else {
+        Duration::ZERO
+    };
+    let record = iroh_endpoint(&transport.addr(wait).await)?;
+    let hex = record
+        .transport_identity
+        .fingerprint
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect();
+    let address = Address {
+        id: hex,
+        address: record.address,
+    };
+    Ok((transport, address))
+}
+
 impl Session {
     /// Binds a fresh endpoint and returns the address that peers need.
     pub async fn open(id: u32, args: OpenArgs) -> Result<(Self, Address)> {
-        RaceId::new(args.scope.clone())?;
-        let relay = match &args.relay_url {
-            Some(u) => Some(RelayMap::from(u.parse::<RelayUrl>().context("relay url")?)),
-            None => None,
-        };
-        let has_relay = relay.is_some();
-        let reach = match (relay, args.relay_only) {
-            (Some(map), true) => Reach::RelayOnly(map),
-            (Some(map), false) => Reach::DirectAndRelay(map),
-            (None, false) => Reach::DirectOnly,
-            (None, true) => bail!("relay only, but no relay is configured"),
-        };
-        let transport = IrohMeshTransport::bind(IrohConfig::new(reach), &args.agent).await?;
-        let wait = if has_relay { Duration::from_secs(5) } else { Duration::ZERO };
-        let record = iroh_endpoint(&transport.addr(wait).await)?;
-        let hex = record.transport_identity.fingerprint.iter().map(|b| format!("{b:02x}")).collect();
-        let address = Address { id: hex, address: record.address };
-        Ok((Self { id, args, transport: Some(transport), live: None }, address))
+        let (transport, address) = bind(&args).await?;
+        Ok((
+            Self {
+                id,
+                args,
+                transport: Some(transport),
+                live: None,
+            },
+            address,
+        ))
     }
 
     pub fn connect(&mut self, peer: Peer, out: Output) -> Result<()> {
-        let transport = self.transport.take().context("this session already has a peer")?;
+        let transport = self
+            .transport
+            .take()
+            .context("this session already has a peer")?;
         let addr = iroh_addr(&Endpoint {
             kind: EndpointKind::Iroh,
             address: peer.endpoint.address,
-            transport_identity: TransportIdentity { fingerprint: parse_id(&peer.endpoint.id)? },
+            transport_identity: TransportIdentity {
+                fingerprint: parse_id(&peer.endpoint.id)?,
+            },
         })?;
         let config = MeshConfig {
             dial_attempts: u32::MAX,
@@ -120,7 +155,10 @@ impl Session {
             transport,
             self.args.agent.clone(),
             RaceId::new(self.args.scope.clone())?,
-            vec![PeerBinding { agent: peer.agent.clone(), addr }],
+            vec![PeerBinding {
+                agent: peer.agent.clone(),
+                addr,
+            }],
             config,
         )?;
         let mesh = Arc::new(mesh);
@@ -128,13 +166,22 @@ impl Session {
         let unreliable = publish(DeliveryMode::Latest)?;
         let reliable = publish(DeliveryMode::ReliableOrdered)?;
         let driver = tokio::spawn(drive(self.id, mesh.clone(), events, peer.agent, out));
-        self.live = Some(Live { mesh, unreliable, reliable, driver });
+        self.live = Some(Live {
+            mesh,
+            unreliable,
+            reliable,
+            driver,
+        });
         Ok(())
     }
 
     pub fn send(&mut self, kind: u8, body: Vec<u8>) -> Result<()> {
         let live = self.live.as_mut().context("no peer yet")?;
-        let track = if kind == frame::RELIABLE { &mut live.reliable } else { &mut live.unreliable };
+        let track = if kind == frame::RELIABLE {
+            &mut live.reliable
+        } else {
+            &mut live.unreliable
+        };
         track.send(Bytes::from(body))?;
         Ok(())
     }
@@ -214,13 +261,21 @@ async fn read_track(id: u32, mut sub: TrackSubscription, out: Output) {
                 let _ = out.try_send(frame::encode(frame::UNRELIABLE, id, &b));
             }
             Ok(Some(b)) => {
-                if out.send(frame::encode(frame::RELIABLE, id, &b)).await.is_err() {
+                if out
+                    .send(frame::encode(frame::RELIABLE, id, &b))
+                    .await
+                    .is_err()
+                {
                     return;
                 }
             }
             Ok(None) => return,
             Err(e) => {
-                return control(&out, id, json!({"event": "error", "message": e.to_string()}));
+                return control(
+                    &out,
+                    id,
+                    json!({"event": "error", "message": e.to_string()}),
+                );
             }
         }
     }
@@ -231,11 +286,15 @@ fn describe(event: &MeshEvent) -> Option<Value> {
         Some(json!({"event": "state", "state": state, "reason": reason}))
     };
     match event {
-        MeshEvent::PeerJoined { .. } | MeshEvent::ReconnectSucceeded { .. } => state("connected", None),
+        MeshEvent::PeerJoined { .. } | MeshEvent::ReconnectSucceeded { .. } => {
+            state("connected", None)
+        }
         MeshEvent::PeerDisconnected { reason, .. } => state("reconnecting", Some(reason.clone())),
         MeshEvent::PeerLeft { .. } => state("closed", Some("the other player left".into())),
         MeshEvent::DialFailed { error, .. } => state("closed", Some(error.clone())),
-        MeshEvent::ReconnectGiveUp { .. } => state("closed", Some("the connection was lost".into())),
+        MeshEvent::ReconnectGiveUp { .. } => {
+            state("closed", Some("the connection was lost".into()))
+        }
         _ => None,
     }
 }
@@ -247,7 +306,7 @@ fn track_name(mode: DeliveryMode) -> &'static str {
     }
 }
 
-fn parse_id(hex: &str) -> Result<[u8; 32]> {
+pub fn parse_id(hex: &str) -> Result<[u8; 32]> {
     if hex.len() != 64 || !hex.is_ascii() {
         bail!("an endpoint id has 64 hex digits");
     }

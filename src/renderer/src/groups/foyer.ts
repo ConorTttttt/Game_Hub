@@ -29,6 +29,7 @@ import { UnconfirmedMessages } from './foyer-unconfirmed';
 import { mentions } from './elements/foyer-mentions';
 import { FRIEND_STREAM } from '../lobby/messages';
 import { MATCH_STREAM } from '../matches/match-statement';
+import { LIVE_STREAM } from '../livestream/live-signal';
 import { VOICE_STREAM } from '../voice/voice-signal';
 
 export const time = readable(Date.now(), function start(set) {
@@ -290,6 +291,15 @@ export class FoyerStore {
             // @ts-ignore
             .receive(this.groupStore.groupDnaHash, from, signal.content)
             .catch((e) => console.warn('[voice] Receiving a signal failed', e));
+          return;
+        }
+        if (streamId === LIVE_STREAM) {
+          this.groupStore.mossStore.livestreams.receive(
+            encodeHashToBase64(this.groupStore.groupDnaHash),
+            member,
+            // @ts-ignore
+            signal.content,
+          );
           return;
         }
         if (streamId === FRIEND_STREAM) {

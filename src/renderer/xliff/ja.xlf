@@ -5564,6 +5564,114 @@
   <source>Games can connect you directly to the players you play with, for fast matches. Those players can see your IP address. Each game asks you first.</source>
   <target>ゲームは、高速な対戦のために、一緒に遊ぶプレイヤーと直接接続できます。相手のプレイヤーにはあなたのIPアドレスが見えます。各ゲームは最初に許可を求めます。</target>
 </trans-unit>
+<trans-unit id="s99bb743285d75b24">
+  <source>Hidden from viewers</source>
+  <target>視聴者には非表示</target>
+</trans-unit>
+<trans-unit id="s0cb66166ac221968">
+  <source>Your livestream stopped because of a problem.</source>
+  <target>問題が発生したため、ライブ配信が停止しました。</target>
+</trans-unit>
+<trans-unit id="s6e19a18d0a586f6c">
+  <source>Your livestream ended because the game was closed.</source>
+  <target>ゲームが閉じられたため、ライブ配信が終了しました。</target>
+</trans-unit>
+<trans-unit id="s4d77b5a3af12271f">
+  <source>Stop livestream (watching: <x id="0" equiv-text="${mine.viewers.length}"/>)</source>
+  <target>ライブ配信を停止（視聴者: <x id="0" equiv-text="${mine.viewers.length}"/>）</target>
+</trans-unit>
+<trans-unit id="s52afd6b51d51164f">
+  <source>LIVE</source>
+  <target>LIVE</target>
+</trans-unit>
+<trans-unit id="s8e7198507ab7c534">
+  <source>The livestream could not start.</source>
+  <target>ライブ配信を開始できませんでした。</target>
+</trans-unit>
+<trans-unit id="s7a8a09dc427cb76a">
+  <source>The livestream could not be opened.</source>
+  <target>ライブ配信を開けませんでした。</target>
+</trans-unit>
+<trans-unit id="sb218a5de117fb044">
+  <source>You are live: <x id="0" equiv-text="${mine.game}"/></source>
+  <target>配信中: <x id="0" equiv-text="${mine.game}"/></target>
+</trans-unit>
+<trans-unit id="se705b219dc2ca599">
+  <source>Nobody is watching yet.</source>
+  <target>まだ誰も視聴していません。</target>
+</trans-unit>
+<trans-unit id="sced6c4c5174027ee">
+  <source>Watching:</source>
+  <target>視聴中:</target>
+</trans-unit>
+<trans-unit id="s06a7aa3e87c977c5">
+  <source>Stop livestream</source>
+  <target>ライブ配信を停止</target>
+</trans-unit>
+<trans-unit id="s91415e7f286bc46d">
+  <source>Go live: <x id="0" equiv-text="${game}"/></source>
+  <target>ライブ配信を開始: <x id="0" equiv-text="${game}"/></target>
+</trans-unit>
+<trans-unit id="s9128c3e63a990d47">
+  <source>Your party can watch this game, but not your chats or other windows.</source>
+  <target>パーティーのメンバーはこのゲームを視聴できますが、チャットや他のウィンドウは見えません。</target>
+</trans-unit>
+<trans-unit id="s629c06dcb7cb3479">
+  <source>Live: <x id="0" equiv-text="${this._mask.value(game)}"/></source>
+  <target>ライブ: <x id="0" equiv-text="${this._mask.value(game)}"/></target>
+</trans-unit>
+<trans-unit id="s0ebc660e93c4b560">
+  <source>Watching</source>
+  <target>視聴中</target>
+</trans-unit>
+<trans-unit id="s5d782ca9adcd1490">
+  <source>Full (<x id="0" equiv-text="${MAX_VIEWERS}"/> viewers)</source>
+  <target>満員（視聴者 <x id="0" equiv-text="${MAX_VIEWERS}"/> 人）</target>
+</trans-unit>
+<trans-unit id="s9375cab2f4e8da28">
+  <source>Watch</source>
+  <target>視聴する</target>
+</trans-unit>
+<trans-unit id="sfaf72da566afe4b2">
+  <source>Watch <x id="0" equiv-text="${this._mask.value(game)}"/></source>
+  <target><x id="0" equiv-text="${this._mask.value(game)}"/> を視聴</target>
+</trans-unit>
+<trans-unit id="sbc6949a2037290b4">
+  <source>Livestreams</source>
+  <target>ライブ配信</target>
+</trans-unit>
+<trans-unit id="se5e290254b22eac1">
+  <source>This livestream is full. Try again later.</source>
+  <target>このライブ配信は満員です。後でもう一度お試しください。</target>
+</trans-unit>
+<trans-unit id="s93f937e3e4f9bc4f">
+  <source>The streamer did not answer.</source>
+  <target>配信者から応答がありませんでした。</target>
+</trans-unit>
+<trans-unit id="s015592287767d8e2">
+  <source>The connection to the livestream ended.</source>
+  <target>ライブ配信への接続が終了しました。</target>
+</trans-unit>
+<trans-unit id="s2594c34bac2eec22">
+  <source>The livestream is over.</source>
+  <target>ライブ配信は終了しました。</target>
+</trans-unit>
+<trans-unit id="s8447683a337cce59">
+  <source><x id="0" equiv-text="${this._mask.value(this._streamer)}"/> is live: <x id="1" equiv-text="${game}"/></source>
+  <target><x id="0" equiv-text="${this._mask.value(this._streamer)}"/> さんが配信中: <x id="1" equiv-text="${game}"/></target>
+</trans-unit>
+<trans-unit id="s0461e4eeeb9adfd3">
+  <source>Make smaller</source>
+  <target>小さくする</target>
+</trans-unit>
+<trans-unit id="sbb2357295ae7c8da">
+  <source>Make larger</source>
+  <target>大きくする</target>
+</trans-unit>
+<trans-unit id="s9241f1191921699a">
+  <source>Stop watching</source>
+  <target>視聴をやめる</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

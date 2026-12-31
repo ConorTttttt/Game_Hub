@@ -91,10 +91,11 @@ export async function submitInstallDialog(page: Page, installOptions: Record<str
  * Returns a FrameLocator for the iframe contents.
  */
 export async function openToolInGroup(page: Page, toolName: string): Promise<FrameLocator> {
-  // The store has buttons of the same name, for example the title of the card.
+  // The store has buttons of the same name, for example the title of the card,
+  // and the sidebar has one that starts a livestream of the open game.
   await page
     .locator('group-area-sidebar')
-    .getByRole('button', { name: new RegExp(toolName, 'i') })
+    .getByRole('button', { name: new RegExp(`^(?!Go live).*${toolName}`, 'i') })
     .first()
     .click();
   // Applet iframe lives inside the main view-frame. Tighten on first run.

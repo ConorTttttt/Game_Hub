@@ -16,6 +16,7 @@ import type { ServiceRegistry } from '../services/registry';
 import { createBridgeClient } from './bridgeClient';
 import type { HelperAddress } from './helperProcess';
 import { agentInfosInclude } from './players';
+import { createLivestreamHost } from './livestreamHost';
 import { createRealtimeServiceHost, type GameIdentity } from './serviceHost';
 
 export interface RealtimeOptions {
@@ -40,7 +41,7 @@ export function findRealtimeHelper(binariesDir: string, repoRoot: string): strin
   ].find((p): p is string => !!p && existsSync(p));
 }
 
-/** Registers the `realtime` host. The helper starts when a game first connects. */
+/** Registers the hosts that use the helper. It starts with the first connection. */
 export function wireUpRealtime(services: ServiceRegistry, opts: RealtimeOptions): void {
   const bridge = createBridgeClient(() =>
     utilityProcess.fork(path.join(__dirname, 'realtimeBridge.js'), [opts.binary], {
@@ -50,6 +51,41 @@ export function wireUpRealtime(services: ServiceRegistry, opts: RealtimeOptions)
   );
   /** The game's end of each new session, until its window takes it. */
   const waiting = new Map<number, MessagePortMain>();
+
+  const openSession = async (
+    session: number,
+    op: 'open' | 'publish' | 'watch',
+    args: Record<string, unknown>,
+  ): Promise<HelperAddress> => {
+    const { port1, port2 } = new MessageChannelMain();
+    waiting.set(session, port2);
+    return (await bridge.request({ session, op, args }, port1)) as HelperAddress;
+  };
+  const deliverPort = (session: number, senderId: number, callId: string): void => {
+    const port = waiting.get(session);
+    waiting.delete(session);
+    const target = webContents.fromId(senderId);
+    if (!port || !target || target.isDestroyed()) throw new Error('The window is gone');
+    target.postMessage('service-port', { callId }, [port]);
+  };
+  const close = async (session: number, reason: string): Promise<void> => {
+    waiting.get(session)?.close();
+    waiting.delete(session);
+    await bridge.request({ session, op: 'close', args: { reason } });
+  };
+
+  services.register(
+    createLivestreamHost({
+      relayUrls: opts.relayUrls,
+      allowLoopback: opts.allowLoopback,
+      open: openSession,
+      deliverPort,
+      request: async (session, op, args) => {
+        await bridge.request({ session, op, args });
+      },
+      close,
+    }),
+  );
 
   services.register(
     createRealtimeServiceHost({
@@ -61,26 +97,12 @@ export function wireUpRealtime(services: ServiceRegistry, opts: RealtimeOptions)
         ),
       relayUrls: opts.relayUrls,
       allowLoopback: opts.allowLoopback,
-      open: async (session, args) => {
-        const { port1, port2 } = new MessageChannelMain();
-        waiting.set(session, port2);
-        return (await bridge.request({ session, op: 'open', args }, port1)) as HelperAddress;
-      },
-      deliverPort: (session, senderId, callId) => {
-        const port = waiting.get(session);
-        waiting.delete(session);
-        const target = webContents.fromId(senderId);
-        if (!port || !target || target.isDestroyed()) throw new Error('The window is gone');
-        target.postMessage('service-port', { callId }, [port]);
-      },
+      open: (session, args) => openSession(session, 'open', args),
+      deliverPort,
       connect: async (session, args) => {
         await bridge.request({ session, op: 'connect', args });
       },
-      close: async (session, reason) => {
-        waiting.get(session)?.close();
-        waiting.delete(session);
-        await bridge.request({ session, op: 'close', args: { reason } });
-      },
+      close,
       now: () => Date.now(),
     }),
   );

@@ -2869,9 +2869,13 @@ dependencies = [
  "holochain-moq-mesh",
  "holochain-moq-mesh-iroh",
  "holochain-moq-protocol",
+ "iroh",
+ "moq-net",
+ "moq-tokio",
  "serde",
  "serde_json",
  "tokio",
+ "web-transport-iroh",
 ]
 
 [[package]]

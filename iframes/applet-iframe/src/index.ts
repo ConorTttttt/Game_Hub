@@ -71,6 +71,7 @@ import {
   requestAudioSourceDelivery,
 } from '@theweave/api';
 import { AsyncStatus, readable } from '@holochain-open-dev/stores';
+import { reportStreamSecrets } from './stream-secrets';
 import { createAppWebsocket, instrumentZomeCallLogging, toOriginalCaseB64 } from '@theweave/utils';
 
 type CallbackWithId = {
@@ -670,6 +671,10 @@ const weaveApi: WeaveServices = {
 //   );
 // }
 
+const streamSecrets = reportStreamSecrets((areas) =>
+  postMessage({ type: 'livestream-secrets', areas }),
+);
+
 /* Handle ParentToAppletMessage for applet-view */
 const handleParentMessageAppletView = async (message: ParentToAppletMessage) => {
   switch (message.type) {
@@ -759,6 +764,9 @@ const handleParentMessageGeneral = async (
       window.dispatchEvent(new CustomEvent('service-event', { detail: envelope }));
       break;
     }
+    case 'livestream':
+      streamSecrets(message.live);
+      break;
     case 'remote-signal-received': {
       window.dispatchEvent(
         new CustomEvent('remote-signal-received', {

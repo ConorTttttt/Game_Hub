@@ -44,7 +44,8 @@ export interface ServiceBridgeBindings {
 /** A frame of Moss's own UI: calls services as caller `moss` and receives its events. */
 export interface MossServiceFrame {
   readonly frameKey: string;
-  call(service: string, op: string, args?: unknown): Promise<unknown>;
+  /** Pass a `callId` to pair the call with a port that main sends for it. */
+  call(service: string, op: string, args?: unknown, callId?: string): Promise<unknown>;
   onEvent(listener: (event: ServiceEventIpcMessage) => void): () => void;
   /** Closes the frame's sessions in main and drops its listeners. */
   release(): Promise<void>;
@@ -77,12 +78,12 @@ export class ServiceBridge {
     this.mossListeners.set(frameKey, listeners);
     return {
       frameKey,
-      call: (service, op, args) =>
+      call: (service, op, args, callId = this.b.newId()) =>
         this.b.call({
           service,
           op,
           args,
-          callId: this.b.newId(),
+          callId,
           caller: { kind: 'moss' },
           frameKey,
         }),

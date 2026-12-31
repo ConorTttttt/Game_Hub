@@ -75,6 +75,9 @@ import type { ReportMail } from './safety/report-mail.js';
 import { SafetyStore } from './safety/safety-store.js';
 import { createVoiceStore } from './voice/create-voice-store.js';
 import type { VoiceStore } from './voice/voice-store.js';
+import { createLivestreamStore } from './livestream/create-livestream-store.js';
+import type { LivestreamStore } from './livestream/livestream-store.js';
+import type { StreamPlayer } from './livestream/stream-player.js';
 import { DnaLocation, HrlLocation, locateHrl } from './processes/hrl/locate-hrl.js';
 import {
   ConductorInfo,
@@ -280,6 +283,9 @@ export class MossStore {
   /** Voice in all groups. It lives here so that a call outlasts the group stores. */
   readonly voice: VoiceStore = createVoiceStore(this);
 
+  /** Livestreams of games between the members of a party. */
+  readonly livestreams: LivestreamStore<StreamPlayer> = createLivestreamStore(this);
+
   /** What the store offers, by id. Filled each time the store reads its lists. */
   readonly storeGames: Writable<Record<ToolCompatibilityId, ToolAndCurationInfo>> = writable({});
 
@@ -295,7 +301,10 @@ export class MossStore {
     load: () => this.persistedStore.safety.value(),
     save: (settings) => this.persistedStore.safety.set(settings),
     lobby: this.lobby,
-    forgetMember: (agent) => this.voice.forgetMember(agent),
+    forgetMember: (agent) => {
+      this.voice.forgetMember(agent);
+      this.livestreams.forgetMember(agent);
+    },
   });
 
   readonly moderators: Moderators = createModerators(this);
@@ -1235,6 +1244,7 @@ export class MossStore {
     const applets = await groupStore.groupClient.getMyJoinedAppletsHashes();
 
     this.voice.forgetGroup(groupDnaHash);
+    this.livestreams.forgetGroup(encodeHashToBase64(groupDnaHash));
     await this.adminWebsocket.uninstallApp({
       installed_app_id: appToLeave.installed_app_id,
     });

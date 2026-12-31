@@ -30,14 +30,17 @@ export interface Offer {
   expiresAt: number;
 }
 
-export interface OfferPolicy {
-  dna: string;
-  match: string;
-  self: string;
-  /** The relays this hub uses; an offer may name no other. */
+export interface AddressPolicy {
+  /** The relays this hub uses; an address may name no other. */
   relayUrls: string[];
   /** Two hubs on one machine, for development and tests. */
   allowLoopback: boolean;
+}
+
+export interface OfferPolicy extends AddressPolicy {
+  dna: string;
+  match: string;
+  self: string;
   now: number;
 }
 
@@ -64,7 +67,10 @@ export function verifyOffer(text: string, policy: OfferPolicy): Offer {
   if (offer.expiresAt > policy.now + OFFER_LIFETIME_MS + CLOCK_SKEW_MS) {
     throw new Error('The offer lasts too long');
   }
-  return { ...offer, endpoint: { ...offer.endpoint, address: checkAddress(offer, policy) } };
+  return {
+    ...offer,
+    endpoint: { ...offer.endpoint, address: checkAddress(offer.endpoint.address, policy) },
+  };
 }
 
 /** The name of the match on the wire. Different games never share one. */
@@ -101,10 +107,10 @@ function parseOffer(payload: string): Offer {
   return o as Offer;
 }
 
-/** Refuses an offer that would send packets somewhere other than a player or the hub's relay. */
-function checkAddress(offer: Offer, policy: OfferPolicy): string {
+/** Refuses an address that would send packets somewhere other than a player or the hub's relay. */
+export function checkAddress(address: string, policy: AddressPolicy): string {
   const relays = new Set(policy.relayUrls.map(normalizeUrl));
-  const tokens = offer.endpoint.address.split(' ').filter((t) => t !== '');
+  const tokens = address.split(' ').filter((t) => t !== '');
   for (const token of tokens) {
     const colon = token.indexOf(':');
     const [kind, value] = [token.slice(0, colon), token.slice(colon + 1)];

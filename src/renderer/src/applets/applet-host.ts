@@ -565,6 +565,12 @@ export async function handleAppletIframeMessage(
       }
       return reportMatch(mossStore, source.appletHash, message.result);
     }
+    case 'livestream-secrets': {
+      if (source.type === 'applet' && source.subType === 'main') {
+        mossStore.livestreams.takeSecrets(encodeHashToBase64(source.appletHash), message.areas);
+      }
+      return;
+    }
     case 'quick-match': {
       if (source.type === 'cross-group') return null;
       const task = mossStore.quickMatch.forGame(source.appletHash, message.finished);

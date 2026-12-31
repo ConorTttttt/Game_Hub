@@ -4,9 +4,10 @@
 
 const LENGTH_BYTES = 4;
 const HEADER_BYTES = 5;
-export const MAX_FRAME_BYTES = 64 * 1024;
+/** Fits a key frame of a livestream. */
+export const MAX_FRAME_BYTES = 1024 * 1024;
 
-export const FRAME_KIND = { control: 0, unreliable: 1, reliable: 2 } as const;
+export const FRAME_KIND = { control: 0, unreliable: 1, reliable: 2, video: 3 } as const;
 export type FrameKind = (typeof FRAME_KIND)[keyof typeof FRAME_KIND];
 
 export interface Frame {

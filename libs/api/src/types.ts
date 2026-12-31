@@ -335,8 +335,23 @@ export type ParentToAppletMessage =
        */
       hints: Partial<UiHints>;
     }
+  | {
+      /** While the host streams this view, it repeats this message every second. */
+      type: 'livestream';
+      live: boolean;
+    }
   // ── Host services (see services.ts) ──
   | ({ type: 'service-event' } & ServiceEventEnvelope);
+
+/**
+ * The attribute that a game sets on an element that viewers of a livestream
+ * must not see, such as the player's own cards. The host covers the element's
+ * box in the stream; the player still sees it.
+ */
+export const STREAM_HIDE_ATTRIBUTE = 'data-stream-hide';
+
+/** A part of a view. All values are fractions of the view's width or height. */
+export type ViewArea = { x: number; y: number; width: number; height: number };
 
 export type IframeKind =
   | {
@@ -456,6 +471,11 @@ export type AppletToParentRequest =
   | {
       type: 'report-match';
       result: MatchResult;
+    }
+  | {
+      /** The boxes of the elements with `data-stream-hide`, while the view is streamed. */
+      type: 'livestream-secrets';
+      areas: ViewArea[];
     }
   | {
       /** Reply: a `QuickMatch`, or null. */

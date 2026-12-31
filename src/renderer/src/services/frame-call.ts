@@ -22,22 +22,23 @@ export async function handleFrameServiceCall(
   }
   const request = { service: call.service, op: call.op, args: call.args };
   if (call.service === REALTIME_SERVICE && call.op === 'open') {
-    return callWithPort((callId) =>
+    const { result, port } = await callForPort((callId) =>
       serviceBridge().callFromFrame(caller, iframeKey, request, callId),
     );
+    return new TransferableReply(result, [port]);
   }
   return serviceBridge().callFromFrame(caller, iframeKey, request);
 }
 
-/** Runs a call whose reply travels to the frame together with a port from main. */
-async function callWithPort(
+/** Runs a call that main answers with a result and a port. */
+export async function callForPort(
   call: (callId: string) => Promise<unknown>,
-): Promise<TransferableReply> {
+): Promise<{ result: unknown; port: MessagePort }> {
   const callId = nanoid(12);
   servicePortReceiver.expect(callId);
   try {
     const result = await call(callId);
-    return new TransferableReply(result, [await servicePortReceiver.take(callId)]);
+    return { result, port: await servicePortReceiver.take(callId) };
   } catch (e) {
     servicePortReceiver.cancel(callId);
     throw e;

@@ -69,6 +69,7 @@ import { BINARIES_DIRECTORY, RESOURCES_DIRECTORY } from './const';
 import { registerAsrIpc } from './asr/wireUp';
 import { wireUpServiceRegistry } from './services/wireUp';
 import { wireUpMembrane } from './membrane/wireUp';
+import { allowSelfCapture } from './selfCapture';
 import { findRealtimeHelper, wireUpRealtime } from './realtime/wireUp';
 import { wireUpRelay } from './relay/wireUp';
 import { wireUpPushToTalk } from './pushToTalkWireUp';
@@ -1114,6 +1115,8 @@ if (!RUNNING_WITH_COMMAND) {
         callback(false);
       },
     );
+
+    allowSelfCapture(() => MAIN_WINDOW);
 
     SYSTRAY = new Tray(SYSTRAY_ICON_DEFAULT);
     SYSTRAY.setToolTip(`Game Hub (${semver.major(appVersion)}.${semver.minor(appVersion)})`);

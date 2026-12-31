@@ -100,6 +100,8 @@ import { nextOpenDialog } from '../assets/pocket/pocket-layout.js';
 import { CreatablePalette } from '../assets/creatables/creatable-palette.js';
 import { appletMessageHandler, handleAppletIframeMessage } from '../applets/applet-host.js';
 import '../voice/elements/voice-controls.js';
+import '../livestream/elements/live-controls.js';
+import '../livestream/elements/stream-viewer.js';
 import { installServiceBridge, migrateLegacyServiceState } from '../services/singletons.js';
 import { openViewsContext } from '../layout/context.js';
 import { AppOpenViews } from '../layout/types.js';
@@ -1795,6 +1797,7 @@ export class MainDashboard extends LitElement {
 
         <span style="display: flex; flex: 1;"></span>
 
+        <live-controls></live-controls>
         <voice-controls></voice-controls>
 
         ${this.renderRailProfile()}
@@ -1803,6 +1806,8 @@ export class MainDashboard extends LitElement {
       ${this.hoverPersonalView && this._dashboardState.value.viewType === 'group'
         ? html`<div class="personal-view-indicator">${msg('switch to personal view')}</div>`
         : html``}
+
+      <stream-viewer></stream-viewer>
 
       <!-- ASSET VIEWER TOGGLE -->
 

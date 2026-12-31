@@ -6,8 +6,8 @@ import type { MessagePortMain } from 'electron';
 
 import type { FrameKind } from './frames';
 import { HelperProcess } from './helperProcess';
-import type { BridgeReply, BridgeRequest } from './bridgeProtocol';
-import { checkGamePacket, PacketBudget } from './packetPolicy';
+import { OPENING_OPS, type BridgeReply, type BridgeRequest } from './bridgeProtocol';
+import { checkGamePacket, checkVideoPacket, PacketBudget, VIDEO_BUDGET } from './packetPolicy';
 
 const binary = process.argv[2];
 const ports = new Map<number, MessagePortMain>();
@@ -35,11 +35,13 @@ function runningHelper(): HelperProcess {
   return helper;
 }
 
-function attachPort(session: number, port: MessagePortMain): void {
+function attachPort(session: number, port: MessagePortMain, op: BridgeRequest['op']): void {
   ports.set(session, port);
-  const budget = new PacketBudget(() => performance.now());
+  const streaming = op === 'publish';
+  const check = streaming ? checkVideoPacket : checkGamePacket;
+  const budget = new PacketBudget(() => performance.now(), streaming ? VIDEO_BUDGET : undefined);
   port.on('message', ({ data }) => {
-    const packet = checkGamePacket(data);
+    const packet = check(data);
     if (typeof packet === 'string') return port.postMessage({ event: 'error', message: packet });
     if (!budget.take(packet.body.byteLength)) {
       return port.postMessage({ event: 'error', message: 'Too much data; the packet was dropped' });
@@ -67,7 +69,7 @@ process.parentPort.on('message', async (e) => {
       return reply({ id: request.id });
     }
     const ok = await runningHelper().request(request.session, request.op, request.args);
-    if (request.op === 'open') attachPort(request.session, e.ports[0]);
+    if (OPENING_OPS.includes(request.op)) attachPort(request.session, e.ports[0], request.op);
     reply({ id: request.id, ok });
   } catch (error) {
     reply({ id: request.id, error: error instanceof Error ? error.message : String(error) });

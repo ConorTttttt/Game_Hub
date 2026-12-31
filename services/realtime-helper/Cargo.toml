@@ -14,6 +14,11 @@ publish = false
 holochain-moq-mesh = { git = "https://github.com/ConorTttttt/Operation_Ironhold", rev = "24c53d86442221c63b097a9931e527c3fa9a0eb1" }
 holochain-moq-mesh-iroh = { git = "https://github.com/ConorTttttt/Operation_Ironhold", rev = "24c53d86442221c63b097a9931e527c3fa9a0eb1" }
 holochain-moq-protocol = { git = "https://github.com/ConorTttttt/Operation_Ironhold", rev = "24c53d86442221c63b097a9931e527c3fa9a0eb1" }
+# The livestream speaks MoQ itself, on the same versions as the mesh.
+moq-net = "=0.3.10"
+moq-tokio = { version = "=0.19.23", default-features = false, features = ["iroh"] }
+iroh = "=1.2.0"
+web-transport-iroh = "=0.7.0"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-std", "io-util", "sync", "time"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

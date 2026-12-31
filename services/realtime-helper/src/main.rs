@@ -4,16 +4,18 @@
 
 mod frame;
 mod session;
+mod stream;
 
 use std::collections::HashMap;
 
-use anyhow::{Context, Result};
+use anyhow::{bail, Context, Result};
 use serde::Deserialize;
 use serde_json::{json, Value};
 use tokio::io::AsyncWriteExt;
 use tokio::sync::mpsc;
 
 use session::{OpenArgs, Output, Peer, Session};
+use stream::{Broadcast, Viewer};
 
 const OUTPUT_QUEUE: usize = 256;
 
@@ -28,9 +30,29 @@ struct Request {
 #[serde(tag = "op", rename_all = "kebab-case")]
 enum Op {
     Open(OpenArgs),
-    Connect { peer: Peer },
+    /// Livestream: open the endpoint that viewers connect to.
+    Publish(OpenArgs),
+    /// Livestream: let the holder of this endpoint key watch, or no longer.
+    Admit {
+        agent: String,
+        key: String,
+    },
+    Evict {
+        agent: String,
+    },
+    /// Livestream: open an endpoint to watch from; `connect` then starts it.
+    Watch(OpenArgs),
+    Connect {
+        peer: Peer,
+    },
     Sever,
     Close,
+}
+
+enum Kind {
+    Game(Session),
+    Broadcast(Broadcast),
+    Viewer(Viewer),
 }
 
 #[tokio::main(flavor = "multi_thread", worker_threads = 2)]
@@ -45,7 +67,7 @@ async fn main() {
         }
     });
     let mut stdin = tokio::io::BufReader::new(tokio::io::stdin());
-    let mut sessions: HashMap<u32, Session> = HashMap::new();
+    let mut sessions: HashMap<u32, Kind> = HashMap::new();
     while let Some(f) = frame::read(&mut stdin).await {
         if f.kind == frame::CONTROL {
             let Ok(req) = serde_json::from_slice::<Request>(&f.body) else {
@@ -61,7 +83,14 @@ async fn main() {
                 break;
             }
         } else if let Some(s) = sessions.get_mut(&f.session) {
-            if let Err(e) = s.send(f.kind, f.body) {
+            let sent = match s {
+                Kind::Game(s) if f.kind != frame::VIDEO => s.send(f.kind, f.body),
+                Kind::Broadcast(b) if f.kind == frame::VIDEO => b.send(f.body),
+                _ => Err(anyhow::anyhow!(
+                    "this session does not send that kind of packet"
+                )),
+            };
+            if let Err(e) = sent {
                 eprintln!("session {}: {e:#}", f.session);
             }
         }
@@ -73,29 +102,36 @@ async fn main() {
     std::process::exit(0);
 }
 
-async fn handle(
-    sessions: &mut HashMap<u32, Session>,
-    id: u32,
-    op: Op,
-    out: &Output,
-) -> Result<Value> {
-    match op {
+async fn handle(sessions: &mut HashMap<u32, Kind>, id: u32, op: Op, out: &Output) -> Result<Value> {
+    let (kind, address) = match op {
         Op::Open(args) => {
             let (session, address) = Session::open(id, args).await?;
-            sessions.insert(id, session);
-            Ok(serde_json::to_value(address)?)
+            (Kind::Game(session), address)
         }
-        Op::Connect { peer } => {
-            sessions.get_mut(&id).context("unknown session")?.connect(peer, out.clone())?;
-            Ok(Value::Null)
+        Op::Publish(args) => {
+            let (broadcast, address) = Broadcast::open(id, args, out.clone()).await?;
+            (Kind::Broadcast(broadcast), address)
         }
-        Op::Sever => {
-            sessions.get(&id).context("unknown session")?.sever();
-            Ok(Value::Null)
+        Op::Watch(args) => {
+            let (viewer, address) = Viewer::open(id, args).await?;
+            (Kind::Viewer(viewer), address)
         }
         Op::Close => {
             sessions.remove(&id);
-            Ok(Value::Null)
+            return Ok(Value::Null);
         }
-    }
+        other => {
+            match (other, sessions.get_mut(&id).context("unknown session")?) {
+                (Op::Connect { peer }, Kind::Game(s)) => s.connect(peer, out.clone())?,
+                (Op::Connect { peer }, Kind::Viewer(v)) => v.connect(peer, out.clone())?,
+                (Op::Sever, Kind::Game(s)) => s.sever(),
+                (Op::Admit { agent, key }, Kind::Broadcast(b)) => b.admit(agent, &key)?,
+                (Op::Evict { agent }, Kind::Broadcast(b)) => b.evict(&agent),
+                _ => bail!("this session does not support the operation"),
+            }
+            return Ok(Value::Null);
+        }
+    };
+    sessions.insert(id, kind);
+    Ok(serde_json::to_value(address)?)
 }

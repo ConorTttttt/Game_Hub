@@ -6,11 +6,13 @@
 use tokio::io::{AsyncRead, AsyncReadExt};
 
 pub const HEADER: usize = 5;
-pub const MAX_FRAME: usize = 64 * 1024;
+/// Fits a key frame of a livestream.
+pub const MAX_FRAME: usize = 1024 * 1024;
 
 pub const CONTROL: u8 = 0;
 pub const UNRELIABLE: u8 = 1;
 pub const RELIABLE: u8 = 2;
+pub const VIDEO: u8 = 3;
 
 #[derive(Debug, PartialEq)]
 pub struct Frame {
@@ -38,7 +40,11 @@ pub async fn read<R: AsyncRead + Unpin>(r: &mut R) -> Option<Frame> {
     r.read_exact(&mut buf).await.ok()?;
     let session = u32::from_le_bytes(buf[1..5].try_into().ok()?);
     let body = buf.split_off(HEADER);
-    Some(Frame { kind: buf[0], session, body })
+    Some(Frame {
+        kind: buf[0],
+        session,
+        body,
+    })
 }
 
 #[cfg(test)]
@@ -49,9 +55,19 @@ mod tests {
     async fn round_trips_and_refuses_bad_lengths() {
         let bytes = encode(UNRELIABLE, 7, b"abc");
         let got = read(&mut bytes.as_slice()).await.unwrap();
-        assert_eq!(got, Frame { kind: UNRELIABLE, session: 7, body: b"abc".to_vec() });
+        assert_eq!(
+            got,
+            Frame {
+                kind: UNRELIABLE,
+                session: 7,
+                body: b"abc".to_vec()
+            }
+        );
         for len in [0u32, 4, MAX_FRAME as u32 + 1, u32::MAX] {
-            assert!(read(&mut len.to_le_bytes().as_slice()).await.is_none(), "{len}");
+            assert!(
+                read(&mut len.to_le_bytes().as_slice()).await.is_none(),
+                "{len}"
+            );
         }
     }
 }

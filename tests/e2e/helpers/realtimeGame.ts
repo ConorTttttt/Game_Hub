@@ -11,11 +11,15 @@ export const REALTIME_GAME = {
   title: 'Realtime Game',
 };
 
+export const REALTIME_HELPER = path.join(
+  __dirname,
+  '../../../services/realtime-helper/target/release/realtime-helper',
+);
+
 /** The native helper and the packed game take minutes to build, so a run without them skips. */
-export const REALTIME_BUILT = [
-  REALTIME_GAME.webhappPath,
-  path.join(__dirname, '../../../services/realtime-helper/target/release/realtime-helper'),
-].every((file) => fs.existsSync(file));
+export const REALTIME_BUILT = [REALTIME_GAME.webhappPath, REALTIME_HELPER].every((file) =>
+  fs.existsSync(file),
+);
 
 /** The part of the test game's `window.game` that the tests call. */
 interface GameWindow {

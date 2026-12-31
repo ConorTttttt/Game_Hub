@@ -68,6 +68,7 @@ import {
 import { MossDialog } from '../../ui/moss-dialog.js';
 import '../../groups/elements/settings/inactive-tools-dialog.js';
 import '../../voice/elements/voice-party.js';
+import '../../livestream/elements/live-party.js';
 import { conductorErrorMessage } from '../../conductor-error-message.js';
 
 // Sidebar for the applet instances of a group
@@ -879,6 +880,13 @@ export class GroupAppletsSidebar extends LitElement {
 
         <div>
           <voice-party ?collapsed=${this.collapsed}></voice-party>
+        </div>
+
+        <div>
+          <live-party
+            ?collapsed=${this.collapsed}
+            .selectedAppletHash=${this.selectedAppletHash}
+          ></live-party>
         </div>
 
         <!-- Tool Buttons -->
