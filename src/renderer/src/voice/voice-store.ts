@@ -7,12 +7,13 @@ import {
   type DnaHashB64,
 } from '@holochain/client';
 import { writable, type Readable } from '@holochain-open-dev/stores';
+import type { AudioDevice } from './audio-devices.js';
 import { voiceIceServers } from './ice-servers.js';
 import { captureMicrophone, Microphone } from './microphone.js';
 import { VoiceMixer, type MixerChannel } from './voice-mixer.js';
 import { VoiceRoom } from './voice-room.js';
 import { parseVoiceSignal } from './voice-signal.js';
-import type { VoiceSettings } from './voice-settings.js';
+import { withVolume, type VoiceSettings } from './voice-settings.js';
 import { WebRtcCall } from './webrtc-call.js';
 
 const TICK_MS = 1000;
@@ -71,13 +72,18 @@ export class VoiceStore {
 
   constructor(private readonly deps: VoiceStoreDeps) {
     this.settings = deps.loadSettings();
-    this.mic = new Microphone(captureMicrophone, () => this.publish());
+    this.mic = new Microphone(
+      () => captureMicrophone(this.settings.microphone),
+      () => this.publish(),
+    );
     this.mic.setMode(this.settings.micMode);
     this.mic.onTrack((track) => {
       this.myLevel?.close();
       this.myLevel = track ? this.mixer?.measure(new MediaStream([track])) : undefined;
       this.watchKey();
     });
+    // A chosen speaker can be unplugged and come back during a call.
+    navigator.mediaDevices.addEventListener('devicechange', () => this.useSpeaker());
     this.publish();
     setInterval(() => {
       for (const room of this.rooms.values()) room.tick();
@@ -102,6 +108,7 @@ export class VoiceStore {
     this.leave();
     this.mixer = new VoiceMixer();
     this.mixer.setDeafened(this.deafened);
+    this.useSpeaker();
     this.joined = id;
     room.join();
     this.talkingTimer = setInterval(() => this.publish(), TALKING_POLL_MS);
@@ -159,6 +166,33 @@ export class VoiceStore {
     this.publish();
   }
 
+  /** A device that is chosen during a call is used at once. */
+  chooseMicrophone(microphone: AudioDevice | undefined): void {
+    this.changeSettings({ microphone });
+    void this.mic.reopen();
+  }
+
+  chooseSpeaker(speaker: AudioDevice | undefined): void {
+    this.changeSettings({ speaker });
+    this.useSpeaker();
+  }
+
+  /** How loud I hear a member, from 0 to `MAX_VOLUME`. Nobody else notices. */
+  setVolume(agent: AgentPubKeyB64, volume: number): void {
+    this.changeSettings({ volumes: withVolume(this.settings.volumes, agent, volume) });
+    this.calls.get(agent)?.setVolume(this.volumeOf(agent));
+  }
+
+  private volumeOf(agent: AgentPubKeyB64): number {
+    return this.settings.volumes[agent] ?? 1;
+  }
+
+  private useSpeaker(): void {
+    this.mixer
+      ?.setSpeaker(this.settings.speaker)
+      .catch((e) => console.warn('[voice] Switching the speaker failed', e));
+  }
+
   /** The key is watched only while it can do something. */
   private watchKey(): void {
     const { micMode, pushToTalkKey } = this.settings;
@@ -196,6 +230,7 @@ export class VoiceStore {
       () => voiceIceServers(this.deps.callService, group),
       this.mic,
       this.mixer!,
+      this.volumeOf(peer),
     );
     this.calls.set(peer, call);
     return call;

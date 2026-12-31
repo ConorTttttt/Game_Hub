@@ -1,3 +1,5 @@
+import { microphoneIdFor, type AudioDevice } from './audio-devices.js';
+
 export type MicMode = 'open' | 'push-to-talk';
 
 /**
@@ -9,6 +11,8 @@ export class Microphone {
   error: string | undefined;
   private track: MediaStreamTrack | undefined;
   private wanted = false;
+  /** Counts the attempts to open a device: only the newest one may be used. */
+  private attempt = 0;
   private held = false;
   private mode: MicMode = 'open';
   private readonly listeners = new Set<(track: MediaStreamTrack | null) => void>();
@@ -39,33 +43,20 @@ export class Microphone {
   async turnOn(): Promise<void> {
     if (this.wanted) return;
     this.wanted = true;
-    this.error = undefined;
-    let track: MediaStreamTrack;
-    try {
-      track = await this.capture();
-    } catch (e) {
-      this.wanted = false;
-      this.error = e instanceof Error ? e.message : String(e);
-      this.onChange();
-      return;
-    }
-    // The person can turn it off, and on again, while the device opens.
-    if (!this.wanted || this.track) {
-      track.stop();
-      return;
-    }
-    track.onended = () => {
-      if (this.track === track) this.turnOff();
-    };
-    this.use(track);
+    await this.open();
+  }
+
+  /** Moves to the device that is chosen now. Until it is open, the old one goes on. */
+  async reopen(): Promise<void> {
+    if (this.wanted) await this.open();
   }
 
   turnOff(): void {
     this.wanted = false;
     this.held = false;
+    this.attempt++;
     if (!this.track) return;
-    this.track.onended = null;
-    this.track.stop();
+    this.release();
     this.use(undefined);
   }
 
@@ -82,6 +73,37 @@ export class Microphone {
     this.applyMode();
   }
 
+  private async open(): Promise<void> {
+    const attempt = ++this.attempt;
+    this.error = undefined;
+    let track: MediaStreamTrack;
+    try {
+      track = await this.capture();
+    } catch (e) {
+      if (attempt !== this.attempt) return;
+      this.wanted = this.isOn;
+      this.error = e instanceof Error ? e.message : String(e);
+      this.onChange();
+      return;
+    }
+    // The person can turn it off, or choose another device, while this one opens.
+    if (attempt !== this.attempt) {
+      track.stop();
+      return;
+    }
+    track.onended = () => {
+      if (this.track === track) this.turnOff();
+    };
+    this.release();
+    this.use(track);
+  }
+
+  private release(): void {
+    if (!this.track) return;
+    this.track.onended = null;
+    this.track.stop();
+  }
+
   private use(track: MediaStreamTrack | undefined): void {
     this.track = track;
     this.applyMode();
@@ -94,9 +116,19 @@ export class Microphone {
   }
 }
 
-export async function captureMicrophone(): Promise<MediaStreamTrack> {
+/** Opens the chosen microphone, or the default one of the system if it is not plugged in. */
+export async function captureMicrophone(
+  device: AudioDevice | undefined,
+): Promise<MediaStreamTrack> {
+  const deviceId = await microphoneIdFor(device);
   const stream = await navigator.mediaDevices.getUserMedia({
-    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+    audio: {
+      echoCancellation: true,
+      noiseSuppression: true,
+      autoGainControl: true,
+      // `ideal` is not enough: Chromium then still opens the default one.
+      ...(deviceId && { deviceId: { exact: deviceId } }),
+    },
   });
   const track = stream.getAudioTracks()[0];
   if (!track) throw new Error('No microphone found');

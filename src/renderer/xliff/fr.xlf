@@ -5556,6 +5556,58 @@
   <source>To play with people you know, create or join a party first.</source>
   <target>Pour jouer avec des personnes que vous connaissez, créez ou rejoignez d’abord un groupe.</target>
 </trans-unit>
+<trans-unit id="s612cd3419dafd909">
+  <source>System default</source>
+  <target>Valeur par défaut du système</target>
+</trans-unit>
+<trans-unit id="s253e49cee942622b">
+  <source>Unnamed device</source>
+  <target>Appareil sans nom</target>
+</trans-unit>
+<trans-unit id="s56477f026b2ccf09">
+  <source><x id="0" equiv-text="${missing.label}"/> is not connected, so the system default is used until it is back.</source>
+  <target><x id="0" equiv-text="${missing.label}"/> n’est pas connecté. L’appareil par défaut du système est utilisé jusqu’à son retour.</target>
+</trans-unit>
+<trans-unit id="s5fe167b2500ef3ea">
+  <source>Say something...</source>
+  <target>Dites quelque chose...</target>
+</trans-unit>
+<trans-unit id="sf90e32cfddf220b9">
+  <source>Playing it back...</source>
+  <target>Lecture en cours...</target>
+</trans-unit>
+<trans-unit id="s38cf0c590da96683">
+  <source>Test microphone and speaker</source>
+  <target>Tester le micro et le haut-parleur</target>
+</trans-unit>
+<trans-unit id="s55acac8c6fd88b4b">
+  <source>Microphone level</source>
+  <target>Niveau du micro</target>
+</trans-unit>
+<trans-unit id="s14d6435a9e648272">
+  <source>Nothing was heard. Choose another microphone, or check that it is not muted.</source>
+  <target>Aucun son détecté. Choisissez un autre micro ou vérifiez qu’il n’est pas coupé.</target>
+</trans-unit>
+<trans-unit id="s3ef486c0373ab286">
+  <source>Records four seconds and plays them back. Nobody else hears the recording.</source>
+  <target>Enregistre quatre secondes et les rejoue. Personne d’autre n’entend l’enregistrement.</target>
+</trans-unit>
+<trans-unit id="s232f88877550dfa9">
+  <source>Microphone</source>
+  <target>Micro</target>
+</trans-unit>
+<trans-unit id="s3a6d539e74a9f1fa">
+  <source>Speaker or headphones</source>
+  <target>Haut-parleur ou casque</target>
+</trans-unit>
+<trans-unit id="sb327b53ea7dd5ac8">
+  <source>Volume for you: <x id="0" equiv-text="${percent}"/>%</source>
+  <target>Volume pour vous : <x id="0" equiv-text="${percent}"/> %</target>
+</trans-unit>
+<trans-unit id="scf05a36a8c491ac5">
+  <source>Microphone and speaker</source>
+  <target>Micro et haut-parleur</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

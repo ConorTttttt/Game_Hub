@@ -5556,6 +5556,58 @@
   <source>To play with people you know, create or join a party first.</source>
   <target>Om met bekenden te spelen, maak je eerst een party of word je lid van een party.</target>
 </trans-unit>
+<trans-unit id="s612cd3419dafd909">
+  <source>System default</source>
+  <target>Systeemstandaard</target>
+</trans-unit>
+<trans-unit id="s253e49cee942622b">
+  <source>Unnamed device</source>
+  <target>Naamloos apparaat</target>
+</trans-unit>
+<trans-unit id="s56477f026b2ccf09">
+  <source><x id="0" equiv-text="${missing.label}"/> is not connected, so the system default is used until it is back.</source>
+  <target><x id="0" equiv-text="${missing.label}"/> is niet aangesloten, dus de systeemstandaard wordt gebruikt tot het terug is.</target>
+</trans-unit>
+<trans-unit id="s5fe167b2500ef3ea">
+  <source>Say something...</source>
+  <target>Zeg iets...</target>
+</trans-unit>
+<trans-unit id="sf90e32cfddf220b9">
+  <source>Playing it back...</source>
+  <target>Wordt afgespeeld...</target>
+</trans-unit>
+<trans-unit id="s38cf0c590da96683">
+  <source>Test microphone and speaker</source>
+  <target>Microfoon en luidspreker testen</target>
+</trans-unit>
+<trans-unit id="s55acac8c6fd88b4b">
+  <source>Microphone level</source>
+  <target>Microfoonniveau</target>
+</trans-unit>
+<trans-unit id="s14d6435a9e648272">
+  <source>Nothing was heard. Choose another microphone, or check that it is not muted.</source>
+  <target>Er was niets te horen. Kies een andere microfoon of controleer of hij niet gedempt is.</target>
+</trans-unit>
+<trans-unit id="s3ef486c0373ab286">
+  <source>Records four seconds and plays them back. Nobody else hears the recording.</source>
+  <target>Neemt vier seconden op en speelt ze af. Niemand anders hoort de opname.</target>
+</trans-unit>
+<trans-unit id="s232f88877550dfa9">
+  <source>Microphone</source>
+  <target>Microfoon</target>
+</trans-unit>
+<trans-unit id="s3a6d539e74a9f1fa">
+  <source>Speaker or headphones</source>
+  <target>Luidspreker of koptelefoon</target>
+</trans-unit>
+<trans-unit id="sb327b53ea7dd5ac8">
+  <source>Volume for you: <x id="0" equiv-text="${percent}"/>%</source>
+  <target>Volume voor jou: <x id="0" equiv-text="${percent}"/>%</target>
+</trans-unit>
+<trans-unit id="scf05a36a8c491ac5">
+  <source>Microphone and speaker</source>
+  <target>Microfoon en luidspreker</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

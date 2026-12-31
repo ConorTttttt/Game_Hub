@@ -62,6 +62,65 @@ test('two members hear each other in voice', async ({ bootstrapSrv }, testInfo) 
     // The other member, not Ben himself, is shown as talking.
     await expect(members(ben).nth(1)).toHaveClass(/talking/, { timeout: 20_000 });
 
+    // The higher bitrate and the protection against lost packets are in use.
+    const sent = await ann.evaluate(async () => {
+      const app = document.querySelector('moss-app') as unknown as {
+        _mossStore: { voice: { calls: Map<string, { pc: RTCPeerConnection }> } };
+      };
+      const [{ pc }] = app._mossStore.voice.calls.values();
+      const stats: Array<Record<string, unknown>> = [...(await pc.getStats()).values()];
+      const firstCodec = pc.remoteDescription!.sdp.match(/m=audio \d+ \S+ (\d+)/)![1];
+      return {
+        bitrate: stats.find(({ type }) => type === 'outbound-rtp')?.targetBitrate,
+        redundant: pc.remoteDescription!.sdp.includes(`a=rtpmap:${firstCodec} red/48000`),
+      };
+    });
+    expect(sent).toEqual({ bitrate: 48_000, redundant: true });
+
+    // Ben turns Ann down to nothing, and still sees that she talks.
+    await ben.locator('voice-party').getByRole('button', { name: 'Volume' }).click();
+    const volume = ben.locator('voice-party sl-range').getByRole('slider');
+    await volume.press('Home');
+    await expect(ben.locator('voice-party')).toContainText('Volume for you: 0%');
+    await expect(members(ben).nth(1)).toHaveClass(/talking/, { timeout: 20_000 });
+    await volume.press('End');
+    await expect(ben.locator('voice-party')).toContainText('Volume for you: 200%');
+    await ben.screenshot({ path: testInfo.outputPath('volume.png') });
+
+    // Ann changes to another microphone and speaker during the call.
+    await ann
+      .locator('voice-party')
+      .getByRole('button', { name: 'Microphone and speaker' })
+      .click();
+    const devices = ann.locator('voice-device-settings');
+    const microphone = devices.locator('select').first();
+    await microphone.selectOption({ index: 2 });
+    await devices.locator('select').last().selectOption({ index: 1 });
+    const chosen = await microphone.locator('option:checked').innerText();
+    await expect
+      .poll(() =>
+        ann.evaluate(() => {
+          const app = document.querySelector('moss-app') as unknown as {
+            _mossStore: { voice: { mic: { currentTrack: MediaStreamTrack | null } } };
+          };
+          return app._mossStore.voice.mic.currentTrack?.label;
+        }),
+      )
+      .toBe(chosen.trim());
+    await devices.getByRole('button', { name: 'Test microphone and speaker' }).click();
+    await expect(devices.getByRole('button', { name: 'Playing it back...' })).toBeVisible({
+      timeout: 15_000,
+    });
+    await ann.screenshot({ path: testInfo.outputPath('voice-settings.png') });
+    await expect(devices.getByRole('button', { name: 'Test microphone and speaker' })).toBeEnabled({
+      timeout: 15_000,
+    });
+    await expect(devices.locator('.error')).toHaveCount(0);
+    await ann.keyboard.press('Escape');
+    // Ben still hears Ann through the new microphone.
+    await expect(members(ben).nth(1)).not.toHaveClass(/talking/, { timeout: 20_000 });
+    await expect(members(ben).nth(1)).toHaveClass(/talking/, { timeout: 20_000 });
+
     // why: Playwright's keyboard skips the main process, which follows this key.
     const pushToTalkKey = (type: 'keyDown' | 'keyUp') =>
       launched[0].app.evaluate(({ BrowserWindow }, t) => {

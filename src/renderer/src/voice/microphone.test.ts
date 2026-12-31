@@ -51,8 +51,8 @@ describe('Microphone', () => {
     opens[0](a);
     opens[1](b);
     await Promise.all([first, second]);
-    expect(mic.currentTrack).toBe(a);
-    expect(b.stop).toHaveBeenCalled();
+    expect(mic.currentTrack).toBe(b);
+    expect(a.stop).toHaveBeenCalled();
   });
 
   it('sends only while the key is held in push-to-talk', async () => {
@@ -97,6 +97,44 @@ describe('Microphone', () => {
     );
     await mic.turnOn();
     track.onended?.(new Event('ended'));
+    expect(mic.isOn).toBe(false);
+  });
+
+  it('moves to another device without a gap', async () => {
+    const [a, b] = [fakeTrack(), fakeTrack()];
+    const opened = [a, b];
+    const mic = new Microphone(
+      async () => opened.shift()!,
+      () => {},
+    );
+    await mic.reopen();
+    expect(mic.isOn).toBe(false);
+    await mic.turnOn();
+    const tracks: Array<MediaStreamTrack | null> = [];
+    mic.onTrack((t) => tracks.push(t));
+    await mic.reopen();
+    expect(tracks).toEqual([b]);
+    expect(a.stop).toHaveBeenCalled();
+    a.onended?.(new Event('ended'));
+    expect(mic.currentTrack).toBe(b);
+  });
+
+  it('keeps the device it has when another one does not open', async () => {
+    const track = fakeTrack();
+    let fail = false;
+    const mic = new Microphone(
+      async () => {
+        if (fail) throw new Error('busy');
+        return track;
+      },
+      () => {},
+    );
+    await mic.turnOn();
+    fail = true;
+    await mic.reopen();
+    expect(mic.error).toBe('busy');
+    expect(mic.currentTrack).toBe(track);
+    mic.turnOff();
     expect(mic.isOn).toBe(false);
   });
 });

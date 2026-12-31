@@ -5,9 +5,11 @@ import { localized, msg, str } from '@lit/localize';
 import { StoreSubscriber } from '@holochain-open-dev/stores';
 import { notifyError, wrapPathInSvg } from '@holochain-open-dev/elements';
 import { decodeHashFromBase64, encodeHashToBase64, type AgentPubKeyB64 } from '@holochain/client';
-import { mdiHeadset } from '@mdi/js';
+import { mdiHeadset, mdiTuneVariant, mdiVolumeHigh, mdiVolumeMedium, mdiVolumeOff } from '@mdi/js';
 
 import '@shoelace-style/shoelace/dist/components/icon/icon.js';
+import type SlRange from '@shoelace-style/shoelace/dist/components/range/range.js';
+import '@shoelace-style/shoelace/dist/components/range/range.js';
 import '@shoelace-style/shoelace/dist/components/tooltip/tooltip.js';
 
 import { mossStoreContext } from '../../context.js';
@@ -16,7 +18,9 @@ import type { GroupStore } from '../../groups/group-store.js';
 import type { MossStore } from '../../moss-store.js';
 import { hubStyles, mossStyles } from '../../shared-styles.js';
 import '../../self/profile/profile-detail.js';
+import { openVoiceSettings } from '../open-voice-settings.js';
 import { MAX_IN_VOICE } from '../voice-room.js';
+import { MAX_VOLUME } from '../voice-settings.js';
 
 /** The keys offered for push-to-talk. Games and chats seldom need them. */
 const PUSH_TO_TALK_KEYS: ReadonlyArray<{ code: string; label: () => string }> = [
@@ -42,6 +46,10 @@ export class VoiceParty extends LitElement {
   @state()
   private _joining = false;
 
+  /** The member whose volume is shown. */
+  @state()
+  private _volumeOf: AgentPubKeyB64 | undefined;
+
   private _voice = new StoreSubscriber(
     this,
     () => this._mossStore.voice.state,
@@ -61,14 +69,57 @@ export class VoiceParty extends LitElement {
   }
 
   private renderMember(agent: AgentPubKeyB64, talking: boolean, connected: boolean, isMe = false) {
+    const group = encodeHashToBase64(this._groupStore.groupDnaHash);
+    const canAdjust = !isMe && this._voice.value.joinedGroup === group;
     return html`
       <sl-tooltip .content=${msg('Connecting...')} placement="right" hoist ?disabled=${connected}>
         <div class="member ${talking ? 'talking' : ''} ${connected ? '' : 'connecting'}">
           <profile-detail-moss no-additional-fields .agentPubKey=${decodeHashFromBase64(agent)}>
             ${isMe ? html`<div slot="action">&nbsp;(${msg('me')})</div>` : ''}
           </profile-detail-moss>
+          ${canAdjust ? this.renderVolumeButton(agent) : ''}
         </div>
       </sl-tooltip>
+      ${canAdjust && this._volumeOf === agent ? this.renderVolume(agent) : ''}
+    `;
+  }
+
+  private volume(agent: AgentPubKeyB64): number {
+    return this._voice.value.settings.volumes[agent] ?? 1;
+  }
+
+  private renderVolumeButton(agent: AgentPubKeyB64) {
+    const volume = this.volume(agent);
+    const open = this._volumeOf === agent;
+    const icon = volume === 0 ? mdiVolumeOff : volume < 1 ? mdiVolumeMedium : mdiVolumeHigh;
+    return html`
+      <sl-tooltip .content=${msg('Volume')} placement="right" hoist>
+        <button
+          class="icon-button ${volume === 1 ? '' : 'changed'}"
+          aria-label=${msg('Volume')}
+          aria-expanded=${open}
+          @click=${() => (this._volumeOf = open ? undefined : agent)}
+        >
+          <sl-icon .src=${wrapPathInSvg(icon)}></sl-icon>
+        </button>
+      </sl-tooltip>
+    `;
+  }
+
+  private renderVolume(agent: AgentPubKeyB64) {
+    const percent = Math.round(this.volume(agent) * 100);
+    return html`
+      <sl-range
+        class="volume"
+        label=${msg(str`Volume for you: ${percent}%`)}
+        min="0"
+        max=${MAX_VOLUME * 100}
+        step="10"
+        tooltip="none"
+        .value=${percent}
+        @sl-input=${(e: Event) =>
+          this._mossStore.voice.setVolume(agent, (e.target as SlRange).value / 100)}
+      ></sl-range>
     `;
   }
 
@@ -111,6 +162,10 @@ export class VoiceParty extends LitElement {
             <div class="hint">${msg('Turn the microphone on, then hold the key to talk.')}</div>
           `
         : ''}
+      <button class="settings-link" @click=${() => openVoiceSettings()}>
+        <sl-icon .src=${wrapPathInSvg(mdiTuneVariant)}></sl-icon>
+        ${msg('Microphone and speaker')}
+      </button>
     `;
   }
 
@@ -181,11 +236,70 @@ export class VoiceParty extends LitElement {
       }
 
       .member {
+        display: flex;
+        align-items: center;
         padding: 3px;
         border-radius: 12px;
         border: 2px solid transparent;
         overflow: hidden;
         font-size: 14px;
+      }
+
+      .member profile-detail-moss {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+      }
+
+      .icon-button {
+        all: unset;
+        display: flex;
+        flex-shrink: 0;
+        padding: 5px;
+        border-radius: 8px;
+        font-size: 18px;
+        cursor: pointer;
+        opacity: 0.6;
+      }
+
+      .icon-button:hover,
+      .icon-button.changed {
+        opacity: 1;
+      }
+
+      .icon-button.changed {
+        color: var(--moss-color-accent);
+      }
+
+      .icon-button:focus-visible,
+      .settings-link:focus-visible {
+        outline: 2px solid var(--moss-color-accent);
+      }
+
+      .volume {
+        display: block;
+        padding: 2px 10px 8px;
+      }
+
+      .volume::part(form-control-label) {
+        font-size: 12px;
+      }
+
+      .settings-link {
+        all: unset;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+        padding: 5px;
+        border-radius: 8px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .settings-link:hover {
+        background: var(--moss-color-surface-hover);
       }
 
       .talking {
