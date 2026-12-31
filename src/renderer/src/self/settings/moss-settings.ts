@@ -8,6 +8,7 @@ import './language-settings.js';
 import './appearance-settings.js';
 import './notification-settings.js';
 import './safety-settings.js';
+import '../../voice/elements/voice-device-settings.js';
 import './danger-zone-settings.js';
 import '../../app/design-feedback/feedback-settings.js';
 
@@ -16,6 +17,7 @@ enum TabsState {
   Language,
   Appearance,
   Notifications,
+  Voice,
   Safety,
   Feedback,
   DangerZone,
@@ -43,6 +45,11 @@ export class MossSettings extends LitElement {
     this.tabsState = TabsState.Safety;
   }
 
+  /** Lets a voice party lead to the choice of microphone and speaker. */
+  showVoiceTab() {
+    this.tabsState = TabsState.Voice;
+  }
+
   renderProfile() {
     return html`<moss-profile-settings></moss-profile-settings>`;
   }
@@ -57,6 +64,10 @@ export class MossSettings extends LitElement {
 
   renderNotifications() {
     return html`<moss-notification-sound-settings></moss-notification-sound-settings>`;
+  }
+
+  renderVoice() {
+    return html`<voice-device-settings></voice-device-settings>`;
   }
 
   renderSafety() {
@@ -81,6 +92,8 @@ export class MossSettings extends LitElement {
         return this.renderAppearance();
       case TabsState.Notifications:
         return this.renderNotifications();
+      case TabsState.Voice:
+        return this.renderVoice();
       case TabsState.Safety:
         return this.renderSafety();
       case TabsState.Feedback:
@@ -124,6 +137,14 @@ export class MossSettings extends LitElement {
           }}
         >
           ${msg('Notifications')}
+        </button>
+        <button
+          class="tab ${this.tabsState === TabsState.Voice ? 'tab-selected' : ''}"
+          @click=${() => {
+            this.tabsState = TabsState.Voice;
+          }}
+        >
+          ${msg('Voice')}
         </button>
         <button
           class="tab ${this.tabsState === TabsState.Safety ? 'tab-selected' : ''}"

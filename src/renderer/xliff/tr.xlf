@@ -5556,6 +5556,78 @@
   <source>To play with people you know, create or join a party first.</source>
   <target>Tanıdıklarınla oynamak için önce bir parti kur veya birine katıl.</target>
 </trans-unit>
+<trans-unit id="s612cd3419dafd909">
+  <source>System default</source>
+  <target>Sistem varsayılanı</target>
+</trans-unit>
+<trans-unit id="s253e49cee942622b">
+  <source>Unnamed device</source>
+  <target>Adsız cihaz</target>
+</trans-unit>
+<trans-unit id="s56477f026b2ccf09">
+  <source><x id="0" equiv-text="${missing.label}"/> is not connected, so the system default is used until it is back.</source>
+  <target><x id="0" equiv-text="${missing.label}"/> bağlı değil, bu yüzden geri gelene kadar sistem varsayılanı kullanılır.</target>
+</trans-unit>
+<trans-unit id="s5fe167b2500ef3ea">
+  <source>Say something...</source>
+  <target>Bir şey söyle...</target>
+</trans-unit>
+<trans-unit id="sf90e32cfddf220b9">
+  <source>Playing it back...</source>
+  <target>Oynatılıyor...</target>
+</trans-unit>
+<trans-unit id="s38cf0c590da96683">
+  <source>Test microphone and speaker</source>
+  <target>Mikrofonu ve hoparlörü test et</target>
+</trans-unit>
+<trans-unit id="s55acac8c6fd88b4b">
+  <source>Microphone level</source>
+  <target>Mikrofon seviyesi</target>
+</trans-unit>
+<trans-unit id="s14d6435a9e648272">
+  <source>Nothing was heard. Choose another microphone, or check that it is not muted.</source>
+  <target>Hiçbir şey duyulmadı. Başka bir mikrofon seç veya sessize alınmadığını kontrol et.</target>
+</trans-unit>
+<trans-unit id="s3ef486c0373ab286">
+  <source>Records four seconds and plays them back. Nobody else hears the recording.</source>
+  <target>Dört saniye kaydeder ve geri oynatır. Kaydı başka kimse duymaz.</target>
+</trans-unit>
+<trans-unit id="s232f88877550dfa9">
+  <source>Microphone</source>
+  <target>Mikrofon</target>
+</trans-unit>
+<trans-unit id="s3a6d539e74a9f1fa">
+  <source>Speaker or headphones</source>
+  <target>Hoparlör veya kulaklık</target>
+</trans-unit>
+<trans-unit id="sb327b53ea7dd5ac8">
+  <source>Volume for you: <x id="0" equiv-text="${percent}"/>%</source>
+  <target>Senin için ses: %<x id="0" equiv-text="${percent}"/></target>
+</trans-unit>
+<trans-unit id="scf05a36a8c491ac5">
+  <source>Microphone and speaker</source>
+  <target>Mikrofon ve hoparlör</target>
+</trans-unit>
+<trans-unit id="se22f269b05e8e9dd">
+  <source>Remove background noise</source>
+  <target>Arka plan gürültüsünü kaldır</target>
+</trans-unit>
+<trans-unit id="sac913b682ab08f29">
+  <source>Filters out typing, fans and other noise around you, on your own computer. Switch it off to share music or other sounds.</source>
+  <target>Klavye, fan ve çevrendeki diğer sesleri kendi bilgisayarında filtreler. Müzik veya başka sesler paylaşmak için kapat.</target>
+</trans-unit>
+<trans-unit id="s61a0805854a21e58">
+  <source>Your connection is weak: the sound is bad with most of the party.</source>
+  <target>Bağlantın zayıf: partidekilerin çoğuyla ses kötü.</target>
+</trans-unit>
+<trans-unit id="sf8e26208067d26bf">
+  <source>Poor connection: <x id="0" equiv-text="${lossPercent}"/>% packet loss, ping <x id="1" equiv-text="${pingMs}"/> ms</source>
+  <target>Kötü bağlantı: %<x id="0" equiv-text="${lossPercent}"/> paket kaybı, ping <x id="1" equiv-text="${pingMs}"/> ms</target>
+</trans-unit>
+<trans-unit id="s0a5406936b5253bb">
+  <source>Weak connection: <x id="0" equiv-text="${lossPercent}"/>% packet loss, ping <x id="1" equiv-text="${pingMs}"/> ms</source>
+  <target>Zayıf bağlantı: %<x id="0" equiv-text="${lossPercent}"/> paket kaybı, ping <x id="1" equiv-text="${pingMs}"/> ms</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

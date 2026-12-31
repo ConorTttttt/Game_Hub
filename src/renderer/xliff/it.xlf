@@ -5556,6 +5556,78 @@
   <source>To play with people you know, create or join a party first.</source>
   <target>Per giocare con persone che conosci, crea prima un gruppo o unisciti a uno.</target>
 </trans-unit>
+<trans-unit id="s612cd3419dafd909">
+  <source>System default</source>
+  <target>Predefinito di sistema</target>
+</trans-unit>
+<trans-unit id="s253e49cee942622b">
+  <source>Unnamed device</source>
+  <target>Dispositivo senza nome</target>
+</trans-unit>
+<trans-unit id="s56477f026b2ccf09">
+  <source><x id="0" equiv-text="${missing.label}"/> is not connected, so the system default is used until it is back.</source>
+  <target><x id="0" equiv-text="${missing.label}"/> non è collegato, quindi si usa il predefinito di sistema finché non torna.</target>
+</trans-unit>
+<trans-unit id="s5fe167b2500ef3ea">
+  <source>Say something...</source>
+  <target>Di’ qualcosa...</target>
+</trans-unit>
+<trans-unit id="sf90e32cfddf220b9">
+  <source>Playing it back...</source>
+  <target>Riproduzione in corso...</target>
+</trans-unit>
+<trans-unit id="s38cf0c590da96683">
+  <source>Test microphone and speaker</source>
+  <target>Prova microfono e altoparlante</target>
+</trans-unit>
+<trans-unit id="s55acac8c6fd88b4b">
+  <source>Microphone level</source>
+  <target>Livello del microfono</target>
+</trans-unit>
+<trans-unit id="s14d6435a9e648272">
+  <source>Nothing was heard. Choose another microphone, or check that it is not muted.</source>
+  <target>Non si è sentito nulla. Scegli un altro microfono o controlla che non sia disattivato.</target>
+</trans-unit>
+<trans-unit id="s3ef486c0373ab286">
+  <source>Records four seconds and plays them back. Nobody else hears the recording.</source>
+  <target>Registra quattro secondi e li riproduce. Nessun altro sente la registrazione.</target>
+</trans-unit>
+<trans-unit id="s232f88877550dfa9">
+  <source>Microphone</source>
+  <target>Microfono</target>
+</trans-unit>
+<trans-unit id="s3a6d539e74a9f1fa">
+  <source>Speaker or headphones</source>
+  <target>Altoparlante o cuffie</target>
+</trans-unit>
+<trans-unit id="sb327b53ea7dd5ac8">
+  <source>Volume for you: <x id="0" equiv-text="${percent}"/>%</source>
+  <target>Volume per te: <x id="0" equiv-text="${percent}"/>%</target>
+</trans-unit>
+<trans-unit id="scf05a36a8c491ac5">
+  <source>Microphone and speaker</source>
+  <target>Microfono e altoparlante</target>
+</trans-unit>
+<trans-unit id="se22f269b05e8e9dd">
+  <source>Remove background noise</source>
+  <target>Rimuovi il rumore di fondo</target>
+</trans-unit>
+<trans-unit id="sac913b682ab08f29">
+  <source>Filters out typing, fans and other noise around you, on your own computer. Switch it off to share music or other sounds.</source>
+  <target>Filtra la digitazione, le ventole e gli altri rumori intorno a te, sul tuo computer. Disattivalo per condividere musica o altri suoni.</target>
+</trans-unit>
+<trans-unit id="s61a0805854a21e58">
+  <source>Your connection is weak: the sound is bad with most of the party.</source>
+  <target>La tua connessione è debole: l’audio è scadente con la maggior parte del gruppo.</target>
+</trans-unit>
+<trans-unit id="sf8e26208067d26bf">
+  <source>Poor connection: <x id="0" equiv-text="${lossPercent}"/>% packet loss, ping <x id="1" equiv-text="${pingMs}"/> ms</source>
+  <target>Connessione pessima: <x id="0" equiv-text="${lossPercent}"/>% di pacchetti persi, ping <x id="1" equiv-text="${pingMs}"/> ms</target>
+</trans-unit>
+<trans-unit id="s0a5406936b5253bb">
+  <source>Weak connection: <x id="0" equiv-text="${lossPercent}"/>% packet loss, ping <x id="1" equiv-text="${pingMs}"/> ms</source>
+  <target>Connessione debole: <x id="0" equiv-text="${lossPercent}"/>% di pacchetti persi, ping <x id="1" equiv-text="${pingMs}"/> ms</target>
+</trans-unit>
 </body>
 </file>
 </xliff>
