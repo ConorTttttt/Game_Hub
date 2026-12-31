@@ -1,6 +1,7 @@
 import { AgentPubKeyB64, DnaHash, DnaHashB64, encodeHashToBase64 } from '@holochain/client';
 import { AppletId, FrameNotification } from '@theweave/api';
 import { AppletNotificationSettings, GlobalNotificationSoundSettings } from './applets/types';
+import { NO_CLAN, type ClanSettings } from './clans/clan-store.js';
 import { destringifyAndDecode, encodeAndStringify } from './utils';
 import { WalInPocket } from './moss-store';
 import { Profile } from '@holochain-open-dev/profiles';
@@ -61,6 +62,14 @@ export class PersistedStore {
     }),
     set: (value) => {
       this.store.setItem<LobbySettings>('lobbySettings', value);
+    },
+  };
+
+  /** My clan, and how I show it. Who is in it is kept in the clan's own network. */
+  clanSettings: SubStore<ClanSettings, ClanSettings, []> = {
+    value: () => ({ ...NO_CLAN, ...this.store.getItem<Partial<ClanSettings>>('clanSettings') }),
+    set: (value) => {
+      this.store.setItem<ClanSettings>('clanSettings', value);
     },
   };
 

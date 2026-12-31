@@ -78,6 +78,9 @@ class FakeNetwork {
       receiveReport: () => false,
       receiveQuickMatch: () => false,
       receiveOpenMatches: () => false,
+      receiveClans: () => false,
+      clanMates: () => [],
+      clanTag: () => undefined,
       sendReports: () => {},
       ...over,
     };
@@ -127,6 +130,16 @@ describe('LobbyStore', () => {
     await freya.store.setStatusText('');
     await settle();
     expect(rowan.state().online).toMatchObject([{ text: '' }]);
+  });
+
+  it('puts the clan tag in front of the nickname of players who show it', async () => {
+    const rowan = network.player('rowan', { clanTag: () => 'OWL' });
+    const freya = network.player('freya');
+    await rowan.store.goOnline('Rowan');
+    await freya.store.goOnline('Freya');
+    await settle();
+    expect(freya.state().online).toMatchObject([{ nickname: '[OWL] Rowan' }]);
+    expect(rowan.state().settings.nickname).toBe('Rowan');
   });
 
   it('shows who is away', async () => {

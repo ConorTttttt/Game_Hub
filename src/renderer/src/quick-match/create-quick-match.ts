@@ -26,7 +26,7 @@ export function createQuickMatch(mossStore: MossStore): QuickMatch {
 
   const quickMatch = new QuickMatch({
     myKey: () => get(lobby.state).myKey,
-    nickname: () => get(lobby.state).settings.nickname,
+    nickname: () => lobby.shownNickname(),
     blocked: () => get(lobby.state).settings.blocked,
     audience: () => lobby.audience(),
     send: (content, to) => lobby.sendContent(content, to),

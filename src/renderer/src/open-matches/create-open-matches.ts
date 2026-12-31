@@ -8,7 +8,7 @@ import { openMatchGames } from './modes.js';
 import { OpenMatches } from './open-matches.js';
 
 export function createOpenMatches(mossStore: MossStore): OpenMatches {
-  const { lobby, quickMatch } = mossStore;
+  const { lobby, quickMatch, clans } = mossStore;
   const mask = (text: string) => get(mossStore.safety.mask)(text);
   const title = (id: ToolCompatibilityId) =>
     get(mossStore.storeGames)[id]?.toolInfoAndVersions.title ?? '';
@@ -16,7 +16,7 @@ export function createOpenMatches(mossStore: MossStore): OpenMatches {
 
   const openMatches = new OpenMatches({
     myKey: () => get(lobby.state).myKey,
-    nickname: () => get(lobby.state).settings.nickname,
+    nickname: () => lobby.shownNickname(),
     blocked: () => get(lobby.state).settings.blocked,
     visible: () => get(lobby.state).settings.visibility !== 'hidden',
     audience: () => lobby.audience(),
@@ -38,6 +38,9 @@ export function createOpenMatches(mossStore: MossStore): OpenMatches {
           ? msg(str`${mask(nickname)} wants to join your match`)
           : msg(str`${mask(nickname)} joined your match`),
       ),
+    knows: (agent) => lobby.isFriend(agent) || clans.mates().includes(agent),
+    onInvite: ({ nickname, game }) =>
+      void tell(title(game), msg(str`${mask(nickname)} invites you to a match`)),
     onStart: (id) => void tell(title(id), msg('Your match starts now')),
   });
 

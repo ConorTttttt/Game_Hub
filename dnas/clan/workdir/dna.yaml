@@ -1,0 +1,16 @@
+---
+manifest_version: '0'
+name: clan
+integrity:
+  network_seed: ~
+  properties: ~
+  zomes:
+    - name: clan_integrity
+      path: ../../../target/wasm32-unknown-unknown/release/clan_integrity.wasm
+
+coordinator:
+  zomes:
+    - name: clan
+      path: ../../../target/wasm32-unknown-unknown/release/clan.wasm
+      dependencies:
+        - name: clan_integrity

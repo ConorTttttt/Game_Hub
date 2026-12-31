@@ -34,13 +34,21 @@ export class HostMatchForm extends LitElement {
   private _approve = false;
 
   @state()
+  private _onlyInvited = false;
+
+  @state()
   private _opening = false;
 
   private async open(game: string, mode: MatchMode) {
     this._opening = true;
     try {
       await this._mossStore.quickMatch.cancelSearch();
-      await this._mossStore.openMatches.host(game, mode, this._approve);
+      await this._mossStore.openMatches.host(
+        game,
+        mode,
+        this._approve && !this._onlyInvited,
+        !this._onlyInvited,
+      );
     } catch (e) {
       console.error('[open matches]', e);
       notifyError(msg('That did not work. Try again in a moment.'));
@@ -74,7 +82,16 @@ export class HostMatchForm extends LitElement {
         <label>
           <input
             type="checkbox"
-            .checked=${this._approve}
+            .checked=${this._onlyInvited}
+            @change=${(e: Event) => (this._onlyInvited = (e.target as HTMLInputElement).checked)}
+          />
+          ${msg('Only friends and clan members whom I invite')}
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            ?disabled=${this._onlyInvited}
+            .checked=${this._approve && !this._onlyInvited}
             @change=${(e: Event) => (this._approve = (e.target as HTMLInputElement).checked)}
           />
           ${msg('I decide who joins')}

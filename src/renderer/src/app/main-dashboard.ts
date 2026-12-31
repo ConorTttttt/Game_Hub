@@ -58,6 +58,7 @@ import '../self/cross-group/cross-group-main.js';
 import '../lobby/elements/lobby-requests.js';
 import { OPEN_PARTY_EVENT } from '../lobby/create-lobby-store.js';
 import '../open-matches/elements/open-match-bar.js';
+import { OPEN_MATCHES_PAGE_EVENT } from '../open-matches/open-matches-event.js';
 import '../quick-match/elements/quick-match-bar.js';
 import '../safety/elements/safety-dialog.js';
 import { SAFETY_SETTINGS_EVENT } from '../safety/open-safety.js';
@@ -747,9 +748,11 @@ export class MainDashboard extends LitElement {
     void initAudioSourceGrantsStore();
     window.addEventListener(OPEN_PARTY_EVENT, this._openPartyListener);
     window.addEventListener(SAFETY_SETTINGS_EVENT, this._safetySettingsListener);
+    window.addEventListener(OPEN_MATCHES_PAGE_EVENT, this._openMatchesListener);
     void this._mossStore.lobby
       .resume()
       .catch((e) => console.warn('[lobby] Going back online failed', e));
+    this._mossStore.clans.start();
     this._mossStore.matches.start();
     this._mossStore.gameNights.start();
 
@@ -912,6 +915,8 @@ export class MainDashboard extends LitElement {
     super.disconnectedCallback();
     window.removeEventListener(OPEN_PARTY_EVENT, this._openPartyListener);
     window.removeEventListener(SAFETY_SETTINGS_EVENT, this._safetySettingsListener);
+    window.removeEventListener(OPEN_MATCHES_PAGE_EVENT, this._openMatchesListener);
+    this._mossStore.clans.stop();
     this.removeEventListener('open-tool-info', this._toolInfoListener);
     this.removeEventListener('open-reenable-tool', this._reenableToolListener);
     this.removeEventListener(GROUP_FRAME_COLOR_EVENT, this._frameColorListener);
@@ -979,6 +984,8 @@ export class MainDashboard extends LitElement {
     this._openApplets = [...this._openApplets, appletHash];
     this._mossStore.setDashboardState({ viewType: 'group', groupHash: groupDnaHash, appletHash });
   };
+
+  private _openMatchesListener = () => void this.openLibrary();
 
   private _safetySettingsListener = () => {
     this._mossSettings.showSafetyTab();

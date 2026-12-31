@@ -24,10 +24,12 @@ import { filterGames, gameTags, partiesWithGame } from '../hub/game-filter.js';
 import { runningGameOfParty } from '../hub/launch-game.js';
 import '../hub/quick-jump.js';
 import { sortFriends } from '../lobby/lobby-view.js';
+import '../clans/elements/clan-page.js';
 import '../lobby/elements/find-players.js';
 import '../lobby/elements/friends-list.js';
 import '../matches/elements/match-history.js';
 import '../open-matches/elements/open-matches-page.js';
+import { OPEN_MATCHES_PAGE_EVENT } from '../open-matches/open-matches-event.js';
 import '../quick-match/elements/play-now-card.js';
 import '../quick-match/elements/play-now-waiting.js';
 import {
@@ -36,6 +38,7 @@ import {
   mdiBookshelf,
   mdiCompassOutline,
   mdiFormatListBulleted,
+  mdiShieldAccountOutline,
   mdiSwordCross,
   mdiPaletteOutline,
   mdiTrophyOutline,
@@ -62,6 +65,7 @@ enum ToolLibraryView {
   OpenMatches,
   Players,
   Friends,
+  Clan,
   Matches,
   Installed,
   Themes,
@@ -118,6 +122,12 @@ export class ToolLibrary extends LitElement {
     () => [this.mossStore],
   );
 
+  private _clans = new StoreSubscriber(
+    this,
+    () => this.mossStore.clans.state,
+    () => [this.mossStore],
+  );
+
   private _openMatches = new StoreSubscriber(
     this,
     () => this.mossStore.openMatches.state,
@@ -147,6 +157,18 @@ export class ToolLibrary extends LitElement {
   selectedTag = '';
 
   /** */
+  private _showOpenMatches = () => (this.view = ToolLibraryView.OpenMatches);
+
+  connectedCallback() {
+    super.connectedCallback();
+    window.addEventListener(OPEN_MATCHES_PAGE_EVENT, this._showOpenMatches);
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    window.removeEventListener(OPEN_MATCHES_PAGE_EVENT, this._showOpenMatches);
+  }
+
   async firstUpdated() {
     /** Set initial config */
     // why: an explicit --tool-curation-url CLI override (used by the E2E test
@@ -372,6 +394,8 @@ export class ToolLibrary extends LitElement {
         return html`<find-players></find-players>`;
       case ToolLibraryView.Friends:
         return html`<friends-list></friends-list>`;
+      case ToolLibraryView.Clan:
+        return html`<clan-page></clan-page>`;
       case ToolLibraryView.Matches:
         return html`<match-history></match-history>`;
       case ToolLibraryView.Themes:
@@ -391,6 +415,8 @@ export class ToolLibrary extends LitElement {
         return msg('Find players');
       case ToolLibraryView.Friends:
         return msg('Friends');
+      case ToolLibraryView.Clan:
+        return msg('Clan');
       case ToolLibraryView.Matches:
         return msg('Matches');
       case ToolLibraryView.Themes:
@@ -480,6 +506,12 @@ export class ToolLibrary extends LitElement {
             msg('Friends'),
             mdiAccountHeartOutline,
             this.onlineFriends(),
+          )}
+          ${this.renderNavItem(
+            ToolLibraryView.Clan,
+            msg('Clan'),
+            mdiShieldAccountOutline,
+            this._clans.value.clan?.members.length,
           )}
           ${this.renderNavItem(ToolLibraryView.Matches, msg('Matches'), mdiTrophyOutline)}
           <div class="hub-section-title">${msg('Manage')}</div>

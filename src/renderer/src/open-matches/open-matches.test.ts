@@ -40,6 +40,8 @@ class FakeLobby {
       leaveParty: vi.fn(),
       onGuest: vi.fn(),
       onStart: vi.fn(),
+      knows: () => true,
+      onInvite: vi.fn(),
       ...over,
     };
     const open = new OpenMatches(deps);
@@ -139,6 +141,57 @@ describe('OpenMatches', () => {
     await anna.open.accept('cleo');
     await settle();
     expect(cleo.state().playing).toBeDefined();
+  });
+
+  it('shows a match for invited players to nobody else', async () => {
+    const [anna, ben, cleo] = ['anna', 'ben', 'cleo'].map((name) => lobby.player(name));
+    await anna.open.host('ironhold', 'free_for_all', true, false);
+    await anna.open.invite('ben', 'Ben');
+    await settle(12_000);
+    expect(ben.state().invites).toMatchObject([{ host: 'anna', approve: false }]);
+    expect(ben.deps.onInvite).toHaveBeenCalledOnce();
+    const heard = () => lobby.sent.filter((m) => m.from === 'anna' && m.to === 'cleo');
+    // Not when she looks for matches, and not when she knows which one to ask for.
+    await cleo.deps.send(JSON.stringify({ type: 'match-list' }), ['anna']);
+    await settle();
+    expect(heard()).toEqual([]);
+    await cleo.open.join(ben.state().matches[0]);
+    await settle();
+    expect(cleo.state().joining).toMatchObject({ status: 'over', reason: 'gone' });
+    // An invited player gets a place at once, although the host decides about others.
+    await join(ben);
+    expect(anna.state().hosting).toMatchObject({ guests: [{ agent: 'ben' }], invited: [] });
+    expect(ben.state().invites).toEqual([]);
+    await anna.open.leave();
+    expect(heard().map((m) => JSON.parse(m.content).type)).toEqual(['match-no']);
+  });
+
+  it('takes no for an answer, and can ask again', async () => {
+    const [anna, ben] = [lobby.player('anna'), lobby.player('ben')];
+    await anna.open.host('ironhold', 'duel', false, false);
+    await anna.open.invite('ben', 'Ben');
+    await ben.open.declineInvite(ben.state().invites[0]);
+    await settle(30_000);
+    expect(ben.state()).toMatchObject({ invites: [], matches: [] });
+    expect(anna.state().hosting!.invited).toEqual([
+      { agent: 'ben', nickname: 'Ben', declined: true },
+    ]);
+    await anna.open.leave();
+    await anna.open.host('ironhold', 'duel', false, false);
+    await anna.open.invite('ben', 'Ben');
+    await join(ben);
+    expect(ben.state().playing).toMatchObject({ mode: 'duel', seat: 1 });
+  });
+
+  it('hears invitations only from friends and clan members', async () => {
+    const anna = lobby.player('anna');
+    const ben = lobby.player('ben', { knows: () => false });
+    await anna.open.host('ironhold', 'duel', true);
+    await anna.open.invite('ben', 'Ben');
+    // On the public list it is a match like any other.
+    expect(ben.state()).toMatchObject({ invites: [], matches: [{ approve: true }] });
+    expect(ben.deps.onInvite).not.toHaveBeenCalled();
+    await expect(ben.open.invite('anna', 'Anna')).rejects.toThrow();
   });
 
   it('frees the place of a player who is gone, and drops a host who is gone', async () => {

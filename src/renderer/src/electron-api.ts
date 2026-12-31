@@ -21,6 +21,7 @@ import {
 } from '@theweave/api';
 import type { AsrHostStatus, ToolWeaveConfig } from '@theweave/api';
 import type { RelayConfig } from '@theweave/turn-broker-client';
+import type { ClanKeys } from './clans/clan-messages.js';
 import type { ServiceCallIpcRequest, ServiceEventIpcMessage } from './services/service-bridge.js';
 import type { ServiceGrantView, ServicesStateView } from './services/services-state.js';
 import {
@@ -320,6 +321,12 @@ declare global {
       /** Starts the public lobby, under a key that nothing else uses, and returns its app id. */
       joinLobby: () => Promise<InstalledAppId>;
       leaveLobby: () => Promise<void>;
+      /** A fresh key, for one clan only. */
+      newClanKey: () => Promise<AgentPubKeyB64>;
+      newClanSeed: () => Promise<string>;
+      /** Joins the network of a clan and returns its app id. */
+      installClan: (keys: ClanKeys) => Promise<InstalledAppId>;
+      uninstallClan: (appId: InstalledAppId) => Promise<void>;
       /** The match history as JSON. Undefined before the first match. */
       loadMatches: () => Promise<string | undefined>;
       saveMatches: (history: string) => Promise<void>;

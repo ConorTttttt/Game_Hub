@@ -1,0 +1,14 @@
+[package]
+edition = "2021"
+name = "clan"
+version = "0.0.1"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+name = "clan"
+
+[dependencies]
+hdk = { workspace = true }
+serde = { workspace = true }
+holochain_serialized_bytes = { workspace = true }
+clan_integrity = { path = '../../integrity/clan' }

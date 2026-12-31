@@ -759,6 +759,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "clan"
+version = "0.0.1"
+dependencies = [
+ "clan_integrity",
+ "hdk",
+ "holochain_serialized_bytes",
+ "serde",
+]
+
+[[package]]
+name = "clan_integrity"
+version = "0.0.1"
+dependencies = [
+ "hdi",
+ "holochain_serialized_bytes",
+ "serde",
+]
+
+[[package]]
 name = "clang-sys"
 version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"

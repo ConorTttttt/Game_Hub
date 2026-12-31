@@ -92,6 +92,12 @@ const REQUIRED = [
     presenceOnly: true,
     source: 'git',
   },
+  // The same goes for clans: members with another build of it do not find each other.
+  {
+    file: path.join('resources', 'default-apps', 'clan.happ'),
+    presenceOnly: true,
+    source: 'git',
+  },
   { file: path.join('resources', 'conductor-config.yaml'), presenceOnly: true, source: 'git' },
   { file: path.join('resources', 'icon.png'), presenceOnly: true, source: 'git' },
   { file: path.join('resources', 'icons', '128x128.png'), presenceOnly: true, source: 'git' },

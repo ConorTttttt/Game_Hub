@@ -13,6 +13,7 @@ describe('open match messages', () => {
       ...open,
       nickname: 'Anna',
       approve: false,
+      invited: false,
     });
   });
 

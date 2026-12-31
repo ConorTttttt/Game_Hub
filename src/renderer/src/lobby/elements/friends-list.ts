@@ -37,6 +37,12 @@ export class FriendsList extends LitElement {
     () => [this._mossStore],
   );
 
+  private _matches = new StoreSubscriber(
+    this,
+    () => this._mossStore.openMatches.state,
+    () => [this._mossStore],
+  );
+
   private _games = new StoreSubscriber(
     this,
     () => this._mossStore.storeGames,
@@ -93,7 +99,29 @@ export class FriendsList extends LitElement {
     return state.status === 'on' ? msg('Offline') : '';
   }
 
+  private async inviteToMatch({ agent, nickname }: OnlinePlayer) {
+    try {
+      await this._mossStore.openMatches.invite(agent, nickname);
+    } catch (e) {
+      console.error('[lobby]', e);
+      notifyError(msg('The invitation could not be sent.'));
+    }
+  }
+
   private renderInvite(player: OnlinePlayer, state: LobbyState) {
+    const { hosting } = this._matches.value;
+    if (hosting) {
+      const invitation = hosting.invited.find((i) => i.agent === player.agent);
+      const guest = hosting.guests.some((g) => g.agent === player.agent);
+      if (guest || (invitation && !invitation.declined)) {
+        return html`<span class="game-card-note"
+          >${guest ? msg('In your match') : msg('Invited to your match')}</span
+        >`;
+      }
+      return html`<button class="moss-button-play" @click=${() => this.inviteToMatch(player)}>
+        ${msg('Invite to my match')}
+      </button>`;
+    }
     const sent = state.sentInvites.find((i) => i.to === player.agent);
     if (sent?.status === 'waiting') {
       return html`<span class="game-card-note"

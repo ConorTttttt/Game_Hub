@@ -12,6 +12,7 @@ import type { MossStore } from '../../moss-store.js';
 import { hubStyles, mossStyles } from '../../shared-styles.js';
 import { MATCH_MODES, type MatchMode } from '../modes.js';
 import type { HostingState, JoiningState } from '../open-matches.js';
+import './match-invites.js';
 import { modeTitle } from './mode-labels.js';
 
 /** Where I wait for my match to begin, my own or one that I join. */
@@ -85,13 +86,17 @@ export class MatchRoom extends LitElement {
 
   private renderHosting(hosting: HostingState) {
     const { openMatches } = this._mossStore;
-    const { guests, asking, mode, canStart } = hosting;
+    const { guests, asking, mode, canStart, listed } = hosting;
     const full = guests.length + 1 >= MATCH_MODES[mode].most;
     const status = full
       ? msg('Everybody is here. The match starts as soon as the game is ready for all.')
       : canStart
         ? msg('You can start now, or wait for more players.')
-        : msg('Your match is on the list. It starts by itself when it is full.');
+        : listed
+          ? msg('Your match is on the list. It starts by itself when it is full.')
+          : msg(
+              'Only players whom you invite see your match. It starts by itself when it is full.',
+            );
     return this.renderRoom(
       hosting,
       status,
@@ -140,6 +145,7 @@ export class MatchRoom extends LitElement {
                 )}
               </ul>`
           : nothing}
+        ${full ? nothing : html`<match-invites></match-invites>`}
         <footer>
           ${canStart
             ? html`<button

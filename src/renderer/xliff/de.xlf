@@ -4672,7 +4672,7 @@
   <target>Freund entfernen</target>
 </trans-unit>
 <trans-unit id="s2fa05f91c1baa29b">
-  <source>Remove <x id="0" equiv-text="${this._mask.value(friend.nickname)}"/></source>
+  <source>Remove <x id="0" equiv-text="${name}"/></source>
   <target><x id="0" equiv-text="${friend.nickname}"/> entfernen</target>
 </trans-unit>
 <trans-unit id="s2736cb628dbd9e09">
@@ -5795,6 +5795,242 @@
 <trans-unit id="s45aca05a664acd76">
   <source>Voice would show the other players your IP address. To talk to them anyway, switch off "Hide my IP address" in Services.</source>
   <target>Die Sprachverbindung würde den anderen Spielern deine IP-Adresse zeigen. Um trotzdem mit ihnen zu sprechen, schalte „Meine IP-Adresse verbergen“ unter Dienste aus.</target>
+</trans-unit>
+<trans-unit id="sf552633b58520a2f">
+  <source>You are now in <x id="0" equiv-text="${clan}"/></source>
+  <target>Du bist jetzt bei <x id="0" equiv-text="${clan}"/></target>
+</trans-unit>
+<trans-unit id="sf7ca4b7ea10cff12">
+  <source><x id="0" equiv-text="${clan}"/> moved to a new private network, and you came along</source>
+  <target><x id="0" equiv-text="${clan}"/> ist in ein neues privates Netzwerk umgezogen, und du bist mitgekommen</target>
+</trans-unit>
+<trans-unit id="s8f1a88e64ffa07d3">
+  <source>You are no longer in <x id="0" equiv-text="${clan}"/></source>
+  <target>Du bist nicht mehr bei <x id="0" equiv-text="${clan}"/></target>
+</trans-unit>
+<trans-unit id="s676d1e1a1bf33e86">
+  <source><x id="0" equiv-text="${clan}"/> was disbanded</source>
+  <target><x id="0" equiv-text="${clan}"/> wurde aufgelöst</target>
+</trans-unit>
+<trans-unit id="s3e241c9d1ef96edd">
+  <source>Clan</source>
+  <target>Clan</target>
+</trans-unit>
+<trans-unit id="s185d7601d3898cfb">
+  <source><x id="0" equiv-text="${mask(nickname)}"/> invites you to <x id="1" equiv-text="${mask(name)}"/></source>
+  <target><x id="0" equiv-text="${mask(nickname)}"/> lädt dich zu <x id="1" equiv-text="${mask(name)}"/> ein</target>
+</trans-unit>
+<trans-unit id="s6c2e5770a33f42d6">
+  <source>Tag (2 to 5 letters or digits)</source>
+  <target>Kürzel (2 bis 5 Buchstaben oder Ziffern)</target>
+</trans-unit>
+<trans-unit id="s7eeeb65ebf4b4c5d">
+  <source>About (optional)</source>
+  <target>Beschreibung (optional)</target>
+</trans-unit>
+<trans-unit id="sd6aa5b1151aeedc4">
+  <source>Leader</source>
+  <target>Anführer/in</target>
+</trans-unit>
+<trans-unit id="s2877090d69bf4e19">
+  <source>Officer</source>
+  <target>Offizier/in</target>
+</trans-unit>
+<trans-unit id="s6969c17f99bb6910">
+  <source>Make <x id="0" equiv-text="${name}"/> a member again</source>
+  <target><x id="0" equiv-text="${name}"/> wieder zum Mitglied machen</target>
+</trans-unit>
+<trans-unit id="s9ac39352e89cadbb">
+  <source>Make member</source>
+  <target>Zum Mitglied machen</target>
+</trans-unit>
+<trans-unit id="sd007335d1c86a8f6">
+  <source>Make <x id="0" equiv-text="${name}"/> an officer</source>
+  <target><x id="0" equiv-text="${name}"/> zum Offizier machen</target>
+</trans-unit>
+<trans-unit id="s3f16ebbb92dd9d01">
+  <source>Make officer</source>
+  <target>Zum Offizier machen</target>
+</trans-unit>
+<trans-unit id="s74ab9ef93fa51149">
+  <source>Comes along once both of you are online at the same time</source>
+  <target>Kommt mit, sobald ihr beide gleichzeitig online seid</target>
+</trans-unit>
+<trans-unit id="sa82508ac30225cac">
+  <source>Remove <x id="0" equiv-text="${name}"/>?</source>
+  <target><x id="0" equiv-text="${name}"/> entfernen?</target>
+</trans-unit>
+<trans-unit id="s25fd5a87659d2f92">
+  <source>Take the officer role from <x id="0" equiv-text="${name}"/>?</source>
+  <target><x id="0" equiv-text="${name}"/> die Offiziersrolle nehmen?</target>
+</trans-unit>
+<trans-unit id="s7954933186865a75">
+  <source>The clan moves to a new private network, so <x id="0" equiv-text="${name}"/> sees nothing that happens in it from now on. What <x id="1" equiv-text="${name}"/> has seen so far cannot be taken back.</source>
+  <target>Der Clan zieht in ein neues privates Netzwerk um. Was dort ab jetzt geschieht, sieht <x id="0" equiv-text="${name}"/> nicht mehr. Was <x id="1" equiv-text="${name}"/> bisher gesehen hat, lässt sich nicht zurücknehmen.</target>
+</trans-unit>
+<trans-unit id="sc455ae2a877b52d1">
+  <source>The clan moves to a new private network, in which <x id="0" equiv-text="${name}"/> can no longer let players in.</source>
+  <target>Der Clan zieht in ein neues privates Netzwerk um, in das <x id="0" equiv-text="${name}"/> niemanden mehr aufnehmen kann.</target>
+</trans-unit>
+<trans-unit id="s3c1c11ecaf42b7e2">
+  <source>All other members come along by themselves when you are both online.</source>
+  <target>Alle anderen Mitglieder kommen von selbst mit, sobald sie gleichzeitig mit dir online sind.</target>
+</trans-unit>
+<trans-unit id="s6dfb27530bd908cb">
+  <source>A clan has its own private network. Only its members can see who is in it. Nobody can look it up.</source>
+  <target>Ein Clan hat sein eigenes privates Netzwerk. Nur seine Mitglieder sehen, wer dabei ist. Niemand kann ihn suchen.</target>
+</trans-unit>
+<trans-unit id="se99e5197143f67ad">
+  <source>Members of a clan can still find out each other’s IP address.</source>
+  <target>Mitglieder eines Clans können die IP-Adresse der anderen trotzdem herausfinden.</target>
+</trans-unit>
+<trans-unit id="s7351afa76eb518fc">
+  <source><x id="0" equiv-text="${by}"/> invites you</source>
+  <target><x id="0" equiv-text="${by}"/> lädt dich ein</target>
+</trans-unit>
+<trans-unit id="s34d388a436d00de4">
+  <source>Decline the invitation to <x id="0" equiv-text="${clan}"/></source>
+  <target>Einladung zu <x id="0" equiv-text="${clan}"/> ablehnen</target>
+</trans-unit>
+<trans-unit id="s09417dbe9fcf4054">
+  <source>Join the clan <x id="0" equiv-text="${clan}"/></source>
+  <target>Dem Clan <x id="0" equiv-text="${clan}"/> beitreten</target>
+</trans-unit>
+<trans-unit id="s8226f48cb1a80997">
+  <source>Invitations</source>
+  <target>Einladungen</target>
+</trans-unit>
+<trans-unit id="sf3a966a123e0b1ce">
+  <source>To join a clan, its leader or an officer has to be your friend and invite you.</source>
+  <target>Um einem Clan beizutreten, muss jemand aus seiner Führung mit dir befreundet sein und dich einladen.</target>
+</trans-unit>
+<trans-unit id="s6379f056a85c66a1">
+  <source>Invite friends</source>
+  <target>Freunde einladen</target>
+</trans-unit>
+<trans-unit id="sf3de73e509a00186">
+  <source>No other friend is online at the moment. Add friends under Friends.</source>
+  <target>Zurzeit ist niemand sonst von deinen Freunden online. Unter Freunde kannst du welche hinzufügen.</target>
+</trans-unit>
+<trans-unit id="s214f62d5d9859a9c">
+  <source>Invited</source>
+  <target>Eingeladen</target>
+</trans-unit>
+<trans-unit id="sece45630459fea69">
+  <source>Is joining</source>
+  <target>Tritt gerade bei</target>
+</trans-unit>
+<trans-unit id="s0166fa2395f25014">
+  <source>Invite <x id="0" equiv-text="${name}"/> to the clan</source>
+  <target><x id="0" equiv-text="${name}"/> in den Clan einladen</target>
+</trans-unit>
+<trans-unit id="s2afc9a717c161490">
+  <source>Invite</source>
+  <target>Einladen</target>
+</trans-unit>
+<trans-unit id="sf548e97a8374e35a">
+  <source>The clan is still arriving on this computer</source>
+  <target>Der Clan wird noch auf diesen Computer geladen</target>
+</trans-unit>
+<trans-unit id="sba35a6eccdf5c944">
+  <source>Disband clan</source>
+  <target>Clan auflösen</target>
+</trans-unit>
+<trans-unit id="s942f981ffa371f2c">
+  <source>Leave clan</source>
+  <target>Clan verlassen</target>
+</trans-unit>
+<trans-unit id="s1836d29e6faa3414">
+  <source>The leader moved the clan to a new private network. If you are still a member, you come along once you and the leader are online at the same time.</source>
+  <target>Der Clan ist in ein neues privates Netzwerk umgezogen. Wenn du noch Mitglied bist, kommst du mit, sobald du gleichzeitig mit der Clanführung online bist.</target>
+</trans-unit>
+<trans-unit id="s18a6603df06d5d59">
+  <source>The clan is moving to its new network</source>
+  <target>Der Clan zieht in sein neues Netzwerk um</target>
+</trans-unit>
+<trans-unit id="s607aa535f3211265">
+  <source>Show the clan tag to everybody</source>
+  <target>Clankürzel allen zeigen</target>
+</trans-unit>
+<trans-unit id="s6cf86d6e998fce6e">
+  <source>In front of your nickname in the lobby and in matches</source>
+  <target>Vor deinem Spitznamen in der Lobby und in Matches</target>
+</trans-unit>
+<trans-unit id="s829b1e9dd80a6d23">
+  <source>Edit clan</source>
+  <target>Clan bearbeiten</target>
+</trans-unit>
+<trans-unit id="sdfc98408be59aa50">
+  <source>The clan ends for all members. This cannot be undone.</source>
+  <target>Der Clan endet für alle Mitglieder. Das lässt sich nicht rückgängig machen.</target>
+</trans-unit>
+<trans-unit id="sa9bd7ea5a839c8e4">
+  <source>To come back, you need a new invitation.</source>
+  <target>Um zurückzukommen, brauchst du eine neue Einladung.</target>
+</trans-unit>
+<trans-unit id="s247c46c01f5ec0c8">
+  <source>Disband</source>
+  <target>Auflösen</target>
+</trans-unit>
+<trans-unit id="s97d5c2f86932e568">
+  <source>In your match</source>
+  <target>In deinem Match</target>
+</trans-unit>
+<trans-unit id="s1eb30edb55e64a65">
+  <source>Invited to your match</source>
+  <target>In dein Match eingeladen</target>
+</trans-unit>
+<trans-unit id="s0d1c191ab9c92f04">
+  <source>Invite to my match</source>
+  <target>In mein Match einladen</target>
+</trans-unit>
+<trans-unit id="s7dc8d947ab2a60b9">
+  <source>invites you to a match</source>
+  <target>lädt dich zu einem Match ein</target>
+</trans-unit>
+<trans-unit id="sb9789ed97dbd0616">
+  <source>invites you to the clan [<x id="0" equiv-text="${this._mask.value(tag)}"/>] <x id="1" equiv-text="${this._mask.value(name)}"/></source>
+  <target>lädt dich in den Clan [<x id="0" equiv-text="${this._mask.value(tag)}"/>] <x id="1" equiv-text="${this._mask.value(name)}"/> ein</target>
+</trans-unit>
+<trans-unit id="s747eb0208babfc76">
+  <source>To join, first leave your clan.</source>
+  <target>Um beizutreten, verlasse erst deinen Clan.</target>
+</trans-unit>
+<trans-unit id="s928e202b40add89f">
+  <source><x id="0" equiv-text="${mask(nickname)}"/> invites you to a match</source>
+  <target><x id="0" equiv-text="${mask(nickname)}"/> lädt dich zu einem Match ein</target>
+</trans-unit>
+<trans-unit id="sddfeb17647537707">
+  <source>Only friends and clan members whom I invite</source>
+  <target>Nur Freunde und Clanmitglieder, die ich einlade</target>
+</trans-unit>
+<trans-unit id="s8587a12c4a401c86">
+  <source>No friend or clan member is online at the moment.</source>
+  <target>Zurzeit sind weder Freunde noch Clanmitglieder online.</target>
+</trans-unit>
+<trans-unit id="sb0be003898ecfb79">
+  <source>Invite <x id="0" equiv-text="${name}"/> to the match</source>
+  <target><x id="0" equiv-text="${name}"/> zum Match einladen</target>
+</trans-unit>
+<trans-unit id="s6fa1325105225c8e">
+  <source>Ask again</source>
+  <target>Noch einmal fragen</target>
+</trans-unit>
+<trans-unit id="s03ab0c5a37ead863">
+  <source>Invite the clan (<x id="0" equiv-text="${clan.length}"/> online)</source>
+  <target>Clan einladen (<x id="0" equiv-text="${clan.length}"/> online)</target>
+</trans-unit>
+<trans-unit id="sf81e4512f5ee4fb5">
+  <source>Only players whom you invite see your match. It starts by itself when it is full.</source>
+  <target>Nur wen du einlädst, sieht dein Match. Es startet von selbst, sobald es voll ist.</target>
+</trans-unit>
+<trans-unit id="s62fa0429367e1e92">
+  <source>Create a clan</source>
+  <target>Einen Clan gründen</target>
+</trans-unit>
+<trans-unit id="sea64d1d7ae434987">
+  <source>Create clan</source>
+  <target>Clan gründen</target>
 </trans-unit>
 </body>
 </file>

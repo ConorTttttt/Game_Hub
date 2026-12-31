@@ -94,6 +94,7 @@ import { createLanBeaconService, type BeaconDiagnostics } from './lanBeacon';
 import { WeEmitter } from './weEmitter';
 import { HolochainManager } from './holochainManager';
 import { setupLogs } from './logs';
+import { installClan, newClanKey, newClanSeed, uninstallClan, type ClanKeys } from './clan';
 import { joinLobby, leaveLobby } from './lobby';
 import { MatchFiles } from './match-files';
 import { DEFAULT_APPS_DIRECTORY, ICONS_DIRECTORY } from './paths';
@@ -2831,6 +2832,18 @@ if (!RUNNING_WITH_COMMAND) {
       joinLobby(HOLOCHAIN_MANAGER!.adminWebsocket, path.join(DEFAULT_APPS_DIRECTORY, 'lobby.happ')),
     );
     ipcMain.handle('leave-lobby', () => leaveLobby(HOLOCHAIN_MANAGER!.adminWebsocket));
+    ipcMain.handle('new-clan-key', () => newClanKey(HOLOCHAIN_MANAGER!.adminWebsocket));
+    ipcMain.handle('new-clan-seed', () => newClanSeed());
+    ipcMain.handle('install-clan', (_e, keys: ClanKeys) =>
+      installClan(
+        HOLOCHAIN_MANAGER!.adminWebsocket,
+        path.join(DEFAULT_APPS_DIRECTORY, 'clan.happ'),
+        keys,
+      ),
+    );
+    ipcMain.handle('uninstall-clan', (_e, appId: string) =>
+      uninstallClan(HOLOCHAIN_MANAGER!.adminWebsocket, appId),
+    );
     const matchFiles = new MatchFiles(WE_FILE_SYSTEM.profileDataDir);
     ipcMain.handle('load-matches', () => matchFiles.load());
     ipcMain.handle('save-matches', (_e, history: string) => matchFiles.save(history));

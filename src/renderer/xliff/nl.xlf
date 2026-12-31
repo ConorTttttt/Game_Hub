@@ -4672,7 +4672,7 @@
   <target>Vriend verwijderen</target>
 </trans-unit>
 <trans-unit id="s2fa05f91c1baa29b">
-  <source>Remove <x id="0" equiv-text="${this._mask.value(friend.nickname)}"/></source>
+  <source>Remove <x id="0" equiv-text="${name}"/></source>
   <target><x id="0" equiv-text="${friend.nickname}"/> verwijderen</target>
 </trans-unit>
 <trans-unit id="s2736cb628dbd9e09">
@@ -5795,6 +5795,242 @@
 <trans-unit id="s45aca05a664acd76">
   <source>Voice would show the other players your IP address. To talk to them anyway, switch off "Hide my IP address" in Services.</source>
   <target>Spraak zou je IP-adres aan de andere spelers tonen. Wil je toch met ze praten, zet dan "Mijn IP-adres verbergen" uit bij Diensten.</target>
+</trans-unit>
+<trans-unit id="sf552633b58520a2f">
+  <source>You are now in <x id="0" equiv-text="${clan}"/></source>
+  <target>Je zit nu bij <x id="0" equiv-text="${clan}"/></target>
+</trans-unit>
+<trans-unit id="sf7ca4b7ea10cff12">
+  <source><x id="0" equiv-text="${clan}"/> moved to a new private network, and you came along</source>
+  <target><x id="0" equiv-text="${clan}"/> is naar een nieuw privénetwerk verhuisd, en jij bent meeverhuisd</target>
+</trans-unit>
+<trans-unit id="s8f1a88e64ffa07d3">
+  <source>You are no longer in <x id="0" equiv-text="${clan}"/></source>
+  <target>Je zit niet meer bij <x id="0" equiv-text="${clan}"/></target>
+</trans-unit>
+<trans-unit id="s676d1e1a1bf33e86">
+  <source><x id="0" equiv-text="${clan}"/> was disbanded</source>
+  <target><x id="0" equiv-text="${clan}"/> is opgeheven</target>
+</trans-unit>
+<trans-unit id="s3e241c9d1ef96edd">
+  <source>Clan</source>
+  <target>Clan</target>
+</trans-unit>
+<trans-unit id="s185d7601d3898cfb">
+  <source><x id="0" equiv-text="${mask(nickname)}"/> invites you to <x id="1" equiv-text="${mask(name)}"/></source>
+  <target><x id="0" equiv-text="${mask(nickname)}"/> nodigt je uit voor <x id="1" equiv-text="${mask(name)}"/></target>
+</trans-unit>
+<trans-unit id="s6c2e5770a33f42d6">
+  <source>Tag (2 to 5 letters or digits)</source>
+  <target>Tag (2 tot 5 letters of cijfers)</target>
+</trans-unit>
+<trans-unit id="s7eeeb65ebf4b4c5d">
+  <source>About (optional)</source>
+  <target>Beschrijving (optioneel)</target>
+</trans-unit>
+<trans-unit id="sd6aa5b1151aeedc4">
+  <source>Leader</source>
+  <target>Leider</target>
+</trans-unit>
+<trans-unit id="s2877090d69bf4e19">
+  <source>Officer</source>
+  <target>Officier</target>
+</trans-unit>
+<trans-unit id="s6969c17f99bb6910">
+  <source>Make <x id="0" equiv-text="${name}"/> a member again</source>
+  <target>Maak <x id="0" equiv-text="${name}"/> weer gewoon lid</target>
+</trans-unit>
+<trans-unit id="s9ac39352e89cadbb">
+  <source>Make member</source>
+  <target>Maak lid</target>
+</trans-unit>
+<trans-unit id="sd007335d1c86a8f6">
+  <source>Make <x id="0" equiv-text="${name}"/> an officer</source>
+  <target>Maak <x id="0" equiv-text="${name}"/> officier</target>
+</trans-unit>
+<trans-unit id="s3f16ebbb92dd9d01">
+  <source>Make officer</source>
+  <target>Maak officier</target>
+</trans-unit>
+<trans-unit id="s74ab9ef93fa51149">
+  <source>Comes along once both of you are online at the same time</source>
+  <target>Komt mee zodra jullie tegelijk online zijn</target>
+</trans-unit>
+<trans-unit id="sa82508ac30225cac">
+  <source>Remove <x id="0" equiv-text="${name}"/>?</source>
+  <target><x id="0" equiv-text="${name}"/> verwijderen?</target>
+</trans-unit>
+<trans-unit id="s25fd5a87659d2f92">
+  <source>Take the officer role from <x id="0" equiv-text="${name}"/>?</source>
+  <target><x id="0" equiv-text="${name}"/> de officiersrol afnemen?</target>
+</trans-unit>
+<trans-unit id="s7954933186865a75">
+  <source>The clan moves to a new private network, so <x id="0" equiv-text="${name}"/> sees nothing that happens in it from now on. What <x id="1" equiv-text="${name}"/> has seen so far cannot be taken back.</source>
+  <target>De clan verhuist naar een nieuw privénetwerk, dus <x id="0" equiv-text="${name}"/> ziet niets meer van wat er vanaf nu gebeurt. Wat <x id="1" equiv-text="${name}"/> al heeft gezien, kan niet worden teruggenomen.</target>
+</trans-unit>
+<trans-unit id="sc455ae2a877b52d1">
+  <source>The clan moves to a new private network, in which <x id="0" equiv-text="${name}"/> can no longer let players in.</source>
+  <target>De clan verhuist naar een nieuw privénetwerk, waarin <x id="0" equiv-text="${name}"/> geen spelers meer kan toelaten.</target>
+</trans-unit>
+<trans-unit id="s3c1c11ecaf42b7e2">
+  <source>All other members come along by themselves when you are both online.</source>
+  <target>Alle andere leden komen vanzelf mee zodra ze tegelijk met jou online zijn.</target>
+</trans-unit>
+<trans-unit id="s6dfb27530bd908cb">
+  <source>A clan has its own private network. Only its members can see who is in it. Nobody can look it up.</source>
+  <target>Een clan heeft een eigen privénetwerk. Alleen de leden zien wie erin zit. Niemand kan de clan opzoeken.</target>
+</trans-unit>
+<trans-unit id="se99e5197143f67ad">
+  <source>Members of a clan can still find out each other’s IP address.</source>
+  <target>Leden van een clan kunnen nog wel elkaars IP-adres achterhalen.</target>
+</trans-unit>
+<trans-unit id="s7351afa76eb518fc">
+  <source><x id="0" equiv-text="${by}"/> invites you</source>
+  <target><x id="0" equiv-text="${by}"/> nodigt je uit</target>
+</trans-unit>
+<trans-unit id="s34d388a436d00de4">
+  <source>Decline the invitation to <x id="0" equiv-text="${clan}"/></source>
+  <target>Uitnodiging voor <x id="0" equiv-text="${clan}"/> afwijzen</target>
+</trans-unit>
+<trans-unit id="s09417dbe9fcf4054">
+  <source>Join the clan <x id="0" equiv-text="${clan}"/></source>
+  <target>Bij de clan <x id="0" equiv-text="${clan}"/> komen</target>
+</trans-unit>
+<trans-unit id="s8226f48cb1a80997">
+  <source>Invitations</source>
+  <target>Uitnodigingen</target>
+</trans-unit>
+<trans-unit id="sf3a966a123e0b1ce">
+  <source>To join a clan, its leader or an officer has to be your friend and invite you.</source>
+  <target>Om bij een clan te komen, moet de leider of een officier je vriend zijn en je uitnodigen.</target>
+</trans-unit>
+<trans-unit id="s6379f056a85c66a1">
+  <source>Invite friends</source>
+  <target>Vrienden uitnodigen</target>
+</trans-unit>
+<trans-unit id="sf3de73e509a00186">
+  <source>No other friend is online at the moment. Add friends under Friends.</source>
+  <target>Er is nu geen andere vriend online. Voeg vrienden toe onder Vrienden.</target>
+</trans-unit>
+<trans-unit id="s214f62d5d9859a9c">
+  <source>Invited</source>
+  <target>Uitgenodigd</target>
+</trans-unit>
+<trans-unit id="sece45630459fea69">
+  <source>Is joining</source>
+  <target>Komt erbij</target>
+</trans-unit>
+<trans-unit id="s0166fa2395f25014">
+  <source>Invite <x id="0" equiv-text="${name}"/> to the clan</source>
+  <target><x id="0" equiv-text="${name}"/> uitnodigen voor de clan</target>
+</trans-unit>
+<trans-unit id="s2afc9a717c161490">
+  <source>Invite</source>
+  <target>Uitnodigen</target>
+</trans-unit>
+<trans-unit id="sf548e97a8374e35a">
+  <source>The clan is still arriving on this computer</source>
+  <target>De clan wordt nog op deze computer geladen</target>
+</trans-unit>
+<trans-unit id="sba35a6eccdf5c944">
+  <source>Disband clan</source>
+  <target>Clan opheffen</target>
+</trans-unit>
+<trans-unit id="s942f981ffa371f2c">
+  <source>Leave clan</source>
+  <target>Clan verlaten</target>
+</trans-unit>
+<trans-unit id="s1836d29e6faa3414">
+  <source>The leader moved the clan to a new private network. If you are still a member, you come along once you and the leader are online at the same time.</source>
+  <target>De leider heeft de clan naar een nieuw privénetwerk verhuisd. Ben je nog lid, dan kom je mee zodra jij en de leider tegelijk online zijn.</target>
+</trans-unit>
+<trans-unit id="s18a6603df06d5d59">
+  <source>The clan is moving to its new network</source>
+  <target>De clan verhuist naar het nieuwe netwerk</target>
+</trans-unit>
+<trans-unit id="s607aa535f3211265">
+  <source>Show the clan tag to everybody</source>
+  <target>De clantag aan iedereen tonen</target>
+</trans-unit>
+<trans-unit id="s6cf86d6e998fce6e">
+  <source>In front of your nickname in the lobby and in matches</source>
+  <target>Voor je bijnaam in de lobby en in matches</target>
+</trans-unit>
+<trans-unit id="s829b1e9dd80a6d23">
+  <source>Edit clan</source>
+  <target>Clan bewerken</target>
+</trans-unit>
+<trans-unit id="sdfc98408be59aa50">
+  <source>The clan ends for all members. This cannot be undone.</source>
+  <target>De clan eindigt voor alle leden. Dit kan niet ongedaan worden gemaakt.</target>
+</trans-unit>
+<trans-unit id="sa9bd7ea5a839c8e4">
+  <source>To come back, you need a new invitation.</source>
+  <target>Om terug te komen heb je een nieuwe uitnodiging nodig.</target>
+</trans-unit>
+<trans-unit id="s247c46c01f5ec0c8">
+  <source>Disband</source>
+  <target>Opheffen</target>
+</trans-unit>
+<trans-unit id="s97d5c2f86932e568">
+  <source>In your match</source>
+  <target>In je match</target>
+</trans-unit>
+<trans-unit id="s1eb30edb55e64a65">
+  <source>Invited to your match</source>
+  <target>Uitgenodigd voor je match</target>
+</trans-unit>
+<trans-unit id="s0d1c191ab9c92f04">
+  <source>Invite to my match</source>
+  <target>Uitnodigen voor mijn match</target>
+</trans-unit>
+<trans-unit id="s7dc8d947ab2a60b9">
+  <source>invites you to a match</source>
+  <target>nodigt je uit voor een match</target>
+</trans-unit>
+<trans-unit id="sb9789ed97dbd0616">
+  <source>invites you to the clan [<x id="0" equiv-text="${this._mask.value(tag)}"/>] <x id="1" equiv-text="${this._mask.value(name)}"/></source>
+  <target>nodigt je uit voor de clan [<x id="0" equiv-text="${this._mask.value(tag)}"/>] <x id="1" equiv-text="${this._mask.value(name)}"/></target>
+</trans-unit>
+<trans-unit id="s747eb0208babfc76">
+  <source>To join, first leave your clan.</source>
+  <target>Verlaat eerst je clan om mee te doen.</target>
+</trans-unit>
+<trans-unit id="s928e202b40add89f">
+  <source><x id="0" equiv-text="${mask(nickname)}"/> invites you to a match</source>
+  <target><x id="0" equiv-text="${mask(nickname)}"/> nodigt je uit voor een match</target>
+</trans-unit>
+<trans-unit id="sddfeb17647537707">
+  <source>Only friends and clan members whom I invite</source>
+  <target>Alleen vrienden en clanleden die ik uitnodig</target>
+</trans-unit>
+<trans-unit id="s8587a12c4a401c86">
+  <source>No friend or clan member is online at the moment.</source>
+  <target>Er is nu geen vriend of clanlid online.</target>
+</trans-unit>
+<trans-unit id="sb0be003898ecfb79">
+  <source>Invite <x id="0" equiv-text="${name}"/> to the match</source>
+  <target><x id="0" equiv-text="${name}"/> uitnodigen voor de match</target>
+</trans-unit>
+<trans-unit id="s6fa1325105225c8e">
+  <source>Ask again</source>
+  <target>Opnieuw vragen</target>
+</trans-unit>
+<trans-unit id="s03ab0c5a37ead863">
+  <source>Invite the clan (<x id="0" equiv-text="${clan.length}"/> online)</source>
+  <target>Clan uitnodigen (<x id="0" equiv-text="${clan.length}"/> online)</target>
+</trans-unit>
+<trans-unit id="sf81e4512f5ee4fb5">
+  <source>Only players whom you invite see your match. It starts by itself when it is full.</source>
+  <target>Alleen spelers die je uitnodigt zien je match. Die begint vanzelf als hij vol is.</target>
+</trans-unit>
+<trans-unit id="s62fa0429367e1e92">
+  <source>Create a clan</source>
+  <target>Een clan oprichten</target>
+</trans-unit>
+<trans-unit id="sea64d1d7ae434987">
+  <source>Create clan</source>
+  <target>Clan oprichten</target>
 </trans-unit>
 </body>
 </file>

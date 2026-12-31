@@ -46,6 +46,10 @@ export type HostingState = {
   guests: Guest[];
   /** Players who wait for me to let them in. */
   asking: { agent: AgentPubKeyB64; nickname: string }[];
+  /** Whether the match is on everybody's list. */
+  listed: boolean;
+  /** Whom I asked to come and who have no place yet. */
+  invited: { agent: AgentPubKeyB64; nickname: string; declined: boolean }[];
   /** Whether enough players are ready, although there may be room for more. */
   canStart: boolean;
 };
@@ -83,6 +87,8 @@ export function asQuickMatch(playing: PlayingState | undefined) {
 
 export type OpenMatchesState = {
   matches: ListedMatch[];
+  /** Matches to which friends or clan members invite me. */
+  invites: ListedMatch[];
   hosting: HostingState | undefined;
   joining: JoiningState | undefined;
   playing: PlayingState | undefined;
@@ -109,6 +115,9 @@ export interface OpenMatchesDeps {
   /** Somebody took a place in my match, or asks for one. */
   onGuest(guest: { nickname: string; asks: boolean }, game: ToolCompatibilityId): void;
   onStart(game: ToolCompatibilityId): void;
+  /** Whether this player may invite me: a friend, or a member of my clan. */
+  knows(agent: AgentPubKeyB64): boolean;
+  onInvite(match: ListedMatch): void;
 }
 
 type Joining = JoiningState & { askedAt: number; heardAt: number; mine: JoinedParty | undefined };
@@ -124,6 +133,7 @@ const sameBytes = (a: Uint8Array | undefined, b: Uint8Array) =>
 export class OpenMatches {
   private readonly _state = writable<OpenMatchesState>({
     matches: [],
+    invites: [],
     hosting: undefined,
     joining: undefined,
     playing: undefined,
@@ -139,6 +149,8 @@ export class OpenMatches {
   private joined: Joining | undefined;
   /** Matches that I hosted or joined. Nobody else learns from an answer that I am here. */
   private readonly past = new Set<string>();
+  /** Matches whose invitation I have seen, and whether I turned it down. */
+  private readonly invitations = new Map<string, 'open' | 'declined'>();
   /** The match whose party I am joining right now. */
   private entering: string | undefined;
   private timer: ReturnType<typeof setInterval> | undefined;
@@ -169,21 +181,22 @@ export class OpenMatches {
     const blocked = this.deps.blocked();
     for (const agent of blocked) this.listed.delete(agent);
     if (this.joined && blocked.includes(this.joined.match.host)) await this.leave();
+    for (const agent of blocked) this.hosted?.uninvite(agent);
     for (const agent of this.hosted?.players() ?? []) {
       if (blocked.includes(agent)) await this.hosted?.decline(agent);
     }
     this.show();
   }
 
-  /** Opens a match to everybody in the lobby. */
-  async host(game: ToolCompatibilityId, mode: MatchMode, approve: boolean) {
+  /** Opens a match to everybody in the lobby, or only to players whom I invite. */
+  async host(game: ToolCompatibilityId, mode: MatchMode, approve: boolean, listed = true) {
     const version = this.deps.version(game, mode);
     if (!version) throw new Error('The store does not have this kind of match.');
     if (get(this._state).playing) throw new Error('Leave the match that you are in first.');
     await this.leave();
     this._state.update((state) => ({ ...state, hostingFailed: false }));
     const hosted = new HostedMatch(
-      { game, mode, approve, version },
+      { game, mode, approve, listed, version },
       {
         ...this.deps,
         audience: () => this.audience(),
@@ -202,6 +215,19 @@ export class OpenMatches {
     this.past.add(hosted.id);
     this.show();
     await hosted.list();
+  }
+
+  /** Asks a friend or a member of my clan into my match. */
+  async invite(agent: AgentPubKeyB64, nickname: string) {
+    if (!this.deps.knows(agent)) throw new Error('Only friends and clan members can be invited.');
+    await this.hosted?.askToCome(agent, nickname);
+  }
+
+  async declineInvite({ id, host }: ListedMatch) {
+    this.invitations.set(id, 'declined');
+    if (this.listed.get(host)?.id === id) this.listed.delete(host);
+    this.show();
+    await this.send({ type: 'match-leave', id }, [host]);
   }
 
   /** Lets in a player who asked. */
@@ -279,9 +305,7 @@ export class OpenMatches {
       case 'match-open':
         // One for each player, under the key that Holochain says it came from.
         if (!this.listed.has(from) && this.listed.size >= MAX_LISTED) return;
-        this.listed.set(from, { ...message, seenAt: Date.now() });
-        this.show();
-        return;
+        return this.receiveOpen(from, message);
       case 'match-gone':
         if (this.listed.get(from)?.id === message.id) this.listed.delete(from);
         this.show();
@@ -305,6 +329,22 @@ export class OpenMatches {
       // They keep a place that I no longer want. A refusal is never answered.
       await this.send({ type: 'match-leave', id: message.id }, [from]);
     }
+  }
+
+  private receiveOpen(
+    from: AgentPubKeyB64,
+    message: Extract<OpenMatchMessage, { type: 'match-open' }>,
+  ) {
+    const invited = message.invited && this.deps.knows(from);
+    // One that was on its way when I said no.
+    if (invited && this.invitations.get(message.id) === 'declined') return;
+    this.listed.set(from, { ...message, invited, seenAt: Date.now() });
+    if (invited && !this.invitations.has(message.id)) {
+      this.invitations.set(message.id, 'open');
+      const match = this.describe(from);
+      if (match) this.deps.onInvite(match);
+    }
+    this.show();
   }
 
   private async receiveFromHost(
@@ -440,17 +480,32 @@ export class OpenMatches {
   /** Everybody else's matches of the games that I have, those that I can join first. */
   private matches(): ListedMatch[] {
     const usable = (m: ListedMatch) => m.sameVersion && m.taken < m.most;
-    return [...this.listed]
-      .flatMap(([host, { id, game, mode, version, nickname, taken, approve }]) => {
-        const mine = this.deps.version(game, mode);
-        if (!mine) return [];
-        const { most } = MATCH_MODES[mode];
-        const sameVersion = version === mine;
-        return [{ id, host, nickname, game, mode, taken, most, approve, sameVersion }];
-      })
+    return [...this.listed.keys()]
+      .flatMap((host) => this.describe(host) ?? [])
       .sort(
         (a, b) => Number(usable(b)) - Number(usable(a)) || a.nickname.localeCompare(b.nickname),
       );
+  }
+
+  private describe(host: AgentPubKeyB64): ListedMatch | undefined {
+    const listed = this.listed.get(host);
+    if (!listed) return undefined;
+    const { id, game, mode, version, nickname, taken, invited } = listed;
+    const mine = this.deps.version(game, mode);
+    if (!mine) return undefined;
+    const { most } = MATCH_MODES[mode];
+    const sameVersion = version === mine;
+    // The host lets those in at once whom they invited.
+    const approve = listed.approve && !invited;
+    return { id, host, nickname, game, mode, taken, most, approve, sameVersion };
+  }
+
+  /** What friends and clan members ask me to join, unless I am in it already. */
+  private invites(): ListedMatch[] {
+    const { joined } = this;
+    return this.matches().filter(
+      ({ host, id }) => this.listed.get(host)?.invited && joined?.match.id !== id,
+    );
   }
 
   private show() {
@@ -458,6 +513,7 @@ export class OpenMatches {
     this._state.update((state) => ({
       ...state,
       matches: this.matches(),
+      invites: state.playing ? [] : this.invites(),
       hosting: state.playing ? undefined : this.hosted?.state(),
       joining:
         joined && !state.playing

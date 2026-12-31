@@ -1,0 +1,12 @@
+---
+manifest_version: '0'
+name: clan
+description: One clan of players, which only its members can see
+roles:
+  - name: clan
+    provisioning:
+      strategy: create
+      deferred: false
+    dna:
+      path: '../workdir/clan.dna'
+      clone_limit: 0

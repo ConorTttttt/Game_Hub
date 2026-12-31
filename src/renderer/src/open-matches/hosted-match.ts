@@ -18,6 +18,8 @@ type Settings = {
   game: ToolCompatibilityId;
   mode: MatchMode;
   approve: boolean;
+  /** Whether everybody in the lobby sees it, and not only whom I invite. */
+  listed: boolean;
   version: string;
 };
 
@@ -53,6 +55,8 @@ export class HostedMatch {
   private readonly guests = new Map<AgentPubKeyB64, Seat>();
   private readonly asking = new Map<AgentPubKeyB64, { nickname: string; seenAt: number }>();
   private readonly declined = new Set<AgentPubKeyB64>();
+  /** Whom I asked to come. They get a place without asking me again. */
+  private readonly invited = new Map<AgentPubKeyB64, { nickname: string; declined: boolean }>();
   /** Made for the first guest, so that a match that nobody joins leaves nothing behind. */
   private making: Promise<void> | undefined;
   private mine: HostedParty | undefined;
@@ -66,18 +70,22 @@ export class HostedMatch {
   ) {}
 
   state(): HostingState {
-    const { game, mode, approve } = this.settings;
+    const { game, mode, approve, listed } = this.settings;
     return {
       id: this.id,
       game,
       mode,
       approve,
+      listed,
       guests: [...this.guests].map(([agent, { nickname, key }]) => ({
         agent,
         nickname,
         ready: !!key,
       })),
       asking: [...this.asking].map(([agent, { nickname }]) => ({ agent, nickname })),
+      invited: [...this.invited]
+        .filter(([agent]) => !this.guests.has(agent))
+        .map(([agent, invitation]) => ({ agent, ...invitation })),
       canStart: this.canStart(),
     };
   }
@@ -86,17 +94,49 @@ export class HostedMatch {
     return [...this.guests.keys(), ...this.asking.keys()];
   }
 
+  /** Takes back an invitation, without a word to the player. */
+  uninvite(agent: AgentPubKeyB64) {
+    this.invited.delete(agent);
+  }
+
+  async askToCome(agent: AgentPubKeyB64, nickname: string) {
+    if (this.started || this.ended || this.guests.has(agent)) return;
+    this.declined.delete(agent);
+    this.invited.set(agent, { nickname, declined: false });
+    const asked = this.asking.has(agent);
+    this.deps.onChange();
+    await (asked ? this.accept(agent) : this.list([agent]));
+  }
+
+  /** Those who still think about my invitation. */
+  private undecided(): AgentPubKeyB64[] {
+    return [...this.invited]
+      .filter(([agent, { declined }]) => !declined && !this.guests.has(agent))
+      .map(([agent]) => agent);
+  }
+
   /** Tells the lobby, or one player, about the match. */
   async list(to?: AgentPubKeyB64[]) {
     if (!to) this.listedAt = Date.now();
-    const audience = to ?? (await this.deps.audience());
+    const everybody = this.settings.listed ? (to ?? (await this.deps.audience())) : [];
+    const invited = this.undecided().filter((agent) => !to || to.includes(agent));
+    await Promise.all([
+      this.describe(
+        everybody.filter((agent) => !invited.includes(agent)),
+        false,
+      ),
+      this.describe(invited, true),
+    ]);
+  }
+
+  private async describe(to: AgentPubKeyB64[], invited: boolean) {
     if (this.ended || this.started) return;
     const { game, mode, approve, version } = this.settings;
     const nickname = this.deps.nickname();
     const taken = this.guests.size + 1;
     await this.deps.send(
-      { type: 'match-open', id: this.id, game, mode, version, nickname, taken, approve },
-      audience,
+      { type: 'match-open', id: this.id, game, mode, version, nickname, taken, approve, invited },
+      to,
     );
   }
 
@@ -162,11 +202,20 @@ export class HostedMatch {
       case 'match-here':
         return this.receiveHere(from, seat, message.key);
       case 'match-leave':
-        if (!this.started && this.drop(from)) await this.list();
-        return;
+        return this.receiveLeave(from);
       case 'match-got-start':
         if (seat) seat.gotStart = true;
     }
+  }
+
+  private async receiveLeave(from: AgentPubKeyB64) {
+    if (this.started) return;
+    const invitation = this.invited.get(from);
+    if (invitation && !invitation.declined) {
+      invitation.declined = true;
+      this.deps.onChange();
+    }
+    if (this.drop(from)) await this.list();
   }
 
   /** Repeats what may have got lost, and frees the places of players who went silent. */
@@ -211,9 +260,12 @@ export class HostedMatch {
     if (this.started) return this.refuse([from], 'gone');
     if (seat) return this.invite(from);
     if (this.declined.has(from)) return this.refuse([from], 'declined');
+    const invited = this.invited.has(from);
+    // Whoever knows of the match without an invitation does not learn that it is there.
+    if (!invited && !this.settings.listed) return this.refuse([from], 'gone');
     if (version !== this.settings.version) return this.refuse([from], 'version');
     if (this.isFull()) return this.refuse([from], 'full');
-    if (!this.settings.approve) {
+    if (invited || !this.settings.approve) {
       this.deps.onGuest({ nickname, asks: false }, this.settings.game);
       return this.seat(from, nickname);
     }
@@ -290,6 +342,8 @@ export class HostedMatch {
   }
 
   private async sayGone() {
-    await this.deps.send({ type: 'match-gone', id: this.id }, await this.deps.audience());
+    const everybody = this.settings.listed ? await this.deps.audience() : [];
+    const to = [...new Set([...everybody, ...this.invited.keys()])];
+    await this.deps.send({ type: 'match-gone', id: this.id }, to);
   }
 }

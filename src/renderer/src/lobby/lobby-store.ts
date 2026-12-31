@@ -112,6 +112,12 @@ export interface LobbyDeps {
   receiveQuickMatch(from: AgentPubKeyB64, content: string): boolean;
   /** So does what the list of open matches sends. Returns whether the message was one. */
   receiveOpenMatches(from: AgentPubKeyB64, content: string): boolean;
+  /** And invitations to clans. Returns whether the message was one. */
+  receiveClans(from: AgentPubKeyB64, content: string): boolean;
+  /** The other members of my clan. */
+  clanMates(): AgentPubKeyB64[];
+  /** The tag of my clan, if I show it to everybody. */
+  clanTag(): string | undefined;
   /** Called regularly while I am in the lobby, for reports that did not arrive yet. */
   sendReports(): void;
 }
@@ -191,7 +197,7 @@ export class LobbyStore {
     save: (change) => this.saveSettings(change),
     requests: () => this.now.friendRequests,
     setRequests: (friendRequests) => this.patch({ friendRequests }),
-    nickname: () => this.now.settings.nickname,
+    nickname: () => this.shownNickname(),
     send: async (message, to) => {
       if (this.connection) await this.send(message, [to]);
     },
@@ -214,6 +220,17 @@ export class LobbyStore {
     const settings = { ...this.now.settings, ...change };
     this.deps.saveSettings(settings);
     this.patch({ settings });
+  }
+
+  /** How others see me: under my nickname, behind the tag of my clan if I show it. */
+  shownNickname(): string {
+    const { nickname } = this.now.settings;
+    const tag = this.deps.clanTag();
+    return tag ? cleanNickname(`[${tag}] ${nickname}`)! : nickname;
+  }
+
+  isFriend(agent: AgentPubKeyB64): boolean {
+    return this.friends.isFriend(agent);
   }
 
   /** Goes back into the lobby if I was in it when Game Hub closed. */
@@ -383,7 +400,7 @@ export class LobbyStore {
   async askPartyMember(group: DnaHash, member: AgentPubKeyB64) {
     const ask: PartyFriendAsk = {
       lobbyKey: this.connected().myKey,
-      nickname: this.now.settings.nickname,
+      nickname: this.shownNickname(),
       code: this.friends.codeFor(member),
     };
     await this.deps.sendInParty(group, member, JSON.stringify(ask));
@@ -404,7 +421,7 @@ export class LobbyStore {
     const advert: LobbyAdvert = {
       hash: crypto.randomUUID(),
       author: this.connected().myKey,
-      nickname: this.now.settings.nickname,
+      nickname: this.shownNickname(),
       game,
       note: '',
       players: 1,
@@ -450,7 +467,7 @@ export class LobbyStore {
     const expiresAt = advertExpiry(advert.startsAt, Date.now());
     await this.connected().postAdvert({
       ...advert,
-      nickname: this.now.settings.nickname,
+      nickname: this.shownNickname(),
       expiresAt,
     });
     if (!this.now.settings.games.includes(advert.game)) await this.setInterest(advert.game, true);
@@ -479,7 +496,7 @@ export class LobbyStore {
     const first = !this.hosted.has(advert.hash);
     if (first) {
       this.patch({ settingUp: advert.hash });
-      this.hosted.set(advert.hash, this.deps.hostParty(advert, this.now.settings.nickname));
+      this.hosted.set(advert.hash, this.deps.hostParty(advert, this.shownNickname()));
     }
     try {
       const { party, invite } = await this.hosted.get(advert.hash)!;
@@ -525,10 +542,9 @@ export class LobbyStore {
   }
 
   private sendRequest(advert: LobbyAdvert) {
-    return this.send(
-      { type: 'request', advert: advert.hash, nickname: this.now.settings.nickname },
-      [advert.author],
-    );
+    return this.send({ type: 'request', advert: advert.hash, nickname: this.shownNickname() }, [
+      advert.author,
+    ]);
   }
 
   private setAsked(advert: string, status: RequestStatus) {
@@ -546,10 +562,10 @@ export class LobbyStore {
   }
 
   private status(ask: boolean): LobbyMessage {
-    const { nickname, games, statusText, visibility } = this.now.settings;
+    const { games, statusText, visibility } = this.now.settings;
     return {
       type: 'status',
-      nickname,
+      nickname: this.shownNickname(),
       games: games.slice(0, MAX_STATUS_GAMES),
       away: visibility === 'away',
       text: statusText,
@@ -576,10 +592,10 @@ export class LobbyStore {
     if (!connection) return [];
     const recent = await connection.recentAgents();
     const { online, settings } = this.now;
-    // Friends first, so that they see me however full the lobby is, and even if the
+    // Friends and clan members first, so that they see me however full the lobby is, and even if the
     // network has not told either of us yet that the other is here.
-    const friends = settings.friends.map((f) => f.agent);
-    return [...new Set([...friends, ...online.map((p) => p.agent), ...recent])]
+    const known = [...settings.friends.map((f) => f.agent), ...this.deps.clanMates()];
+    return [...new Set([...known, ...online.map((p) => p.agent), ...recent])]
       .filter((agent) => agent !== connection.myKey && !settings.blocked.includes(agent))
       .slice(0, MAX_REPORTED_TO);
   }
@@ -626,6 +642,7 @@ export class LobbyStore {
     if (this.now.settings.blocked.includes(from)) return;
     if (this.deps.receiveQuickMatch(from, content)) return;
     if (this.deps.receiveOpenMatches(from, content)) return;
+    if (this.deps.receiveClans(from, content)) return;
     const message = parseLobbyMessage(content);
     if (!message) return;
     this.handle(from, message).catch((e) => console.warn('[lobby] A message failed', e));
@@ -738,7 +755,7 @@ export class LobbyStore {
     if (advert?.author !== from || this.now.asked[hash] !== 'waiting') return;
     this.setAsked(hash, 'joining');
     try {
-      const party = await this.deps.joinParty(invite, advert, this.now.settings.nickname);
+      const party = await this.deps.joinParty(invite, advert, this.shownNickname());
       this.setAsked(hash, 'joined');
       this.dropInvite(hash);
       this.deps.openParty(party);

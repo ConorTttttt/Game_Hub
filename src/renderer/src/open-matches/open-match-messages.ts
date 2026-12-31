@@ -15,7 +15,8 @@ export type Refusal = (typeof REFUSALS)[number];
 
 /**
  * What players in the lobby send each other about open matches. None of it is stored in
- * the network. `match-list` and `match-open` go to everybody, the rest to one player.
+ * the network. `match-list` goes to everybody, and so does `match-open` unless the match is only for
+ * players whom the host invites. The rest goes to one player.
  */
 export type OpenMatchMessage =
   | { type: 'match-list' }
@@ -30,6 +31,8 @@ export type OpenMatchMessage =
       taken: number;
       /** Whether the host lets each player in themselves. */
       approve: boolean;
+      /** The host asks me in particular. */
+      invited: boolean;
     }
   | { type: 'match-gone'; id: string }
   // From a player to the host.
@@ -99,8 +102,8 @@ export function parseOpenMatchMessage(content: string): OpenMatchMessage | undef
       }
       if (typeof taken !== 'number' || !Number.isInteger(taken)) return undefined;
       if (taken < 1 || taken > MATCH_MODES[mode].most) return undefined;
-      const approve = m.approve === true;
-      return { type: m.type, id, game, mode, version, nickname, taken, approve };
+      const [approve, invited] = [m.approve === true, m.invited === true];
+      return { type: m.type, id, game, mode, version, nickname, taken, approve, invited };
     }
     case 'match-ask': {
       const nickname = cleanNickname(m.nickname);
