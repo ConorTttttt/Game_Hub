@@ -1,0 +1,25 @@
+[package]
+name = "realtime-helper"
+description = "Game-neutral MoQ helper: one process per hub, one iroh endpoint per game session. Knows nothing about Holochain or any game."
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+# Its own workspace: the root workspace builds every member to wasm.
+[workspace]
+
+[dependencies]
+# The transport is Turbo Kart's, unmodified, pinned by commit.
+holochain-moq-mesh = { git = "https://github.com/ConorTttttt/Operation_Ironhold", rev = "24c53d86442221c63b097a9931e527c3fa9a0eb1" }
+holochain-moq-mesh-iroh = { git = "https://github.com/ConorTttttt/Operation_Ironhold", rev = "24c53d86442221c63b097a9931e527c3fa9a0eb1" }
+holochain-moq-protocol = { git = "https://github.com/ConorTttttt/Operation_Ironhold", rev = "24c53d86442221c63b097a9931e527c3fa9a0eb1" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-std", "io-util", "sync", "time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+bytes = "1"
+
+[profile.release]
+strip = true
+lto = "thin"

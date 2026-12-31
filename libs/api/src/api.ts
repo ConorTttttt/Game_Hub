@@ -37,6 +37,7 @@ import { postMessage } from './utils.js';
 import type { LocalModelsApi } from './asr.js';
 import type { ServicesApi } from './services.js';
 import type { MembraneApi } from './membrane.js';
+import type { RealtimeApi } from './realtime.js';
 import type { RelayApi } from './relay.js';
 import type { ExportDataFn, ImportDataFn } from './data-migration.js';
 import type { SearchAssetsFn } from './search.js';
@@ -376,6 +377,11 @@ export interface WeaveServices {
    * WebRTC. Needs the person's grant. Undefined on hosts without it.
    */
   relay?: RelayApi;
+  /**
+   * @experimental Direct, low-delay connections to other players of this tool.
+   * Needs the person's grant. Undefined on hosts without it.
+   */
+  realtime?: RealtimeApi;
   /**
    *
    * @returns Version of Moss within which this method is being called in
@@ -743,6 +749,11 @@ export class WeaveClient implements WeaveServices {
   /** @experimental The group's relay for WebRTC. Undefined on hosts without it. */
   get relay(): RelayApi | undefined {
     return window.__WEAVE_API__.relay;
+  }
+
+  /** @experimental Direct connections between players. Undefined on hosts without it. */
+  get realtime(): RealtimeApi | undefined {
+    return window.__WEAVE_API__.realtime;
   }
 
   /** Host service discovery. Undefined on hosts without services. */

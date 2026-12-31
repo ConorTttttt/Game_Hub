@@ -5556,6 +5556,14 @@
   <source>To play with people you know, create or join a party first.</source>
   <target>Tanıdıklarınla oynamak için önce bir parti kur veya birine katıl.</target>
 </trans-unit>
+<trans-unit id="sb5aeddea3b96b09e">
+  <source>Game Connections</source>
+  <target>Oyun bağlantıları</target>
+</trans-unit>
+<trans-unit id="s9867b1d90458c662">
+  <source>Games can connect you directly to the players you play with, for fast matches. Those players can see your IP address. Each game asks you first.</source>
+  <target>Oyunlar, hızlı maçlar için seni birlikte oynadığın oyunculara doğrudan bağlayabilir. Bu oyuncular IP adresini görebilir. Her oyun önce sana sorar.</target>
+</trans-unit>
 </body>
 </file>
 </xliff>
