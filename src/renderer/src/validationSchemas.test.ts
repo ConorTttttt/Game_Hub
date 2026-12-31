@@ -66,3 +66,14 @@ describe('AppletToParentRequest schema: user-select-screen-area', () => {
     );
   });
 });
+
+describe('AppletToParentRequest schema: quick-match', () => {
+  it('accepts the number of the last finished round and nothing else', () => {
+    const check = (finished: unknown) =>
+      Value.Check(AppletToParentRequest, { type: 'quick-match', finished });
+    expect(check(0)).toBe(true);
+    expect(check(2)).toBe(true);
+    expect(check('2')).toBe(false);
+    expect(check(-1)).toBe(false);
+  });
+});

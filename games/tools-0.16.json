@@ -22,6 +22,17 @@
       ],
       "versions": [
         {
+          "version": "1.0.0-alpha.4",
+          "url": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/salvo/salvo-1.0.0-alpha.4.webhapp",
+          "hashes": {
+            "webhappSha256": "94dee16ce9206fe32323dde26948830f01d1baa9b50e8b55c2067096ba151dbd",
+            "happSha256": "e1c308774ed1eaabafef816db273eb803c85c778765c20dca1157b91ae17d4d4",
+            "uiSha256": "826d3a8fcefdff004724bf7702f3ea123d39f812cb7f7a6433c2feab61affddd"
+          },
+          "changelog": "Practise against the computer. Matches from Play now start by themselves.",
+          "releasedAt": 1798730206376
+        },
+        {
           "version": "1.0.0-alpha.3",
           "url": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/salvo/salvo-1.0.0-alpha.3.webhapp",
           "hashes": {
@@ -88,7 +99,10 @@
       "subtitle": "One player draws an object while everyone else races to guess what it is.",
       "description": "## Overview\n\nOne player picks one of three words and draws it. Everyone else sees only the number of letters and types guesses against the clock. The faster you guess, the more points you get, and then the next player draws.\n\n## Features\n\n- For two or more players in a party\n- Choose the number of rounds and the time to draw\n- Join at any moment, even in the middle of a match\n- The drawer earns points too when the others guess the word\n\n## Good to know\n\nThis is an early version, and the words are in English. Scores are not kept after you close the game.",
       "icon": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/draw-and-guess/cover.jpg",
-      "tags": ["Party", "Real-time"],
+      "tags": [
+        "Party",
+        "Real-time"
+      ],
       "versions": [
         {
           "version": "0.1.0",

@@ -4652,7 +4652,7 @@
   <target>Aggiungi amico</target>
 </trans-unit>
 <trans-unit id="s45090688981cea27">
-  <source>Add <x id="0" equiv-text="${this._mask.value(player.nickname)}"/> as a friend</source>
+  <source>Add <x id="0" equiv-text="${name}"/> as a friend</source>
   <target>Aggiungi <x id="0" equiv-text="${player.nickname}"/> agli amici</target>
 </trans-unit>
 <trans-unit id="sbe2dc2f6f4707e70">
@@ -5415,6 +5415,146 @@
 <trans-unit id="s3dda4a2812ff51ab">
   <source>This Tool declares setup options in a format Game Hub does not understand.</source>
   <target>Questo strumento dichiara opzioni di configurazione in un formato che Game Hub non comprende.</target>
+</trans-unit>
+<trans-unit id="s46f4b5fac5e0cca1">
+  <source>Game night</source>
+  <target>Serata di gioco</target>
+</trans-unit>
+<trans-unit id="sf59daf1c69ab999e">
+  <source>It has started. Press Play now to find an opponent.</source>
+  <target>È iniziata. Premi «Gioca ora» per trovare un avversario.</target>
+</trans-unit>
+<trans-unit id="se8718975214ebb8b">
+  <source><x id="0" equiv-text="${mask(nickname)}"/> is up for a match. It starts in a moment.</source>
+  <target><x id="0" equiv-text="${mask(nickname)}"/> vuole giocare. La partita inizia tra un attimo.</target>
+</trans-unit>
+<trans-unit id="se603407b8f968b79">
+  <source><x id="0" equiv-text="${mask(nickname)}"/> is looking for an opponent</source>
+  <target><x id="0" equiv-text="${mask(nickname)}"/> cerca un avversario</target>
+</trans-unit>
+<trans-unit id="s009eea032e704b9c">
+  <source>The lobby could not be reached. Try again in a moment.</source>
+  <target>Impossibile raggiungere la lobby. Riprova tra un attimo.</target>
+</trans-unit>
+<trans-unit id="sed2862a10dc3a668">
+  <source>Game night is on now</source>
+  <target>La serata di gioco è in corso</target>
+</trans-unit>
+<trans-unit id="sd147e05a43c3919c">
+  <source>Next game night: <x id="0" equiv-text="${when}"/></source>
+  <target>Prossima serata di gioco: <x id="0" equiv-text="${when}"/></target>
+</trans-unit>
+<trans-unit id="s904b6fa53921840e">
+  <source>Remind me</source>
+  <target>Ricordamelo</target>
+</trans-unit>
+<trans-unit id="s0ecd026adf37a2ff">
+  <source>This takes you into the public lobby. Other players there see your nickname, the games you would play and the store game you are in.</source>
+  <target>Così entri nella lobby pubblica. Gli altri vedono il tuo soprannome, i giochi a cui giocheresti e il gioco dello store in cui sei.</target>
+</trans-unit>
+<trans-unit id="s550481c592a52fc1">
+  <source>Waiting for an opponent now: <x id="0" equiv-text="${waiting}"/></source>
+  <target>In attesa di un avversario ora: <x id="0" equiv-text="${waiting}"/></target>
+</trans-unit>
+<trans-unit id="s731054a2e2b41bca">
+  <source>Other players online: <x id="0" equiv-text="${online.length}"/></source>
+  <target>Altri giocatori online: <x id="0" equiv-text="${online.length}"/></target>
+</trans-unit>
+<trans-unit id="sf436e214298dc41e">
+  <source>Tell me when someone wants to play</source>
+  <target>Avvisami quando qualcuno vuole giocare</target>
+</trans-unit>
+<trans-unit id="sb71d232d7154a69b">
+  <source>Play now</source>
+  <target>Gioca ora</target>
+</trans-unit>
+<trans-unit id="sc53ce2626986ac69">
+  <source>Play <x id="0" equiv-text="${title}"/> now</source>
+  <target>Gioca ora a <x id="0" equiv-text="${title}"/></target>
+</trans-unit>
+<trans-unit id="s8d6ca75771772f0a">
+  <source>Game Hub finds you an opponent. You need no party, invitation or friend code.</source>
+  <target>Game Hub ti trova un avversario. Non servono gruppi, inviti o codici amico.</target>
+</trans-unit>
+<trans-unit id="s7fb0ca7af27a46bc">
+  <source>The last opponent did not make it, so the search goes on.</source>
+  <target>L’ultimo avversario non è arrivato, quindi la ricerca continua.</target>
+</trans-unit>
+<trans-unit id="s6706c799a1bf4ccd">
+  <source>The last match could not be set up, so the search goes on.</source>
+  <target>Non è stato possibile preparare l’ultima partita, quindi la ricerca continua.</target>
+</trans-unit>
+<trans-unit id="s9347a358290cc020">
+  <source>The match starts by itself, also when you look at another page.</source>
+  <target>La partita inizia da sola, anche se guardi un’altra pagina.</target>
+</trans-unit>
+<trans-unit id="s18d37a58fb023a81">
+  <source>Practise against the computer</source>
+  <target>Allenati contro il computer</target>
+</trans-unit>
+<trans-unit id="sf7d87f0549046c0a">
+  <source><x id="0" equiv-text="${name}"/> left</source>
+  <target><x id="0" equiv-text="${name}"/> se n’è andato</target>
+</trans-unit>
+<trans-unit id="s93512f62f5282521">
+  <source><x id="0" equiv-text="${name}"/> does not answer at the moment</source>
+  <target><x id="0" equiv-text="${name}"/> al momento non risponde</target>
+</trans-unit>
+<trans-unit id="s498b8f6535436ef1">
+  <source>Playing with <x id="0" equiv-text="${name}"/></source>
+  <target>Partita con <x id="0" equiv-text="${name}"/></target>
+</trans-unit>
+<trans-unit id="s4012356daf3bf01e">
+  <source>Waiting for <x id="0" equiv-text="${name}"/> to agree to a rematch</source>
+  <target>In attesa che <x id="0" equiv-text="${name}"/> accetti la rivincita</target>
+</trans-unit>
+<trans-unit id="saa78650fb7e163e7">
+  <source><x id="0" equiv-text="${name}"/> wants a rematch</source>
+  <target><x id="0" equiv-text="${name}"/> vuole la rivincita</target>
+</trans-unit>
+<trans-unit id="s61af443867371db7">
+  <source>The match with <x id="0" equiv-text="${name}"/> is over</source>
+  <target>La partita con <x id="0" equiv-text="${name}"/> è finita</target>
+</trans-unit>
+<trans-unit id="se0f5359132387e51">
+  <source>The match is not over, and <x id="0" equiv-text="${name}"/> cannot finish it without you.</source>
+  <target>La partita non è finita e <x id="0" equiv-text="${name}"/> non può concluderla senza di te.</target>
+</trans-unit>
+<trans-unit id="sef874e2a4809c566">
+  <source>Keep playing</source>
+  <target>Continua a giocare</target>
+</trans-unit>
+<trans-unit id="s2a8068ae239a0441">
+  <source>Leave anyway</source>
+  <target>Esci comunque</target>
+</trans-unit>
+<trans-unit id="s809d702bcb606821">
+  <source>Back to the match</source>
+  <target>Torna alla partita</target>
+</trans-unit>
+<trans-unit id="sb2c61d6d5e897e2b">
+  <source>Accept rematch</source>
+  <target>Accetta la rivincita</target>
+</trans-unit>
+<trans-unit id="s0afb87e9e2f42f11">
+  <source>Rematch</source>
+  <target>Rivincita</target>
+</trans-unit>
+<trans-unit id="s0fd3aaf9b62253ed">
+  <source>Found <x id="0" equiv-text="${this._mask.value(pairing.opponent.nickname)}"/>. Your match is being set up.</source>
+  <target>Trovato <x id="0" equiv-text="${this._mask.value(pairing.opponent.nickname)}"/>. La partita è in preparazione.</target>
+</trans-unit>
+<trans-unit id="s4080c5663009d40c">
+  <source>Looking for an opponent for <x id="0" equiv-text="${title}"/></source>
+  <target>Ricerca di un avversario per <x id="0" equiv-text="${title}"/></target>
+</trans-unit>
+<trans-unit id="sbe6c96aeb1ab2334">
+  <source>Stop looking</source>
+  <target>Interrompi la ricerca</target>
+</trans-unit>
+<trans-unit id="s34c202850c1125cf">
+  <source>To play with people you know, create or join a party first.</source>
+  <target>Per giocare con persone che conosci, crea prima un gruppo o unisciti a uno.</target>
 </trans-unit>
 </body>
 </file>

@@ -57,6 +57,7 @@ import './dialogs/join-group-dialog.js';
 import '../self/cross-group/cross-group-main.js';
 import '../lobby/elements/lobby-requests.js';
 import { OPEN_PARTY_EVENT } from '../lobby/create-lobby-store.js';
+import '../quick-match/elements/quick-match-bar.js';
 import '../safety/elements/safety-dialog.js';
 import { SAFETY_SETTINGS_EVENT } from '../safety/open-safety.js';
 import type { ReadyParty } from '../lobby/lobby-store.js';
@@ -749,6 +750,7 @@ export class MainDashboard extends LitElement {
       .resume()
       .catch((e) => console.warn('[lobby] Going back online failed', e));
     this._mossStore.matches.start();
+    this._mossStore.gameNights.start();
 
     // Received from WAL windows on request when the main window is reloaded
     window.electronAPI.onIframeStoreSync((_e, payload) => {
@@ -1662,6 +1664,9 @@ export class MainDashboard extends LitElement {
       <reenable-tool-dialog id="reenable-tool-dialog"></reenable-tool-dialog>
 
       <div class="group-viewer column">
+        <quick-match-bar
+          ?inParty=${this._dashboardState.value.viewType === 'group'}
+        ></quick-match-bar>
         <div class="row" style="flex: 1; min-height: 0;">
           <!-- PERSONAL VIEW -->
           ${this.renderToolCrossGroupViews()} ${this.renderMossViews()}

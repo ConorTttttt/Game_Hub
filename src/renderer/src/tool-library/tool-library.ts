@@ -27,6 +27,8 @@ import { sortFriends } from '../lobby/lobby-view.js';
 import '../lobby/elements/find-players.js';
 import '../lobby/elements/friends-list.js';
 import '../matches/elements/match-history.js';
+import '../quick-match/elements/play-now-card.js';
+import '../quick-match/elements/play-now-waiting.js';
 import {
   mdiAccountHeartOutline,
   mdiAccountSearchOutline,
@@ -104,6 +106,12 @@ export class ToolLibrary extends LitElement {
   private _lobby = new StoreSubscriber(
     this,
     () => this.mossStore.lobby.state,
+    () => [this.mossStore],
+  );
+
+  private _quickMatch = new StoreSubscriber(
+    this,
+    () => this.mossStore.quickMatch.state,
     () => [this.mossStore],
   );
 
@@ -258,6 +266,9 @@ export class ToolLibrary extends LitElement {
     const isStore = this.view === ToolLibraryView.Main;
     return html`
       <div class="page">
+        ${isStore && !activeTag && !this.searchText.trim()
+          ? html`<play-now-card></play-now-card>`
+          : ''}
         <installable-tools
           ?featured=${isStore && !activeTag && !this.searchText.trim()}
           .emptyText=${games.length > 0
@@ -341,6 +352,9 @@ export class ToolLibrary extends LitElement {
   renderContent() {
     switch (this.view) {
       case ToolLibraryView.Main:
+        return this._quickMatch.value.searching
+          ? html`<play-now-waiting></play-now-waiting>`
+          : this.renderMainView();
       case ToolLibraryView.Installed:
         return this.renderMainView();
       case ToolLibraryView.Players:
