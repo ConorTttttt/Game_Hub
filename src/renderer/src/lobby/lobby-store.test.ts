@@ -76,6 +76,7 @@ class FakeNetwork {
       onInvite: vi.fn(),
       onInviteDeclined: vi.fn(),
       receiveReport: () => false,
+      receiveQuickMatch: () => false,
       sendReports: () => {},
       ...over,
     };

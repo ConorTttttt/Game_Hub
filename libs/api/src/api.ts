@@ -25,6 +25,7 @@ import {
   WeaveLocation,
   FrameNotification,
   MatchResult,
+  QuickMatch,
   RecordInfo,
   PeerStatusUpdate,
   UnsubscribeFunction,
@@ -495,6 +496,18 @@ export interface WeaveServices {
    */
   reportMatch?: (result: MatchResult) => Promise<void>;
   /**
+   * The match that the host arranged in this party, or null if there is none. A game for
+   * two that supports it starts the round by itself: `first` opens it for `opponent`, and
+   * the opponent joins. Ask again every few seconds, because the match can be arranged or
+   * a new round agreed on while the game is open.
+   *
+   * `finished` is the last round that ended, also if it was called off, or 0. The host
+   * offers a rematch after it.
+   *
+   * Absent on hosts without the feature.
+   */
+  quickMatch?: (finished: number) => Promise<QuickMatch | null>;
+  /**
    * Let's the user select a Screen or Window and returns the selected id. Useful
    * for screen sharing applications.
    */
@@ -601,8 +614,8 @@ export class WeaveClient implements WeaveServices {
 
   /**
    * A client carrying the optional features this host offers. `captureAudioSources`,
-   * `userSelectScreenArea`, `setShownApplets` and `reportMatch` are only present when the
-   * host exposes them, so Tools feature-detect them on the client rather than on the host object.
+   * `userSelectScreenArea`, `setShownApplets`, `reportMatch` and `quickMatch` are only present
+   * when the host exposes them, so Tools feature-detect them on the client rather than on the host object.
    */
   private static fromHost(): WeaveClient {
     const client = new WeaveClient();
@@ -612,6 +625,8 @@ export class WeaveClient implements WeaveServices {
     if (hostSelectArea) client.userSelectScreenArea = () => hostSelectArea();
     const hostReportMatch = window.__WEAVE_API__?.reportMatch;
     if (hostReportMatch) client.reportMatch = (result) => hostReportMatch(result);
+    const hostQuickMatch = window.__WEAVE_API__?.quickMatch;
+    if (hostQuickMatch) client.quickMatch = (finished) => hostQuickMatch(finished);
     const hostSetShown = window.__WEAVE_API__?.setShownApplets;
     if (hostSetShown) client.setShownApplets = (appletHashes) => hostSetShown(appletHashes);
     return client;
@@ -750,6 +765,8 @@ export class WeaveClient implements WeaveServices {
   userSelectScreenArea?: () => Promise<ScreenSelection>;
 
   reportMatch?: (result: MatchResult) => Promise<void>;
+
+  quickMatch?: (finished: number) => Promise<QuickMatch | null>;
 
   /** Present only when the host offers audio-source capture; a refusal at request time is an `AudioSourceUnavailableError`. */
   captureAudioSources?: (opts?: CaptureAudioSourcesOptions) => Promise<AudioSourceCapture | null>;

@@ -49,7 +49,7 @@ export const MAX_STATUS_TEXT = 80;
 export const FRIEND_STREAM = '_friend';
 export const MAX_STATUS_GAMES = 30;
 
-const isText = (value: unknown, max: number): value is string =>
+export const isText = (value: unknown, max: number): value is string =>
   typeof value === 'string' && value.length > 0 && value.length <= max;
 
 /** Texts come from strangers: one line, without characters that reorder the text around them. */
@@ -73,7 +73,7 @@ export function cleanStatusText(value: unknown): string {
   return cleanLine(value, MAX_STATUS_TEXT);
 }
 
-function parseInvite(value: unknown): PartyInvite | undefined {
+export function parseInvite(value: unknown): PartyInvite | undefined {
   if (typeof value !== 'object' || value === null) return undefined;
   const { networkSeed, progenitor } = value as Record<string, unknown>;
   if (!isText(networkSeed, 200)) return undefined;
@@ -81,7 +81,7 @@ function parseInvite(value: unknown): PartyInvite | undefined {
   return { networkSeed, progenitor };
 }
 
-function parseObject(content: string): Record<string, unknown> | undefined {
+export function parseObject(content: string): Record<string, unknown> | undefined {
   try {
     const value: unknown = JSON.parse(content);
     return typeof value === 'object' && value !== null

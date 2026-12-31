@@ -7,6 +7,7 @@ import {
   DEFAULT_PRODUCTION_TOOL_CURATION_CONFIGS,
 } from '../src/renderer/src/tool-library/curation-configs';
 import { parseModerators } from '../src/renderer/src/safety/moderators';
+import { parseGameNights } from '../src/renderer/src/quick-match/game-nights';
 import { GAMES_DIR, GAMES_URL } from './games-list.mjs';
 
 const MOSS_LIST_URL = 'https://lightningrodlabs.org/weave-tool-curation/0.16/tool-list-0.16.json';
@@ -64,5 +65,12 @@ describe('the list of moderators', () => {
   it('has only entries that the app accepts, each with its own key', () => {
     const file = read<{ moderators: unknown[] }>(`${GAMES_URL}/moderators.json`);
     expect(parseModerators(file)).toEqual(file.moderators);
+  });
+});
+
+describe('the list of game nights', () => {
+  it('can be read by the app', () => {
+    const file = read<{ gameNights: unknown[] }>(`${GAMES_URL}/game-nights.json`);
+    expect(parseGameNights(file)).toEqual(file.gameNights);
   });
 });

@@ -4652,7 +4652,7 @@
   <target>Arkadaş ekle</target>
 </trans-unit>
 <trans-unit id="s45090688981cea27">
-  <source>Add <x id="0" equiv-text="${this._mask.value(player.nickname)}"/> as a friend</source>
+  <source>Add <x id="0" equiv-text="${name}"/> as a friend</source>
   <target><x id="0" equiv-text="${player.nickname}"/> adlı oyuncuyu arkadaş ekle</target>
 </trans-unit>
 <trans-unit id="sbe2dc2f6f4707e70">
@@ -5415,6 +5415,146 @@
 <trans-unit id="s3dda4a2812ff51ab">
   <source>This Tool declares setup options in a format Game Hub does not understand.</source>
   <target>Bu araç, Game Hub’un anlamadığı bir biçimde kurulum seçenekleri bildiriyor.</target>
+</trans-unit>
+<trans-unit id="s46f4b5fac5e0cca1">
+  <source>Game night</source>
+  <target>Oyun gecesi</target>
+</trans-unit>
+<trans-unit id="sf59daf1c69ab999e">
+  <source>It has started. Press Play now to find an opponent.</source>
+  <target>Başladı. Rakip bulmak için “Şimdi oyna”ya bas.</target>
+</trans-unit>
+<trans-unit id="se8718975214ebb8b">
+  <source><x id="0" equiv-text="${mask(nickname)}"/> is up for a match. It starts in a moment.</source>
+  <target><x id="0" equiv-text="${mask(nickname)}"/> maça hazır. Maç birazdan başlıyor.</target>
+</trans-unit>
+<trans-unit id="se603407b8f968b79">
+  <source><x id="0" equiv-text="${mask(nickname)}"/> is looking for an opponent</source>
+  <target><x id="0" equiv-text="${mask(nickname)}"/> rakip arıyor</target>
+</trans-unit>
+<trans-unit id="s009eea032e704b9c">
+  <source>The lobby could not be reached. Try again in a moment.</source>
+  <target>Lobiye ulaşılamadı. Birazdan tekrar dene.</target>
+</trans-unit>
+<trans-unit id="sed2862a10dc3a668">
+  <source>Game night is on now</source>
+  <target>Oyun gecesi şu an sürüyor</target>
+</trans-unit>
+<trans-unit id="sd147e05a43c3919c">
+  <source>Next game night: <x id="0" equiv-text="${when}"/></source>
+  <target>Sonraki oyun gecesi: <x id="0" equiv-text="${when}"/></target>
+</trans-unit>
+<trans-unit id="s904b6fa53921840e">
+  <source>Remind me</source>
+  <target>Bana hatırlat</target>
+</trans-unit>
+<trans-unit id="s0ecd026adf37a2ff">
+  <source>This takes you into the public lobby. Other players there see your nickname, the games you would play and the store game you are in.</source>
+  <target>Bu seni herkese açık lobiye götürür. Oradaki oyuncular takma adını, oynayacağın oyunları ve içinde olduğun mağaza oyununu görür.</target>
+</trans-unit>
+<trans-unit id="s550481c592a52fc1">
+  <source>Waiting for an opponent now: <x id="0" equiv-text="${waiting}"/></source>
+  <target>Şu an rakip bekleyenler: <x id="0" equiv-text="${waiting}"/></target>
+</trans-unit>
+<trans-unit id="s731054a2e2b41bca">
+  <source>Other players online: <x id="0" equiv-text="${online.length}"/></source>
+  <target>Çevrimiçi diğer oyuncular: <x id="0" equiv-text="${online.length}"/></target>
+</trans-unit>
+<trans-unit id="sf436e214298dc41e">
+  <source>Tell me when someone wants to play</source>
+  <target>Biri oynamak istediğinde haber ver</target>
+</trans-unit>
+<trans-unit id="sb71d232d7154a69b">
+  <source>Play now</source>
+  <target>Şimdi oyna</target>
+</trans-unit>
+<trans-unit id="sc53ce2626986ac69">
+  <source>Play <x id="0" equiv-text="${title}"/> now</source>
+  <target>Şimdi <x id="0" equiv-text="${title}"/> oyna</target>
+</trans-unit>
+<trans-unit id="s8d6ca75771772f0a">
+  <source>Game Hub finds you an opponent. You need no party, invitation or friend code.</source>
+  <target>Game Hub sana rakip bulur. Parti, davet veya arkadaş kodu gerekmez.</target>
+</trans-unit>
+<trans-unit id="s7fb0ca7af27a46bc">
+  <source>The last opponent did not make it, so the search goes on.</source>
+  <target>Son rakip gelemedi, arama sürüyor.</target>
+</trans-unit>
+<trans-unit id="s6706c799a1bf4ccd">
+  <source>The last match could not be set up, so the search goes on.</source>
+  <target>Son maç kurulamadı, arama sürüyor.</target>
+</trans-unit>
+<trans-unit id="s9347a358290cc020">
+  <source>The match starts by itself, also when you look at another page.</source>
+  <target>Maç, başka bir sayfaya baksan bile kendiliğinden başlar.</target>
+</trans-unit>
+<trans-unit id="s18d37a58fb023a81">
+  <source>Practise against the computer</source>
+  <target>Bilgisayara karşı alıştırma yap</target>
+</trans-unit>
+<trans-unit id="sf7d87f0549046c0a">
+  <source><x id="0" equiv-text="${name}"/> left</source>
+  <target><x id="0" equiv-text="${name}"/> ayrıldı</target>
+</trans-unit>
+<trans-unit id="s93512f62f5282521">
+  <source><x id="0" equiv-text="${name}"/> does not answer at the moment</source>
+  <target><x id="0" equiv-text="${name}"/> şu an yanıt vermiyor</target>
+</trans-unit>
+<trans-unit id="s498b8f6535436ef1">
+  <source>Playing with <x id="0" equiv-text="${name}"/></source>
+  <target><x id="0" equiv-text="${name}"/> ile oynuyorsun</target>
+</trans-unit>
+<trans-unit id="s4012356daf3bf01e">
+  <source>Waiting for <x id="0" equiv-text="${name}"/> to agree to a rematch</source>
+  <target><x id="0" equiv-text="${name}"/> rövanşı kabul etsin diye bekleniyor</target>
+</trans-unit>
+<trans-unit id="saa78650fb7e163e7">
+  <source><x id="0" equiv-text="${name}"/> wants a rematch</source>
+  <target><x id="0" equiv-text="${name}"/> rövanş istiyor</target>
+</trans-unit>
+<trans-unit id="s61af443867371db7">
+  <source>The match with <x id="0" equiv-text="${name}"/> is over</source>
+  <target><x id="0" equiv-text="${name}"/> ile maç bitti</target>
+</trans-unit>
+<trans-unit id="se0f5359132387e51">
+  <source>The match is not over, and <x id="0" equiv-text="${name}"/> cannot finish it without you.</source>
+  <target>Maç bitmedi ve <x id="0" equiv-text="${name}"/> onu sensiz bitiremez.</target>
+</trans-unit>
+<trans-unit id="sef874e2a4809c566">
+  <source>Keep playing</source>
+  <target>Oynamaya devam et</target>
+</trans-unit>
+<trans-unit id="s2a8068ae239a0441">
+  <source>Leave anyway</source>
+  <target>Yine de ayrıl</target>
+</trans-unit>
+<trans-unit id="s809d702bcb606821">
+  <source>Back to the match</source>
+  <target>Maça dön</target>
+</trans-unit>
+<trans-unit id="sb2c61d6d5e897e2b">
+  <source>Accept rematch</source>
+  <target>Rövanşı kabul et</target>
+</trans-unit>
+<trans-unit id="s0afb87e9e2f42f11">
+  <source>Rematch</source>
+  <target>Rövanş</target>
+</trans-unit>
+<trans-unit id="s0fd3aaf9b62253ed">
+  <source>Found <x id="0" equiv-text="${this._mask.value(pairing.opponent.nickname)}"/>. Your match is being set up.</source>
+  <target><x id="0" equiv-text="${this._mask.value(pairing.opponent.nickname)}"/> bulundu. Maçınız hazırlanıyor.</target>
+</trans-unit>
+<trans-unit id="s4080c5663009d40c">
+  <source>Looking for an opponent for <x id="0" equiv-text="${title}"/></source>
+  <target><x id="0" equiv-text="${title}"/> için rakip aranıyor</target>
+</trans-unit>
+<trans-unit id="sbe6c96aeb1ab2334">
+  <source>Stop looking</source>
+  <target>Aramayı durdur</target>
+</trans-unit>
+<trans-unit id="s34c202850c1125cf">
+  <source>To play with people you know, create or join a party first.</source>
+  <target>Tanıdıklarınla oynamak için önce bir parti kur veya birine katıl.</target>
 </trans-unit>
 </body>
 </file>

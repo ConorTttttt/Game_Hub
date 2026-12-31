@@ -43,6 +43,16 @@ describe('WeaveClient optional host features', () => {
     expect(hostReport).toHaveBeenCalledWith(result);
   });
 
+  it('asks for an arranged match only a host that arranges them', async () => {
+    fakeWindow({});
+    expect((await WeaveClient.connect()).quickMatch).toBeUndefined();
+    const match = { round: 2, first: true, opponent: new Uint8Array(39) };
+    const hostQuickMatch = vi.fn(async (_finished: number) => match);
+    fakeWindow({ quickMatch: hostQuickMatch });
+    await expect((await WeaveClient.connect()).quickMatch!(1)).resolves.toEqual(match);
+    expect(hostQuickMatch).toHaveBeenCalledWith(1);
+  });
+
   it('has no setShownApplets when the host does not offer it', async () => {
     fakeWindow({});
     const client = await WeaveClient.connect();

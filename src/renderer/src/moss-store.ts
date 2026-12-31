@@ -65,6 +65,10 @@ import { createLobbyStore } from './lobby/create-lobby-store.js';
 import type { LobbyStore } from './lobby/lobby-store.js';
 import { createMatchStore } from './matches/create-match-store.js';
 import type { MatchStore } from './matches/match-store.js';
+import { createQuickMatch } from './quick-match/create-quick-match.js';
+import { createGameNights } from './quick-match/create-game-nights.js';
+import type { GameNights } from './quick-match/game-nights.js';
+import type { QuickMatch } from './quick-match/quick-match.js';
 import { createModerators, createReportMail } from './safety/create-report-mail.js';
 import type { Moderators } from './safety/moderators.js';
 import type { ReportMail } from './safety/report-mail.js';
@@ -280,6 +284,10 @@ export class MossStore {
   readonly storeGames: Writable<Record<ToolCompatibilityId, ToolAndCurationInfo>> = writable({});
 
   readonly lobby: LobbyStore = createLobbyStore(this);
+
+  readonly quickMatch: QuickMatch = createQuickMatch(this);
+
+  readonly gameNights: GameNights = createGameNights(this);
 
   readonly matches: MatchStore = createMatchStore(this);
 

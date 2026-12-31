@@ -8,7 +8,6 @@ import { partialModifiersFromDnaModifiers } from '../invite-link.js';
 import type { MossStore } from '../moss-store.js';
 import type { ToolAndCurationInfo } from '../types.js';
 import type { ReadyParty } from './lobby-store.js';
-import type { LobbyAdvert } from './lobby-view.js';
 import type { PartyInvite } from './messages.js';
 
 /** How long a new member looks for the game before the party opens without it. */
@@ -33,6 +32,22 @@ async function enterParty(
   return groupStore;
 }
 
+/** Runs a step of setting up a party. If it fails, the unfinished party does not stay. */
+async function orLeave<T>(
+  mossStore: MossStore,
+  groupDnaHash: DnaHash,
+  step: () => Promise<T>,
+): Promise<T> {
+  try {
+    return await step();
+  } catch (e) {
+    await mossStore
+      .leaveGroup(groupDnaHash)
+      .catch((err) => console.warn('[lobby] An unfinished party could not be removed', err));
+    throw e;
+  }
+}
+
 /** Makes a party of its own for a match, so that strangers never enter an existing one. */
 export async function hostParty(
   mossStore: MossStore,
@@ -43,9 +58,12 @@ export async function hostParty(
   const appInfo = await mossStore.createGroup(msg(str`${title} with ${nickname}`), icon, true);
   const cell = groupCell(appInfo);
   const groupDnaHash = cell.cell_id[0];
-  const groupStore = await enterParty(mossStore, groupDnaHash, nickname);
-  const appletHash = await groupStore.installAndAdvertiseApplet(game, title);
-  await mossStore.reloadAfterAppletActivation(groupStore);
+  const appletHash = await orLeave(mossStore, groupDnaHash, async () => {
+    const groupStore = await enterParty(mossStore, groupDnaHash, nickname);
+    const installed = await groupStore.installAndAdvertiseApplet(game, title);
+    await mossStore.reloadAfterAppletActivation(groupStore);
+    return installed;
+  });
   const { networkSeed, progenitor } = partialModifiersFromDnaModifiers(cell.dna_modifiers);
   return {
     party: { groupDnaHash, appletHash },
@@ -75,14 +93,14 @@ export function isAdvertisedGame(
 
 async function findGame(
   groupStore: GroupStore,
-  advert: LobbyAdvert,
+  gameId: ToolCompatibilityId,
   game: ToolAndCurationInfo,
 ): Promise<EntryHash | undefined> {
   const until = Date.now() + FIND_GAME_FOR_MS;
   while (Date.now() < until) {
     for (const [appletHash] of await groupStore.groupClient.getUnjoinedApplets(true)) {
       const applet = await groupStore.groupClient.getApplet(appletHash, true);
-      if (applet && isAdvertisedGame(applet, advert.game, game)) return appletHash;
+      if (applet && isAdvertisedGame(applet, gameId, game)) return appletHash;
     }
     await new Promise((resolve) => setTimeout(resolve, FIND_GAME_EVERY_MS));
   }
@@ -92,17 +110,19 @@ async function findGame(
 export async function joinParty(
   mossStore: MossStore,
   invite: PartyInvite,
-  advert: LobbyAdvert,
+  gameId: ToolCompatibilityId,
   game: ToolAndCurationInfo,
   nickname: string,
 ): Promise<ReadyParty> {
   const appInfo = await mossStore.joinGroup(invite.networkSeed, invite.progenitor);
   const groupDnaHash = groupCell(appInfo).cell_id[0];
-  const groupStore = await enterParty(mossStore, groupDnaHash, nickname);
-  const appletHash = await findGame(groupStore, advert, game);
-  if (appletHash) {
-    await groupStore.installApplet(appletHash);
-    await mossStore.reloadAfterAppletActivation(groupStore);
-  }
-  return { groupDnaHash, appletHash };
+  return orLeave(mossStore, groupDnaHash, async () => {
+    const groupStore = await enterParty(mossStore, groupDnaHash, nickname);
+    const appletHash = await findGame(groupStore, gameId, game);
+    if (appletHash) {
+      await groupStore.installApplet(appletHash);
+      await mossStore.reloadAfterAppletActivation(groupStore);
+    }
+    return { groupDnaHash, appletHash };
+  });
 }

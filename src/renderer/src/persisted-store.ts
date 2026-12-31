@@ -72,6 +72,22 @@ export class PersistedStore {
     },
   };
 
+  /** Parties of Play now that I left and that are still to be removed. */
+  finishedParties: SubStore<DnaHashB64[], DnaHashB64[], []> = {
+    value: () => this.store.getItem<DnaHashB64[]>('finishedParties') ?? [],
+    set: (value) => {
+      this.store.setItem<DnaHashB64[]>('finishedParties', value);
+    },
+  };
+
+  /** Whether to tell me when a game night starts. */
+  gameNightReminder: SubStore<boolean, boolean, []> = {
+    value: () => this.store.getItem<boolean>('gameNightReminder') ?? false,
+    set: (value) => {
+      this.store.setItem<boolean>('gameNightReminder', value);
+    },
+  };
+
   /** Who gets reports, as I last read it online. */
   moderators: SubStore<Moderator[], Moderator[], []> = {
     value: () => this.store.getItem<Moderator[]>('moderators') ?? [],

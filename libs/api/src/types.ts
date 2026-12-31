@@ -362,6 +362,16 @@ export type ZomeCallLogInfo = {
   durationMs: number;
 };
 
+/** A match that the host arranged between two players who pressed Play now. */
+export type QuickMatch = {
+  /** Counts from 1. Goes up when both players agreed to a rematch. */
+  round: number;
+  /** Whether this player opens the round. The other one joins it without being asked. */
+  first: boolean;
+  /** The key of the other player in this Tool. */
+  opponent: AgentPubKey;
+};
+
 /** How a match ended, as a game reports it with `reportMatch`. */
 export type MatchResult = {
   /**
@@ -446,6 +456,11 @@ export type AppletToParentRequest =
   | {
       type: 'report-match';
       result: MatchResult;
+    }
+  | {
+      /** Reply: a `QuickMatch`, or null. */
+      type: 'quick-match';
+      finished: number;
     }
   | {
       type: 'user-select-screen';

@@ -108,6 +108,8 @@ export interface LobbyDeps {
   onInviteDeclined(nickname: string): void;
   /** Reports to moderators also travel in the lobby. Returns whether the message was one. */
   receiveReport(from: AgentPubKeyB64, content: string): boolean;
+  /** What Play now sends also travels in the lobby. Returns whether the message was one. */
+  receiveQuickMatch(from: AgentPubKeyB64, content: string): boolean;
   /** Called regularly while I am in the lobby, for reports that did not arrive yet. */
   sendReports(): void;
 }
@@ -560,17 +562,24 @@ export class LobbyStore {
 
   private async showMyself(connection: LobbyConnection) {
     await connection.arrive();
-    const recent = await connection.recentAgents();
+    const others = await this.audience();
     // I may have left or hidden myself in the meantime.
     if (!this.visible || this.connection !== connection) return;
+    await this.send(this.status(true), others);
+  }
+
+  /** Whoever may be in the lobby now, as far as I know, without players whom I blocked. */
+  async audience(): Promise<AgentPubKeyB64[]> {
+    const { connection } = this;
+    if (!connection) return [];
+    const recent = await connection.recentAgents();
     const { online, settings } = this.now;
     // Friends first, so that they see me however full the lobby is, and even if the
     // network has not told either of us yet that the other is here.
     const friends = settings.friends.map((f) => f.agent);
-    const others = [...new Set([...friends, ...online.map((p) => p.agent), ...recent])].filter(
-      (agent) => agent !== connection.myKey && !settings.blocked.includes(agent),
-    );
-    await this.send(this.status(true), others.slice(0, MAX_REPORTED_TO));
+    return [...new Set([...friends, ...online.map((p) => p.agent), ...recent])]
+      .filter((agent) => agent !== connection.myKey && !settings.blocked.includes(agent))
+      .slice(0, MAX_REPORTED_TO);
   }
 
   /** Tells the others that I am here unless I hide, and forgets those who no longer tell me. */
@@ -613,6 +622,7 @@ export class LobbyStore {
     if (!this.connection || from === this.connection.myKey) return;
     if (this.deps.receiveReport(from, content)) return;
     if (this.now.settings.blocked.includes(from)) return;
+    if (this.deps.receiveQuickMatch(from, content)) return;
     const message = parseLobbyMessage(content);
     if (!message) return;
     this.handle(from, message).catch((e) => console.warn('[lobby] A message failed', e));

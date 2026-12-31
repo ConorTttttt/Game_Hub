@@ -383,6 +383,12 @@ const weaveApi: WeaveServices = {
       result,
     }),
 
+  quickMatch: (finished: number) =>
+    postMessage({
+      type: 'quick-match',
+      finished,
+    }),
+
   userSelectScreen: () =>
     postMessage({
       type: 'user-select-screen',

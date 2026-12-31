@@ -6,6 +6,7 @@ players as soon as a change here is merged.
 - `curations-0.16.json` picks the games to show and gives them the tags of the store's filter.
 - `tools-0.16.json` describes each game and its versions.
 - `moderators.json` names the players who get reports, see [Moderators](#moderators).
+- `game-nights.json` sets the regular times to meet, see [Game nights](#game-nights).
 - `<game>/` holds the cover and the `.webhapp` files.
 
 ## Add a game
@@ -52,6 +53,41 @@ client.reportMatch?.({
 
 The game of every player has to report the same `matchId` and places. The match counts once they
 all agree. Game Hub only takes reports from games in this store, in a version listed here.
+
+## Let a game start from Play now
+
+The Play now button finds an opponent, makes a party for the two and opens the game. The game then
+has to start the match itself. It asks the host every few seconds:
+
+```ts
+const match = await client.quickMatch?.(finishedRound);
+// null, or { round: 1, first: true, opponent: AgentPubKey }
+```
+
+- `finishedRound` is the last round that ended in this game, or 0. It makes Game Hub offer a rematch.
+- The player with `first: true` opens the match, and the other one joins the match of `opponent`.
+- `round` goes up when both players agreed to a rematch. Start each round once, also after a reload.
+
+`playNowGame()` in `src/renderer/src/quick-match/create-quick-match.ts` picks the game, which is
+Salvo for now. While players wait they can practise with the page in
+`src/renderer/public/practice/salvo.html`. It is built in the Salvo repository with
+`npm run build:practice` in `ui/`, from `ui/dist-practice/index.html`. Copy it again when Salvo changes.
+
+## Game nights
+
+`game-nights.json` lists the times each week when players are asked to turn up together, so that
+nobody has to wait alone. The Play now card shows the next one in the player's own time, and
+players can ask for a reminder.
+
+```json
+{
+  "gameNights": [
+    { "day": "thursday", "time": "20:00", "timeZone": "Europe/London", "minutes": 120 }
+  ]
+}
+```
+
+A change counts for everybody within an hour of merging it. With an empty list the card shows nothing.
 
 ## Moderators
 

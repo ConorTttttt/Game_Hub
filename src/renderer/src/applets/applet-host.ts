@@ -565,6 +565,11 @@ export async function handleAppletIframeMessage(
       }
       return reportMatch(mossStore, source.appletHash, message.result);
     }
+    case 'quick-match': {
+      if (source.type === 'cross-group') return null;
+      const task = mossStore.quickMatch.forGame(source.appletHash, message.finished);
+      return task ? { ...task, opponent: decodeHashFromBase64(task.opponent) } : null;
+    }
     case 'user-select-screen':
       return selectScreenOrWindow();
     case 'user-select-screen-area':

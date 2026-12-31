@@ -59,7 +59,7 @@ export function createLobbyStore(mossStore: MossStore): LobbyStore {
     },
     hostParty: (advert, nickname) => hostParty(mossStore, game(advert.game), nickname),
     joinParty: (invite, advert, nickname) =>
-      joinParty(mossStore, invite, advert, game(advert.game), nickname),
+      joinParty(mossStore, invite, advert.game, game(advert.game), nickname),
     openParty: (party) =>
       window.dispatchEvent(new CustomEvent<ReadyParty>(OPEN_PARTY_EVENT, { detail: party })),
     sendInParty: async (group, to, content) => {
@@ -94,6 +94,7 @@ export function createLobbyStore(mossStore: MossStore): LobbyStore {
     onInviteDeclined: (nickname) =>
       void tell(msg('Friends'), msg(str`${mask(nickname)} cannot play right now`)),
     receiveReport: (from, content) => mossStore.reportMail.receive(from, content),
+    receiveQuickMatch: (from, content) => mossStore.quickMatch.receive(from, content),
     sendReports: () => {
       void mossStore.moderators.refreshIfOld();
       mossStore.reportMail
