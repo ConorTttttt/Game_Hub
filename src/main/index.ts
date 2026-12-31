@@ -69,6 +69,7 @@ import { BINARIES_DIRECTORY, RESOURCES_DIRECTORY } from './const';
 import { registerAsrIpc } from './asr/wireUp';
 import { wireUpServiceRegistry } from './services/wireUp';
 import { wireUpMembrane } from './membrane/wireUp';
+import { findRealtimeHelper, wireUpRealtime } from './realtime/wireUp';
 import { wireUpRelay } from './relay/wireUp';
 import { wireUpPushToTalk } from './pushToTalkWireUp';
 import type { ServiceRegistry } from './services/registry';
@@ -1100,6 +1101,12 @@ if (!RUNNING_WITH_COMMAND) {
             return;
           }
         }
+        // Games look around with the mouse and fill the screen. Chromium asks for
+        // a click first, and Esc always ends both.
+        if (permission === 'pointerLock' || permission === 'fullscreen') {
+          callback(true);
+          return;
+        }
         if (permission === 'clipboard-sanitized-write') {
           callback(true);
           return;
@@ -1204,6 +1211,18 @@ if (!RUNNING_WITH_COMMAND) {
       rustHandler: () => WE_RUST_HANDLER,
       allowLocalHttp,
     });
+
+    // A build without the helper does not list the service at all.
+    const realtimeHelper = findRealtimeHelper(BINARIES_DIRECTORY, app.getAppPath());
+    if (realtimeHelper) {
+      wireUpRealtime(SERVICE_REGISTRY, {
+        binary: realtimeHelper,
+        rustHandler: () => WE_RUST_HANDLER,
+        adminWebsocket: () => HOLOCHAIN_MANAGER!.adminWebsocket,
+        relayUrls: () => getNetworkUrls().relay_urls,
+        allowLoopback: !app.isPackaged,
+      });
+    }
 
     wireUpPushToTalk((held) => {
       if (MAIN_WINDOW) emitToWindow(MAIN_WINDOW, 'push-to-talk', held);

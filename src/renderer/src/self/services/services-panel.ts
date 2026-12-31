@@ -14,6 +14,7 @@ import './transcription-service.js';
 import './audio-sources-service.js';
 import './relay-service.js';
 import './membrane-service.js';
+import './realtime-service.js';
 import './local-network-service.js';
 
 /**
@@ -86,6 +87,8 @@ export class MossServicesPanel extends LitElement {
         return msg('Relay');
       case 'membrane':
         return msg('Membrane');
+      case 'realtime':
+        return msg('Game Connections');
       case LOCAL_NETWORK_ID:
         return msg('Local Network');
       default:
@@ -123,6 +126,8 @@ export class MossServicesPanel extends LitElement {
         return html`<moss-relay-service .description=${description}></moss-relay-service>`;
       case 'membrane':
         return html`<moss-membrane-service .description=${description}></moss-membrane-service>`;
+      case 'realtime':
+        return html`<moss-realtime-service .description=${description}></moss-realtime-service>`;
       case LOCAL_NETWORK_ID:
         return html`<moss-local-network-service></moss-local-network-service>`;
       default:

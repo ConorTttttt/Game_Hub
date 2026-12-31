@@ -1,0 +1,5 @@
+<body><iframe src="game://a/game.html" style="width:400px;height:300px"></iframe><script>
+const f=document.querySelector('iframe'); let q=[],ready=false;
+addEventListener('message',(e)=>{ if(e.data?.t==='port'){ const m=[e.data,'*',[...e.ports]]; ready?f.contentWindow.postMessage(...m):q.push(m);} 
+ else if(e.data?.t==='ready'){ready=true;q.forEach(m=>f.contentWindow.postMessage(...m));} else if(e.data?.t==='result'){bench.result(e.data);} });
+</script></body>

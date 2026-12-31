@@ -5556,6 +5556,14 @@
   <source>To play with people you know, create or join a party first.</source>
   <target>Pour jouer avec des personnes que vous connaissez, créez ou rejoignez d’abord un groupe.</target>
 </trans-unit>
+<trans-unit id="sb5aeddea3b96b09e">
+  <source>Game Connections</source>
+  <target>Connexions de jeu</target>
+</trans-unit>
+<trans-unit id="s9867b1d90458c662">
+  <source>Games can connect you directly to the players you play with, for fast matches. Those players can see your IP address. Each game asks you first.</source>
+  <target>Les jeux peuvent vous connecter directement aux personnes avec qui vous jouez, pour des parties rapides. Ces personnes peuvent voir votre adresse IP. Chaque jeu vous demande d’abord.</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

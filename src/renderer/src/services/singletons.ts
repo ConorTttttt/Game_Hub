@@ -4,6 +4,11 @@ import type { IframeStore } from '../iframe-store.js';
 import { LocalStorageStore } from '../persisted-store.js';
 import { moveLegacyServiceState } from './legacy-migration.js';
 import { ServiceBridge, type MossServiceFrame } from './service-bridge.js';
+import { ServicePortReceiver } from './service-ports.js';
+
+/** Installed at import, so that no port can arrive before the listener. */
+export const servicePortReceiver = new ServicePortReceiver(window);
+window.addEventListener('message', (e) => servicePortReceiver.handleMessage(e));
 
 let bridge: ServiceBridge | undefined;
 

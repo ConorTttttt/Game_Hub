@@ -27,6 +27,8 @@ export default defineConfig({
           index: resolve(__dirname, 'src/main/index.ts'),
           // Forked by parentWatchdog.ts as a plain Node process.
           watchdog: resolve(__dirname, 'src/main/watchdogMain.ts'),
+          // Forked by realtime/wireUp.ts as an Electron utility process.
+          realtimeBridge: resolve(__dirname, 'src/main/realtime/bridgeMain.ts'),
         },
       },
     },

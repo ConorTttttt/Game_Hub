@@ -131,7 +131,7 @@ export class ViewFrame extends LitElement {
         style="flex: 1; min-width: 0; display: ${this.loading
           ? 'none'
           : 'block'}; padding: 0; margin: 0;"
-        allow="camera *; microphone *; display-capture *; clipboard-write *;"
+        allow="camera *; microphone *; display-capture *; clipboard-write *; fullscreen *;"
         @load=${() => {
           this.loading = false;
         }}
@@ -163,7 +163,7 @@ export class ViewFrame extends LitElement {
             style="flex: 1; min-width: 0; display: ${this.loading
               ? 'none'
               : 'block'}; padding: 0; margin: 0;"
-            allow="camera *; microphone *; display-capture *; clipboard-write *;"
+            allow="camera *; microphone *; display-capture *; clipboard-write *; fullscreen *;"
             @load=${() => {
               this.loading = false;
             }}
