@@ -5,7 +5,7 @@
     "contact": {
       "website": "https://github.com/ConorTttttt/Game_Hub"
     },
-    "icon": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/icon.png"
+    "icon": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/test/livestream-installer/games/icon.png"
   },
   "curationLists": {
     "default": {
@@ -14,19 +14,19 @@
       "tags": [],
       "tools": [
         {
-          "toolListUrl": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/tools-0.16.json",
+          "toolListUrl": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/test/livestream-installer/games/tools-0.16.json",
           "toolId": "salvo",
           "versionBranch": "1.0-alpha",
           "tags": ["Strategy", "Turn-based"]
         },
         {
-          "toolListUrl": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/tools-0.16.json",
+          "toolListUrl": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/test/livestream-installer/games/tools-0.16.json",
           "toolId": "ping2pong",
           "versionBranch": "0.1",
           "tags": ["Action", "Real-time"]
         },
         {
-          "toolListUrl": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/tools-0.16.json",
+          "toolListUrl": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/test/livestream-installer/games/tools-0.16.json",
           "toolId": "draw-and-guess",
           "versionBranch": "0.1",
           "tags": ["Party", "Real-time"]

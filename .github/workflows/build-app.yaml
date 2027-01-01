@@ -226,6 +226,15 @@ jobs:
           node ./scripts/check-installed-app.mjs "$env:LOCALAPPDATA\Programs\gamehub\gamehub.exe" 2>&1 | Tee-Object dist/first-start.log
           exit $LASTEXITCODE
 
+      # The relay that the app uses carries a stream when two home networks block
+      # a direct connection.
+      - name: A livestream reaches a viewer through the relay alone
+        shell: bash
+        env:
+          REALTIME_HELPER_BINARY: resources/bins/realtime-helper${{ runner.os == 'Windows' && '.exe' || '' }}
+          REALTIME_TEST_RELAY: 'https://bootstrap-relay.moss.social./'
+        run: npx vitest run src/main/realtime/streamHelper.test.ts
+
       - name: Keep the screenshot and the log of the started app
         if: always() && (matrix.platform == 'ubuntu-22.04' || matrix.platform == 'windows-2022')
         uses: actions/upload-artifact@v7

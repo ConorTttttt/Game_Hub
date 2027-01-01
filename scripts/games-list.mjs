@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import rustUtils from '@lightningrodlabs/we-rust-utils';
 
 export const GAMES_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'games');
-export const GAMES_URL = 'https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games';
+export const GAMES_URL = 'https://raw.githubusercontent.com/ConorTttttt/Game_Hub/test/livestream-installer/games';
 
 const listFile = path.join(GAMES_DIR, 'tools-0.16.json');
 

@@ -3,7 +3,7 @@ import type { ToolCurationConfig } from '@theweave/moss-types';
 /** What the store offers unless the user picked other lists: the games of Game Hub. */
 export const DEFAULT_PRODUCTION_TOOL_CURATION_CONFIGS: ToolCurationConfig[] = [
   {
-    url: 'https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/curations-0.16.json',
+    url: 'https://raw.githubusercontent.com/ConorTttttt/Game_Hub/test/livestream-installer/games/curations-0.16.json',
     useLists: ['default'],
   },
 ];

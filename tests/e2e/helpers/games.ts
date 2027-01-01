@@ -4,7 +4,7 @@ import type { AddressInfo } from 'node:net';
 import path from 'node:path';
 
 const GAMES_DIR = path.resolve(__dirname, '..', '..', '..', 'games');
-const GAMES_URL = 'https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games';
+const GAMES_URL = 'https://raw.githubusercontent.com/ConorTttttt/Game_Hub/test/livestream-installer/games';
 
 /** The list of the Moss team, which some games come from, and its source on GitHub. */
 const MOSS_LIST_URL = 'https://lightningrodlabs.org/weave-tool-curation/0.16/tool-list-0.16.json';
