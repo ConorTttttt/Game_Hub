@@ -43,22 +43,31 @@ export class VoiceParty extends LitElement {
   @state()
   private _joining = false;
 
+  /** Voice would show my IP address here, and I have not said yet whether I want that. */
+  @state()
+  private _asksAddress = false;
+
   private _voice = new StoreSubscriber(
     this,
     () => this._mossStore.voice.state,
     () => [this._mossStore],
   );
 
-  private async join() {
+  private async join(showAddress = false) {
     this._joining = true;
+    this._asksAddress = false;
     try {
-      await this._mossStore.voice.join(this._groupStore.groupDnaHash);
+      await this._mossStore.voice.join(this._groupStore.groupDnaHash, { showAddress });
     } catch (e) {
+      if (e instanceof AddressWouldShow) {
+        this._asksAddress = true;
+        if (!this.collapsed) return;
+      }
       console.error('Failed to join voice:', e);
       notifyError(
         e instanceof AddressWouldShow
           ? msg(
-              'Voice would show the other players your IP address. To talk to them anyway, switch off "Hide my IP address" in Services.',
+              'Voice would show the others in this party your IP address. Widen the sidebar to decide.',
             )
           : msg('Failed to join voice.'),
       );
@@ -121,6 +130,24 @@ export class VoiceParty extends LitElement {
     `;
   }
 
+  private renderAddressQuestion() {
+    return html`
+      <div class="hint" role="alert">
+        ${msg(
+          'This party has no relay for voice. If you join, the others in voice can find out your IP address.',
+        )}
+      </div>
+      <div class="row items-center setting">
+        <button class="hub-outline-button" @click=${() => this.join(true)}>
+          ${msg('Join anyway')}
+        </button>
+        <button class="hub-outline-button" @click=${() => (this._asksAddress = false)}>
+          ${msg('Cancel')}
+        </button>
+      </div>
+    `;
+  }
+
   private renderCollapsed(count: number, joined: boolean, full: boolean) {
     const label = joined
       ? msg('In voice')
@@ -165,16 +192,18 @@ export class VoiceParty extends LitElement {
       ${members.map((m) => this.renderMember(m.agent, m.talking, m.connected || !joined))}
       ${joined
         ? this.renderSettings()
-        : html`
-            <button
-              class="hub-outline-button join"
-              ?disabled=${full || this._joining}
-              @click=${() => this.join()}
-            >
-              <sl-icon .src=${wrapPathInSvg(mdiHeadset)}></sl-icon>
-              ${full ? msg(str`Voice is full (${MAX_IN_VOICE} people)`) : msg('Join voice')}
-            </button>
-          `}
+        : this._asksAddress
+          ? this.renderAddressQuestion()
+          : html`
+              <button
+                class="hub-outline-button join"
+                ?disabled=${full || this._joining}
+                @click=${() => this.join()}
+              >
+                <sl-icon .src=${wrapPathInSvg(mdiHeadset)}></sl-icon>
+                ${full ? msg(str`Voice is full (${MAX_IN_VOICE} people)`) : msg('Join voice')}
+              </button>
+            `}
     `;
   }
 

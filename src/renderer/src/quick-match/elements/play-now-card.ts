@@ -11,6 +11,7 @@ import '@shoelace-style/shoelace/dist/components/spinner/spinner.js';
 
 import { mossStoreContext } from '../../context.js';
 import type { MossStore } from '../../moss-store.js';
+import '../../lobby/elements/lobby-address-note.js';
 import { hubStyles, mossStyles } from '../../shared-styles.js';
 import type { ToolAndCurationInfo } from '../../types.js';
 import { playNowGame } from '../create-quick-match.js';
@@ -112,6 +113,7 @@ export class PlayNowCard extends LitElement {
         ${msg(
           'This takes you into the public lobby. Other players there see your nickname, the games you would play and the store game you are in.',
         )}
+        <lobby-address-note></lobby-address-note>
       </p>`;
     }
     const id = game.toolCompatibilityId;

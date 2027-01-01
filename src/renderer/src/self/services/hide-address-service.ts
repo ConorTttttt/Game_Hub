@@ -46,15 +46,11 @@ export class MossHideAddressService extends LitElement {
     if (!info.lobbyCovered) {
       return html`<p class="service-note">
         ${msg(
-          'This does not cover the lobby and your parties yet. While you are online there, other players can still find out your IP address.',
+          'This does not cover the lobby, parties, clans and careers yet, nor the network of an installed game. Other members there can still find out your IP address. You leave the lobby with Go offline under Find players.',
         )}
       </p>`;
     }
-    if (info.saved === info.lobbyRunning) {
-      return html`<p class="service-note">
-        ${msg('There is no voice in matches with players from the lobby while this is on.')}
-      </p>`;
-    }
+    if (info.saved === info.lobbyRunning) return nothing;
     return html`<div class="row service-row" style="align-items: center; margin-top: 12px;">
       <span style="flex: 1;"
         >${msg('For the lobby and your parties this changes when Game Hub relaunches.')}</span
@@ -74,7 +70,7 @@ export class MossHideAddressService extends LitElement {
         onChange: (checked) => void this.run(() => window.electronAPI.setHideAddress(checked)),
       },
       note: msg(
-        'Game Hub connects you to other players through its relay, so that they cannot see your IP address. The relay itself can. Matches can react a little slower.',
+        'Game Hub connects you to other players through its relay, so that they cannot see your IP address. The relay itself can. Matches can react a little slower. Voice asks you first if it cannot hide the address.',
       ),
       notices: html`${this.info ? this.renderLobbyNotice(this.info) : nothing}
       ${this.error ? html`<div class="service-error">${this.error}</div>` : ''}`,

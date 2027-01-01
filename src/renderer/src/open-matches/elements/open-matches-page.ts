@@ -144,7 +144,7 @@ export class OpenMatchesPage extends LitElement {
 
   render() {
     if (this._lobby.value.status !== 'on') {
-      return html`<lobby-join></lobby-join>${this.renderPrivacy()}`;
+      return html`<lobby-join></lobby-join>`;
     }
     const { matches, hosting, joining, playing, hostingFailed } = this._state.value;
     const busy = !!playing || !!hosting || (!!joining && joining.status !== 'over');

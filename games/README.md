@@ -92,9 +92,13 @@ const match = await client.openMatch?.();
 ## IP addresses
 
 Players hide their IP address unless they switch that off under Services. Connections from
-`client.realtime` then go through the relay, whatever the game asks for. Do not open connections
-of your own, such as WebRTC, and do not load anything from an address that another player sent:
-both would show the address that Game Hub hides.
+`client.realtime` then go through the relay, whatever the game asks for. WebRTC in the
+game's page finds only TURN relays then, such as those from `client.relay`. Do not load anything
+from an address that another player sent, because that shows the address too.
+
+The network of a game's own DNA is not covered: its members can find out each other's address until
+Game Hub ships the Holochain in `holochain-relay-only/`. Use a network for each match or party, not
+one for all players, where the game allows it.
 
 ## Game nights
 

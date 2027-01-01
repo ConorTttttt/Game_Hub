@@ -5760,14 +5760,6 @@
   <source>Your match could not be set up.</source>
   <target>Maçın hazırlanamadı.</target>
 </trans-unit>
-<trans-unit id="sff7228f300115de3">
-  <source>This does not cover the lobby and your parties yet. While you are online there, other players can still find out your IP address.</source>
-  <target>Bu, lobiyi ve partilerini henüz kapsamıyor. Orada çevrimiçiyken diğer oyuncular IP adresini öğrenebilir.</target>
-</trans-unit>
-<trans-unit id="s7d9ddf6d8e6050af">
-  <source>There is no voice in matches with players from the lobby while this is on.</source>
-  <target>Bu açıkken lobideki oyuncularla yapılan maçlarda sesli sohbet yoktur.</target>
-</trans-unit>
 <trans-unit id="s1782307aad8547cf">
   <source>For the lobby and your parties this changes when Game Hub relaunches.</source>
   <target>Lobi ve partilerin için bu, Game Hub yeniden başlayınca değişir.</target>
@@ -5775,10 +5767,6 @@
 <trans-unit id="s538d70d18ced94fa">
   <source>Hide my IP address</source>
   <target>IP adresimi gizle</target>
-</trans-unit>
-<trans-unit id="sf0af0ff35ab403f6">
-  <source>Game Hub connects you to other players through its relay, so that they cannot see your IP address. The relay itself can. Matches can react a little slower.</source>
-  <target>Game Hub, IP adresini göremesinler diye seni diğer oyunculara kendi aktarıcısı üzerinden bağlar. Aktarıcının kendisi görebilir. Maçlar biraz daha yavaş tepki verebilir.</target>
 </trans-unit>
 <trans-unit id="s7a9b0737cc8dbc94">
   <source>Games cannot switch this off.</source>
@@ -5791,10 +5779,6 @@
 <trans-unit id="sd935ecc42cfecfe8">
   <source>Open matches</source>
   <target>Açık maçlar</target>
-</trans-unit>
-<trans-unit id="s45aca05a664acd76">
-  <source>Voice would show the other players your IP address. To talk to them anyway, switch off "Hide my IP address" in Services.</source>
-  <target>Sesli sohbet, IP adresini diğer oyunculara gösterir. Yine de konuşmak için Hizmetler altında "IP adresimi gizle" ayarını kapat.</target>
 </trans-unit>
 <trans-unit id="sf552633b58520a2f">
   <source>You are now in <x id="0" equiv-text="${clan}"/></source>
@@ -6219,6 +6203,30 @@
 <trans-unit id="sc0441264eaa583fb">
   <source>Career</source>
   <target>Kariyer</target>
+</trans-unit>
+<trans-unit id="s91a630401ea7912e">
+  <source>They can also find out your IP address while you are online there.</source>
+  <target>Orada çevrimiçi olduğun sürece IP adresini de öğrenebilirler.</target>
+</trans-unit>
+<trans-unit id="sa88c144bb22c00a3">
+  <source>This does not cover the lobby, parties, clans and careers yet, nor the network of an installed game. Other members there can still find out your IP address. You leave the lobby with Go offline under Find players.</source>
+  <target>Bu henüz lobiyi, partileri, klanları ve kariyerleri ya da yüklü bir oyunun ağını kapsamıyor. Oradaki diğer üyeler IP adresini hâlâ öğrenebilir. Lobiden çıkmak için “Oyuncu bul” altındaki “Çevrimdışı ol” düğmesini kullan.</target>
+</trans-unit>
+<trans-unit id="sd9f72013074162e5">
+  <source>Game Hub connects you to other players through its relay, so that they cannot see your IP address. The relay itself can. Matches can react a little slower. Voice asks you first if it cannot hide the address.</source>
+  <target>Game Hub seni diğer oyunculara kendi aktarıcısı üzerinden bağlar, böylece IP adresini göremezler. Aktarıcının kendisi görebilir. Maçlar biraz daha yavaş tepki verebilir. Sesli sohbet adresi gizleyemezse önce sana sorar.</target>
+</trans-unit>
+<trans-unit id="se73e3426958b6365">
+  <source>Voice would show the others in this party your IP address. Widen the sidebar to decide.</source>
+  <target>Sesli sohbet, IP adresini bu partideki diğerlerine gösterir. Karar vermek için kenar çubuğunu genişlet.</target>
+</trans-unit>
+<trans-unit id="sbe7e60e985daf828">
+  <source>This party has no relay for voice. If you join, the others in voice can find out your IP address.</source>
+  <target>Bu partinin ses için aktarıcısı yok. Katılırsan sesli sohbetteki diğerleri IP adresini öğrenebilir.</target>
+</trans-unit>
+<trans-unit id="s5294472fb0a658f2">
+  <source>Join anyway</source>
+  <target>Yine de katıl</target>
 </trans-unit>
 </body>
 </file>

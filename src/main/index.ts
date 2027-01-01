@@ -1123,8 +1123,9 @@ if (!RUNNING_WITH_COMMAND) {
 
     const notificationIcon = nativeImage.createFromPath(path.join(ICONS_DIRECTORY, '128x128.png'));
 
-    handleAppletProtocol(WE_FILE_SYSTEM);
-    handleCrossGroupProtocol(WE_FILE_SYSTEM);
+    const hideAddress = () => readHideAddressSetting(WE_FILE_SYSTEM.profileConfigDir);
+    handleAppletProtocol(WE_FILE_SYSTEM, hideAddress);
+    handleCrossGroupProtocol(WE_FILE_SYSTEM, hideAddress);
 
     const contextMenu = Menu.buildFromTemplate([
       {

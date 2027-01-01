@@ -5760,14 +5760,6 @@
   <source>Your match could not be set up.</source>
   <target>No se pudo preparar tu partida.</target>
 </trans-unit>
-<trans-unit id="sff7228f300115de3">
-  <source>This does not cover the lobby and your parties yet. While you are online there, other players can still find out your IP address.</source>
-  <target>Esto aún no cubre la sala ni tus grupos. Mientras estés en línea allí, otros jugadores pueden averiguar tu dirección IP.</target>
-</trans-unit>
-<trans-unit id="s7d9ddf6d8e6050af">
-  <source>There is no voice in matches with players from the lobby while this is on.</source>
-  <target>Mientras esté activado, no hay voz en las partidas con jugadores de la sala.</target>
-</trans-unit>
 <trans-unit id="s1782307aad8547cf">
   <source>For the lobby and your parties this changes when Game Hub relaunches.</source>
   <target>Para la sala y tus grupos, esto cambia cuando Game Hub se reinicie.</target>
@@ -5775,10 +5767,6 @@
 <trans-unit id="s538d70d18ced94fa">
   <source>Hide my IP address</source>
   <target>Ocultar mi dirección IP</target>
-</trans-unit>
-<trans-unit id="sf0af0ff35ab403f6">
-  <source>Game Hub connects you to other players through its relay, so that they cannot see your IP address. The relay itself can. Matches can react a little slower.</source>
-  <target>Game Hub te conecta con otros jugadores a través de su relay, para que no puedan ver tu dirección IP. El propio relay sí puede. Las partidas pueden reaccionar algo más lento.</target>
 </trans-unit>
 <trans-unit id="s7a9b0737cc8dbc94">
   <source>Games cannot switch this off.</source>
@@ -5791,10 +5779,6 @@
 <trans-unit id="sd935ecc42cfecfe8">
   <source>Open matches</source>
   <target>Partidas abiertas</target>
-</trans-unit>
-<trans-unit id="s45aca05a664acd76">
-  <source>Voice would show the other players your IP address. To talk to them anyway, switch off "Hide my IP address" in Services.</source>
-  <target>La voz mostraría tu dirección IP a los demás jugadores. Para hablar con ellos de todos modos, desactiva «Ocultar mi dirección IP» en Servicios.</target>
 </trans-unit>
 <trans-unit id="sf552633b58520a2f">
   <source>You are now in <x id="0" equiv-text="${clan}"/></source>
@@ -6219,6 +6203,30 @@
 <trans-unit id="sc0441264eaa583fb">
   <source>Career</source>
   <target>Carrera</target>
+</trans-unit>
+<trans-unit id="s91a630401ea7912e">
+  <source>They can also find out your IP address while you are online there.</source>
+  <target>Mientras estés en línea allí, también pueden averiguar tu dirección IP.</target>
+</trans-unit>
+<trans-unit id="sa88c144bb22c00a3">
+  <source>This does not cover the lobby, parties, clans and careers yet, nor the network of an installed game. Other members there can still find out your IP address. You leave the lobby with Go offline under Find players.</source>
+  <target>Esto aún no incluye la sala, los grupos, los clanes ni las carreras, ni la red de un juego instalado. Los demás miembros todavía pueden averiguar tu dirección IP. Sales de la sala con «Desconectarse» en «Buscar jugadores».</target>
+</trans-unit>
+<trans-unit id="sd9f72013074162e5">
+  <source>Game Hub connects you to other players through its relay, so that they cannot see your IP address. The relay itself can. Matches can react a little slower. Voice asks you first if it cannot hide the address.</source>
+  <target>Game Hub te conecta con otros jugadores a través de su relay, para que no puedan ver tu dirección IP. El relay sí puede. Las partidas pueden responder un poco más lento. El chat de voz te pregunta antes si no puede ocultar la dirección.</target>
+</trans-unit>
+<trans-unit id="se73e3426958b6365">
+  <source>Voice would show the others in this party your IP address. Widen the sidebar to decide.</source>
+  <target>El chat de voz mostraría tu dirección IP a los demás de este grupo. Ensancha la barra lateral para decidir.</target>
+</trans-unit>
+<trans-unit id="sbe7e60e985daf828">
+  <source>This party has no relay for voice. If you join, the others in voice can find out your IP address.</source>
+  <target>Este grupo no tiene relay para la voz. Si entras, los demás en el chat de voz pueden averiguar tu dirección IP.</target>
+</trans-unit>
+<trans-unit id="s5294472fb0a658f2">
+  <source>Join anyway</source>
+  <target>Entrar de todos modos</target>
 </trans-unit>
 </body>
 </file>

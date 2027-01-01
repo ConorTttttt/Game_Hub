@@ -302,15 +302,6 @@ export class MossStore {
 
   readonly openMatches: OpenMatches = createOpenMatches(this);
 
-  /** Whether this party was made for a match with players from the lobby. */
-  isMatchWithStrangers(party: DnaHashB64): boolean {
-    const parties = [
-      get(this.quickMatch.state).pairing?.party,
-      get(this.openMatches.state).playing?.party,
-    ];
-    return parties.some((p) => !!p && encodeHashToBase64(p.groupDnaHash) === party);
-  }
-
   readonly gameNights: GameNights = createGameNights(this);
 
   readonly matches: MatchStore = createMatchStore(this);
