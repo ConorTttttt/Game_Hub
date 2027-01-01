@@ -1,6 +1,7 @@
 /**
  * Starts an installed Game Hub and waits until it shows its first page, which needs
- * lair and the Holochain conductor to run. Fails if it does not get there, and saves
+ * lair and the Holochain conductor to run. Then opens a livestream that nobody watches,
+ * which needs the packaged realtime helper. Fails if it does not get there, and saves
  * a screenshot next to the installers either way.
  *
  * Usage: node scripts/check-installed-app.mjs <executable> [arguments...]
@@ -76,7 +77,38 @@ try {
 } catch (e) {
   console.error('No screenshot:', e);
 }
+
+/** Opens and closes a stream, as the Go live button does, and returns its network address. */
+const OPEN_STREAM = `(async () => {
+  const call = (op, args) => window.electronAPI.serviceCall({
+    service: 'livestream', op, args, callId: crypto.randomUUID(),
+    caller: { kind: 'moss' }, frameKey: 'moss:installed-app-check',
+  });
+  const agent = 'uhCAk' + 'A'.repeat(48);
+  const { sessionId, endpoint } = await call('publish', { agent, stream: '0'.repeat(32) });
+  await call('close', { sessionId });
+  return endpoint.address;
+})()`;
+
+let streams = false;
+try {
+  const page = await mainPage();
+  const { result, exceptionDetails } = await command(
+    page.webSocketDebuggerUrl,
+    'Runtime.evaluate',
+    { expression: OPEN_STREAM, awaitPromise: true },
+  );
+  if (exceptionDetails) throw new Error(exceptionDetails.exception?.description);
+  streams = !!result.value;
+  // A public address has no place in a log that anyone can read.
+  const kinds = [...new Set(result.value.match(/\b(ip|relay)(?=:)/g))];
+  console.log(`A livestream opened. It can be reached by: ${kinds.join(', ')}`);
+} catch (e) {
+  console.error('No livestream:', e);
+}
+
 child.kill();
-const ok = READY.includes(state);
-console.log(ok ? 'The installed app started.' : `The installed app did not start: ${state}`);
+const started = READY.includes(state);
+const ok = started && streams;
+console.log(started ? 'The installed app started.' : `The installed app did not start: ${state}`);
 process.exit(ok ? 0 : 1);

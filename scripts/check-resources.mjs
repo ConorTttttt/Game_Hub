@@ -27,6 +27,7 @@ import {
   sha256OfFile,
 } from './fetch-fns.mjs';
 import { exeSuffix } from './binary-names.mjs';
+import { realtimeHelperName } from './realtime-helper-build.mjs';
 
 const BINARIES_DIR = path.join('resources', 'bins');
 
@@ -119,15 +120,20 @@ const REQUIRED = [
   },
 ];
 
-// The ASR sidecar and its model are packaged only by release builds, which set
+// The ASR sidecar, its model and the realtime helper are packaged only by release builds, which set
 // MOSS_REQUIRE_ASR=1 (`yarn check:binaries:release`). A dev setup does not build
-// whisper-server, so these entries are not required there.
+// whisper-server and finds the helper elsewhere, so these entries are not required there.
 if (process.env.MOSS_REQUIRE_ASR === '1') {
   REQUIRED.push(
     {
       file: path.join(BINARIES_DIR, `whisper-server-v${MOSS_CONFIG.whisperServer}${exeSuffix()}`),
       presenceOnly: true,
       source: 'yarn build:whisper-server',
+    },
+    {
+      file: path.join(BINARIES_DIR, realtimeHelperName(process.platform)),
+      presenceOnly: true,
+      source: 'yarn build:realtime-helper',
     },
     {
       file: path.join('resources', 'models', 'ggml-base.en.bin'),

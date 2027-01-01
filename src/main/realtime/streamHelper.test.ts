@@ -42,10 +42,12 @@ class Hub {
     return this.helper.request(1, op, args);
   }
 
-  async open(op: 'publish' | 'watch'): Promise<this> {
+  async open(op: 'publish' | 'watch', relayUrl?: string): Promise<this> {
     this.address = (await this.request(op, {
       agent: this.agent,
       scope: 'stream1',
+      relayUrl,
+      relayOnly: !!relayUrl,
     })) as HelperAddress;
     return this;
   }
@@ -71,8 +73,8 @@ describe.skipIf(!existsSync(binary))('livestream helper', () => {
     return h;
   };
   /** 100 pictures a second; key frames do not fit one packet or one 64 KiB frame. */
-  const stream = async (): Promise<Hub> => {
-    const streamer = await hub('uhCAkS').open('publish');
+  const stream = async (relayUrl?: string): Promise<Hub> => {
+    const streamer = await hub('uhCAkS').open('publish', relayUrl);
     let n = 0;
     timer = setInterval(() => {
       const key = n % GROUP === 0;
@@ -83,8 +85,8 @@ describe.skipIf(!existsSync(binary))('livestream helper', () => {
     }, 10);
     return streamer;
   };
-  const admitted = async (streamer: Hub, agent: string): Promise<Hub> => {
-    const viewer = await hub(agent).open('watch');
+  const admitted = async (streamer: Hub, agent: string, relayUrl?: string): Promise<Hub> => {
+    const viewer = await hub(agent).open('watch', relayUrl);
     await streamer.request('admit', { agent, key: viewer.address.id });
     await viewer.watch(streamer);
     return viewer;
@@ -141,4 +143,19 @@ describe.skipIf(!existsSync(binary))('livestream helper', () => {
     await streamer.request('close');
     await until(() => viewer.closed);
   }, 30_000);
+
+  const relayUrl = process.env.REALTIME_TEST_RELAY;
+  it.skipIf(!relayUrl)(
+    'reaches a viewer through the relay alone',
+    async () => {
+      const streamer = await stream(relayUrl);
+      const viewer = await admitted(streamer, 'uhCAk1', relayUrl);
+      const start = Date.now();
+      await until(() => viewer.packets.length > 200, 40_000);
+      const bytes = viewer.packets.reduce((sum, p) => sum + p.bytes, 0);
+      console.log(`relay: ${Math.round((bytes * 8) / (Date.now() - start) / 1000)} Mbit/s`);
+      await until(() => JSON.stringify(streamer.events.at(-1)).includes('"path":"relay"'));
+    },
+    60_000,
+  );
 });
