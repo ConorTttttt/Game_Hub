@@ -18,6 +18,21 @@ test('two party members play Blackjack and Texas Hold’em', async ({ bootstrapS
     async ({ A, B, installForBoth, shot }) => {
       const { gameA, gameB } = await installForBoth('Card Games');
 
+      await test.step('Rowan practises alone, and Freya sees no table', async () => {
+        await choose(gameA, 'Blackjack', /^Practice alone/);
+        await gameA.getByRole('button', { name: 'Place bet' }).click({ timeout });
+        const stand = gameA.getByRole('button', { name: 'Stand' });
+        const next = gameA.getByRole('button', { name: 'Next round' });
+        await expect(stand.or(next)).toBeVisible();
+        if (await stand.isVisible()) await stand.click();
+        await expect(next).toBeVisible();
+        await shot(A, 'cards-0-practice');
+        await expect(gameB.locator('.tile', { hasText: 'Blackjack' })).not.toContainText(
+          'is dealing',
+        );
+        await gameA.getByRole('button', { name: 'Leave table' }).click();
+      });
+
       await test.step('Freya sees that Rowan deals, and takes a seat', async () => {
         await choose(gameA, 'Blackjack', /^Deal for the party/);
         await expect(gameB.locator('.tile', { hasText: 'Blackjack' })).toContainText(

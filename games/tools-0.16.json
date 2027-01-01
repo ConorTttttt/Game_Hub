@@ -122,13 +122,24 @@
       "versionBranch": "0.1",
       "title": "Card Games",
       "subtitle": "Blackjack, Texas Hold'em, Three Card Poker, Baccarat, Roulette and more, around one table with your party.",
-      "description": "## Overview\n\nEight table games for your party: Blackjack, Texas Hold'em, Three Card Poker, Baccarat, Dragon Tiger, Andar Bahar, Roulette and Sic Bo.\n\nYou play for credits that are worth nothing, and every table starts everyone with a fresh 1,000.\n\n## How to play\n\n- **Texas Hold'em** is for two to six players, with no dealer. Everybody picks it and presses Play, and whoever opened the table says when to start.\n- **The other games** need a dealer. One of you picks a game and presses Deal for the party, and up to five others play against that dealer, who does not play.\n\n## Features\n\n- The shuffle is fixed by all players together, so the dealer cannot arrange the cards\n- In Texas Hold'em the deck is encrypted by everyone, so only you can read your own cards\n- Your app checks every card and every result\n\n## Good to know\n\nThis is an early version. Keep the game open while a hand is running: a player or a dealer who disappears loses that hand. Nobody can join a table once it has started, but you can open another one.",
+      "description": "## Overview\n\nEight table games for your party: Blackjack, Texas Hold'em, Three Card Poker, Baccarat, Dragon Tiger, Andar Bahar, Roulette and Sic Bo.\n\nYou play for credits that are worth nothing, and every table starts everyone with a fresh 1,000.\n\n## How to play\n\n- **Texas Hold'em** is for two to six players, with no dealer. Everybody picks it and presses Play, and whoever opened the table says when to start.\n- **The other games** need a dealer. One of you picks a game and presses Deal for the party, and up to five others play against that dealer, who does not play.\n- **Practice alone** plays any game except Texas Hold'em against a computer dealer, with nobody else needed. Practice credits stay separate.\n\n## Features\n\n- The shuffle is fixed by all players together, so the dealer cannot arrange the cards\n- In Texas Hold'em the deck is encrypted by everyone, so only you can read your own cards\n- Your app checks every card and every result\n\n## Good to know\n\nThis is an early version. Keep the game open while a hand is running: a player or a dealer who disappears loses that hand. Nobody can join a table once it has started, but you can open another one.",
       "icon": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/card-games/cover.jpg",
       "tags": [
         "Cards",
         "Party"
       ],
       "versions": [
+        {
+          "version": "0.1.1",
+          "url": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/card-games/card-games-0.1.1.webhapp",
+          "hashes": {
+            "webhappSha256": "d904de8a5b69fcff5f4b7ee1821373e46919500d256be0bcb9e0f6d95a07efab",
+            "happSha256": "f6c559e7e51eb6252dd5083c3e1e960d2de4b1a932ccf65c855a1b226a37bfcb",
+            "uiSha256": "bc0461c3ea5073d5cbbf4b4f24547cfec8e5ee0a7610de96956be1c3514e6d49"
+          },
+          "changelog": "Adds Practice alone: play every game except Texas Hold'em against a computer dealer.",
+          "releasedAt": 1798817379996
+        },
         {
           "version": "0.1.0",
           "url": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/card-games/card-games-0.1.0.webhapp",
