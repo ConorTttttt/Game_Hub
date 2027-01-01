@@ -1,9 +1,10 @@
 import type { Page } from '@playwright/test';
+import type { SignedMatchResult, SignedMatchTerms } from '@theweave/api';
 
-type Result = { ending: 'finished' | 'cleared' | 'failed'; kills: number[] };
 export type PlayedMatch = {
-  mode: 'duel' | 'gun_game' | 'coop';
-  result: Result;
+  mode: string;
+  kind: SignedMatchTerms['kind'];
+  result: SignedMatchResult;
   /** What each player made their own kills with. */
   guns: { gun: string; kills: number }[][];
 };
@@ -32,7 +33,7 @@ function callRecords<T>(page: Page, fnName: string, payload: unknown): Promise<T
         return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, toBytes(v)]));
       };
       const store = (find(document) as unknown as { _mossStore: Store })._mossStore;
-      const [client] = await store.getAppClient('records#ironhold-records-1');
+      const [client] = await store.getAppClient('records#ironhold-records-2');
       const answer = await client.callZome({
         role_name: 'records',
         zome_name: 'records',
@@ -46,10 +47,11 @@ function callRecords<T>(page: Page, fnName: string, payload: unknown): Promise<T
 }
 
 /** Signs, starts and reports a match as the games of all its players do. The first one hosts. */
-export async function playMatch(pages: Page[], { mode, result, guns }: PlayedMatch) {
+export async function playMatch(pages: Page[], { mode, kind, result, guns }: PlayedMatch) {
   const terms = {
     match_id: crypto.randomUUID().replaceAll('-', ''),
     mode,
+    kind,
     game_version: '4.7.1',
     started_at: Date.now() * 1000,
     players: await Promise.all(pages.map((page) => callRecords(page, 'my_key', null))),

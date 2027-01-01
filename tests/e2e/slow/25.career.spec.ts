@@ -60,8 +60,9 @@ test('friends and clan members compare careers that come from signed results', a
 
     await test.step('matches that both signed count for both', async () => {
       const duel = (kills: [number, number], a: string, b: string) => ({
-        mode: 'duel' as const,
-        result: { ending: 'finished' as const, kills },
+        mode: 'duel',
+        kind: 'versus' as const,
+        result: { ending: 'finished' as const, kills, points: kills },
         guns: [[{ gun: a, kills: kills[0] }], [{ gun: b, kills: kills[1] }]],
       });
       // The start of a match has to arrive before the other game can report it, as in real play.
@@ -70,7 +71,8 @@ test('friends and clan members compare careers that come from signed results', a
       await playMatch([A, B], duel([8, 10], 'rifle', 'shotgun'));
       await playMatch([A, B], {
         mode: 'coop',
-        result: { ending: 'cleared', kills: [14, 11] },
+        kind: 'together',
+        result: { ending: 'cleared', kills: [14, 11], points: [25, 25] },
         guns: [
           [
             { gun: 'rifle', kills: 9 },
@@ -78,6 +80,19 @@ test('friends and clan members compare careers that come from signed results', a
           ],
           [{ gun: 'ds12', kills: 11 }],
         ],
+      });
+      await playMatch([A, B], {
+        mode: 'survival',
+        kind: 'together',
+        result: { ending: 'finished', kills: [20, 12], points: [7, 7] },
+        guns: [[], []],
+      });
+      // A newer version of the game can have modes that this Game Hub does not know.
+      await playMatch([A, B], {
+        mode: 'night_raid',
+        kind: 'together',
+        result: { ending: 'failed', kills: [0, 1], points: [1, 1] },
+        guns: [[], []],
       });
       // Three duels: Rowan won two with 28 kills, and Freya one with 23.
       for (const career of [careerA, careerB]) {
@@ -88,11 +103,16 @@ test('friends and clan members compare careers that come from signed results', a
       }
       await expect(careerA.locator('career-details .guns li').first()).toContainText('M4 Carbine');
       await expect(careerA.locator('career-details .guns li').first()).toContainText('27 kills');
-      await expect(careerA.locator('career-matches li')).toHaveCount(4);
+      await expect(careerA.locator('career-matches li')).toHaveCount(6);
       await expect(careerA.locator('career-matches li').last()).toContainText('Against Freya (6)');
+      await expect(careerA.locator('career-details')).toContainText('1 played, best wave 7');
+      await expect(careerA.locator('career-details')).toContainText('night raid');
       await shot(A, '3-career');
       await careerA.locator('career-leaderboard').scrollIntoViewIfNeeded();
       await shot(A, '4-friends');
+      await careerA.getByLabel('Mode').selectOption({ label: 'Survival' });
+      await expect(row(careerA, 'Rowan')).toContainText(/1.*1.*7.*20/s);
+      await careerA.getByLabel('Mode').selectOption({ label: 'All modes against other players' });
     });
 
     await test.step('the career of a friend opens from the table', async () => {

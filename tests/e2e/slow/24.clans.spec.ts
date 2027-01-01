@@ -11,7 +11,7 @@ test('friends found a clan, invite each other to a match, and the leader removes
 }, testInfo) => {
   test.setTimeout(580_000);
   const games = await serveGames();
-  games.setExtraTool({ id: 'ironhold', title: 'Ironhold' });
+  await games.setExtraTool({ id: 'ironhold', title: 'Ironhold' });
   const apps: LaunchedMoss[] = [];
   const launch = async (name: string) => {
     const app = await launchMoss({

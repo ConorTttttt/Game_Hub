@@ -25,7 +25,7 @@ test('strangers find an open match on the list, join it without a code and play'
 }, testInfo) => {
   test.setTimeout(580_000);
   const games = await serveGames();
-  games.setExtraTool({ id: 'ironhold', title: 'Ironhold' });
+  await games.setExtraTool({ id: 'ironhold', title: 'Ironhold' });
   const apps: LaunchedMoss[] = [];
   const launch = async (name: string) => {
     const app = await launchMoss({
