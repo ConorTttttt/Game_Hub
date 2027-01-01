@@ -32,6 +32,12 @@
           "tags": ["Party", "Real-time"]
         },
         {
+          "toolListUrl": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/tools-0.16.json",
+          "toolId": "card-games",
+          "versionBranch": "0.1",
+          "tags": ["Cards", "Party"]
+        },
+        {
           "toolListUrl": "https://lightningrodlabs.org/weave-tool-curation/0.16/tool-list-0.16.json",
           "toolId": "gamez",
           "versionBranch": "0.11.x",

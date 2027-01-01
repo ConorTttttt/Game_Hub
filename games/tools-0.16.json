@@ -116,6 +116,31 @@
           "releasedAt": 1798599288728
         }
       ]
+    },
+    {
+      "id": "card-games",
+      "versionBranch": "0.1",
+      "title": "Card Games",
+      "subtitle": "Blackjack, Texas Hold'em, Three Card Poker, Baccarat, Roulette and more, around one table with your party.",
+      "description": "## Overview\n\nEight table games for your party: Blackjack, Texas Hold'em, Three Card Poker, Baccarat, Dragon Tiger, Andar Bahar, Roulette and Sic Bo.\n\nYou play for credits that are worth nothing, and every table starts everyone with a fresh 1,000.\n\n## How to play\n\n- **Texas Hold'em** is for two to six players, with no dealer. Everybody picks it and presses Play, and whoever opened the table says when to start.\n- **The other games** need a dealer. One of you picks a game and presses Deal for the party, and up to five others play against that dealer, who does not play.\n\n## Features\n\n- The shuffle is fixed by all players together, so the dealer cannot arrange the cards\n- In Texas Hold'em the deck is encrypted by everyone, so only you can read your own cards\n- Your app checks every card and every result\n\n## Good to know\n\nThis is an early version. Keep the game open while a hand is running: a player or a dealer who disappears loses that hand. Nobody can join a table once it has started, but you can open another one.",
+      "icon": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/card-games/cover.jpg",
+      "tags": [
+        "Cards",
+        "Party"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "url": "https://raw.githubusercontent.com/ConorTttttt/Game_Hub/main/games/card-games/card-games-0.1.0.webhapp",
+          "hashes": {
+            "webhappSha256": "3b7ed1dd254bf5823f06a9bd8ce7e5d2b8d2678f35c685306c573bf9fd8e27f9",
+            "happSha256": "f6c559e7e51eb6252dd5083c3e1e960d2de4b1a932ccf65c855a1b226a37bfcb",
+            "uiSha256": "78b0a9100ff0d59e2b8d6bb242a7eb637ed74a42bebcfbb39400bc8e53aa43ef"
+          },
+          "changelog": "First version.",
+          "releasedAt": 1798804543882
+        }
+      ]
     }
   ]
 }
