@@ -1,5 +1,5 @@
 import { msg } from '@lit/localize';
-import type { MatchMode } from '../modes.js';
+import { isMatchMode, type MatchMode } from '../modes.js';
 
 export function modeTitle(mode: MatchMode): string {
   switch (mode) {
@@ -13,5 +13,19 @@ export function modeTitle(mode: MatchMode): string {
       return msg('2v2');
     case 'free_for_all':
       return msg('Free-for-all');
+    case 'hold':
+      return msg('Hold the point');
+    case 'charge':
+      return msg('Plant the charge');
+    case 'case':
+      return msg('Steal the case');
+    case 'hunted':
+      return msg('Hunted');
+    case 'survival':
+      return msg('Survival');
   }
 }
+
+/** A mode that this version does not know yet, such as `night_raid`, is shown by its id. */
+export const anyModeTitle = (mode: string): string =>
+  isMatchMode(mode) ? modeTitle(mode) : mode.replace(/[_-]+/g, ' ');

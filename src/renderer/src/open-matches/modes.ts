@@ -6,7 +6,12 @@ export const MATCH_MODES = {
   coop: { least: 2, most: 2 },
   gun_game: { least: 2, most: 2 },
   teams: { least: 4, most: 4 },
+  hold: { least: 4, most: 4 },
+  charge: { least: 4, most: 4 },
+  case: { least: 4, most: 4 },
   free_for_all: { least: 3, most: 4 },
+  hunted: { least: 3, most: 4 },
+  survival: { least: 2, most: 4 },
 } as const;
 
 export type MatchMode = keyof typeof MATCH_MODES;
@@ -19,7 +24,7 @@ export const isMatchMode = (value: unknown): value is MatchMode =>
  * game of the list that the store does not offer is not shown.
  */
 const GAMES_BY_TOOL: Record<string, readonly MatchMode[]> = {
-  ironhold: ['duel', 'coop', 'gun_game', 'teams', 'free_for_all'],
+  ironhold: Object.keys(MATCH_MODES) as MatchMode[],
   salvo: ['duel'],
 };
 

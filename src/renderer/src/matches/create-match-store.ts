@@ -56,17 +56,27 @@ async function nameOf(groupStore: GroupStore, agent: AgentPubKey): Promise<strin
   return profile?.entry.nickname;
 }
 
+/**
+ * The game of the store that is installed here. A Tool that only claims to be one could make
+ * up losses for me.
+ */
+export async function storeGameOf(mossStore: MossStore, appletHash: EntryHash) {
+  const { applet } = await toPromise(mossStore.appletStores.get(appletHash)!);
+  const id = toolCompatibilityIdFromDistInfoString(applet.distribution_info);
+  const game = get(mossStore.storeGames)[id];
+  if (!game || !isAdvertisedGame(applet, id, game)) return undefined;
+  const { id: toolId, title } = game.toolInfoAndVersions;
+  return { id, toolId, title };
+}
+
 /** Takes in what a game reports with `reportMatch` of the Weave API. */
 export async function reportMatch(
   mossStore: MossStore,
   appletHash: EntryHash,
   { matchId, players, startedAt }: MatchResult,
 ): Promise<void> {
-  const { applet } = await toPromise(mossStore.appletStores.get(appletHash)!);
-  const id = toolCompatibilityIdFromDistInfoString(applet.distribution_info);
-  const game = get(mossStore.storeGames)[id];
-  // A Tool that only claims to be a game of the store could make up losses for me.
-  if (!game || !isAdvertisedGame(applet, id, game)) {
+  const game = await storeGameOf(mossStore, appletHash);
+  if (!game) {
     throw new Error('Game Hub does not know this game from its store.');
   }
   const groupStores = await toPromise(mossStore.groupsForApplet.get(appletHash)!);
@@ -79,8 +89,8 @@ export async function reportMatch(
     if (name) names[encodeHashToBase64(agent)] = name;
   }
   await mossStore.matches.report({
-    game: id,
-    title: game.toolInfoAndVersions.title,
+    game: game.id,
+    title: game.title,
     group: encodeHashToBase64(groupStore.groupDnaHash),
     me: encodeHashToBase64(groupStore.groupClient.myPubKey),
     match: matchId,
