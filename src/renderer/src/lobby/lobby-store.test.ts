@@ -79,6 +79,7 @@ class FakeNetwork {
       receiveQuickMatch: () => false,
       receiveOpenMatches: () => false,
       receiveClans: () => false,
+      receiveCareers: () => false,
       clanMates: () => [],
       clanTag: () => undefined,
       sendReports: () => {},

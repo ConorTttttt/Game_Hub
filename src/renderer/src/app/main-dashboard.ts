@@ -753,6 +753,9 @@ export class MainDashboard extends LitElement {
       .resume()
       .catch((e) => console.warn('[lobby] Going back online failed', e));
     this._mossStore.clans.start();
+    void this._mossStore.career
+      .resume()
+      .catch((e) => console.warn('[career] The records could not be started', e));
     this._mossStore.matches.start();
     this._mossStore.gameNights.start();
 

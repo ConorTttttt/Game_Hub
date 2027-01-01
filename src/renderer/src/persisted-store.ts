@@ -1,6 +1,7 @@
 import { AgentPubKeyB64, DnaHash, DnaHashB64, encodeHashToBase64 } from '@holochain/client';
 import { AppletId, FrameNotification } from '@theweave/api';
 import { AppletNotificationSettings, GlobalNotificationSoundSettings } from './applets/types';
+import { NO_CAREER, type CareerSettings } from './career/career-store.js';
 import { NO_CLAN, type ClanSettings } from './clans/clan-store.js';
 import { destringifyAndDecode, encodeAndStringify } from './utils';
 import { WalInPocket } from './moss-store';
@@ -70,6 +71,17 @@ export class PersistedStore {
     value: () => ({ ...NO_CLAN, ...this.store.getItem<Partial<ClanSettings>>('clanSettings') }),
     set: (value) => {
       this.store.setItem<ClanSettings>('clanSettings', value);
+    },
+  };
+
+  /** Whether I take part in the signed results, and whose careers I can see. */
+  careerSettings: SubStore<CareerSettings, CareerSettings, []> = {
+    value: () => ({
+      ...NO_CAREER,
+      ...this.store.getItem<Partial<CareerSettings>>('careerSettings'),
+    }),
+    set: (value) => {
+      this.store.setItem<CareerSettings>('careerSettings', value);
     },
   };
 

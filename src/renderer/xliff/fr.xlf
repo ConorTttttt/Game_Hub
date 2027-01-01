@@ -5180,7 +5180,7 @@
   <target>Joueur inconnu</target>
 </trans-unit>
 <trans-unit id="sac931ecdd7d5a23a">
-  <source>Against <x id="0" equiv-text="${names}"/></source>
+  <source>Against <x id="0" equiv-text="${opponents}"/></source>
   <target>Contre <x id="0" equiv-text="${names}"/></target>
 </trans-unit>
 <trans-unit id="s0849ebc631b8e7e9">
@@ -6047,6 +6047,178 @@
 <trans-unit id="sa3438c7bb4e9cce8">
   <source><x id="0" equiv-text="${count}"/> unread</source>
   <target><x id="0" equiv-text="${count}"/> non lus</target>
+</trans-unit>
+<trans-unit id="s7a28fa9d0c2c321f">
+  <source>By mode</source>
+  <target>Par mode</target>
+</trans-unit>
+<trans-unit id="s37cbecaec58e2192">
+  <source>Mode</source>
+  <target>Mode</target>
+</trans-unit>
+<trans-unit id="s41121c9df4121efe">
+  <source>Kills</source>
+  <target>Éliminations</target>
+</trans-unit>
+<trans-unit id="s5bd15018bb6d5d6f">
+  <source>Favourite guns</source>
+  <target>Armes préférées</target>
+</trans-unit>
+<trans-unit id="s711e3ea914ecee00">
+  <source><x id="0" equiv-text="${number(kills)}"/> kills</source>
+  <target><x id="0" equiv-text="${number(kills)}"/> éliminations</target>
+</trans-unit>
+<trans-unit id="scd47fd0253ee0f9e">
+  <source>Wins</source>
+  <target>Victoires</target>
+</trans-unit>
+<trans-unit id="sa1bbb7aa728d5d21">
+  <source>Win rate</source>
+  <target>Taux de victoire</target>
+</trans-unit>
+<trans-unit id="s095373287feaa5ec">
+  <source>Kills per match</source>
+  <target>Éliminations par match</target>
+</trans-unit>
+<trans-unit id="s13f30d0beecdbdf6">
+  <source>Career of <x id="0" equiv-text="${nickname}"/></source>
+  <target>Carrière de <x id="0" equiv-text="${nickname}"/></target>
+</trans-unit>
+<trans-unit id="saf4e06ede9c2bc73">
+  <source>All modes except co-op</source>
+  <target>Tous les modes sauf coop</target>
+</trans-unit>
+<trans-unit id="s9841212bd35bac27">
+  <source>Rank</source>
+  <target>Rang</target>
+</trans-unit>
+<trans-unit id="s333dc56ddffd8ea0">
+  <source>Player</source>
+  <target>Joueur</target>
+</trans-unit>
+<trans-unit id="s589aa2f1cec05c8a">
+  <source>The win rate counts from <x id="0" equiv-text="${RATE_FROM}"/> matches on.</source>
+  <target>Le taux de victoire compte à partir de <x id="0" equiv-text="${RATE_FROM}"/> matchs.</target>
+</trans-unit>
+<trans-unit id="sd96f6fdaaf992cb6">
+  <source>Not here yet: <x id="0" equiv-text="${list(this.waitingFor)}"/>. They appear once they have started their career and you are both online at the same time.</source>
+  <target>Pas encore là : <x id="0" equiv-text="${list(this.waitingFor)}"/>. Ils apparaissent dès qu’ils ont commencé leur carrière et que vous êtes en ligne en même temps.</target>
+</trans-unit>
+<trans-unit id="sfd4f7a1768891688">
+  <source>Do not show their career: <x id="0" equiv-text="${list(this.notShown)}"/></source>
+  <target>Ne montrent pas leur carrière : <x id="0" equiv-text="${list(this.notShown)}"/></target>
+</trans-unit>
+<trans-unit id="sd7a1b7d4bf76ff4e">
+  <source>Does not count: somebody left early</source>
+  <target>Ne compte pas : quelqu’un est parti avant la fin</target>
+</trans-unit>
+<trans-unit id="sa2fc94c9ba227762">
+  <source>Does not count: the players report different results</source>
+  <target>Ne compte pas : les joueurs annoncent des résultats différents</target>
+</trans-unit>
+<trans-unit id="s0348263d810bedb8">
+  <source>Counts once every player has confirmed it</source>
+  <target>Compte dès que tous les joueurs l’ont confirmé</target>
+</trans-unit>
+<trans-unit id="s3675e15b85893b4f">
+  <source>With <x id="0" equiv-text="${mates}"/></source>
+  <target>Avec <x id="0" equiv-text="${mates}"/></target>
+</trans-unit>
+<trans-unit id="s8e0cf0e9c8e25b4d">
+  <source>Your career in Operation Ironhold</source>
+  <target>Votre carrière dans Operation Ironhold</target>
+</trans-unit>
+<trans-unit id="sd4965e0181b3644d">
+  <source>See your wins, kills and favourite guns, and compare them with your friends and your clan. A match counts once every player in it has signed the result.</source>
+  <target>Voyez vos victoires, vos éliminations et vos armes préférées, et comparez-les avec vos amis et votre clan. Un match compte dès que tous ses joueurs ont signé le résultat.</target>
+</trans-unit>
+<trans-unit id="s85cade1f32b95f7a">
+  <source>Results are stored on the computers of all players who take part. They cannot be deleted afterwards.</source>
+  <target>Les résultats sont enregistrés sur les ordinateurs de tous les joueurs qui participent. Ils ne peuvent plus être supprimés ensuite.</target>
+</trans-unit>
+<trans-unit id="s41265c0d088db254">
+  <source>They do not contain your name, only a key. Friends and clan members are told which key is yours, unless you switch that off.</source>
+  <target>Ils ne contiennent pas votre nom, seulement une clé. Vos amis et les membres de votre clan apprennent quelle clé est la vôtre, sauf si vous désactivez cette option.</target>
+</trans-unit>
+<trans-unit id="sa8d56320a440c7a4">
+  <source>Players who take part can find out each other’s IP address.</source>
+  <target>Les joueurs qui participent peuvent découvrir l’adresse IP des autres.</target>
+</trans-unit>
+<trans-unit id="sd7177bcf7763d947">
+  <source>Start my career</source>
+  <target>Commencer ma carrière</target>
+</trans-unit>
+<trans-unit id="s30072fcf480fa8ee">
+  <source>The results could not be opened.</source>
+  <target>Impossible d’ouvrir les résultats.</target>
+</trans-unit>
+<trans-unit id="se9f9d9ebe880d720">
+  <source><x id="0" equiv-text="${unconfirmed}"/> waiting for a player to confirm</source>
+  <target><x id="0" equiv-text="${unconfirmed}"/> en attente de la confirmation d’un joueur</target>
+</trans-unit>
+<trans-unit id="s0a1e5da975272c57">
+  <source><x id="0" equiv-text="${missingReports}"/> of them waiting for you</source>
+  <target><x id="0" equiv-text="${missingReports}"/> d’entre eux vous attendent</target>
+</trans-unit>
+<trans-unit id="s16dbb5271f806350">
+  <source><x id="0" equiv-text="${disputed}"/> with different results</source>
+  <target><x id="0" equiv-text="${disputed}"/> avec des résultats différents</target>
+</trans-unit>
+<trans-unit id="sca422b927f0cd613">
+  <source><x id="0" equiv-text="${cutShort}"/> cut short</source>
+  <target><x id="0" equiv-text="${cutShort}"/> interrompus</target>
+</trans-unit>
+<trans-unit id="s9ca465565357a310">
+  <source>Not counted: <x id="0" equiv-text="${left.join(', ')}"/></source>
+  <target>Non comptés : <x id="0" equiv-text="${left.join(', ')}"/></target>
+</trans-unit>
+<trans-unit id="s84cff64095fd31ac">
+  <source>Leaderboard</source>
+  <target>Classement</target>
+</trans-unit>
+<trans-unit id="s8e12b73bb9112c14">
+  <source>You are the only member of your clan so far.</source>
+  <target>Vous êtes pour l’instant le seul membre de votre clan.</target>
+</trans-unit>
+<trans-unit id="s415e223800a6e6ba">
+  <source>Add friends under Friends to compare your careers.</source>
+  <target>Ajoutez des amis dans Amis pour comparer vos carrières.</target>
+</trans-unit>
+<trans-unit id="s5d87dc4b1dce671b">
+  <source>Back to my career</source>
+  <target>Retour à ma carrière</target>
+</trans-unit>
+<trans-unit id="s9fa1eeb1dcb4024f">
+  <source>My career</source>
+  <target>Ma carrière</target>
+</trans-unit>
+<trans-unit id="s63f263234b1052a3">
+  <source>Latest matches</source>
+  <target>Derniers matchs</target>
+</trans-unit>
+<trans-unit id="s12cd996ce1129505">
+  <source>No matches yet. Matches of Operation Ironhold against other players appear here.</source>
+  <target>Aucun match pour l’instant. Les matchs d’Operation Ironhold contre d’autres joueurs apparaissent ici.</target>
+</trans-unit>
+<trans-unit id="sd855c76861e86908">
+  <source>Show my career to friends and clan members</source>
+  <target>Montrer ma carrière à mes amis et aux membres de mon clan</target>
+</trans-unit>
+<trans-unit id="sac9b4a45f02f9259">
+  <source>If you switch this off, you leave their leaderboards when you are next online together.</source>
+  <target>Si vous désactivez cette option, vous quittez leurs classements la prochaine fois que vous êtes en ligne en même temps.</target>
+</trans-unit>
+<trans-unit id="sb0831a556ef93e01">
+  <source>Pause my career</source>
+  <target>Mettre ma carrière en pause</target>
+</trans-unit>
+<trans-unit id="s94690a498ddd79b5">
+  <source>Signatures show that all players agreed on a result, not that it was played fairly. The guns are what each player’s own game reports.</source>
+  <target>Les signatures montrent que tous les joueurs étaient d’accord sur un résultat, pas que le match était loyal. Les armes sont celles qu’indique le jeu de chaque joueur.</target>
+</trans-unit>
+<trans-unit id="sc0441264eaa583fb">
+  <source>Career</source>
+  <target>Carrière</target>
 </trans-unit>
 </body>
 </file>

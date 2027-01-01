@@ -61,6 +61,8 @@ import {
 import { GroupFiles } from './groups/file-transfer/group-files.js';
 import { foyerImageStore } from './groups/foyer-image-store.js';
 import { GroupStore } from './groups/group-store.js';
+import type { CareerStore } from './career/career-store.js';
+import { createCareerStore } from './career/create-career-store.js';
 import type { ClanStore } from './clans/clan-store.js';
 import { createClanStore } from './clans/create-clan-store.js';
 import { createLobbyStore } from './lobby/create-lobby-store.js';
@@ -291,6 +293,8 @@ export class MossStore {
   readonly lobby: LobbyStore = createLobbyStore(this);
 
   readonly clans: ClanStore = createClanStore(this);
+
+  readonly career: CareerStore = createCareerStore(this);
 
   readonly matchParties: MatchParties = matchParties(this);
 

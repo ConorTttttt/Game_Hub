@@ -321,6 +321,9 @@ declare global {
       /** Starts the public lobby, under a key that nothing else uses, and returns its app id. */
       joinLobby: () => Promise<InstalledAppId>;
       leaveLobby: () => Promise<void>;
+      /** Starts the network of signed Ironhold results and returns its app id. */
+      joinRecords: () => Promise<InstalledAppId>;
+      leaveRecords: () => Promise<void>;
       /** A fresh key, for one clan only. */
       newClanKey: () => Promise<AgentPubKeyB64>;
       newClanSeed: () => Promise<string>;

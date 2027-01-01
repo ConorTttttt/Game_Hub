@@ -174,6 +174,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     ipcRenderer.invoke('join-group', networkSeed, progenitor),
   joinLobby: () => ipcRenderer.invoke('join-lobby'),
   leaveLobby: () => ipcRenderer.invoke('leave-lobby'),
+  joinRecords: () => ipcRenderer.invoke('join-records'),
+  leaveRecords: () => ipcRenderer.invoke('leave-records'),
   newClanKey: () => ipcRenderer.invoke('new-clan-key'),
   newClanSeed: () => ipcRenderer.invoke('new-clan-seed'),
   installClan: (keys: unknown) => ipcRenderer.invoke('install-clan', keys),

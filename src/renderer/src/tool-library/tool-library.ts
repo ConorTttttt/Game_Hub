@@ -24,6 +24,7 @@ import { filterGames, gameTags, partiesWithGame } from '../hub/game-filter.js';
 import { runningGameOfParty } from '../hub/launch-game.js';
 import '../hub/quick-jump.js';
 import { sortFriends } from '../lobby/lobby-view.js';
+import '../career/elements/career-page.js';
 import '../clans/elements/clan-page.js';
 import '../lobby/elements/find-players.js';
 import '../lobby/elements/friends-list.js';
@@ -36,6 +37,7 @@ import {
   mdiAccountHeartOutline,
   mdiAccountSearchOutline,
   mdiBookshelf,
+  mdiChartBar,
   mdiCompassOutline,
   mdiFormatListBulleted,
   mdiShieldAccountOutline,
@@ -66,6 +68,7 @@ enum ToolLibraryView {
   Players,
   Friends,
   Clan,
+  Career,
   Matches,
   Installed,
   Themes,
@@ -402,6 +405,8 @@ export class ToolLibrary extends LitElement {
         return html`<friends-list></friends-list>`;
       case ToolLibraryView.Clan:
         return html`<clan-page></clan-page>`;
+      case ToolLibraryView.Career:
+        return html`<career-page></career-page>`;
       case ToolLibraryView.Matches:
         return html`<match-history></match-history>`;
       case ToolLibraryView.Themes:
@@ -423,6 +428,8 @@ export class ToolLibrary extends LitElement {
         return msg('Friends');
       case ToolLibraryView.Clan:
         return msg('Clan');
+      case ToolLibraryView.Career:
+        return msg('Career');
       case ToolLibraryView.Matches:
         return msg('Matches');
       case ToolLibraryView.Themes:
@@ -532,6 +539,7 @@ export class ToolLibrary extends LitElement {
             this._clanChat.value.unread || this._clans.value.clan?.members.length,
             this._clanChat.value.unread > 0,
           )}
+          ${this.renderNavItem(ToolLibraryView.Career, msg('Career'), mdiChartBar)}
           ${this.renderNavItem(ToolLibraryView.Matches, msg('Matches'), mdiTrophyOutline)}
           <div class="hub-section-title">${msg('Manage')}</div>
           ${this.renderNavItem(ToolLibraryView.Themes, msg('Themes'), mdiPaletteOutline)}

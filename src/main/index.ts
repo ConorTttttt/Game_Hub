@@ -96,6 +96,7 @@ import { HolochainManager } from './holochainManager';
 import { setupLogs } from './logs';
 import { installClan, newClanKey, newClanSeed, uninstallClan, type ClanKeys } from './clan';
 import { joinLobby, leaveLobby } from './lobby';
+import { joinRecords, leaveRecords } from './records';
 import { MatchFiles } from './match-files';
 import { DEFAULT_APPS_DIRECTORY, ICONS_DIRECTORY } from './paths';
 import {
@@ -2832,6 +2833,13 @@ if (!RUNNING_WITH_COMMAND) {
       joinLobby(HOLOCHAIN_MANAGER!.adminWebsocket, path.join(DEFAULT_APPS_DIRECTORY, 'lobby.happ')),
     );
     ipcMain.handle('leave-lobby', () => leaveLobby(HOLOCHAIN_MANAGER!.adminWebsocket));
+    ipcMain.handle('join-records', () =>
+      joinRecords(
+        HOLOCHAIN_MANAGER!.adminWebsocket,
+        path.join(DEFAULT_APPS_DIRECTORY, 'ironhold-records.happ'),
+      ),
+    );
+    ipcMain.handle('leave-records', () => leaveRecords(HOLOCHAIN_MANAGER!.adminWebsocket));
     ipcMain.handle('new-clan-key', () => newClanKey(HOLOCHAIN_MANAGER!.adminWebsocket));
     ipcMain.handle('new-clan-seed', () => newClanSeed());
     ipcMain.handle('install-clan', (_e, keys: ClanKeys) =>

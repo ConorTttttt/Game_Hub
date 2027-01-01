@@ -114,6 +114,8 @@ export interface LobbyDeps {
   receiveOpenMatches(from: AgentPubKeyB64, content: string): boolean;
   /** And invitations to clans. Returns whether the message was one. */
   receiveClans(from: AgentPubKeyB64, content: string): boolean;
+  /** And which signed results are whose. Returns whether the message was one. */
+  receiveCareers(from: AgentPubKeyB64, content: string): boolean;
   /** The other members of my clan. */
   clanMates(): AgentPubKeyB64[];
   /** The tag of my clan, if I show it to everybody. */
@@ -643,6 +645,7 @@ export class LobbyStore {
     if (this.deps.receiveQuickMatch(from, content)) return;
     if (this.deps.receiveOpenMatches(from, content)) return;
     if (this.deps.receiveClans(from, content)) return;
+    if (this.deps.receiveCareers(from, content)) return;
     const message = parseLobbyMessage(content);
     if (!message) return;
     this.handle(from, message).catch((e) => console.warn('[lobby] A message failed', e));

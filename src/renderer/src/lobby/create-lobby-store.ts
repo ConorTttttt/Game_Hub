@@ -97,6 +97,7 @@ export function createLobbyStore(mossStore: MossStore): LobbyStore {
     receiveQuickMatch: (from, content) => mossStore.quickMatch.receive(from, content),
     receiveOpenMatches: (from, content) => mossStore.openMatches.receive(from, content),
     receiveClans: (from, content) => mossStore.clans.receive(from, content),
+    receiveCareers: (from, content) => mossStore.career.receive(from, content),
     clanMates: () => mossStore.clans.mates(),
     clanTag: () => mossStore.clans.tag(),
     sendReports: () => {

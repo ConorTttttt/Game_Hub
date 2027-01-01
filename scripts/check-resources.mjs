@@ -98,6 +98,12 @@ const REQUIRED = [
     presenceOnly: true,
     source: 'git',
   },
+  // And for the signed results of Ironhold, which are built in the repository of that game.
+  {
+    file: path.join('resources', 'default-apps', 'ironhold-records.happ'),
+    presenceOnly: true,
+    source: 'git',
+  },
   { file: path.join('resources', 'conductor-config.yaml'), presenceOnly: true, source: 'git' },
   { file: path.join('resources', 'icon.png'), presenceOnly: true, source: 'git' },
   { file: path.join('resources', 'icons', '128x128.png'), presenceOnly: true, source: 'git' },
