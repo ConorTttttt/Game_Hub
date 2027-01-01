@@ -6084,10 +6084,6 @@
   <source>Career of <x id="0" equiv-text="${nickname}"/></source>
   <target>Carrera de <x id="0" equiv-text="${nickname}"/></target>
 </trans-unit>
-<trans-unit id="saf4e06ede9c2bc73">
-  <source>All modes except co-op</source>
-  <target>Todos los modos menos cooperativo</target>
-</trans-unit>
 <trans-unit id="s9841212bd35bac27">
   <source>Rank</source>
   <target>Puesto</target>
@@ -6219,6 +6215,50 @@
 <trans-unit id="sc0441264eaa583fb">
   <source>Career</source>
   <target>Carrera</target>
+</trans-unit>
+<trans-unit id="s647937e211c82ff1">
+  <source><x id="0" equiv-text="${number(finished)}"/> played, best wave <x id="1" equiv-text="${number(best)}"/></source>
+  <target><x id="0" equiv-text="${number(finished)}"/> jugadas, mejor oleada <x id="1" equiv-text="${number(best)}"/></target>
+</trans-unit>
+<trans-unit id="s53cff27bc1835847">
+  <source>All modes against other players</source>
+  <target>Todos los modos contra otros jugadores</target>
+</trans-unit>
+<trans-unit id="sa952325a5a784a34">
+  <source>Best wave</source>
+  <target>Mejor oleada</target>
+</trans-unit>
+<trans-unit id="sbb99d4ec27fbb263">
+  <source>Finished</source>
+  <target>Terminada</target>
+</trans-unit>
+<trans-unit id="s6f91c6234428a7a6">
+  <source>Wave <x id="0" equiv-text="${points.mine}"/></source>
+  <target>Oleada <x id="0" equiv-text="${points.mine}"/></target>
+</trans-unit>
+<trans-unit id="s75868b78f0bce50f">
+  <source>The players of a match that counts also learn which key is yours.</source>
+  <target>Los jugadores de una partida que cuenta también saben qué clave es la tuya.</target>
+</trans-unit>
+<trans-unit id="s1f90d95a441855b5">
+  <source>Hold the point</source>
+  <target>Mantén el punto</target>
+</trans-unit>
+<trans-unit id="sfef2940c49661b97">
+  <source>Plant the charge</source>
+  <target>Coloca la carga</target>
+</trans-unit>
+<trans-unit id="s9a1e62c40cb25f25">
+  <source>Steal the case</source>
+  <target>Roba el maletín</target>
+</trans-unit>
+<trans-unit id="s2f68153b12e5a4b5">
+  <source>Hunted</source>
+  <target>Cazado</target>
+</trans-unit>
+<trans-unit id="sa133b0539876f28f">
+  <source>Survival</source>
+  <target>Supervivencia</target>
 </trans-unit>
 </body>
 </file>

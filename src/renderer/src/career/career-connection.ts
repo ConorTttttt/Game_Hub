@@ -3,12 +3,11 @@ import {
   encodeHashToBase64,
   type AgentPubKey,
   type AppClient,
-  type EntryHash,
 } from '@holochain/client';
 import { fromUint8Array, toUint8Array } from 'js-base64';
-import type { MatchMode } from '../open-matches/modes.js';
 import type { CareerMatch, CareerRecord, GunKills, ModeRecord } from './career-record.js';
 import type { CareerConnection } from './career-store.js';
+import { resultsForGames, type CallRecords, type ZomeMatch } from './signed-results.js';
 
 /** As the records zome returns them. See holochain/README.md of Operation Ironhold. */
 type ZomeRecord = {
@@ -19,19 +18,12 @@ type ZomeRecord = {
   unconfirmed: number;
   missing_reports: number;
 };
-type ZomeMatch = {
-  match_hash: EntryHash;
-  terms: {
-    mode: MatchMode;
-    /** In microseconds. */
-    started_at: number;
-    players: AgentPubKey[];
-    teams: number[];
-  };
-  status: CareerMatch['status'];
-  reports: ({ kills: number[] } | null)[];
-  outcomes: NonNullable<CareerMatch['outcome']>[];
-};
+function pointsOf(points: number[], seat: number, withMe: (other: number) => boolean) {
+  const mine = points[seat];
+  if (mine === undefined) return undefined;
+  const others = points.filter((_, i) => i !== seat && !withMe(i));
+  return { mine, best: others.length > 0 ? Math.max(...others) : undefined };
+}
 
 /** Undefined if the match is not one of this player. */
 export function toCareerMatch(
@@ -42,9 +34,10 @@ export function toCareerMatch(
   const seat = players.indexOf(me);
   if (seat < 0) return undefined;
   // Without an agreed result, my own word is all there is to show.
-  const kills = reports[seat]?.kills ?? [];
+  const { kills = [], points = [] } = reports[seat] ?? {};
   const withMe = (other: number) =>
-    terms.mode === 'coop' || (terms.teams.length > 0 && terms.teams[other] === terms.teams[seat]);
+    terms.kind === 'together' ||
+    (terms.teams.length > 0 && terms.teams[other] === terms.teams[seat]);
   return {
     id: encodeHashToBase64(match_hash),
     mode: terms.mode,
@@ -52,6 +45,7 @@ export function toCareerMatch(
     status,
     outcome: outcomes[seat],
     myKills: kills[seat],
+    points: pointsOf(points, seat, withMe),
     others: players
       .map((player, i) => ({ player, kills: kills[i], withMe: withMe(i) }))
       .filter((_, i) => i !== seat),
@@ -62,12 +56,13 @@ export function toCareerMatch(
 export async function connectToRecords(
   client: () => Promise<AppClient>,
 ): Promise<CareerConnection> {
-  const call = async <T>(fn_name: string, payload: unknown = null): Promise<T> =>
+  const call: CallRecords = async (fn_name, payload = null) =>
     (await client()).callZome({ role_name: 'records', zome_name: 'records', fn_name, payload });
   const myKey = encodeHashToBase64(await call<AgentPubKey>('my_key'));
 
   return {
     myKey,
+    results: resultsForGames(call, myKey),
     record: async (player): Promise<CareerRecord> => {
       const r = await call<ZomeRecord>('get_record', {
         player: decodeHashFromBase64(player),

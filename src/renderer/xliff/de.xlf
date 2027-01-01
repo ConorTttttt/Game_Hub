@@ -6084,10 +6084,6 @@
   <source>Career of <x id="0" equiv-text="${nickname}"/></source>
   <target>Karriere von <x id="0" equiv-text="${nickname}"/></target>
 </trans-unit>
-<trans-unit id="saf4e06ede9c2bc73">
-  <source>All modes except co-op</source>
-  <target>Alle Modi außer Koop</target>
-</trans-unit>
 <trans-unit id="s9841212bd35bac27">
   <source>Rank</source>
   <target>Rang</target>
@@ -6219,6 +6215,50 @@
 <trans-unit id="sc0441264eaa583fb">
   <source>Career</source>
   <target>Karriere</target>
+</trans-unit>
+<trans-unit id="s647937e211c82ff1">
+  <source><x id="0" equiv-text="${number(finished)}"/> played, best wave <x id="1" equiv-text="${number(best)}"/></source>
+  <target><x id="0" equiv-text="${number(finished)}"/> gespielt, beste Welle <x id="1" equiv-text="${number(best)}"/></target>
+</trans-unit>
+<trans-unit id="s53cff27bc1835847">
+  <source>All modes against other players</source>
+  <target>Alle Modi gegen andere Spieler</target>
+</trans-unit>
+<trans-unit id="sa952325a5a784a34">
+  <source>Best wave</source>
+  <target>Beste Welle</target>
+</trans-unit>
+<trans-unit id="sbb99d4ec27fbb263">
+  <source>Finished</source>
+  <target>Beendet</target>
+</trans-unit>
+<trans-unit id="s6f91c6234428a7a6">
+  <source>Wave <x id="0" equiv-text="${points.mine}"/></source>
+  <target>Welle <x id="0" equiv-text="${points.mine}"/></target>
+</trans-unit>
+<trans-unit id="s75868b78f0bce50f">
+  <source>The players of a match that counts also learn which key is yours.</source>
+  <target>Auch die Spieler eines Matches, das zählt, erfahren, welcher Schlüssel deiner ist.</target>
+</trans-unit>
+<trans-unit id="s1f90d95a441855b5">
+  <source>Hold the point</source>
+  <target>Punkt halten</target>
+</trans-unit>
+<trans-unit id="sfef2940c49661b97">
+  <source>Plant the charge</source>
+  <target>Ladung legen</target>
+</trans-unit>
+<trans-unit id="s9a1e62c40cb25f25">
+  <source>Steal the case</source>
+  <target>Koffer klauen</target>
+</trans-unit>
+<trans-unit id="s2f68153b12e5a4b5">
+  <source>Hunted</source>
+  <target>Gejagt</target>
+</trans-unit>
+<trans-unit id="sa133b0539876f28f">
+  <source>Survival</source>
+  <target>Überleben</target>
 </trans-unit>
 </body>
 </file>

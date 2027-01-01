@@ -1,4 +1,5 @@
 import type { AgentPubKeyB64 } from '@holochain/client';
+import type { SignedResults } from '@theweave/api';
 import { get, writable, type Readable } from '@holochain-open-dev/stores';
 import { parseCareerMessage, type CareerClaim, type CareerMessage } from './career-messages.js';
 import type { CareerMatch, CareerRecord } from './career-record.js';
@@ -17,6 +18,8 @@ export interface CareerConnection {
   /** Signs that my key here belongs to `owner` in the lobby. */
   sign(owner: AgentPubKeyB64): Promise<string>;
   check(claim: CareerClaim, owner: AgentPubKeyB64): Promise<boolean>;
+  /** For the game itself. */
+  results: SignedResults;
 }
 
 export type CareerSettings = {
@@ -149,6 +152,11 @@ export class CareerStore {
     this.save({ show });
     this.heard.clear();
     await this.tell();
+  }
+
+  /** What the game uses to record my matches. Undefined while I have no career. */
+  get results(): SignedResults | undefined {
+    return this.connection?.results;
   }
 
   /** Keeps the records fresh while somebody looks at them. Returns how to stop. */

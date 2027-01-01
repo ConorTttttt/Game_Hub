@@ -122,6 +122,7 @@ export class CareerPage extends LitElement {
               'They do not contain your name, only a key. Friends and clan members are told which key is yours, unless you switch that off.',
             )}
           </li>
+          <li>${msg('The players of a match that counts also learn which key is yours.')}</li>
           ${this._addressHidden
             ? nothing
             : html`<li>${msg('Players who take part can find out each other’s IP address.')}</li>`}

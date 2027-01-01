@@ -3,8 +3,7 @@
 //
 // Prereqs:
 //   - `cargo build --release` in services/realtime-helper
-//   - `yarn build:example-applet` (the game borrows its DNA)
-//   - Sibling checkout: ../Operation_Ironhold on the branch feat/game-hub, packed
+//   - Sibling checkout: ../Operation_Ironhold packed
 //     with `node tools/build-hub.mjs <this folder>` in its game folder.
 //
 // Set IRONHOLD_DIR to the absolute path of the game folder if it is elsewhere.

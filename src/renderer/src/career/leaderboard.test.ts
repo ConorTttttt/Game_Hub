@@ -2,9 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { EMPTY_RECORD, totals, winRate, type CareerRecord } from './career-record.js';
 import { leaderboard, type Contender } from './leaderboard.js';
 
-const record = (...modes: [CareerRecord['modes'][0]['mode'], number, number, number][]) => ({
+const record = (...modes: [string, number, number, number][]): CareerRecord => ({
   ...EMPTY_RECORD,
-  modes: modes.map(([mode, won, lost, kills]) => ({ mode, won, lost, kills, drew: 0 })),
+  modes: modes.map(([mode, won, lost, kills]) => ({
+    ...{ mode, won, lost, kills, drew: 0, finished: 0, best: 10 },
+    kind: mode === 'coop' ? 'together' : 'versus',
+  })),
+});
+const survived = (finished: number, best: number): CareerRecord => ({
+  ...EMPTY_RECORD,
+  modes: [
+    { mode: 'survival', kind: 'together', won: 0, drew: 0, lost: 0, finished, kills: 50, best },
+  ],
 });
 const player = (nickname: string, r: CareerRecord): Contender => ({
   agent: nickname,
@@ -59,8 +68,19 @@ describe('the leaderboard', () => {
       drew: 0,
       lost: 7,
       kills: 280,
+      best: 10,
     });
     expect(winRate(totals(ADA.record, 'versus'))).toBe(0.5);
-    expect(winRate(totals(EMPTY_RECORD, 'all'))).toBe(0);
+    expect(winRate(totals(EMPTY_RECORD, 'all'))).toBeUndefined();
+  });
+
+  it('ranks a mode that nobody wins by how far they got', () => {
+    const contenders = [player('Ada', survived(6, 8)), player('Bo', survived(1, 12)), ROWAN];
+    expect(order(leaderboard(contenders, 'survival', 'best'))).toEqual([
+      ['Bo', 1],
+      ['Ada', 2],
+      ['Rowan', undefined],
+    ]);
+    expect(winRate(totals(contenders[0].record, 'survival'))).toBeUndefined();
   });
 });

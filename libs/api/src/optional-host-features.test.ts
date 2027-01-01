@@ -69,6 +69,14 @@ describe('WeaveClient optional host features', () => {
     await expect((await WeaveClient.connect()).openMatch!()).resolves.toEqual(match);
   });
 
+  it('signs results only with a host that keeps them', async () => {
+    fakeWindow({});
+    expect((await WeaveClient.connect()).signedResults).toBeUndefined();
+    const key = new Uint8Array(39);
+    fakeWindow({ signedResults: { key: async () => key } });
+    await expect((await WeaveClient.connect()).signedResults!.key()).resolves.toBe(key);
+  });
+
   it('has no setShownApplets when the host does not offer it', async () => {
     fakeWindow({});
     const client = await WeaveClient.connect();

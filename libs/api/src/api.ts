@@ -26,6 +26,10 @@ import {
   FrameNotification,
   MatchResult,
   OpenMatch,
+  SignedMatchReport,
+  SignedMatchTerms,
+  SignedRecord,
+  UnreportedMatch,
   QuickMatch,
   RecordInfo,
   PeerStatusUpdate,
@@ -523,6 +527,12 @@ export interface WeaveServices {
    */
   openMatch?: () => Promise<OpenMatch | null>;
   /**
+   * Results that all players of a match sign, for careers and leaderboards.
+   *
+   * Absent on hosts without the feature.
+   */
+  signedResults?: SignedResults;
+  /**
    * Let's the user select a Screen or Window and returns the selected id. Useful
    * for screen sharing applications.
    */
@@ -620,6 +630,33 @@ export interface WeaveServices {
   disableCloneCell: (req: DisableCloneCellRequest) => Promise<void>;
 }
 
+/**
+ * Records the matches of a game that the host keeps careers for. Before a match, every
+ * player signs the same terms, and the game of every player calls `start` with all
+ * signatures. After it, every game reports the result. The match counts once all of them
+ * reported the same.
+ *
+ * Everybody who takes part in the network of results can read them, and they cannot be
+ * deleted. Players are in there by a key of their own, without a name.
+ */
+export interface SignedResults {
+  /**
+   * This player's key in the signed results, for the list of players. Null if they have not
+   * started a career, or if the host keeps none for this game. The other calls reject then.
+   */
+  key(): Promise<Uint8Array | null>;
+  /** Signs the terms of a match that this player is about to play. */
+  sign(terms: SignedMatchTerms): Promise<Uint8Array>;
+  /** Records the match, with everybody's signatures in the order of the players. Returns its hash. */
+  start(match: { terms: SignedMatchTerms; signatures: Uint8Array[] }): Promise<Uint8Array>;
+  /** Reports how the match ended. Rejects while this PC has not heard of the match. */
+  report(report: SignedMatchReport): Promise<void>;
+  /** What this player has achieved so far. */
+  record(): Promise<SignedRecord>;
+  /** Recent matches that only wait for this player's report, for example after they left early. */
+  unreported(): Promise<UnreportedMatch[]>;
+}
+
 export class WeaveClient implements WeaveServices {
   get renderInfo(): RenderInfo {
     return window.__WEAVE_RENDER_INFO__;
@@ -629,7 +666,7 @@ export class WeaveClient implements WeaveServices {
 
   /**
    * A client carrying the optional features this host offers. `captureAudioSources`,
-   * `userSelectScreenArea`, `setShownApplets`, `reportMatch`, `quickMatch` and `openMatch` are only present
+   * `userSelectScreenArea`, `setShownApplets`, `reportMatch`, `quickMatch`, `openMatch` and `signedResults` are only present
    * when the host exposes them, so Tools feature-detect them on the client rather than on the host object.
    */
   private static fromHost(): WeaveClient {
@@ -644,6 +681,8 @@ export class WeaveClient implements WeaveServices {
     if (hostQuickMatch) client.quickMatch = (finished) => hostQuickMatch(finished);
     const hostOpenMatch = window.__WEAVE_API__?.openMatch;
     if (hostOpenMatch) client.openMatch = () => hostOpenMatch();
+    const hostSignedResults = window.__WEAVE_API__?.signedResults;
+    if (hostSignedResults) client.signedResults = hostSignedResults;
     const hostSetShown = window.__WEAVE_API__?.setShownApplets;
     if (hostSetShown) client.setShownApplets = (appletHashes) => hostSetShown(appletHashes);
     return client;
@@ -791,6 +830,8 @@ export class WeaveClient implements WeaveServices {
   quickMatch?: (finished: number) => Promise<QuickMatch | null>;
 
   openMatch?: () => Promise<OpenMatch | null>;
+
+  signedResults?: SignedResults;
 
   /** Present only when the host offers audio-source capture; a refusal at request time is an `AudioSourceUnavailableError`. */
   captureAudioSources?: (opts?: CaptureAudioSourcesOptions) => Promise<AudioSourceCapture | null>;

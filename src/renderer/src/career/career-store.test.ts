@@ -1,4 +1,5 @@
 import { get } from '@holochain-open-dev/stores';
+import type { SignedResults } from '@theweave/api';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { parseCareerMessage } from './career-messages.js';
 import { EMPTY_RECORD, type CareerRecord } from './career-record.js';
@@ -12,7 +13,18 @@ const proofOf = (player: string, owner: string) =>
 
 const won = (count: number): CareerRecord => ({
   ...EMPTY_RECORD,
-  modes: [{ mode: 'duel', won: count, drew: 0, lost: 0, kills: 10 * count }],
+  modes: [
+    {
+      mode: 'duel',
+      kind: 'versus',
+      won: count,
+      drew: 0,
+      lost: 0,
+      finished: 0,
+      kills: 10 * count,
+      best: 10,
+    },
+  ],
 });
 
 /** A lobby in which all are friends, and the network of results, in memory. */
@@ -35,6 +47,7 @@ class World {
         myMatches: async () => [],
         sign: async (owner) => proofOf(recordsKey(name), owner),
         check: async ({ player, proof }, owner) => proof === proofOf(player, owner),
+        results: {} as SignedResults,
       }),
       disconnect,
       lobbyKey: () => (this.away.has(me) ? undefined : me),
@@ -79,6 +92,7 @@ describe('careers', () => {
     expect(rowan.state().records[lobbyKey('freya')]).toEqual(won(2));
     expect(freya.state().records[lobbyKey('rowan')]).toEqual(won(1));
     expect(rowan.state().mine).toEqual(won(1));
+    expect(rowan.store.results).toBeDefined();
     const count = world.sent.length;
     await settle(120_000);
     expect(world.sent).toHaveLength(count);
@@ -158,6 +172,7 @@ describe('careers', () => {
     await rowan.store.turnOff();
     expect(rowan.state()).toMatchObject({ status: 'off', mine: undefined, records: {} });
     expect(rowan.disconnect).toHaveBeenCalledOnce();
+    expect(rowan.store.results).toBeUndefined();
     expect(rowan.disk.settings.on).toBe(false);
   });
 

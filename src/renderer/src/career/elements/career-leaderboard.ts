@@ -2,14 +2,15 @@ import { localized, msg, str } from '@lit/localize';
 import { css, html, LitElement, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 
-import { MATCH_MODES, type MatchMode } from '../../open-matches/modes.js';
-import { modeTitle } from '../../open-matches/elements/mode-labels.js';
+import { MATCH_MODES } from '../../open-matches/modes.js';
+import { anyModeTitle } from '../../open-matches/elements/mode-labels.js';
 import { hubStyles, mossStyles } from '../../shared-styles.js';
 import { winRate, type ModeFilter } from '../career-record.js';
 import { leaderboard, RATE_FROM, type Contender, type RankBy, type Row } from '../leaderboard.js';
 import { percent } from './career-details.js';
 
-const MODES = Object.keys(MATCH_MODES) as MatchMode[];
+/** Nobody wins these, so they are ranked by the best result. */
+const BY_BEST: readonly ModeFilter[] = ['survival'];
 
 /** Ranks some players. A click on one of them fires `career-selected` with their lobby key. */
 @localized()
@@ -32,17 +33,31 @@ export class CareerLeaderboard extends LitElement {
   @state()
   private _by: RankBy = 'won';
 
+  /** The modes of this version, and others that somebody here has played. */
+  private get modes(): string[] {
+    const played = this.contenders.flatMap(({ record }) => record.modes.map((m) => m.mode));
+    return [...new Set([...Object.keys(MATCH_MODES), ...played])];
+  }
+
+  private choose(filter: ModeFilter) {
+    this._filter = filter;
+    const byBest = BY_BEST.includes(filter);
+    if (byBest !== (this._by === 'best')) this._by = byBest ? 'best' : 'won';
+  }
+
   private select(agent: string) {
     this.dispatchEvent(new CustomEvent('career-selected', { detail: agent }));
   }
 
   private renderRow({ rank, me, agent, nickname, totals }: Row) {
+    const rate = winRate(totals);
     const values: [RankBy | undefined, string | number][] = [
       [undefined, totals.played],
-      ['won', totals.won],
+      BY_BEST.includes(this._filter) ? ['best', totals.best] : ['won', totals.won],
       ['kills', totals.kills],
-      ['rate', totals.played > 0 ? percent(winRate(totals)) : '–'],
     ];
+    if (!BY_BEST.includes(this._filter))
+      values.push(['rate', rate === undefined ? '–' : percent(rate)]);
     return html`
       <tr class=${me ? 'me' : ''}>
         <td class="rank display-font">${rank ?? '–'}</td>
@@ -71,16 +86,15 @@ export class CareerLeaderboard extends LitElement {
     return html`
       <select
         aria-label=${msg('Mode')}
-        @change=${(e: Event) =>
-          (this._filter = (e.target as HTMLSelectElement).value as ModeFilter)}
+        @change=${(e: Event) => this.choose((e.target as HTMLSelectElement).value)}
       >
         <option value="versus" ?selected=${this._filter === 'versus'}>
-          ${msg('All modes except co-op')}
+          ${msg('All modes against other players')}
         </option>
-        ${MODES.map(
+        ${this.modes.map(
           (mode) =>
             html`<option value=${mode} ?selected=${this._filter === mode}>
-              ${modeTitle(mode)}
+              ${anyModeTitle(mode)}
             </option>`,
         )}
       </select>
@@ -91,8 +105,12 @@ export class CareerLeaderboard extends LitElement {
               <th scope="col"><span class="only-read">${msg('Rank')}</span></th>
               <th scope="col">${msg('Player')}</th>
               <th scope="col">${msg('Matches')}</th>
-              ${this.renderSort('won', msg('Wins'))} ${this.renderSort('kills', msg('Kills'))}
-              ${this.renderSort('rate', msg('Win rate'))}
+              ${BY_BEST.includes(this._filter)
+                ? html`${this.renderSort('best', msg('Best wave'))}
+                  ${this.renderSort('kills', msg('Kills'))}`
+                : html`${this.renderSort('won', msg('Wins'))}
+                  ${this.renderSort('kills', msg('Kills'))}
+                  ${this.renderSort('rate', msg('Win rate'))}`}
             </tr>
           </thead>
           <tbody>

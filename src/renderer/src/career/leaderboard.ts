@@ -7,7 +7,8 @@ import {
   type Totals,
 } from './career-record.js';
 
-export type RankBy = 'won' | 'kills' | 'rate';
+/** `best`: for modes that nobody wins, such as Survival. */
+export type RankBy = 'won' | 'kills' | 'rate' | 'best';
 
 /** With fewer matches, one lucky win would top the table of win rates. */
 export const RATE_FROM = 5;
@@ -26,8 +27,7 @@ export type Row = Contender & {
   rank: number | undefined;
 };
 
-const score = ({ won, kills, ...rest }: Totals, by: RankBy): number =>
-  by === 'rate' ? winRate({ won, kills, ...rest }) : by === 'won' ? won : kills;
+const score = (sum: Totals, by: RankBy): number => (by === 'rate' ? (winRate(sum) ?? 0) : sum[by]);
 
 /** Everybody in order, the best first. Level players come in the order of their names. */
 export function leaderboard(contenders: Contender[], filter: ModeFilter, by: RankBy): Row[] {

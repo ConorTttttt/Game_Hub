@@ -74,6 +74,37 @@ describe('AppletToParentRequest schema: open-match', () => {
   });
 });
 
+describe('AppletToParentRequest schema: signed results', () => {
+  const check = (request: unknown) => Value.Check(AppletToParentRequest, request);
+  const key = new Uint8Array(39);
+  const terms = {
+    match_id: 'a'.repeat(32),
+    mode: 'hold',
+    kind: 'versus',
+    game_version: '4.7.1',
+    started_at: 1_700_000_000_000_000,
+    players: [key, key],
+    teams: [0, 1],
+  };
+
+  it('takes a match from its terms to its result', () => {
+    const signatures = [new Uint8Array(64), new Uint8Array(64)];
+    expect(check({ type: 'signed-results-key' })).toBe(true);
+    expect(check({ type: 'signed-results-sign', terms })).toBe(true);
+    expect(check({ type: 'signed-results-start', terms, signatures })).toBe(true);
+    const result = { ending: 'finished', kills: [3, 4], points: [100, 60] };
+    const report = { match_hash: key, result, guns: [{ gun: 'rifle', kills: 3 }] };
+    expect(check({ type: 'signed-results-report', report })).toBe(true);
+  });
+
+  it('refuses anything else in them', () => {
+    expect(check({ type: 'signed-results-key', player: key })).toBe(false);
+    expect(check({ type: 'signed-results-sign', terms: { ...terms, name: 'Ada' } })).toBe(false);
+    expect(check({ type: 'signed-results-sign', terms: { ...terms, kind: 'both' } })).toBe(false);
+    expect(check({ type: 'signed-results-start', terms, signatures: [key] })).toBe(false);
+  });
+});
+
 describe('AppletToParentRequest schema: quick-match', () => {
   it('accepts the number of the last finished round and nothing else', () => {
     const check = (finished: unknown) =>

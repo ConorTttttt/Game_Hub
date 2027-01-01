@@ -3,7 +3,7 @@ import { css, html, LitElement, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 
 import { getLocale } from '../../locales/localization.js';
-import { modeTitle } from '../../open-matches/elements/mode-labels.js';
+import { anyModeTitle } from '../../open-matches/elements/mode-labels.js';
 import { hubStyles, mossStyles } from '../../shared-styles.js';
 import type { CareerMatch } from '../career-record.js';
 
@@ -19,7 +19,20 @@ export class CareerMatches extends LitElement {
   names: Map<string, string> = new Map();
 
   private outcome({ outcome }: CareerMatch): string {
-    return outcome ? { won: msg('Won'), drew: msg('Draw'), lost: msg('Lost') }[outcome] : '–';
+    if (!outcome) return '–';
+    return {
+      won: msg('Won'),
+      drew: msg('Draw'),
+      lost: msg('Lost'),
+      finished: msg('Finished'),
+    }[outcome];
+  }
+
+  /** In modes that are not won by kills alone. */
+  private score({ mode, outcome, points }: CareerMatch): string | undefined {
+    if (!points) return undefined;
+    if (mode === 'survival') return msg(str`Wave ${points.mine}`);
+    return outcome && points.best !== undefined ? `${points.mine} – ${points.best}` : undefined;
   }
 
   private note({ status }: CareerMatch): string | undefined {
@@ -61,7 +74,9 @@ export class CareerMatches extends LitElement {
         return html`<li class="hub-card">
           <span class="outcome ${match.outcome ?? ''}">${this.outcome(match)}</span>
           <div class="text">
-            <strong>${modeTitle(match.mode)}</strong>
+            <strong
+              >${[anyModeTitle(match.mode), this.score(match)].filter((s) => s).join(' · ')}</strong
+            >
             <span>${this.players(match)}</span>
             <span class="game-card-note">${at}</span>
             ${note ? html`<span class="game-card-note">${note}</span>` : nothing}

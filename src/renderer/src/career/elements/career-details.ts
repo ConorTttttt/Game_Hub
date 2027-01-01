@@ -3,7 +3,7 @@ import { css, html, LitElement, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 
 import { getLocale } from '../../locales/localization.js';
-import { modeTitle } from '../../open-matches/elements/mode-labels.js';
+import { anyModeTitle } from '../../open-matches/elements/mode-labels.js';
 import { hubStyles, mossStyles } from '../../shared-styles.js';
 import { EMPTY_RECORD, gunName, totals, winRate, type CareerRecord } from '../career-record.js';
 
@@ -45,10 +45,15 @@ export class CareerDetails extends LitElement {
           </thead>
           <tbody>
             ${this.record.modes.map(
-              ({ mode, won, drew, lost, kills }) =>
+              ({ mode, won, drew, lost, finished, kills, best }) =>
                 html`<tr>
-                  <th scope="row">${modeTitle(mode)}</th>
-                  ${[won, drew, lost, kills].map((n) => html`<td>${number(n)}</td>`)}
+                  <th scope="row">${anyModeTitle(mode)}</th>
+                  ${finished > 0
+                    ? html`<td colspan="3">
+                        ${msg(str`${number(finished)} played, best wave ${number(best)}`)}
+                      </td>`
+                    : [won, drew, lost].map((n) => html`<td>${number(n)}</td>`)}
+                  <td>${number(kills)}</td>
                 </tr>`,
             )}
           </tbody>
@@ -81,11 +86,12 @@ export class CareerDetails extends LitElement {
 
   render() {
     const all = totals(this.record, 'all');
+    const rate = winRate(all);
     return html`
       <dl class="tiles">
         ${this.renderTile(msg('Matches'), number(all.played))}
         ${this.renderTile(msg('Wins'), number(all.won))}
-        ${this.renderTile(msg('Win rate'), all.played > 0 ? percent(winRate(all)) : '–')}
+        ${this.renderTile(msg('Win rate'), rate === undefined ? '–' : percent(rate))}
         ${this.renderTile(msg('Kills'), number(all.kills))}
         ${this.renderTile(
           msg('Kills per match'),

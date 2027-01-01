@@ -376,7 +376,7 @@ export type QuickMatch = {
 export type OpenMatch = {
   /** Every player gets the same id. It fits the `matchId` of `reportMatch`. */
   id: string;
-  /** `duel`, `coop`, `gun_game`, `teams` (2v2) or `free_for_all`. Hubs can add more. */
+  /** For example `duel`, `teams` (2v2) or `free_for_all`. Hubs can add more. */
   mode: string;
   /** The version of the Tool that all players have. */
   version: string;
@@ -404,6 +404,74 @@ export type MatchResult = {
   players: { agent: AgentPubKey; place: number }[];
   /** When the match started, in milliseconds since 1970. Without it, the time of the report. */
   startedAt?: number;
+};
+
+/** What the players of a match sign before it starts, for `signedResults`. */
+export type SignedMatchTerms = {
+  /** 32 lowercase hex characters, chosen at random by the first player. */
+  match_id: string;
+  /** The id of the mode: at most 24 lowercase letters, digits, `-` and `_`. */
+  mode: string;
+  /** Whether the players play against each other, or all together against the computer. */
+  kind: 'versus' | 'together';
+  game_version: string;
+  /** In microseconds since 1970. */
+  started_at: number;
+  /** The players' keys from `signedResults.key()`, 2 to 8. */
+  players: Uint8Array[];
+  /** The team of each player, 0 or 1. Empty when there are no teams. */
+  teams: number[];
+};
+
+/** How a match ended. All players have to report the same. */
+export type SignedMatchResult = {
+  /**
+   * `finished`: most points won or, in a match together, nobody won or lost. `cleared` and
+   * `failed`: a match together. `cut_short`: there is no result.
+   */
+  ending: 'finished' | 'cleared' | 'failed' | 'cut_short';
+  /** In the order of the players. Empty when the match was cut short. */
+  kills: number[];
+  /** The points of each player's side. Empty when the match was cut short. */
+  points: number[];
+};
+
+export type GunKills = { gun: string; kills: number };
+
+export type SignedMatchReport = {
+  /** From `signedResults.start()`. */
+  match_hash: Uint8Array;
+  result: SignedMatchResult;
+  /** What this player made their own kills with. */
+  guns: GunKills[];
+};
+
+/** The confirmed matches of this player. */
+export type SignedRecord = {
+  modes: {
+    mode: string;
+    kind: SignedMatchTerms['kind'];
+    won: number;
+    drew: number;
+    lost: number;
+    /** Played to the end, in a mode that nobody wins or loses. */
+    finished: number;
+    kills: number;
+    /** The most points that this player's side ever had. */
+    best: number;
+  }[];
+  guns: GunKills[];
+};
+
+/** A match that all others reported alike, and this player did not. */
+export type UnreportedMatch = {
+  match_hash: Uint8Array;
+  mode: string;
+  /** In milliseconds. */
+  at: number;
+  /** The place of this player in the lists of the result. */
+  seat: number;
+  result: SignedMatchResult;
 };
 
 export type AppletToParentRequest =
@@ -483,6 +551,33 @@ export type AppletToParentRequest =
   | {
       /** Reply: an `OpenMatch`, or null. */
       type: 'open-match';
+    }
+  | {
+      /** Reply: a key, or null. */
+      type: 'signed-results-key';
+    }
+  | {
+      /** Reply: a signature. */
+      type: 'signed-results-sign';
+      terms: SignedMatchTerms;
+    }
+  | {
+      /** Reply: the hash of the match. */
+      type: 'signed-results-start';
+      terms: SignedMatchTerms;
+      signatures: Uint8Array[];
+    }
+  | {
+      type: 'signed-results-report';
+      report: SignedMatchReport;
+    }
+  | {
+      /** Reply: a `SignedRecord`. */
+      type: 'signed-results-record';
+    }
+  | {
+      /** Reply: a list of `UnreportedMatch`. */
+      type: 'signed-results-unreported';
     }
   | {
       type: 'user-select-screen';

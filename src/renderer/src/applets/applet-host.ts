@@ -42,6 +42,8 @@ import { isGroupScopedService } from '../services/group-scoped.js';
 import { serviceBridge } from '../services/singletons.js';
 import { servicesState } from '../services/services-state.js';
 import { MossStore } from '../moss-store.js';
+import { gameResults } from '../career/create-career-store.js';
+import { answerGame } from '../career/signed-results.js';
 import { reportMatch } from '../matches/create-match-store.js';
 // import { AppletNotificationSettings } from './types.js';
 import {
@@ -579,6 +581,16 @@ export async function handleAppletIframeMessage(
       if (!match) return null;
       const { id, mode, version, roster, players, names, seat } = match;
       return { id, mode, version, roster, players: players.map(decodeHashFromBase64), names, seat };
+    }
+    case 'signed-results-key':
+    case 'signed-results-sign':
+    case 'signed-results-start':
+    case 'signed-results-report':
+    case 'signed-results-record':
+    case 'signed-results-unreported': {
+      const results =
+        source.type === 'applet' ? await gameResults(mossStore, source.appletHash) : undefined;
+      return answerGame(results, message);
     }
     case 'user-select-screen':
       return selectScreenOrWindow();

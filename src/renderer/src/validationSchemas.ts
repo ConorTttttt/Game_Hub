@@ -73,6 +73,47 @@ const EnableCloneCellRequest = DisableCloneCellRequest;
 const AppletHash = EntryHash;
 // const AppletId = EntryHashB64;
 
+// The records zome checks the rest: whether the numbers and the players fit together.
+const ScoreList = Type.Array(Type.Integer({ minimum: 0 }), { maxItems: 8 });
+const SignedMatchTerms = Type.Object(
+  {
+    match_id: Type.String({ maxLength: 32 }),
+    mode: Type.String({ maxLength: 24 }),
+    kind: Type.Union([Type.Literal('versus'), Type.Literal('together')]),
+    game_version: Type.String({ maxLength: 40 }),
+    started_at: Type.Integer({ minimum: 0 }),
+    players: Type.Array(AgentPubKey, { maxItems: 8 }),
+    teams: ScoreList,
+  },
+  { additionalProperties: false },
+);
+const SignedMatchReport = Type.Object(
+  {
+    match_hash: EntryHash,
+    result: Type.Object(
+      {
+        ending: Type.Union([
+          Type.Literal('finished'),
+          Type.Literal('cleared'),
+          Type.Literal('failed'),
+          Type.Literal('cut_short'),
+        ]),
+        kills: ScoreList,
+        points: ScoreList,
+      },
+      { additionalProperties: false },
+    ),
+    guns: Type.Array(
+      Type.Object(
+        { gun: Type.String({ maxLength: 24 }), kills: Type.Integer({ minimum: 0 }) },
+        { additionalProperties: false },
+      ),
+      { maxItems: 32 },
+    ),
+  },
+  { additionalProperties: false },
+);
+
 const Hrl = Type.Tuple([DnaHash, Type.Union([ActionHash, EntryHash])]);
 // const HrlB64 = Type.Tuple([DnaHashB64, Type.Union([ActionHashB64, EntryHashB64])]);
 
@@ -337,6 +378,27 @@ export const AppletToParentRequest = Type.Union([
     { additionalProperties: false },
   ),
   Type.Object({ type: Type.Literal('open-match') }, { additionalProperties: false }),
+  Type.Object({ type: Type.Literal('signed-results-key') }, { additionalProperties: false }),
+  Type.Object(
+    { type: Type.Literal('signed-results-sign'), terms: SignedMatchTerms },
+    { additionalProperties: false },
+  ),
+  Type.Object(
+    {
+      type: Type.Literal('signed-results-start'),
+      terms: SignedMatchTerms,
+      signatures: Type.Array(Type.Uint8Array({ minByteLength: 64, maxByteLength: 64 }), {
+        maxItems: 8,
+      }),
+    },
+    { additionalProperties: false },
+  ),
+  Type.Object(
+    { type: Type.Literal('signed-results-report'), report: SignedMatchReport },
+    { additionalProperties: false },
+  ),
+  Type.Object({ type: Type.Literal('signed-results-record') }, { additionalProperties: false }),
+  Type.Object({ type: Type.Literal('signed-results-unreported') }, { additionalProperties: false }),
   Type.Object(
     {
       type: Type.Literal('user-select-screen'),

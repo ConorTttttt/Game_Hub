@@ -392,6 +392,16 @@ const weaveApi: WeaveServices = {
 
   openMatch: () => postMessage({ type: 'open-match' }),
 
+  signedResults: {
+    key: () => postMessage({ type: 'signed-results-key' }),
+    sign: (terms) => postMessage({ type: 'signed-results-sign', terms }),
+    start: ({ terms, signatures }) =>
+      postMessage({ type: 'signed-results-start', terms, signatures }),
+    report: (report) => postMessage({ type: 'signed-results-report', report }),
+    record: () => postMessage({ type: 'signed-results-record' }),
+    unreported: () => postMessage({ type: 'signed-results-unreported' }),
+  },
+
   userSelectScreen: () =>
     postMessage({
       type: 'user-select-screen',

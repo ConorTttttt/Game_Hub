@@ -1,7 +1,7 @@
 import type { AdminWebsocket, InstalledAppId } from '@holochain/client';
 
 /** Everyone with the same seed and the same ironhold-records.happ shares one set of results. */
-const RECORDS_NETWORK_SEED = 'ironhold-records-1';
+const RECORDS_NETWORK_SEED = 'ironhold-records-2';
 export const RECORDS_APP_ID: InstalledAppId = `records#${RECORDS_NETWORK_SEED}`;
 
 type RecordsAdmin = Pick<
