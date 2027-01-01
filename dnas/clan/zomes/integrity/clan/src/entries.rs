@@ -5,6 +5,7 @@ pub const MIN_TAG: usize = 2;
 pub const MAX_TAG: usize = 5;
 pub const MAX_ABOUT: usize = 200;
 pub const MAX_NICKNAME: usize = 40;
+pub const MAX_MESSAGE: usize = 500;
 
 /// Whether the members still meet in this network.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq)]
@@ -46,6 +47,18 @@ pub struct Member {
 pub struct Officer {
     pub officer: AgentPubKey,
     pub signature: Signature,
+}
+
+/// What a member wrote in the chat of the clan.
+#[hdk_entry_helper]
+#[derive(Clone, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct Message {
+    pub text: String,
+    /// Who wrote it, in their own words. Only readers who no longer find the author
+    /// on the list of members rely on it.
+    pub nickname: String,
+    pub lobby_key: AgentPubKey,
 }
 
 /// Lets one key into the clan. It is the membrane proof of whoever joins.
@@ -96,6 +109,13 @@ pub fn info_problem(info: &ClanInfo) -> Option<&'static str> {
 pub fn nickname_problem(nickname: &str) -> Option<&'static str> {
     let fits = length(nickname) > 0 && nickname.chars().count() <= MAX_NICKNAME;
     (!fits).then_some("a member needs a nickname of 1 to 40 characters")
+}
+
+pub fn message_problem(message: &Message) -> Option<&'static str> {
+    if length(&message.text) == 0 || message.text.chars().count() > MAX_MESSAGE {
+        return Some("a message has 1 to 500 characters");
+    }
+    nickname_problem(&message.nickname)
 }
 
 /// Why this admission does not let `agent` in, if it does not. `signed` checks a signature.
@@ -202,5 +222,15 @@ mod tests {
         assert_eq!(nickname_problem("Rowan"), None);
         assert!(nickname_problem(" ").is_some());
         assert!(nickname_problem(&"x".repeat(41)).is_some());
+        let message = |text: &str, nickname: &str| Message {
+            text: text.into(),
+            nickname: nickname.into(),
+            lobby_key: key(9),
+        };
+        assert_eq!(message_problem(&message("gg", "Rowan")), None);
+        assert_eq!(message_problem(&message(&"é".repeat(500), "Rowan")), None);
+        assert!(message_problem(&message(" \n ", "Rowan")).is_some());
+        assert!(message_problem(&message(&"x".repeat(501), "Rowan")).is_some());
+        assert!(message_problem(&message("gg", "")).is_some());
     }
 }

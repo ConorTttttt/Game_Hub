@@ -1,7 +1,21 @@
 //! One clan: what it is called, who is in it, and who may let others in.
 
+mod chat;
+
 use clan_integrity::*;
 use hdk::prelude::*;
+
+#[hdk_extern]
+pub fn init(_: ()) -> ExternResult<InitCallbackResult> {
+    let mut functions = HashSet::new();
+    functions.insert((zome_info()?.name, "recv_remote_signal".into()));
+    create_cap_grant(CapGrant::new_zome_call_grant(
+        "chat".into(),
+        GrantConstraint::Unrestricted,
+        GrantedFunctions::Listed(functions),
+    ))?;
+    Ok(InitCallbackResult::Pass)
+}
 
 fn anchor(kind: &str) -> ExternResult<EntryHash> {
     Path::from(kind).path_entry_hash()

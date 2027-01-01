@@ -1,5 +1,6 @@
 import { get } from '@holochain-open-dev/stores';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ChatNews, WrittenMessage } from './clan-chat.js';
 import {
   ClanStore,
   NO_CLAN,
@@ -18,6 +19,9 @@ type Network = {
   info?: ClanInfo;
   members: Omit<ClanMember, 'role'>[];
   officers: Set<string>;
+  messages: WrittenMessage[];
+  /** Members who are here, and hear messages directly. */
+  listeners: Map<string, (news: ChatNews) => void>;
 };
 
 /** Lobby and clan networks in memory. A clan only lets in keys that were admitted. */
@@ -30,13 +34,30 @@ class World {
 
   player(name: string, friends: string[], saved: Partial<ClanSettings> = {}) {
     const me = key(name);
+    const blocked = new Set<string>();
     let settings: ClanSettings = { ...NO_CLAN, ...saved };
     /** The networks on this computer, by app. */
     const apps = new Map<string, { seed: string; member: string }>();
-    const connect = (appId: string): ClanConnection => {
+    const connect = (appId: string, onChat: (news: ChatNews) => void): ClanConnection => {
       const { seed, member } = apps.get(appId)!;
       const network = this.networks.get(seed)!;
+      network.listeners.set(member, onChat);
+      const tell = (to: string[], news: ChatNews) => {
+        for (const agent of to) network.listeners.get(agent)?.(news);
+      };
       return {
+        messages: async () => new Map(network.messages.map((m) => [m.hash, m])),
+        say: async (text, nickname, lobbyKey, to) => {
+          const hash = `message-${++this.count}`;
+          const message = { hash, author: member, at: Date.now(), text, nickname, lobbyKey };
+          network.messages.push(message);
+          tell(to, { type: 'said', message });
+          return message;
+        },
+        takeBack: async (hash, to) => {
+          network.messages = network.messages.filter((m) => m.hash !== hash);
+          tell(to, { type: 'takenBack', hash, author: member });
+        },
         clan: async () => ({
           leader: network.leader,
           info: network.info,
@@ -80,7 +101,13 @@ class World {
       newSeed: async () => `seed-${++this.count}`,
       install: vi.fn(async ({ networkSeed: seed, leader, member, admission }) => {
         if (member === leader) {
-          this.networks.set(seed, { leader, members: [], officers: new Set() });
+          this.networks.set(seed, {
+            leader,
+            members: [],
+            officers: new Set(),
+            messages: [],
+            listeners: new Map(),
+          });
         } else if (admission !== btoa(`${seed} lets in ${member}`)) throw new Error('not admitted');
         apps.set(`clan#${member}`, { seed, member });
         return `clan#${member}`;
@@ -89,6 +116,9 @@ class World {
       connect,
       loadSettings: () => settings,
       saveSettings: (s) => (settings = s),
+      isBlocked: (agent) => blocked.has(agent),
+      isFocused: () => true,
+      onUnread: vi.fn(),
       onInvite: vi.fn(),
       onNews: vi.fn(),
     };
@@ -100,7 +130,10 @@ class World {
       Object.fromEntries((state().clan?.members ?? []).map((m) => [m.nickname, m.role]));
     const find = (nickname: string) =>
       state().clan!.members.find((m) => m.nickname === nickname)!.agent;
-    return { store, deps, apps, state, roster, find };
+    const chat = () =>
+      get(store.chat.state).messages.map((m) => `${m.mine ? 'me' : m.nickname}: ${m.text}`);
+    const unread = () => get(store.chat.state).unread;
+    return { store, deps, apps, blocked, state, roster, find, chat, unread };
   }
 }
 
@@ -269,6 +302,63 @@ describe('ClanStore', () => {
     await bo.store.accept(id);
     await settle(10_000);
     expect(ada.roster()).toEqual({ ADA: 'leader', BO: 'member' });
+  });
+
+  it('brings a message to all members, and counts it until it was looked at', async () => {
+    const { ada, bo, cy } = await clan();
+    cy.store.chat.setOpen(true);
+    await ada.store.chat.say(' Up for 2v2? ');
+    await ada.store.chat.say('Anyone?');
+    expect(ada.chat()).toEqual(['me: Up for 2v2?', 'me: Anyone?']);
+    expect(bo.chat()).toEqual(['ADA: Up for 2v2?', 'ADA: Anyone?']);
+    expect([ada.unread(), bo.unread(), cy.unread()]).toEqual([0, 2, 0]);
+    expect(bo.deps.onUnread).toHaveBeenCalledOnce();
+    expect(cy.deps.onUnread).not.toHaveBeenCalled();
+    bo.store.chat.setOpen(true);
+    expect(bo.unread()).toBe(0);
+    await settle(10_000);
+    expect(bo.chat()).toHaveLength(2);
+    await expect(ada.store.chat.say(' ')).rejects.toThrow();
+    await expect(ada.store.chat.say('x'.repeat(501))).rejects.toThrow();
+  });
+
+  it('reads later what came while I was away, and says nothing about blocked players', async () => {
+    const { ada, bo, cy } = await clan();
+    const [network] = world.networks.values();
+    network.listeners.clear();
+    bo.blocked.add(key('ada'));
+    await ada.store.chat.say('Up for 2v2?');
+    expect(cy.chat()).toEqual([]);
+    await settle(10_000);
+    expect([cy.unread(), bo.unread()]).toEqual([1, 0]);
+    expect(cy.chat()).toEqual(['ADA: Up for 2v2?']);
+  });
+
+  it('takes a message back for everybody, but only for its author', async () => {
+    const { ada, bo, cy } = await clan();
+    await ada.store.chat.say('Oops');
+    const [{ hash }] = get(ada.store.chat.state).messages;
+    cy.store.chat.receive({ type: 'takenBack', hash, author: bo.state().settings.mine!.member });
+    expect(cy.chat()).toEqual(['ADA: Oops']);
+    await ada.store.chat.takeBack(hash);
+    for (const player of [ada, bo, cy]) expect(player.chat()).toEqual([]);
+    await settle(10_000);
+    for (const player of [ada, bo, cy]) expect(player.chat()).toEqual([]);
+  });
+
+  it('keeps the messages when the clan moves, and forgets them with the clan', async () => {
+    const { ada, bo, cy } = await clan();
+    await cy.store.chat.say('So long');
+    await ada.store.chat.say('Bye');
+    await ada.store.remove(ada.find('CY'));
+    await settle(30_000);
+    await bo.store.chat.say('Who was that?');
+    expect(ada.chat()).toEqual(['CY: So long', 'me: Bye', 'BO: Who was that?']);
+    expect(bo.chat()).toEqual(['CY: So long', 'ADA: Bye', 'me: Who was that?']);
+    expect(cy.chat()).toEqual([]);
+    await bo.store.leave();
+    expect(bo.chat()).toEqual([]);
+    expect(bo.state().settings.chat.earlier).toEqual([]);
   });
 
   it('shows the tag outside only if I want that', async () => {

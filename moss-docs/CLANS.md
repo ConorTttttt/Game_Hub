@@ -20,6 +20,16 @@ All three use the public lobby network to find each other, and send messages to 
 - The clan is not visible in the lobby. Showing the tag to everybody is a choice of each member, and is off at first. Anybody can type a tag in front of their nickname, so a tag proves nothing. The member list does.
 - Members can find out each other's IP address, unless the relay-only network setting covers the clan (`getHideAddress`).
 
+### Chat
+
+`clan-chat.ts` in the app, `chat.rs` in the coordinator zome.
+
+- Messages are entries in the clan's network, so members who were away read them later. Members who are online also get them directly as a signal.
+- The chat shows the newest 200 messages of the last 30 days. Older ones stay in the network's data on the members' computers, but the app no longer shows them.
+- Authors can delete their messages for everybody. This takes them out of the chat. It cannot erase what somebody already received.
+- When the clan moves to a new network, each member's app keeps the messages that it showed. Members who join after the move do not see those.
+- Messages of players whom I blocked are hidden. Reporting uses the same dialog as in the lobby.
+
 Limits: one clan at a time, 50 members, and the leader cannot hand the clan over. A player whom an officer let in just before a move may need a new invitation.
 
 Tests: `tests/src/clan` (Holochain) and `tests/e2e/slow/24.clans.spec.ts` (two Game Hubs).

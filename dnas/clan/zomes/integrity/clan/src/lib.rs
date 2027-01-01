@@ -23,6 +23,7 @@ pub enum EntryTypes {
     ClanInfo(ClanInfo),
     Member(Member),
     Officer(Officer),
+    Message(Message),
 }
 
 #[derive(Serialize, Deserialize)]
@@ -32,6 +33,8 @@ pub enum LinkTypes {
     /// Taken back by a member who leaves.
     ToMember,
     ToOfficer,
+    /// Taken back by its author to remove the message.
+    ToMessage,
 }
 
 pub fn leader() -> ExternResult<AgentPubKey> {
@@ -118,6 +121,7 @@ fn validate_entry(
         EntryTypes::ClanInfo(info) => only_leader(author)?.or(info_problem(info)),
         EntryTypes::Officer(_) => only_leader(author)?,
         EntryTypes::Member(member) => member_problem(member, author)?,
+        EntryTypes::Message(message) => message_problem(message),
     })
 }
 
@@ -131,7 +135,7 @@ fn validate_create_link(
         return verdict(Some("a link must lead to a record"));
     }
     match link_type {
-        LinkTypes::ToMember => verdict(None),
+        LinkTypes::ToMember | LinkTypes::ToMessage => verdict(None),
         LinkTypes::ToInfo | LinkTypes::ToOfficer => verdict(only_leader(author)?),
     }
 }

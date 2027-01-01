@@ -16,6 +16,7 @@ import { hubStyles, mossStyles } from '../../shared-styles.js';
 import '../../ui/moss-dialog.js';
 import type { MossDialog } from '../../ui/moss-dialog.js';
 import type { ClanInvite, ClanState, ClanView } from '../clan-store.js';
+import './clan-chat.js';
 import './clan-form.js';
 import type { ClanFormValue } from './clan-form.js';
 import './clan-members.js';
@@ -236,12 +237,14 @@ export class ClanPage extends LitElement {
                 <sl-spinner></sl-spinner>${msg('The clan is moving to its new network')}
               </p>`
             : nothing}
-          <clan-members></clan-members>
+          <clan-chat class="hub-card"></clan-chat>
         </div>
         <aside>
           ${this._lobby.value.status === 'on'
             ? nothing
             : html`<lobby-join class="join"></lobby-join>`}
+          <h2 class="hub-heading">${msg('Members')}</h2>
+          <clan-members></clan-members>
           ${mayInvite ? this.renderFriends(clan, state) : nothing}
           <label class="show-tag">
             <input
@@ -376,6 +379,15 @@ export class ClanPage extends LitElement {
         display: flex;
         gap: 10px;
         padding: 14px;
+      }
+      clan-chat {
+        box-sizing: border-box;
+        height: max(320px, calc(100vh - 200px));
+        margin-top: 16px;
+      }
+      clan-members {
+        display: block;
+        margin-bottom: 20px;
       }
       .join {
         margin-bottom: 20px;

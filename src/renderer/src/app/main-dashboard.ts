@@ -985,6 +985,12 @@ export class MainDashboard extends LitElement {
     this._mossStore.setDashboardState({ viewType: 'group', groupHash: groupDnaHash, appletHash });
   };
 
+  private _clanChat = new StoreSubscriber(
+    this,
+    () => this._mossStore.clans.chat.state,
+    () => [this._mossStore],
+  );
+
   private _openMatchesListener = () => void this.openLibrary();
 
   private _safetySettingsListener = () => {
@@ -1752,7 +1758,9 @@ export class MainDashboard extends LitElement {
               @click=${() => this.openLibrary()}
             >
               <sl-icon .src=${wrapPathInSvg(mdiCompassOutline)}></sl-icon>
-              ${this._feedbackUnread > 0 ? html`<div class="home-unread-dot"></div>` : nothing}
+              ${this._feedbackUnread > 0 || this._clanChat.value.unread > 0
+                ? html`<div class="home-unread-dot"></div>`
+                : nothing}
             </button>
           </sl-tooltip>
           ${this._liveCaptures.value.length > 0

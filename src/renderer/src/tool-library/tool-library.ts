@@ -1,4 +1,4 @@
-import { html, LitElement, css } from 'lit';
+import { css, html, LitElement, nothing } from 'lit';
 import { customElement, query, state } from 'lit/decorators.js';
 import { localized, msg, str } from '@lit/localize';
 import { StoreSubscriber } from '@holochain-open-dev/stores';
@@ -119,6 +119,12 @@ export class ToolLibrary extends LitElement {
   private _quickMatch = new StoreSubscriber(
     this,
     () => this.mossStore.quickMatch.state,
+    () => [this.mossStore],
+  );
+
+  private _clanChat = new StoreSubscriber(
+    this,
+    () => this.mossStore.clans.chat.state,
     () => [this.mossStore],
   );
 
@@ -435,7 +441,13 @@ export class ToolLibrary extends LitElement {
     return sortFriends(settings.friends, online).filter(({ player }) => player).length;
   }
 
-  private renderNavItem(view: ToolLibraryView, label: string, icon: string, count?: number) {
+  private renderNavItem(
+    view: ToolLibraryView,
+    label: string,
+    icon: string,
+    count?: number,
+    unread = false,
+  ) {
     const selected = this.view === view;
     return html`
       <button
@@ -444,7 +456,13 @@ export class ToolLibrary extends LitElement {
         @click=${() => (this.view = view)}
       >
         <sl-icon .src=${wrapPathInSvg(icon)}></sl-icon>${label}
-        ${count === undefined ? '' : html`<span class="count">${count}</span>`}
+        ${count === undefined
+          ? ''
+          : html`<span
+              class="count ${unread ? 'unread' : ''}"
+              aria-label=${unread ? msg(str`${count} unread`) : nothing}
+              >${count}</span
+            >`}
       </button>
     `;
   }
@@ -511,7 +529,8 @@ export class ToolLibrary extends LitElement {
             ToolLibraryView.Clan,
             msg('Clan'),
             mdiShieldAccountOutline,
-            this._clans.value.clan?.members.length,
+            this._clanChat.value.unread || this._clans.value.clan?.members.length,
+            this._clanChat.value.unread > 0,
           )}
           ${this.renderNavItem(ToolLibraryView.Matches, msg('Matches'), mdiTrophyOutline)}
           <div class="hub-section-title">${msg('Manage')}</div>

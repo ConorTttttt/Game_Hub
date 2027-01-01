@@ -87,6 +87,15 @@ export const hubStyles = css`
     font-size: 12px;
     color: var(--moss-color-text-muted);
   }
+  .hub-nav-item .count.unread {
+    min-width: 10px;
+    padding: 1px 5px;
+    border-radius: 9px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--moss-color-text-on-accent);
+    background: var(--moss-color-accent);
+  }
   .hub-nav-item:hover {
     background: color-mix(in srgb, var(--moss-color-nav-selected) 55%, transparent);
   }

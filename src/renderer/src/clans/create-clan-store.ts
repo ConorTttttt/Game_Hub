@@ -37,11 +37,15 @@ export function createClanStore(mossStore: MossStore): ClanStore {
       await mossStore.closeAppClient(appId);
       await window.electronAPI.uninstallClan(appId);
     },
-    connect: (appId) => connectToClan(async () => (await mossStore.getAppClient(appId))[0]),
+    connect: (appId, onChat) =>
+      connectToClan(async () => (await mossStore.getAppClient(appId))[0], onChat),
+    isBlocked: (lobbyKey) => inLobby().settings.blocked.includes(lobbyKey),
+    isFocused: () => document.hasFocus(),
     loadSettings: () => mossStore.persistedStore.clanSettings.value(),
     saveSettings: (settings) => mossStore.persistedStore.clanSettings.set(settings),
     onInvite: ({ nickname, name }) =>
       void tell(msg('Clan'), msg(str`${mask(nickname)} invites you to ${mask(name)}`)),
+    onUnread: ({ nickname, text }) => void tell(msg('Clan'), mask(`${nickname}: ${text}`)),
     onNews: (news, clan) => void tell(msg('Clan'), newsText(news, mask(clan))),
   });
   return clans;

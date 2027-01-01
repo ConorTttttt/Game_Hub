@@ -241,7 +241,7 @@ export class ClanMembers extends LitElement {
         display: flex;
         flex-direction: column;
         flex: 1;
-        min-width: 140px;
+        min-width: 100px;
         gap: 2px;
         font-size: 14px;
         overflow-wrap: anywhere;

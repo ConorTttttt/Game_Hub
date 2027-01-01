@@ -77,6 +77,41 @@ test('friends found a clan, invite each other to a match, and the leader removes
       await shot(B, '4-member');
     });
 
+    await test.step('the members chat, and see what they have not read', async () => {
+      const [chatA, chatB] = [clanA, clanB].map((page) => page.locator('clan-chat'));
+      const write = async (chat: typeof chatA, text: string) => {
+        await chat.getByLabel('Message to the clan').fill(text);
+        await chat.getByLabel('Message to the clan').press('Enter');
+      };
+      await openFriends(B);
+      await write(chatA, 'Anyone up for 2v2 tonight?');
+      await write(chatA, 'I can host around 8');
+      await expect(chatA.locator('.bubble')).toHaveCount(2, { timeout: 60_000 });
+      const nav = B.locator('tool-library').getByRole('button', { name: /^Clan/ });
+      await expect(nav.locator('.count.unread')).toHaveText('2', { timeout: 60_000 });
+      await shot(B, '4a-unread');
+      await openPage(B, 'Clan');
+      await expect(chatB.locator('.bubble')).toHaveText([
+        'Anyone up for 2v2 tonight?',
+        'I can host around 8',
+      ]);
+      await write(chatB, 'Count me **in**');
+      await write(chatB, 'Wrong chat, sorry');
+      await expect(chatA.locator('.bubble')).toHaveCount(4, { timeout: 60_000 });
+      await shot(A, '4b-chat');
+      const wrong = chatB.locator('li', { hasText: 'Wrong chat' });
+      await wrong.hover();
+      await wrong.getByRole('button', { name: 'Delete for everybody' }).click();
+      for (const chat of [chatA, chatB]) {
+        await expect(chat.locator('.bubble')).toHaveCount(3, { timeout: 60_000 });
+      }
+      await chatA.locator('li', { hasText: 'Count me' }).hover();
+      await shot(A, '4c-deleted');
+      await B.setViewportSize({ width: 900, height: 700 });
+      await shot(B, '4d-narrow');
+      await B.setViewportSize({ width: 1200, height: 773 });
+    });
+
     await test.step('the tag shows outside the clan only when its member wants it', async () => {
       const friends = B.locator('friends-list');
       await openFriends(B);
@@ -130,6 +165,8 @@ test('friends found a clan, invite each other to a match, and the leader removes
       await dialog.getByRole('button', { name: 'Remove', exact: true }).click();
       await expect(clanA.locator('clan-members .member')).toHaveCount(1, { timeout: 90_000 });
       await expect(clanA.locator('header')).toContainText('Iron Wolves');
+      await expect(clanA.locator('clan-chat .bubble')).toHaveCount(3);
+      await shot(A, '9-after');
       await expect(clanB.getByRole('button', { name: 'Create clan' })).toBeVisible({
         timeout: NETWORK_TIMEOUT,
       });

@@ -1,6 +1,8 @@
 import type { AgentPubKeyB64, InstalledAppId } from '@holochain/client';
 import { get, writable, type Readable } from '@holochain-open-dev/stores';
 import { cleanNickname } from '../lobby/messages.js';
+import { ClanChat, NO_CHAT } from './clan-chat.js';
+import type { ChatConnection, ChatMessage, ChatNews, ChatSettings } from './clan-chat.js';
 import {
   isTag,
   MAX_ABOUT,
@@ -47,7 +49,7 @@ export type ClanView = {
 };
 
 /** A clan's network, seen by one member. Everything is read from this computer. */
-export interface ClanConnection {
+export interface ClanConnection extends ChatConnection {
   clan(): Promise<ClanView>;
   setInfo(info: ClanInfo): Promise<void>;
   introduceMyself(nickname: string, lobbyKey: AgentPubKeyB64): Promise<void>;
@@ -69,9 +71,16 @@ export type ClanSettings = {
   stragglers: Straggler[];
   /** Networks that I am done with, kept so that others hear why. */
   old: { appId: InstalledAppId; until: number }[];
+  chat: ChatSettings;
 };
 
-export const NO_CLAN: ClanSettings = { mine: undefined, showTag: false, stragglers: [], old: [] };
+export const NO_CLAN: ClanSettings = {
+  mine: undefined,
+  showTag: false,
+  stragglers: [],
+  old: [],
+  chat: NO_CHAT,
+};
 
 export type ClanInvite = {
   id: string;
@@ -113,11 +122,14 @@ export interface ClanDeps {
   newSeed(): Promise<string>;
   install(keys: ClanKeys): Promise<InstalledAppId>;
   uninstall(appId: InstalledAppId): Promise<void>;
-  connect(appId: InstalledAppId): ClanConnection;
+  connect(appId: InstalledAppId, onChat: (news: ChatNews) => void): ClanConnection;
+  isBlocked(lobbyKey: AgentPubKeyB64): boolean;
+  isFocused(): boolean;
   loadSettings(): ClanSettings;
   saveSettings(settings: ClanSettings): void;
   onInvite(invite: ClanInvite): void;
   onNews(news: ClanNews, clan: string): void;
+  onUnread(message: ChatMessage): void;
 }
 
 type Sent = SentClanInvite & {
@@ -146,6 +158,8 @@ export class ClanStore {
   });
   readonly state: Readable<ClanState> = this._state;
 
+  readonly chat: ClanChat;
+
   private connection: ClanConnection | undefined;
   private received: Received[] = [];
   private sent: Sent[] = [];
@@ -155,6 +169,15 @@ export class ClanStore {
 
   constructor(private readonly deps: ClanDeps) {
     this.patch({ settings: deps.loadSettings() });
+    this.chat = new ClanChat({
+      members: () => this.now.clan?.members ?? [],
+      myKey: () => this.settings.mine?.member,
+      isBlocked: (lobbyKey) => deps.isBlocked(lobbyKey),
+      isFocused: () => deps.isFocused(),
+      load: () => this.settings.chat,
+      save: (chat) => this.save({ chat }),
+      onUnread: (message) => deps.onUnread(message),
+    });
     this.connect();
   }
 
@@ -178,7 +201,15 @@ export class ClanStore {
 
   private connect() {
     const { mine } = this.settings;
-    this.connection = mine && this.deps.connect(mine.appId);
+    this.connection = mine && this.open(mine.appId);
+    this.chat.connect(this.connection);
+  }
+
+  private open(appId: InstalledAppId): ClanConnection {
+    const connection: ClanConnection = this.deps.connect(appId, (news) => {
+      if (this.connection === connection) this.chat.receive(news);
+    });
+    return connection;
   }
 
   /** Reads the clan now and then, and repeats what may have got lost. */
@@ -418,6 +449,8 @@ export class ClanStore {
     try {
       const member = joining.key;
       const appId = await this.deps.install({ networkSeed: seed, leader, member, admission });
+      if (before) this.chat.carryOver();
+      else this.chat.clear();
       this.save({ mine: { appId, seed, member }, stragglers: [] });
       this.connect();
       this.received = this.received.filter((i) => i !== joining.invite);
@@ -474,13 +507,15 @@ export class ClanStore {
     const keys = { networkSeed: seed, leader: member, member, admission: undefined };
     const appId = await this.deps.install(keys);
     try {
-      const connection = this.deps.connect(appId);
+      const connection = this.open(appId);
       await connection.setInfo(info);
       await connection.introduceMyself(this.deps.nickname(), lobbyKey);
     } catch (e) {
       await this.uninstall(appId);
       throw e;
     }
+    if (this.settings.mine) this.chat.carryOver();
+    else this.chat.clear();
     this.save({ mine: { appId, seed, member } });
     this.connect();
     this.sent = [];
@@ -537,6 +572,8 @@ export class ClanStore {
   private forget(old: ClanSettings['old']) {
     this.save({ mine: undefined, stragglers: [], showTag: false, old });
     this.connection = undefined;
+    this.chat.connect(undefined);
+    this.chat.clear();
     this.sent = [];
     this.patch({ clan: undefined });
     this.show();
@@ -578,6 +615,8 @@ export class ClanStore {
       this.save({ stragglers: stragglers.filter((s) => !here.has(s.lobbyKey)) });
     }
     this.show();
+    await this.chat.refresh();
+    if (this.connection !== connection) return;
     await this.keepIntroduced(connection, clan);
   }
 

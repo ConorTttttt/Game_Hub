@@ -4768,7 +4768,7 @@
   <target>Blocca o segnala</target>
 </trans-unit>
 <trans-unit id="scbcf8c743b818839">
-  <source>Block or report <x id="0" equiv-text="${this._mask.value(nickname)}"/></source>
+  <source>Block or report <x id="0" equiv-text="${name}"/></source>
   <target>Blocca o segnala <x id="0" equiv-text="${this._mask.value(nickname)}"/></target>
 </trans-unit>
 <trans-unit id="saf618625a7cd5d3a">
@@ -6031,6 +6031,22 @@
 <trans-unit id="sea64d1d7ae434987">
   <source>Create clan</source>
   <target>Crea clan</target>
+</trans-unit>
+<trans-unit id="sca2ab54978745186">
+  <source>Delete for everybody</source>
+  <target>Elimina per tutti</target>
+</trans-unit>
+<trans-unit id="s3a4b243dfcb6752a">
+  <source>Message to the clan</source>
+  <target>Messaggio al clan</target>
+</trans-unit>
+<trans-unit id="s6b513c86255f8650">
+  <source>Only members can read this, also those who join later. Messages disappear from the chat after 30 days.</source>
+  <target>Solo i membri possono leggere, anche chi entra più tardi. I messaggi spariscono dalla chat dopo 30 giorni.</target>
+</trans-unit>
+<trans-unit id="sa3438c7bb4e9cce8">
+  <source><x id="0" equiv-text="${count}"/> unread</source>
+  <target><x id="0" equiv-text="${count}"/> non letti</target>
 </trans-unit>
 </body>
 </file>
