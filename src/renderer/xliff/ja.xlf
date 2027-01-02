@@ -5760,14 +5760,6 @@
   <source>Your match could not be set up.</source>
   <target>試合を準備できませんでした。</target>
 </trans-unit>
-<trans-unit id="sff7228f300115de3">
-  <source>This does not cover the lobby and your parties yet. While you are online there, other players can still find out your IP address.</source>
-  <target>ロビーとパーティーはまだ対象外です。オンラインの間、他のプレイヤーがあなたのIPアドレスを知る可能性があります。</target>
-</trans-unit>
-<trans-unit id="s7d9ddf6d8e6050af">
-  <source>There is no voice in matches with players from the lobby while this is on.</source>
-  <target>オンの間、ロビーのプレイヤーとの試合ではボイスを使えません。</target>
-</trans-unit>
 <trans-unit id="s1782307aad8547cf">
   <source>For the lobby and your parties this changes when Game Hub relaunches.</source>
   <target>ロビーとパーティーには、Game Hubの再起動後に反映されます。</target>
@@ -5775,10 +5767,6 @@
 <trans-unit id="s538d70d18ced94fa">
   <source>Hide my IP address</source>
   <target>IPアドレスを隠す</target>
-</trans-unit>
-<trans-unit id="sf0af0ff35ab403f6">
-  <source>Game Hub connects you to other players through its relay, so that they cannot see your IP address. The relay itself can. Matches can react a little slower.</source>
-  <target>Game Hubは中継サーバーを通して他のプレイヤーと接続するため、相手はあなたのIPアドレスを見ることができません。中継サーバー自体には見えます。試合の反応が少し遅くなることがあります。</target>
 </trans-unit>
 <trans-unit id="s7a9b0737cc8dbc94">
   <source>Games cannot switch this off.</source>
@@ -5791,10 +5779,6 @@
 <trans-unit id="sd935ecc42cfecfe8">
   <source>Open matches</source>
   <target>公開試合</target>
-</trans-unit>
-<trans-unit id="s45aca05a664acd76">
-  <source>Voice would show the other players your IP address. To talk to them anyway, switch off "Hide my IP address" in Services.</source>
-  <target>ボイスを使うと、あなたのIPアドレスが他のプレイヤーに知られます。それでも話すには、「サービス」の「IPアドレスを隠す」をオフにしてください。</target>
 </trans-unit>
 <trans-unit id="sf552633b58520a2f">
   <source>You are now in <x id="0" equiv-text="${clan}"/></source>
@@ -6259,6 +6243,29 @@
 <trans-unit id="sa133b0539876f28f">
   <source>Survival</source>
   <target>サバイバル</target>
+<trans-unit id="s91a630401ea7912e">
+  <source>They can also find out your IP address while you are online there.</source>
+  <target>オンラインの間、あなたのIPアドレスを知られる可能性もあります。</target>
+</trans-unit>
+<trans-unit id="sa88c144bb22c00a3">
+  <source>This does not cover the lobby, parties, clans and careers yet, nor the network of an installed game. Other members there can still find out your IP address. You leave the lobby with Go offline under Find players.</source>
+  <target>ロビー、パーティー、クラン、キャリア、およびインストールしたゲームのネットワークはまだ対象外です。そこにいる他のメンバーがあなたのIPアドレスを知る可能性があります。ロビーから出るには「プレイヤーを探す」の「オフラインにする」を使います。</target>
+</trans-unit>
+<trans-unit id="sd9f72013074162e5">
+  <source>Game Hub connects you to other players through its relay, so that they cannot see your IP address. The relay itself can. Matches can react a little slower. Voice asks you first if it cannot hide the address.</source>
+  <target>Game Hubは中継サーバーを通して他のプレイヤーと接続するため、相手はあなたのIPアドレスを見ることができません。中継サーバー自体には見えます。試合の反応が少し遅くなることがあります。ボイスチャットでアドレスを隠せない場合は、先に確認します。</target>
+</trans-unit>
+<trans-unit id="se73e3426958b6365">
+  <source>Voice would show the others in this party your IP address. Widen the sidebar to decide.</source>
+  <target>ボイスチャットを使うと、このパーティーの他のメンバーにあなたのIPアドレスが知られます。サイドバーを広げて選択してください。</target>
+</trans-unit>
+<trans-unit id="sbe7e60e985daf828">
+  <source>This party has no relay for voice. If you join, the others in voice can find out your IP address.</source>
+  <target>このパーティーにはボイス用の中継サーバーがありません。参加すると、ボイスチャットの他のメンバーがあなたのIPアドレスを知る可能性があります。</target>
+</trans-unit>
+<trans-unit id="s5294472fb0a658f2">
+  <source>Join anyway</source>
+  <target>それでも参加</target>
 </trans-unit>
 </body>
 </file>

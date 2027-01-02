@@ -2,6 +2,7 @@ import { parseLibraryTheme } from '../theme/theme-library.js';
 import { parseThemeShelf } from '../theme/theme-shelf.js';
 import { Profile, ProfilesStore } from '@holochain-open-dev/profiles';
 import { PrivateProfilesClient } from './private-profiles-client.js';
+import { withoutRemoteIcon } from './remote-avatar.js';
 import {
   AsyncReadable,
   AsyncStatus,
@@ -988,7 +989,7 @@ export class GroupStore {
     async () => {
       // only poll in case groupProfile is not yet defined
       const entryRecord = await this.groupClient.getGroupProfile(true);
-      return entryRecord?.entry;
+      return withoutRemoteIcon(entryRecord?.entry);
     },
     undefined,
     3000,
@@ -996,7 +997,7 @@ export class GroupStore {
     async () => {
       // only poll in case groupProfile is not yet defined
       const entryRecord = await this.groupClient.getGroupProfile(true);
-      return entryRecord?.entry;
+      return withoutRemoteIcon(entryRecord?.entry);
     },
   );
 
@@ -1059,7 +1060,9 @@ export class GroupStore {
     this._metaVersion.refreshStarted(peerVersion!, Date.now());
     const client = this.groupClient;
     Promise.allSettled([
-      this.groupProfile.refresh(async () => (await client.getGroupProfile(true))?.entry),
+      this.groupProfile.refresh(async () =>
+        withoutRemoteIcon((await client.getGroupProfile(true))?.entry),
+      ),
       this.groupDescription.refresh(async () => (await client.getGroupDescription(true))?.entry),
       this.groupDashboard.refresh(() => client.getGroupDashboard(true)),
       this.groupTheme.refresh(async () => parseLibraryTheme(await client.getGroupTheme(true))),

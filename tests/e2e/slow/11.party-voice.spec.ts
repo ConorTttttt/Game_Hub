@@ -20,6 +20,14 @@ const members = (page: Page) => page.locator('voice-party .member');
 const joinVoice = (page: Page) =>
   page.locator('voice-party').getByRole('button', { name: 'Join voice' });
 
+/** The test party has no relay, so voice asks before it shows the address. */
+async function joinAnyway(page: Page) {
+  await joinVoice(page).click();
+  const question = page.locator('voice-party [role=alert]');
+  await expect(question).toContainText('can find out your IP address');
+  await page.locator('voice-party').getByRole('button', { name: 'Join anyway' }).click();
+}
+
 // why: covers what unit tests cannot: voice signals over two real conductors,
 // a WebRTC connection between two Electron processes, and real audio in it.
 test('two members hear each other in voice', async ({ bootstrapSrv }, testInfo) => {
@@ -45,10 +53,10 @@ test('two members hear each other in voice', async ({ bootstrapSrv }, testInfo) 
     await joinGroupByInviteLink(ben, link);
     await enterSpace(ben, 'Ben');
 
-    await joinVoice(ann).click();
+    await joinAnyway(ann);
     // Ben sees that Ann is in voice before he joins.
     await expect(members(ben)).toHaveCount(1, { timeout: 120_000 });
-    await joinVoice(ben).click();
+    await joinAnyway(ben);
     for (const page of [ann, ben]) {
       await expect(members(page)).toHaveCount(2);
       await expect(page.locator('voice-party .connecting')).toHaveCount(0, { timeout: 60_000 });

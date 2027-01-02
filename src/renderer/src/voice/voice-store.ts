@@ -44,15 +44,15 @@ export interface VoiceStoreDeps {
   send(group: DnaHash, content: string, to: AgentPubKey[]): Promise<void>;
   onlinePeers(group: DnaHashB64): AgentPubKeyB64[];
   callService(service: string, op: string, args?: unknown): Promise<unknown>;
-  /** Whether the group has strangers in it from whom I hide my IP address. */
-  hidesAddress(group: DnaHashB64): Promise<boolean>;
+  /** Whether I hide my IP address from other players. */
+  hidesAddress(): Promise<boolean>;
   /** Watches a key in every window, or none. */
   watchPushToTalkKey(code: string | null): void;
   loadSettings(): VoiceSettings;
   saveSettings(settings: VoiceSettings): void;
 }
 
-/** Voice would tell strangers my IP address, and the group has no relay to prevent it. */
+/** Voice would tell the others my IP address, and the group has no relay to prevent it. */
 export class AddressWouldShow extends Error {}
 
 /**
@@ -69,6 +69,8 @@ export class VoiceStore {
   private mixer: VoiceMixer | undefined;
   private myLevel: MixerChannel | undefined;
   private joined: DnaHashB64 | undefined;
+  /** Groups in which I chose to talk although it shows my IP address, until Game Hub closes. */
+  private readonly addressShown = new Set<DnaHashB64>();
   private deafened = false;
   private settings: VoiceSettings;
   private talkingTimer: ReturnType<typeof setInterval> | undefined;
@@ -99,9 +101,11 @@ export class VoiceStore {
     this.publish();
   }
 
-  async join(group: DnaHash): Promise<void> {
+  /** Fails with {@link AddressWouldShow} until I agree to `showAddress` in that group. */
+  async join(group: DnaHash, { showAddress = false } = {}): Promise<void> {
     const id = encodeHashToBase64(group);
     if (this.joined === id) return;
+    if (showAddress) this.addressShown.add(id);
     const room = await this.room(group);
     if (room.isFull()) throw new Error('This voice party is full');
     await this.connection(id);
@@ -198,7 +202,7 @@ export class VoiceStore {
   }
 
   private async connection(group: DnaHashB64): Promise<RTCConfiguration> {
-    const hide = await this.deps.hidesAddress(group);
+    const hide = !this.addressShown.has(group) && (await this.deps.hidesAddress());
     const connection = await voiceConnection(this.deps.callService, group, hide);
     if (!connection) throw new AddressWouldShow();
     return connection;

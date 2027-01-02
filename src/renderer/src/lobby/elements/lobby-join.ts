@@ -10,6 +10,7 @@ import '@shoelace-style/shoelace/dist/components/spinner/spinner.js';
 import { mossStoreContext } from '../../context.js';
 import type { MossStore } from '../../moss-store.js';
 import { hubStyles, mossStyles } from '../../shared-styles.js';
+import './lobby-address-note.js';
 
 /** The way into the lobby: what others will see of me, and the name to go in with. */
 @localized()
@@ -48,6 +49,7 @@ export class LobbyJoin extends LitElement {
           ${msg(
             'The lobby is public. While you are in it, other players see your nickname, the games you would play and the store game you are in. They do not see your parties.',
           )}
+          <lobby-address-note></lobby-address-note>
         </p>
         <form class="row items-center" @submit=${(e: Event) => this.join(e)}>
           <input

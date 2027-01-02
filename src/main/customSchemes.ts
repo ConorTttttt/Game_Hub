@@ -5,6 +5,7 @@ import path from 'path';
 import fs from 'fs';
 import { HolochainManager } from './holochainManager';
 import { withUtf8ContentType } from './assetCharset';
+import { RELAY_ONLY_WEBRTC_SCRIPT } from './relayOnlyWebRtc';
 
 const APPLET_IFRAME_SCRIPT = fs.readFileSync(
   path.resolve(__dirname, '../applet-iframe/index.mjs'),
@@ -16,7 +17,10 @@ const HAPP_IFRAME_SCRIPT = fs.readFileSync(
   'utf-8',
 );
 
-export async function handleAppletProtocol(mossFileSystem: MossFileSystem) {
+export async function handleAppletProtocol(
+  mossFileSystem: MossFileSystem,
+  hideAddress: () => boolean,
+) {
   protocol.handle('applet', async (request) => {
     const uriWithoutProtocol = request.url.split('://')[1];
     const uriWithoutQueryString = uriWithoutProtocol.split('?')[0];
@@ -35,11 +39,14 @@ export async function handleAppletProtocol(mossFileSystem: MossFileSystem) {
 
     const absoluteFilePath = path.join(uiAssetsDir, ...uriComponents.slice(1));
 
-    return serveAssets(uiAssetsDir, absoluteFilePath, uriComponents);
+    return serveAssets(uiAssetsDir, absoluteFilePath, uriComponents, hideAddress());
   });
 }
 
-export async function handleCrossGroupProtocol(mossFileSystem: MossFileSystem) {
+export async function handleCrossGroupProtocol(
+  mossFileSystem: MossFileSystem,
+  hideAddress: () => boolean,
+) {
   protocol.handle('cross-group', async (request) => {
     const uriWithoutProtocol = request.url.split('://')[1];
     const uriWithoutQueryString = uriWithoutProtocol.split('?')[0];
@@ -59,7 +66,7 @@ export async function handleCrossGroupProtocol(mossFileSystem: MossFileSystem) {
 
     const absoluteFilePath = path.join(uiAssetsDir, ...uriComponents.slice(1));
 
-    return serveAssets(uiAssetsDir, absoluteFilePath, uriComponents);
+    return serveAssets(uiAssetsDir, absoluteFilePath, uriComponents, hideAddress());
   });
 }
 
@@ -119,7 +126,12 @@ export async function handleDefaultAppsProtocol(
   });
 }
 
-async function serveAssets(uiAssetsDir: string, absoluteFilePath: string, uriComponents: string[]) {
+async function serveAssets(
+  uiAssetsDir: string,
+  absoluteFilePath: string,
+  uriComponents: string[],
+  hideAddress: boolean,
+) {
   // TODO possible performance optimization to not do the fs.existSync here but just
   // fall back if net.fetch fails for the absoultePath in the else clause
   if (
@@ -145,7 +157,13 @@ async function serveAssets(uiAssetsDir: string, absoluteFilePath: string, uriCom
     // needs to happen a bit cumbersomely
     const htmlComponents = content.split('<head>');
     htmlComponents.splice(1, 0, '<head>');
-    htmlComponents.splice(2, 0, `<script type="module">${APPLET_IFRAME_SCRIPT}</script>`);
+    // A module waits for the page, so the limit on WebRTC goes into a script that runs at once.
+    const relayOnly = hideAddress ? `<script>${RELAY_ONLY_WEBRTC_SCRIPT}</script>` : '';
+    htmlComponents.splice(
+      2,
+      0,
+      `${relayOnly}<script type="module">${APPLET_IFRAME_SCRIPT}</script>`,
+    );
     let modifiedContent = htmlComponents.join('');
 
     // remove title attribute to be able to set title to app id later
