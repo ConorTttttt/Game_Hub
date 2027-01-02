@@ -4,11 +4,6 @@ name: 'build-relay-only-holochain'
 # lightningrodlabs/holochain, which builds the Holochain that Game Hub ships today.
 on:
   workflow_dispatch:
-  push:
-    branches: [feat/hide-address]
-    paths:
-      - 'holochain-relay-only/*.patch'
-      - '.github/workflows/build-relay-only-holochain.yaml'
 
 permissions:
   contents: read

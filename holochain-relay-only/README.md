@@ -6,8 +6,10 @@ address. `kitsune2-relay-only.patch` adds a setting to kitsune2, its network lay
 relay, for every network it is in. The relay still sees the addresses, and without the relay nobody
 connects. LAN discovery is off meanwhile, because it announces addresses.
 
-Game Hub does not ship this Holochain yet. The workflow `build-relay-only-holochain` builds it for
-all platforms and keeps the files as artifacts of the run. It makes no release.
+Game Hub does not ship this Holochain. That was decided on 2 January 2027, so this is kept only in
+case it is wanted later. The workflow `build-relay-only-holochain`, started by hand, builds it for
+all platforms and keeps the files as artifacts of the run. It makes no release. GitHub offers it
+to start once it is on `main`.
 
 ## To ship it
 

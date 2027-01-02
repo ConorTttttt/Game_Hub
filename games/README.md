@@ -96,8 +96,7 @@ Players hide their IP address unless they switch that off under Services. Connec
 game's page finds only TURN relays then, such as those from `client.relay`. Do not load anything
 from an address that another player sent, because that shows the address too.
 
-The network of a game's own DNA is not covered: its members can find out each other's address until
-Game Hub ships the Holochain in `holochain-relay-only/`. Use a network for each match or party, not
+The network of a game's own DNA is not covered: its members can find out each other's address. Use a network for each match or party, not
 one for all players, where the game allows it.
 
 ## Game nights
